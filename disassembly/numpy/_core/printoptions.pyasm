@@ -1,0 +1,116 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/printoptions.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\printoptions.py
+
+# Constants:
+#   0: '\nStores and defines the low-level format_options context variable.\n\nThis is defined in its own file ...'
+#   1: None
+#   2: ('ContextVar',)
+#   3: 'format_options'
+#   4: 'edgeitems'
+#   5: 'threshold'
+#   6: 1000
+#   7: 'floatmode'
+#   8: 'maxprec'
+#   9: 'precision'
+#   10: 'suppress'
+#   11: False
+#   12: 'linewidth'
+#   13: 'nanstr'
+#   14: 'nan'
+#   15: 'infstr'
+#   16: 'inf'
+#   17: 'sign'
+#   18: '-'
+#   19: 'formatter'
+#   20: 'legacy'
+#   21: 'override_repr'
+#   22: ('default',)
+
+# Names:
+#   0: __doc__
+#   1: sys
+#   2: contextvars
+#   3: ContextVar
+#   4: __all__
+#   5: maxsize
+#   6: default_format_options_dict
+#   7: format_options
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nStores and defines the low-level format_options context variable.\n\nThis is defined in its own file outside of the arrayprint module\nso we can import it from C while initializing the multiarray\nC module during import without introducing circular dependencies.\n')
+              STORE_NAME               0 (__doc__)
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('ContextVar',))
+              IMPORT_NAME              2 (contextvars)
+              IMPORT_FROM              3 (ContextVar)
+              STORE_NAME               3 (ContextVar)
+              POP_TOP
+
+ 12           LOAD_CONST               3 ('format_options')
+              BUILD_LIST               1
+              STORE_NAME               4 (__all__)
+
+ 15           LOAD_CONST               4 ('edgeitems')
+              LOAD_SMALL_INT           3
+
+ 16           LOAD_CONST               5 ('threshold')
+              LOAD_CONST               6 (1000)
+
+ 17           LOAD_CONST               7 ('floatmode')
+              LOAD_CONST               8 ('maxprec')
+
+ 18           LOAD_CONST               9 ('precision')
+              LOAD_SMALL_INT           8
+
+ 19           LOAD_CONST              10 ('suppress')
+              LOAD_CONST              11 (False)
+
+ 20           LOAD_CONST              12 ('linewidth')
+              LOAD_SMALL_INT          75
+
+ 21           LOAD_CONST              13 ('nanstr')
+              LOAD_CONST              14 ('nan')
+
+ 22           LOAD_CONST              15 ('infstr')
+              LOAD_CONST              16 ('inf')
+
+ 23           LOAD_CONST              17 ('sign')
+              LOAD_CONST              18 ('-')
+
+ 24           LOAD_CONST              19 ('formatter')
+              LOAD_CONST               1 (None)
+
+ 27           LOAD_CONST              20 ('legacy')
+              LOAD_NAME                1 (sys)
+              LOAD_ATTR               10 (maxsize)
+
+ 28           LOAD_CONST              21 ('override_repr')
+              LOAD_CONST               1 (None)
+
+ 14           BUILD_MAP               12
+              STORE_NAME               6 (default_format_options_dict)
+
+ 31           LOAD_NAME                3 (ContextVar)
+              PUSH_NULL
+
+ 32           LOAD_CONST               3 ('format_options')
+              LOAD_NAME                6 (default_format_options_dict)
+
+ 31           LOAD_CONST              22 (('default',))
+              CALL_KW                  2
+              STORE_NAME               7 (format_options)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE

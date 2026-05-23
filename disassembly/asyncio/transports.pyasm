@@ -1,0 +1,1769 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/transports.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\transports.py
+
+# Constants:
+#   0: 'Abstract Transport class.'
+#   1: 'BaseTransport'
+#   2: 'ReadTransport'
+#   3: 'WriteTransport'
+#   4: 'Transport'
+#   5: 'DatagramTransport'
+#   6: 'SubprocessTransport'
+#   7: <code object BaseTransport at 0x7987c997bcc0, file "asyncio\transports.py", line 9>
+#   8: <code object ReadTransport at 0x7987c942d8a0, file "asyncio\transports.py", line 46>
+#   9: <code object WriteTransport at 0x7987c95d9f10, file "asyncio\transports.py", line 72>
+#   10: <code object Transport at 0x7987c94863d0, file "asyncio\transports.py", line 148>
+#   11: <code object DatagramTransport at 0x7987c95cf220, file "asyncio\transports.py", line 172>
+#   12: <code object SubprocessTransport at 0x7987c94cbbd0, file "asyncio\transports.py", line 199>
+#   13: <code object _FlowControlMixin at 0x7987c95812f0, file "asyncio\transports.py", line 253>
+#   14: '_FlowControlMixin'
+#   15: None
+#   16: ('BaseTransport', 'ReadTransport', 'WriteTransport', 'Transport', 'DatagramTransport', 'SubprocessTransport')
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: BaseTransport
+#   3: ReadTransport
+#   4: WriteTransport
+#   5: Transport
+#   6: DatagramTransport
+#   7: SubprocessTransport
+#   8: _FlowControlMixin
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Abstract Transport class.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST              16 (('BaseTransport', 'ReadTransport', 'WriteTransport', 'Transport', 'DatagramTransport', 'SubprocessTransport'))
+              STORE_NAME               1 (__all__)
+
+  9           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object BaseTransport at 0x7987c997bcc0, file "asyncio\transports.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('BaseTransport')
+              CALL                     2
+              STORE_NAME               2 (BaseTransport)
+
+ 46           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object ReadTransport at 0x7987c942d8a0, file "asyncio\transports.py", line 46>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('ReadTransport')
+              LOAD_NAME                2 (BaseTransport)
+              CALL                     3
+              STORE_NAME               3 (ReadTransport)
+
+ 72           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object WriteTransport at 0x7987c95d9f10, file "asyncio\transports.py", line 72>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('WriteTransport')
+              LOAD_NAME                2 (BaseTransport)
+              CALL                     3
+              STORE_NAME               4 (WriteTransport)
+
+148           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object Transport at 0x7987c94863d0, file "asyncio\transports.py", line 148>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('Transport')
+              LOAD_NAME                3 (ReadTransport)
+              LOAD_NAME                4 (WriteTransport)
+              CALL                     4
+              STORE_NAME               5 (Transport)
+
+172           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object DatagramTransport at 0x7987c95cf220, file "asyncio\transports.py", line 172>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('DatagramTransport')
+              LOAD_NAME                2 (BaseTransport)
+              CALL                     3
+              STORE_NAME               6 (DatagramTransport)
+
+199           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object SubprocessTransport at 0x7987c94cbbd0, file "asyncio\transports.py", line 199>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('SubprocessTransport')
+              LOAD_NAME                2 (BaseTransport)
+              CALL                     3
+              STORE_NAME               7 (SubprocessTransport)
+
+253           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object _FlowControlMixin at 0x7987c95812f0, file "asyncio\transports.py", line 253>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('_FlowControlMixin')
+              LOAD_NAME                5 (Transport)
+              CALL                     3
+              STORE_NAME               8 (_FlowControlMixin)
+              LOAD_CONST              15 (None)
+              RETURN_VALUE
+
+Disassembly of <code object BaseTransport at 0x7987c997bcc0, file "asyncio\transports.py", line 9>:
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BaseTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 ('Base class for transports.')
+               STORE_NAME               4 (__doc__)
+
+  12           LOAD_CONST               9 (('_extra',))
+               STORE_NAME               5 (__slots__)
+
+  14           LOAD_CONST              10 ((None,))
+               LOAD_CONST               3 (<code object __init__ at 0x7987c94866a0, file "asyncio\transports.py", line 14>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+  19           LOAD_CONST              10 ((None,))
+               LOAD_CONST               4 (<code object get_extra_info at 0x7987c942cad0, file "asyncio\transports.py", line 19>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (get_extra_info)
+
+  23           LOAD_CONST               5 (<code object is_closing at 0x7987c958edb0, file "asyncio\transports.py", line 23>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (is_closing)
+
+  27           LOAD_CONST               6 (<code object close at 0x7987c941cff0, file "asyncio\transports.py", line 27>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (close)
+
+  37           LOAD_CONST               7 (<code object set_protocol at 0x7987c941d0d0, file "asyncio\transports.py", line 37>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (set_protocol)
+
+  41           LOAD_CONST               8 (<code object get_protocol at 0x7987c941d1b0, file "asyncio\transports.py", line 41>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (get_protocol)
+               LOAD_CONST               9 (('_extra',))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94866a0, file "asyncio\transports.py", line 14>:
+ 14           RESUME                   0
+
+ 15           LOAD_FAST_BORROW         1 (extra)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 16           BUILD_MAP                0
+              STORE_FAST               1 (extra)
+
+ 17   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (extra, self)
+              STORE_ATTR               0 (_extra)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_extra_info at 0x7987c942cad0, file "asyncio\transports.py", line 19>:
+ 19           RESUME                   0
+
+ 21           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_extra)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (name, default)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object is_closing at 0x7987c958edb0, file "asyncio\transports.py", line 23>:
+ 23           RESUME                   0
+
+ 25           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object close at 0x7987c941cff0, file "asyncio\transports.py", line 27>:
+ 27           RESUME                   0
+
+ 35           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object set_protocol at 0x7987c941d0d0, file "asyncio\transports.py", line 37>:
+ 37           RESUME                   0
+
+ 39           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_protocol at 0x7987c941d1b0, file "asyncio\transports.py", line 41>:
+ 41           RESUME                   0
+
+ 43           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object ReadTransport at 0x7987c942d8a0, file "asyncio\transports.py", line 46>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  46           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('ReadTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          46
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  47           LOAD_CONST               1 ('Interface for read-only transports.')
+               STORE_NAME               4 (__doc__)
+
+  49           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+  51           LOAD_CONST               2 (<code object is_reading at 0x7987c94d0ff0, file "asyncio\transports.py", line 51>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (is_reading)
+
+  55           LOAD_CONST               3 (<code object pause_reading at 0x7987c94d0f10, file "asyncio\transports.py", line 55>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (pause_reading)
+
+  63           LOAD_CONST               4 (<code object resume_reading at 0x7987c94d2b10, file "asyncio\transports.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (resume_reading)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object is_reading at 0x7987c94d0ff0, file "asyncio\transports.py", line 51>:
+ 51           RESUME                   0
+
+ 53           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object pause_reading at 0x7987c94d0f10, file "asyncio\transports.py", line 55>:
+ 55           RESUME                   0
+
+ 61           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object resume_reading at 0x7987c94d2b10, file "asyncio\transports.py", line 63>:
+ 63           RESUME                   0
+
+ 69           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object WriteTransport at 0x7987c95d9f10, file "asyncio\transports.py", line 72>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  72           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('WriteTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          72
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  73           LOAD_CONST               1 ('Interface for write-only transports.')
+               STORE_NAME               4 (__doc__)
+
+  75           LOAD_CONST              11 (())
+               STORE_NAME               5 (__slots__)
+
+  77           LOAD_CONST              12 ((None, None))
+               LOAD_CONST               3 (<code object set_write_buffer_limits at 0x7987c94d3590, file "asyncio\transports.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (set_write_buffer_limits)
+
+  98           LOAD_CONST               4 (<code object get_write_buffer_size at 0x7987c94d1a70, file "asyncio\transports.py", line 98>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (get_write_buffer_size)
+
+ 102           LOAD_CONST               5 (<code object get_write_buffer_limits at 0x7987c94d0e30, file "asyncio\transports.py", line 102>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (get_write_buffer_limits)
+
+ 108           LOAD_CONST               6 (<code object write at 0x7987c94d0d50, file "asyncio\transports.py", line 108>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (write)
+
+ 116           LOAD_CONST               7 (<code object writelines at 0x7987c94cbe10, file "asyncio\transports.py", line 116>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (writelines)
+
+ 125           LOAD_CONST               8 (<code object write_eof at 0x7987c94d1370, file "asyncio\transports.py", line 125>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (write_eof)
+
+ 134           LOAD_CONST               9 (<code object can_write_eof at 0x7987c94d18b0, file "asyncio\transports.py", line 134>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (can_write_eof)
+
+ 138           LOAD_CONST              10 (<code object abort at 0x7987c94d0b90, file "asyncio\transports.py", line 138>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (abort)
+               LOAD_CONST              11 (())
+               STORE_NAME              14 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              15 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object set_write_buffer_limits at 0x7987c94d3590, file "asyncio\transports.py", line 77>:
+ 77           RESUME                   0
+
+ 96           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_write_buffer_size at 0x7987c94d1a70, file "asyncio\transports.py", line 98>:
+ 98           RESUME                   0
+
+100           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_write_buffer_limits at 0x7987c94d0e30, file "asyncio\transports.py", line 102>:
+102           RESUME                   0
+
+106           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object write at 0x7987c94d0d50, file "asyncio\transports.py", line 108>:
+108           RESUME                   0
+
+114           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object writelines at 0x7987c94cbe10, file "asyncio\transports.py", line 116>:
+116           RESUME                   0
+
+122           LOAD_CONST               1 (b'')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (list_of_data)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_FAST_BORROW         2 (data)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object write_eof at 0x7987c94d1370, file "asyncio\transports.py", line 125>:
+125           RESUME                   0
+
+132           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object can_write_eof at 0x7987c94d18b0, file "asyncio\transports.py", line 134>:
+134           RESUME                   0
+
+136           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object abort at 0x7987c94d0b90, file "asyncio\transports.py", line 138>:
+138           RESUME                   0
+
+145           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object Transport at 0x7987c94863d0, file "asyncio\transports.py", line 148>:
+148           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Transport')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         148
+              STORE_NAME               3 (__firstlineno__)
+
+149           LOAD_CONST               1 ("Interface representing a bidirectional transport.\n\nThere may be several implementations, but typically, the user does\nnot implement new transports; rather, the platform provides some\nuseful transports that are implemented using the platform's best\npractices.\n\nThe user never instantiates a transport directly; they call a\nutility function, passing it a protocol factory and other\ninformation necessary to create the transport and protocol.  (E.g.\nEventLoop.create_connection() or EventLoop.create_server().)\n\nThe utility function will asynchronously create a transport and a\nprotocol and hook them up by calling the protocol's\nconnection_made() method, passing it the transport.\n\nThe implementation here raises NotImplemented for every method\nexcept writelines(), which calls write() in a loop.\n")
+              STORE_NAME               4 (__doc__)
+
+169           LOAD_CONST               2 (())
+              STORE_NAME               5 (__slots__)
+              LOAD_CONST               2 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object DatagramTransport at 0x7987c95cf220, file "asyncio\transports.py", line 172>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 172           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DatagramTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         172
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 173           LOAD_CONST               1 ('Interface for datagram (UDP) transports.')
+               STORE_NAME               4 (__doc__)
+
+ 175           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 177           LOAD_CONST               6 ((None,))
+               LOAD_CONST               3 (<code object sendto at 0x7987c94d09d0, file "asyncio\transports.py", line 177>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (sendto)
+
+ 189           LOAD_CONST               4 (<code object abort at 0x7987c94d11b0, file "asyncio\transports.py", line 189>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (abort)
+               LOAD_CONST               5 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object sendto at 0x7987c94d09d0, file "asyncio\transports.py", line 177>:
+177           RESUME                   0
+
+187           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object abort at 0x7987c94d11b0, file "asyncio\transports.py", line 189>:
+189           RESUME                   0
+
+196           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object SubprocessTransport at 0x7987c94cbbd0, file "asyncio\transports.py", line 199>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 199           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         199
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 201           LOAD_CONST               7 (())
+               STORE_NAME               4 (__slots__)
+
+ 203           LOAD_CONST               1 (<code object get_pid at 0x7987c94d1df0, file "asyncio\transports.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (get_pid)
+
+ 207           LOAD_CONST               2 (<code object get_returncode at 0x7987c94d1610, file "asyncio\transports.py", line 207>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (get_returncode)
+
+ 215           LOAD_CONST               3 (<code object get_pipe_transport at 0x7987c94d16f0, file "asyncio\transports.py", line 215>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (get_pipe_transport)
+
+ 219           LOAD_CONST               4 (<code object send_signal at 0x7987c94d1530, file "asyncio\transports.py", line 219>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (send_signal)
+
+ 227           LOAD_CONST               5 (<code object terminate at 0x7987c94d1b50, file "asyncio\transports.py", line 227>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (terminate)
+
+ 241           LOAD_CONST               6 (<code object kill at 0x7987c94d17d0, file "asyncio\transports.py", line 241>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (kill)
+               LOAD_CONST               7 (())
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               8 (None)
+               RETURN_VALUE
+
+Disassembly of <code object get_pid at 0x7987c94d1df0, file "asyncio\transports.py", line 203>:
+203           RESUME                   0
+
+205           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_returncode at 0x7987c94d1610, file "asyncio\transports.py", line 207>:
+207           RESUME                   0
+
+213           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_pipe_transport at 0x7987c94d16f0, file "asyncio\transports.py", line 215>:
+215           RESUME                   0
+
+217           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object send_signal at 0x7987c94d1530, file "asyncio\transports.py", line 219>:
+219           RESUME                   0
+
+225           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object terminate at 0x7987c94d1b50, file "asyncio\transports.py", line 227>:
+227           RESUME                   0
+
+239           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object kill at 0x7987c94d17d0, file "asyncio\transports.py", line 241>:
+241           RESUME                   0
+
+250           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object _FlowControlMixin at 0x7987c95812f0, file "asyncio\transports.py", line 253>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+ 253           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_FlowControlMixin')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         253
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+ 254           LOAD_CONST               1 ("All the logic for (write) flow control in a mix-in base class.\n\nThe subclass must implement get_write_buffer_size().  It must call\n_maybe_pause_protocol() whenever the write buffer size increases,\nand _maybe_resume_protocol() whenever it decreases.  It may also\noverride set_write_buffer_limits() (e.g. to specify different\ndefaults).\n\nThe subclass constructor must call super().__init__(extra).  This\nwill call set_write_buffer_limits().\n\nThe user may call set_write_buffer_limits() and\nget_write_buffer_size(), and their protocol's pause_writing() and\nresume_writing() may be called.\n")
+               STORE_NAME               4 (__doc__)
+
+ 270           LOAD_CONST              10 (('_loop', '_protocol_paused', '_high_water', '_low_water'))
+               STORE_NAME               5 (__slots__)
+
+ 272           LOAD_CONST              11 ((None, None))
+               LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c95816b0, file "asyncio\transports.py", line 272>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+ 279           LOAD_CONST               3 (<code object _maybe_pause_protocol at 0x128c1a50, file "asyncio\transports.py", line 279>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_maybe_pause_protocol)
+
+ 297           LOAD_CONST               4 (<code object _maybe_resume_protocol at 0x128e5270, file "asyncio\transports.py", line 297>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_maybe_resume_protocol)
+
+ 313           LOAD_CONST               5 (<code object get_write_buffer_limits at 0x7987c95cfaa0, file "asyncio\transports.py", line 313>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (get_write_buffer_limits)
+
+ 316           LOAD_CONST              11 ((None, None))
+               LOAD_CONST               6 (<code object _set_write_buffer_limits at 0x7987c9942730, file "asyncio\transports.py", line 316>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (_set_write_buffer_limits)
+
+ 332           LOAD_CONST              11 ((None, None))
+               LOAD_CONST               7 (<code object set_write_buffer_limits at 0x7987c94cb870, file "asyncio\transports.py", line 332>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              11 (set_write_buffer_limits)
+
+ 336           LOAD_CONST               8 (<code object get_write_buffer_size at 0x7987c94d1990, file "asyncio\transports.py", line 336>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (get_write_buffer_size)
+               LOAD_CONST               9 (('_high_water', '_loop', '_low_water', '_protocol_paused'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              15 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95816b0, file "asyncio\transports.py", line 272>:
+  --           COPY_FREE_VARS           1
+
+ 272           RESUME                   0
+
+ 273           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (extra)
+               CALL                     1
+               POP_TOP
+
+ 274           LOAD_FAST_BORROW         2 (loop)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+ 275   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (loop, self)
+               STORE_ATTR               2 (_loop)
+
+ 276           LOAD_CONST               1 (False)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (_protocol_paused)
+
+ 277           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                9 (_set_write_buffer_limits + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _maybe_pause_protocol at 0x128c1a50, file "asyncio\transports.py", line 279>:
+ 279            RESUME                   0
+
+ 280            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (get_write_buffer_size + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (size)
+
+ 281            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (size, self)
+                LOAD_ATTR                2 (_high_water)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        3 (to L1)
+                NOT_TAKEN
+
+ 282            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 283    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (_protocol_paused)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        37 (to L4)
+                NOT_TAKEN
+
+ 284            LOAD_CONST               1 (True)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               2 (_protocol_paused)
+
+ 285            NOP
+
+ 286    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (_protocol)
+                LOAD_ATTR                9 (pause_writing + NULL|self)
+                CALL                     0
+                POP_TOP
+        L3:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 283    L4:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 287            LOAD_GLOBAL             10 (SystemExit)
+                LOAD_GLOBAL             12 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                POP_TOP
+
+ 288            RAISE_VARARGS            0
+
+ 289    L6:     LOAD_GLOBAL             14 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       57 (to L12)
+        L7:     NOT_TAKEN
+        L8:     STORE_FAST               2 (exc)
+
+ 290    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_loop)
+                LOAD_ATTR               19 (call_exception_handler + NULL|self)
+
+ 291            LOAD_CONST               2 ('message')
+                LOAD_CONST               3 ('protocol.pause_writing() failed')
+
+ 292            LOAD_CONST               4 ('exception')
+                LOAD_FAST                2 (exc)
+
+ 293            LOAD_CONST               5 ('transport')
+                LOAD_FAST                0 (self)
+
+ 294            LOAD_CONST               6 ('protocol')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_protocol)
+
+ 290            BUILD_MAP                4
+                CALL                     1
+                POP_TOP
+       L10:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               2 (exc)
+                DELETE_FAST              2 (exc)
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L11:     LOAD_CONST               0 (None)
+                STORE_FAST               2 (exc)
+                DELETE_FAST              2 (exc)
+                RERAISE                  1
+
+ 289   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L7 -> L13 [1] lasti
+  L8 to L9 -> L13 [1] lasti
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L13 [1] lasti
+
+Disassembly of <code object _maybe_resume_protocol at 0x128e5270, file "asyncio\transports.py", line 297>:
+ 297            RESUME                   0
+
+ 298            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_protocol_paused)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L4)
+                NOT_TAKEN
+
+ 299            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                3 (get_write_buffer_size + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (_low_water)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       37 (to L3)
+                NOT_TAKEN
+
+ 300            LOAD_CONST               0 (False)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_protocol_paused)
+
+ 301            NOP
+
+ 302    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (_protocol)
+                LOAD_ATTR                9 (resume_writing + NULL|self)
+                CALL                     0
+                POP_TOP
+        L2:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+ 299    L3:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+ 298    L4:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 303            LOAD_GLOBAL             10 (SystemExit)
+                LOAD_GLOBAL             12 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                POP_TOP
+
+ 304            RAISE_VARARGS            0
+
+ 305    L6:     LOAD_GLOBAL             14 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       57 (to L12)
+        L7:     NOT_TAKEN
+        L8:     STORE_FAST               1 (exc)
+
+ 306    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_loop)
+                LOAD_ATTR               19 (call_exception_handler + NULL|self)
+
+ 307            LOAD_CONST               1 ('message')
+                LOAD_CONST               2 ('protocol.resume_writing() failed')
+
+ 308            LOAD_CONST               3 ('exception')
+                LOAD_FAST                1 (exc)
+
+ 309            LOAD_CONST               4 ('transport')
+                LOAD_FAST                0 (self)
+
+ 310            LOAD_CONST               5 ('protocol')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_protocol)
+
+ 306            BUILD_MAP                4
+                CALL                     1
+                POP_TOP
+       L10:     POP_EXCEPT
+                LOAD_CONST               6 (None)
+                STORE_FAST               1 (exc)
+                DELETE_FAST              1 (exc)
+                LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+  --   L11:     LOAD_CONST               6 (None)
+                STORE_FAST               1 (exc)
+                DELETE_FAST              1 (exc)
+                RERAISE                  1
+
+ 305   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L7 -> L13 [1] lasti
+  L8 to L9 -> L13 [1] lasti
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L13 [1] lasti
+
+Disassembly of <code object get_write_buffer_limits at 0x7987c95cfaa0, file "asyncio\transports.py", line 313>:
+313           RESUME                   0
+
+314           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_low_water)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_high_water)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _set_write_buffer_limits at 0x7987c9942730, file "asyncio\transports.py", line 316>:
+316           RESUME                   0
+
+317           LOAD_FAST_BORROW         1 (high)
+              POP_JUMP_IF_NOT_NONE    17 (to L2)
+              NOT_TAKEN
+
+318           LOAD_FAST_BORROW         2 (low)
+              POP_JUMP_IF_NOT_NONE     4 (to L1)
+              NOT_TAKEN
+
+319           LOAD_CONST               4 (65536)
+              STORE_FAST               1 (high)
+              JUMP_FORWARD             9 (to L2)
+
+321   L1:     LOAD_SMALL_INT           4
+              LOAD_FAST_BORROW         2 (low)
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (high)
+
+322   L2:     LOAD_FAST_BORROW         2 (low)
+              POP_JUMP_IF_NOT_NONE    10 (to L3)
+              NOT_TAKEN
+
+323           LOAD_FAST_BORROW         1 (high)
+              LOAD_SMALL_INT           4
+              BINARY_OP                2 (//)
+              STORE_FAST               2 (low)
+
+325   L3:     LOAD_FAST_LOAD_FAST     18 (high, low)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        8 (to L4)
+              NOT_TAKEN
+              LOAD_SMALL_INT           0
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE        23 (to L6)
+              NOT_TAKEN
+              JUMP_FORWARD             1 (to L5)
+      L4:     POP_TOP
+
+326   L5:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+327           LOAD_CONST               1 ('high (')
+              LOAD_FAST_BORROW         1 (high)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (') must be >= low (')
+              LOAD_FAST_BORROW         2 (low)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (') must be >= 0')
+              BUILD_STRING             5
+
+326           CALL                     1
+              RAISE_VARARGS            1
+
+329   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (high, self)
+              STORE_ATTR               1 (_high_water)
+
+330           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (low, self)
+              STORE_ATTR               2 (_low_water)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object set_write_buffer_limits at 0x7987c94cb870, file "asyncio\transports.py", line 332>:
+332           RESUME                   0
+
+333           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_set_write_buffer_limits + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (high, low)
+              LOAD_CONST               0 (('high', 'low'))
+              CALL_KW                  2
+              POP_TOP
+
+334           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_maybe_pause_protocol + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_write_buffer_size at 0x7987c94d1990, file "asyncio\transports.py", line 336>:
+336           RESUME                   0
+
+337           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[7] = BaseTransport (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BaseTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 ('Base class for transports.')
+               STORE_NAME               4 (__doc__)
+
+  12           LOAD_CONST               9 (('_extra',))
+               STORE_NAME               5 (__slots__)
+
+  14           LOAD_CONST              10 ((None,))
+               LOAD_CONST               3 (<code object __init__ at 0x7987c94866a0, file "asyncio\transports.py", line 14>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+  19           LOAD_CONST              10 ((None,))
+               LOAD_CONST               4 (<code object get_extra_info at 0x7987c942cad0, file "asyncio\transports.py", line 19>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (get_extra_info)
+
+  23           LOAD_CONST               5 (<code object is_closing at 0x7987c958edb0, file "asyncio\transports.py", line 23>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (is_closing)
+
+  27           LOAD_CONST               6 (<code object close at 0x7987c941cff0, file "asyncio\transports.py", line 27>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (close)
+
+  37           LOAD_CONST               7 (<code object set_protocol at 0x7987c941d0d0, file "asyncio\transports.py", line 37>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (set_protocol)
+
+  41           LOAD_CONST               8 (<code object get_protocol at 0x7987c941d1b0, file "asyncio\transports.py", line 41>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (get_protocol)
+               LOAD_CONST               9 (('_extra',))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94866a0, file "asyncio\transports.py", line 14>:
+ 14           RESUME                   0
+
+ 15           LOAD_FAST_BORROW         1 (extra)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 16           BUILD_MAP                0
+              STORE_FAST               1 (extra)
+
+ 17   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (extra, self)
+              STORE_ATTR               0 (_extra)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_extra_info at 0x7987c942cad0, file "asyncio\transports.py", line 19>:
+ 19           RESUME                   0
+
+ 21           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_extra)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (name, default)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object is_closing at 0x7987c958edb0, file "asyncio\transports.py", line 23>:
+ 23           RESUME                   0
+
+ 25           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object close at 0x7987c941cff0, file "asyncio\transports.py", line 27>:
+ 27           RESUME                   0
+
+ 35           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object set_protocol at 0x7987c941d0d0, file "asyncio\transports.py", line 37>:
+ 37           RESUME                   0
+
+ 39           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_protocol at 0x7987c941d1b0, file "asyncio\transports.py", line 41>:
+ 41           RESUME                   0
+
+ 43           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[8] = ReadTransport (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  46           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('ReadTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          46
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  47           LOAD_CONST               1 ('Interface for read-only transports.')
+               STORE_NAME               4 (__doc__)
+
+  49           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+  51           LOAD_CONST               2 (<code object is_reading at 0x7987c94d0ff0, file "asyncio\transports.py", line 51>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (is_reading)
+
+  55           LOAD_CONST               3 (<code object pause_reading at 0x7987c94d0f10, file "asyncio\transports.py", line 55>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (pause_reading)
+
+  63           LOAD_CONST               4 (<code object resume_reading at 0x7987c94d2b10, file "asyncio\transports.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (resume_reading)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object is_reading at 0x7987c94d0ff0, file "asyncio\transports.py", line 51>:
+ 51           RESUME                   0
+
+ 53           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object pause_reading at 0x7987c94d0f10, file "asyncio\transports.py", line 55>:
+ 55           RESUME                   0
+
+ 61           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object resume_reading at 0x7987c94d2b10, file "asyncio\transports.py", line 63>:
+ 63           RESUME                   0
+
+ 69           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[9] = WriteTransport (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  72           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('WriteTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          72
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  73           LOAD_CONST               1 ('Interface for write-only transports.')
+               STORE_NAME               4 (__doc__)
+
+  75           LOAD_CONST              11 (())
+               STORE_NAME               5 (__slots__)
+
+  77           LOAD_CONST              12 ((None, None))
+               LOAD_CONST               3 (<code object set_write_buffer_limits at 0x7987c94d3590, file "asyncio\transports.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (set_write_buffer_limits)
+
+  98           LOAD_CONST               4 (<code object get_write_buffer_size at 0x7987c94d1a70, file "asyncio\transports.py", line 98>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (get_write_buffer_size)
+
+ 102           LOAD_CONST               5 (<code object get_write_buffer_limits at 0x7987c94d0e30, file "asyncio\transports.py", line 102>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (get_write_buffer_limits)
+
+ 108           LOAD_CONST               6 (<code object write at 0x7987c94d0d50, file "asyncio\transports.py", line 108>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (write)
+
+ 116           LOAD_CONST               7 (<code object writelines at 0x7987c94cbe10, file "asyncio\transports.py", line 116>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (writelines)
+
+ 125           LOAD_CONST               8 (<code object write_eof at 0x7987c94d1370, file "asyncio\transports.py", line 125>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (write_eof)
+
+ 134           LOAD_CONST               9 (<code object can_write_eof at 0x7987c94d18b0, file "asyncio\transports.py", line 134>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (can_write_eof)
+
+ 138           LOAD_CONST              10 (<code object abort at 0x7987c94d0b90, file "asyncio\transports.py", line 138>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (abort)
+               LOAD_CONST              11 (())
+               STORE_NAME              14 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              15 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object set_write_buffer_limits at 0x7987c94d3590, file "asyncio\transports.py", line 77>:
+ 77           RESUME                   0
+
+ 96           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_write_buffer_size at 0x7987c94d1a70, file "asyncio\transports.py", line 98>:
+ 98           RESUME                   0
+
+100           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_write_buffer_limits at 0x7987c94d0e30, file "asyncio\transports.py", line 102>:
+102           RESUME                   0
+
+106           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object write at 0x7987c94d0d50, file "asyncio\transports.py", line 108>:
+108           RESUME                   0
+
+114           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object writelines at 0x7987c94cbe10, file "asyncio\transports.py", line 116>:
+116           RESUME                   0
+
+122           LOAD_CONST               1 (b'')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (list_of_data)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_FAST_BORROW         2 (data)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object write_eof at 0x7987c94d1370, file "asyncio\transports.py", line 125>:
+125           RESUME                   0
+
+132           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object can_write_eof at 0x7987c94d18b0, file "asyncio\transports.py", line 134>:
+134           RESUME                   0
+
+136           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object abort at 0x7987c94d0b90, file "asyncio\transports.py", line 138>:
+138           RESUME                   0
+
+145           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[10] = Transport (file: asyncio\transports.py) ---
+
+148           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Transport')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         148
+              STORE_NAME               3 (__firstlineno__)
+
+149           LOAD_CONST               1 ("Interface representing a bidirectional transport.\n\nThere may be several implementations, but typically, the user does\nnot implement new transports; rather, the platform provides some\nuseful transports that are implemented using the platform's best\npractices.\n\nThe user never instantiates a transport directly; they call a\nutility function, passing it a protocol factory and other\ninformation necessary to create the transport and protocol.  (E.g.\nEventLoop.create_connection() or EventLoop.create_server().)\n\nThe utility function will asynchronously create a transport and a\nprotocol and hook them up by calling the protocol's\nconnection_made() method, passing it the transport.\n\nThe implementation here raises NotImplemented for every method\nexcept writelines(), which calls write() in a loop.\n")
+              STORE_NAME               4 (__doc__)
+
+169           LOAD_CONST               2 (())
+              STORE_NAME               5 (__slots__)
+              LOAD_CONST               2 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = DatagramTransport (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 172           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DatagramTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         172
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 173           LOAD_CONST               1 ('Interface for datagram (UDP) transports.')
+               STORE_NAME               4 (__doc__)
+
+ 175           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 177           LOAD_CONST               6 ((None,))
+               LOAD_CONST               3 (<code object sendto at 0x7987c94d09d0, file "asyncio\transports.py", line 177>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (sendto)
+
+ 189           LOAD_CONST               4 (<code object abort at 0x7987c94d11b0, file "asyncio\transports.py", line 189>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (abort)
+               LOAD_CONST               5 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object sendto at 0x7987c94d09d0, file "asyncio\transports.py", line 177>:
+177           RESUME                   0
+
+187           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object abort at 0x7987c94d11b0, file "asyncio\transports.py", line 189>:
+189           RESUME                   0
+
+196           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[12] = SubprocessTransport (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 199           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessTransport')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         199
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 201           LOAD_CONST               7 (())
+               STORE_NAME               4 (__slots__)
+
+ 203           LOAD_CONST               1 (<code object get_pid at 0x7987c94d1df0, file "asyncio\transports.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (get_pid)
+
+ 207           LOAD_CONST               2 (<code object get_returncode at 0x7987c94d1610, file "asyncio\transports.py", line 207>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (get_returncode)
+
+ 215           LOAD_CONST               3 (<code object get_pipe_transport at 0x7987c94d16f0, file "asyncio\transports.py", line 215>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (get_pipe_transport)
+
+ 219           LOAD_CONST               4 (<code object send_signal at 0x7987c94d1530, file "asyncio\transports.py", line 219>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (send_signal)
+
+ 227           LOAD_CONST               5 (<code object terminate at 0x7987c94d1b50, file "asyncio\transports.py", line 227>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (terminate)
+
+ 241           LOAD_CONST               6 (<code object kill at 0x7987c94d17d0, file "asyncio\transports.py", line 241>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (kill)
+               LOAD_CONST               7 (())
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               8 (None)
+               RETURN_VALUE
+
+Disassembly of <code object get_pid at 0x7987c94d1df0, file "asyncio\transports.py", line 203>:
+203           RESUME                   0
+
+205           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_returncode at 0x7987c94d1610, file "asyncio\transports.py", line 207>:
+207           RESUME                   0
+
+213           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object get_pipe_transport at 0x7987c94d16f0, file "asyncio\transports.py", line 215>:
+215           RESUME                   0
+
+217           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object send_signal at 0x7987c94d1530, file "asyncio\transports.py", line 219>:
+219           RESUME                   0
+
+225           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object terminate at 0x7987c94d1b50, file "asyncio\transports.py", line 227>:
+227           RESUME                   0
+
+239           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object kill at 0x7987c94d17d0, file "asyncio\transports.py", line 241>:
+241           RESUME                   0
+
+250           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[13] = _FlowControlMixin (file: asyncio\transports.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+ 253           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_FlowControlMixin')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         253
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+ 254           LOAD_CONST               1 ("All the logic for (write) flow control in a mix-in base class.\n\nThe subclass must implement get_write_buffer_size().  It must call\n_maybe_pause_protocol() whenever the write buffer size increases,\nand _maybe_resume_protocol() whenever it decreases.  It may also\noverride set_write_buffer_limits() (e.g. to specify different\ndefaults).\n\nThe subclass constructor must call super().__init__(extra).  This\nwill call set_write_buffer_limits().\n\nThe user may call set_write_buffer_limits() and\nget_write_buffer_size(), and their protocol's pause_writing() and\nresume_writing() may be called.\n")
+               STORE_NAME               4 (__doc__)
+
+ 270           LOAD_CONST              10 (('_loop', '_protocol_paused', '_high_water', '_low_water'))
+               STORE_NAME               5 (__slots__)
+
+ 272           LOAD_CONST              11 ((None, None))
+               LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c95816b0, file "asyncio\transports.py", line 272>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+ 279           LOAD_CONST               3 (<code object _maybe_pause_protocol at 0x128c1a50, file "asyncio\transports.py", line 279>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_maybe_pause_protocol)
+
+ 297           LOAD_CONST               4 (<code object _maybe_resume_protocol at 0x128e5270, file "asyncio\transports.py", line 297>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_maybe_resume_protocol)
+
+ 313           LOAD_CONST               5 (<code object get_write_buffer_limits at 0x7987c95cfaa0, file "asyncio\transports.py", line 313>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (get_write_buffer_limits)
+
+ 316           LOAD_CONST              11 ((None, None))
+               LOAD_CONST               6 (<code object _set_write_buffer_limits at 0x7987c9942730, file "asyncio\transports.py", line 316>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (_set_write_buffer_limits)
+
+ 332           LOAD_CONST              11 ((None, None))
+               LOAD_CONST               7 (<code object set_write_buffer_limits at 0x7987c94cb870, file "asyncio\transports.py", line 332>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              11 (set_write_buffer_limits)
+
+ 336           LOAD_CONST               8 (<code object get_write_buffer_size at 0x7987c94d1990, file "asyncio\transports.py", line 336>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (get_write_buffer_size)
+               LOAD_CONST               9 (('_high_water', '_loop', '_low_water', '_protocol_paused'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              15 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95816b0, file "asyncio\transports.py", line 272>:
+  --           COPY_FREE_VARS           1
+
+ 272           RESUME                   0
+
+ 273           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (extra)
+               CALL                     1
+               POP_TOP
+
+ 274           LOAD_FAST_BORROW         2 (loop)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+ 275   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (loop, self)
+               STORE_ATTR               2 (_loop)
+
+ 276           LOAD_CONST               1 (False)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (_protocol_paused)
+
+ 277           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                9 (_set_write_buffer_limits + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _maybe_pause_protocol at 0x128c1a50, file "asyncio\transports.py", line 279>:
+ 279            RESUME                   0
+
+ 280            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (get_write_buffer_size + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (size)
+
+ 281            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (size, self)
+                LOAD_ATTR                2 (_high_water)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        3 (to L1)
+                NOT_TAKEN
+
+ 282            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 283    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (_protocol_paused)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        37 (to L4)
+                NOT_TAKEN
+
+ 284            LOAD_CONST               1 (True)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               2 (_protocol_paused)
+
+ 285            NOP
+
+ 286    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (_protocol)
+                LOAD_ATTR                9 (pause_writing + NULL|self)
+                CALL                     0
+                POP_TOP
+        L3:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 283    L4:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 287            LOAD_GLOBAL             10 (SystemExit)
+                LOAD_GLOBAL             12 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                POP_TOP
+
+ 288            RAISE_VARARGS            0
+
+ 289    L6:     LOAD_GLOBAL             14 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       57 (to L12)
+        L7:     NOT_TAKEN
+        L8:     STORE_FAST               2 (exc)
+
+ 290    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_loop)
+                LOAD_ATTR               19 (call_exception_handler + NULL|self)
+
+ 291            LOAD_CONST               2 ('message')
+                LOAD_CONST               3 ('protocol.pause_writing() failed')
+
+ 292            LOAD_CONST               4 ('exception')
+                LOAD_FAST                2 (exc)
+
+ 293            LOAD_CONST               5 ('transport')
+                LOAD_FAST                0 (self)
+
+ 294            LOAD_CONST               6 ('protocol')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_protocol)
+
+ 290            BUILD_MAP                4
+                CALL                     1
+                POP_TOP
+       L10:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               2 (exc)
+                DELETE_FAST              2 (exc)
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L11:     LOAD_CONST               0 (None)
+                STORE_FAST               2 (exc)
+                DELETE_FAST              2 (exc)
+                RERAISE                  1
+
+ 289   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L7 -> L13 [1] lasti
+  L8 to L9 -> L13 [1] lasti
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L13 [1] lasti
+
+Disassembly of <code object _maybe_resume_protocol at 0x128e5270, file "asyncio\transports.py", line 297>:
+ 297            RESUME                   0
+
+ 298            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_protocol_paused)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L4)
+                NOT_TAKEN
+
+ 299            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                3 (get_write_buffer_size + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (_low_water)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       37 (to L3)
+                NOT_TAKEN
+
+ 300            LOAD_CONST               0 (False)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_protocol_paused)
+
+ 301            NOP
+
+ 302    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (_protocol)
+                LOAD_ATTR                9 (resume_writing + NULL|self)
+                CALL                     0
+                POP_TOP
+        L2:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+ 299    L3:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+ 298    L4:     LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 303            LOAD_GLOBAL             10 (SystemExit)
+                LOAD_GLOBAL             12 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                POP_TOP
+
+ 304            RAISE_VARARGS            0
+
+ 305    L6:     LOAD_GLOBAL             14 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       57 (to L12)
+        L7:     NOT_TAKEN
+        L8:     STORE_FAST               1 (exc)
+
+ 306    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_loop)
+                LOAD_ATTR               19 (call_exception_handler + NULL|self)
+
+ 307            LOAD_CONST               1 ('message')
+                LOAD_CONST               2 ('protocol.resume_writing() failed')
+
+ 308            LOAD_CONST               3 ('exception')
+                LOAD_FAST                1 (exc)
+
+ 309            LOAD_CONST               4 ('transport')
+                LOAD_FAST                0 (self)
+
+ 310            LOAD_CONST               5 ('protocol')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_protocol)
+
+ 306            BUILD_MAP                4
+                CALL                     1
+                POP_TOP
+       L10:     POP_EXCEPT
+                LOAD_CONST               6 (None)
+                STORE_FAST               1 (exc)
+                DELETE_FAST              1 (exc)
+                LOAD_CONST               6 (None)
+                RETURN_VALUE
+
+  --   L11:     LOAD_CONST               6 (None)
+                STORE_FAST               1 (exc)
+                DELETE_FAST              1 (exc)
+                RERAISE                  1
+
+ 305   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L7 -> L13 [1] lasti
+  L8 to L9 -> L13 [1] lasti
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L13 [1] lasti
+
+Disassembly of <code object get_write_buffer_limits at 0x7987c95cfaa0, file "asyncio\transports.py", line 313>:
+313           RESUME                   0
+
+314           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_low_water)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_high_water)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _set_write_buffer_limits at 0x7987c9942730, file "asyncio\transports.py", line 316>:
+316           RESUME                   0
+
+317           LOAD_FAST_BORROW         1 (high)
+              POP_JUMP_IF_NOT_NONE    17 (to L2)
+              NOT_TAKEN
+
+318           LOAD_FAST_BORROW         2 (low)
+              POP_JUMP_IF_NOT_NONE     4 (to L1)
+              NOT_TAKEN
+
+319           LOAD_CONST               4 (65536)
+              STORE_FAST               1 (high)
+              JUMP_FORWARD             9 (to L2)
+
+321   L1:     LOAD_SMALL_INT           4
+              LOAD_FAST_BORROW         2 (low)
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (high)
+
+322   L2:     LOAD_FAST_BORROW         2 (low)
+              POP_JUMP_IF_NOT_NONE    10 (to L3)
+              NOT_TAKEN
+
+323           LOAD_FAST_BORROW         1 (high)
+              LOAD_SMALL_INT           4
+              BINARY_OP                2 (//)
+              STORE_FAST               2 (low)
+
+325   L3:     LOAD_FAST_LOAD_FAST     18 (high, low)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        8 (to L4)
+              NOT_TAKEN
+              LOAD_SMALL_INT           0
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE        23 (to L6)
+              NOT_TAKEN
+              JUMP_FORWARD             1 (to L5)
+      L4:     POP_TOP
+
+326   L5:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+327           LOAD_CONST               1 ('high (')
+              LOAD_FAST_BORROW         1 (high)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (') must be >= low (')
+              LOAD_FAST_BORROW         2 (low)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (') must be >= 0')
+              BUILD_STRING             5
+
+326           CALL                     1
+              RAISE_VARARGS            1
+
+329   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (high, self)
+              STORE_ATTR               1 (_high_water)
+
+330           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (low, self)
+              STORE_ATTR               2 (_low_water)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object set_write_buffer_limits at 0x7987c94cb870, file "asyncio\transports.py", line 332>:
+332           RESUME                   0
+
+333           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_set_write_buffer_limits + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (high, low)
+              LOAD_CONST               0 (('high', 'low'))
+              CALL_KW                  2
+              POP_TOP
+
+334           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_maybe_pause_protocol + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_write_buffer_size at 0x7987c94d1990, file "asyncio\transports.py", line 336>:
+336           RESUME                   0
+
+337           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1

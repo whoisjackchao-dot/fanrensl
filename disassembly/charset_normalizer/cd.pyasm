@@ -1,0 +1,3593 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/charset_normalizer/cd.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: charset_normalizer\cd.py
+
+# Constants:
+#   0: 0
+#   1: ('annotations',)
+#   2: None
+#   3: ('IncrementalDecoder',)
+#   4: ('Counter',)
+#   5: ('lru_cache',)
+#   6: ('FREQUENCIES', 'KO_NAMES', 'LANGUAGE_SUPPORTED_COUNT', 'TOO_SMALL_SEQUENCE', 'ZH_NAMES')
+#   7: ('is_suspiciously_successive_range',)
+#   8: ('CoherenceMatches',)
+#   9: ('is_accentuated', 'is_latin', 'is_multi_byte_encoding', 'is_unicode_range_secondary', 'unicode_range')
+#   10: <code object __annotate__ at 0x7987c9485f20, file "charset_normalizer\cd.py", line 27>
+#   11: <code object encoding_unicode_range at 0x128f55e0, file "charset_normalizer\cd.py", line 27>
+#   12: <code object __annotate__ at 0x7987c9486010, file "charset_normalizer\cd.py", line 64>
+#   13: <code object unicode_range_languages at 0x7987c997f3f0, file "charset_normalizer\cd.py", line 64>
+#   14: <code object __annotate__ at 0x7987c94864c0, file "charset_normalizer\cd.py", line 80>
+#   15: <code object encoding_languages at 0x7987c95834b0, file "charset_normalizer\cd.py", line 79>
+#   16: <code object __annotate__ at 0x7987c94866a0, file "charset_normalizer\cd.py", line 100>
+#   17: <code object mb_encoding_languages at 0x128d6e80, file "charset_normalizer\cd.py", line 99>
+#   18: ('maxsize',)
+#   19: <code object __annotate__ at 0x7987c94863d0, file "charset_normalizer\cd.py", line 121>
+#   20: <code object get_target_features at 0x7987c99428b0, file "charset_normalizer\cd.py", line 120>
+#   21: <code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\cd.py", line 137>
+#   22: <code object alphabet_languages at 0x12927190, file "charset_normalizer\cd.py", line 137>
+#   23: <code object __annotate__ at 0x7987c9553330, file "charset_normalizer\cd.py", line 172>
+#   24: <code object characters_popularity_compare at 0x1290c340, file "charset_normalizer\cd.py", line 172>
+#   25: <code object __annotate__ at 0x7987c9485b60, file "charset_normalizer\cd.py", line 252>
+#   26: <code object alpha_unicode_split at 0x128ead90, file "charset_normalizer\cd.py", line 252>
+#   27: <code object __annotate__ at 0x7987c94861f0, file "charset_normalizer\cd.py", line 291>
+#   28: <code object merge_coherence_ratios at 0x7987c98e6a30, file "charset_normalizer\cd.py", line 291>
+#   29: <code object __annotate__ at 0x7987c9486b50, file "charset_normalizer\cd.py", line 319>
+#   30: <code object filter_alt_coherence_matches at 0x128dd470, file "charset_normalizer\cd.py", line 319>
+#   31: 2048
+#   32: <code object __annotate__ at 0x7987c9553130, file "charset_normalizer\cd.py", line 347>
+#   33: <code object coherence_ratio at 0x128d23b0, file "charset_normalizer\cd.py", line 346>
+#   34: (False,)
+#   35: (0.1, None)
+
+# Names:
+#   0: __future__
+#   1: annotations
+#   2: importlib
+#   3: codecs
+#   4: IncrementalDecoder
+#   5: collections
+#   6: Counter
+#   7: functools
+#   8: lru_cache
+#   9: typing
+#   10: TypeCounter
+#   11: constant
+#   12: FREQUENCIES
+#   13: KO_NAMES
+#   14: LANGUAGE_SUPPORTED_COUNT
+#   15: TOO_SMALL_SEQUENCE
+#   16: ZH_NAMES
+#   17: md
+#   18: is_suspiciously_successive_range
+#   19: models
+#   20: CoherenceMatches
+#   21: utils
+#   22: is_accentuated
+#   23: is_latin
+#   24: is_multi_byte_encoding
+#   25: is_unicode_range_secondary
+#   26: unicode_range
+#   27: encoding_unicode_range
+#   28: unicode_range_languages
+#   29: encoding_languages
+#   30: mb_encoding_languages
+#   31: get_target_features
+#   32: alphabet_languages
+#   33: characters_popularity_compare
+#   34: alpha_unicode_split
+#   35: merge_coherence_ratios
+#   36: filter_alt_coherence_matches
+#   37: coherence_ratio
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (importlib)
+              STORE_NAME               2 (importlib)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('IncrementalDecoder',))
+              IMPORT_NAME              3 (codecs)
+              IMPORT_FROM              4 (IncrementalDecoder)
+              STORE_NAME               4 (IncrementalDecoder)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('Counter',))
+              IMPORT_NAME              5 (collections)
+              IMPORT_FROM              6 (Counter)
+              STORE_NAME               6 (Counter)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('lru_cache',))
+              IMPORT_NAME              7 (functools)
+              IMPORT_FROM              8 (lru_cache)
+              STORE_NAME               8 (lru_cache)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('Counter',))
+              IMPORT_NAME              9 (typing)
+              IMPORT_FROM              6 (Counter)
+              STORE_NAME              10 (TypeCounter)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('FREQUENCIES', 'KO_NAMES', 'LANGUAGE_SUPPORTED_COUNT', 'TOO_SMALL_SEQUENCE', 'ZH_NAMES'))
+              IMPORT_NAME             11 (constant)
+              IMPORT_FROM             12 (FREQUENCIES)
+              STORE_NAME              12 (FREQUENCIES)
+              IMPORT_FROM             13 (KO_NAMES)
+              STORE_NAME              13 (KO_NAMES)
+              IMPORT_FROM             14 (LANGUAGE_SUPPORTED_COUNT)
+              STORE_NAME              14 (LANGUAGE_SUPPORTED_COUNT)
+              IMPORT_FROM             15 (TOO_SMALL_SEQUENCE)
+              STORE_NAME              15 (TOO_SMALL_SEQUENCE)
+              IMPORT_FROM             16 (ZH_NAMES)
+              STORE_NAME              16 (ZH_NAMES)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               7 (('is_suspiciously_successive_range',))
+              IMPORT_NAME             17 (md)
+              IMPORT_FROM             18 (is_suspiciously_successive_range)
+              STORE_NAME              18 (is_suspiciously_successive_range)
+              POP_TOP
+
+ 17           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('CoherenceMatches',))
+              IMPORT_NAME             19 (models)
+              IMPORT_FROM             20 (CoherenceMatches)
+              STORE_NAME              20 (CoherenceMatches)
+              POP_TOP
+
+ 18           LOAD_SMALL_INT           1
+              LOAD_CONST               9 (('is_accentuated', 'is_latin', 'is_multi_byte_encoding', 'is_unicode_range_secondary', 'unicode_range'))
+              IMPORT_NAME             21 (utils)
+              IMPORT_FROM             22 (is_accentuated)
+              STORE_NAME              22 (is_accentuated)
+              IMPORT_FROM             23 (is_latin)
+              STORE_NAME              23 (is_latin)
+              IMPORT_FROM             24 (is_multi_byte_encoding)
+              STORE_NAME              24 (is_multi_byte_encoding)
+              IMPORT_FROM             25 (is_unicode_range_secondary)
+              STORE_NAME              25 (is_unicode_range_secondary)
+              IMPORT_FROM             26 (unicode_range)
+              STORE_NAME              26 (unicode_range)
+              POP_TOP
+
+ 27           LOAD_CONST              10 (<code object __annotate__ at 0x7987c9485f20, file "charset_normalizer\cd.py", line 27>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 (<code object encoding_unicode_range at 0x128f55e0, file "charset_normalizer\cd.py", line 27>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              27 (encoding_unicode_range)
+
+ 64           LOAD_CONST              12 (<code object __annotate__ at 0x7987c9486010, file "charset_normalizer\cd.py", line 64>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 (<code object unicode_range_languages at 0x7987c997f3f0, file "charset_normalizer\cd.py", line 64>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              28 (unicode_range_languages)
+
+ 79           LOAD_NAME                8 (lru_cache)
+              PUSH_NULL
+              CALL                     0
+
+ 80           LOAD_CONST              14 (<code object __annotate__ at 0x7987c94864c0, file "charset_normalizer\cd.py", line 80>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 (<code object encoding_languages at 0x7987c95834b0, file "charset_normalizer\cd.py", line 79>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+ 79           CALL                     0
+
+ 80           STORE_NAME              29 (encoding_languages)
+
+ 99           LOAD_NAME                8 (lru_cache)
+              PUSH_NULL
+              CALL                     0
+
+100           LOAD_CONST              16 (<code object __annotate__ at 0x7987c94866a0, file "charset_normalizer\cd.py", line 100>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 (<code object mb_encoding_languages at 0x128d6e80, file "charset_normalizer\cd.py", line 99>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+ 99           CALL                     0
+
+100           STORE_NAME              30 (mb_encoding_languages)
+
+120           LOAD_NAME                8 (lru_cache)
+              PUSH_NULL
+              LOAD_NAME               14 (LANGUAGE_SUPPORTED_COUNT)
+              LOAD_CONST              18 (('maxsize',))
+              CALL_KW                  1
+
+121           LOAD_CONST              19 (<code object __annotate__ at 0x7987c94863d0, file "charset_normalizer\cd.py", line 121>)
+              MAKE_FUNCTION
+              LOAD_CONST              20 (<code object get_target_features at 0x7987c99428b0, file "charset_normalizer\cd.py", line 120>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+120           CALL                     0
+
+121           STORE_NAME              31 (get_target_features)
+
+137           LOAD_CONST              34 ((False,))
+              LOAD_CONST              21 (<code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\cd.py", line 137>)
+              MAKE_FUNCTION
+              LOAD_CONST              22 (<code object alphabet_languages at 0x12927190, file "charset_normalizer\cd.py", line 137>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              32 (alphabet_languages)
+
+172           LOAD_CONST              23 (<code object __annotate__ at 0x7987c9553330, file "charset_normalizer\cd.py", line 172>)
+              MAKE_FUNCTION
+              LOAD_CONST              24 (<code object characters_popularity_compare at 0x1290c340, file "charset_normalizer\cd.py", line 172>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              33 (characters_popularity_compare)
+
+252           LOAD_CONST              25 (<code object __annotate__ at 0x7987c9485b60, file "charset_normalizer\cd.py", line 252>)
+              MAKE_FUNCTION
+              LOAD_CONST              26 (<code object alpha_unicode_split at 0x128ead90, file "charset_normalizer\cd.py", line 252>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              34 (alpha_unicode_split)
+
+291           LOAD_CONST              27 (<code object __annotate__ at 0x7987c94861f0, file "charset_normalizer\cd.py", line 291>)
+              MAKE_FUNCTION
+              LOAD_CONST              28 (<code object merge_coherence_ratios at 0x7987c98e6a30, file "charset_normalizer\cd.py", line 291>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              35 (merge_coherence_ratios)
+
+319           LOAD_CONST              29 (<code object __annotate__ at 0x7987c9486b50, file "charset_normalizer\cd.py", line 319>)
+              MAKE_FUNCTION
+              LOAD_CONST              30 (<code object filter_alt_coherence_matches at 0x128dd470, file "charset_normalizer\cd.py", line 319>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              36 (filter_alt_coherence_matches)
+
+346           LOAD_NAME                8 (lru_cache)
+              PUSH_NULL
+              LOAD_CONST              31 (2048)
+              LOAD_CONST              18 (('maxsize',))
+              CALL_KW                  1
+
+347           LOAD_CONST              35 ((0.1, None))
+              LOAD_CONST              32 (<code object __annotate__ at 0x7987c9553130, file "charset_normalizer\cd.py", line 347>)
+              MAKE_FUNCTION
+              LOAD_CONST              33 (<code object coherence_ratio at 0x128d23b0, file "charset_normalizer\cd.py", line 346>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+346           CALL                     0
+
+347           STORE_NAME              37 (coherence_ratio)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9485f20, file "charset_normalizer\cd.py", line 27>:
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object encoding_unicode_range at 0x128f55e0, file "charset_normalizer\cd.py", line 27>:
+  27            RESUME                   0
+
+  31            LOAD_GLOBAL              1 (is_multi_byte_encoding + NULL)
+                LOAD_FAST_BORROW         0 (iana_name)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L1)
+                NOT_TAKEN
+
+  32            LOAD_GLOBAL              3 (OSError + NULL)
+                LOAD_CONST               1 ('Function not supported on multi-byte code page')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  34    L1:     LOAD_GLOBAL              4 (importlib)
+                LOAD_ATTR                6 (import_module)
+                PUSH_NULL
+                LOAD_CONST               2 ('encodings.')
+                LOAD_FAST_BORROW         0 (iana_name)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                LOAD_ATTR                8 (IncrementalDecoder)
+                STORE_FAST               1 (decoder)
+
+  36            LOAD_FAST_BORROW         1 (decoder)
+                PUSH_NULL
+                LOAD_CONST               3 ('ignore')
+                LOAD_CONST               4 (('errors',))
+                CALL_KW                  1
+                STORE_FAST               2 (p)
+
+  37            BUILD_MAP                0
+                STORE_FAST               3 (seen_ranges)
+
+  38            LOAD_SMALL_INT           0
+                STORE_FAST               4 (character_count)
+
+  40            LOAD_GLOBAL             11 (range + NULL)
+                LOAD_SMALL_INT          64
+                LOAD_SMALL_INT         255
+                CALL                     2
+                GET_ITER
+        L2:     FOR_ITER               113 (to L7)
+                STORE_FAST               5 (i)
+
+  41            LOAD_FAST_BORROW         2 (p)
+                LOAD_ATTR               13 (decode + NULL|self)
+                LOAD_GLOBAL             15 (bytes + NULL)
+                LOAD_FAST_BORROW         5 (i)
+                BUILD_LIST               1
+                CALL                     1
+                CALL                     1
+                STORE_FAST               6 (chunk)
+
+  43            LOAD_FAST_BORROW         6 (chunk)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                JUMP_BACKWARD           40 (to L2)
+
+  44    L3:     LOAD_GLOBAL             17 (unicode_range + NULL)
+                LOAD_FAST_BORROW         6 (chunk)
+                CALL                     1
+                STORE_FAST               7 (character_range)
+
+  46            LOAD_FAST_BORROW         7 (character_range)
+                POP_JUMP_IF_NOT_NONE     3 (to L4)
+                NOT_TAKEN
+
+  47            JUMP_BACKWARD           57 (to L2)
+
+  49    L4:     LOAD_GLOBAL             19 (is_unicode_range_secondary + NULL)
+                LOAD_FAST_BORROW         7 (character_range)
+                CALL                     1
+                LOAD_CONST               5 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           74 (to L2)
+
+  50    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (character_range, seen_ranges)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        5 (to L6)
+                NOT_TAKEN
+
+  51            LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                STORE_SUBSCR
+
+  52    L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+
+  53            LOAD_FAST_BORROW         4 (character_count)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (character_count)
+                JUMP_BACKWARD          115 (to L2)
+
+  40    L7:     END_FOR
+                POP_ITER
+
+  55            LOAD_GLOBAL             21 (sorted + NULL)
+
+  58            LOAD_FAST_BORROW         3 (seen_ranges)
+                GET_ITER
+
+  56            LOAD_FAST_AND_CLEAR      7 (character_range)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+
+  58    L9:     FOR_ITER                27 (to L12)
+                STORE_FAST               7 (character_range)
+
+  59            LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         4 (character_count)
+                BINARY_OP               11 (/)
+                LOAD_CONST               6 (0.15)
+                COMPARE_OP             188 (bool(>=))
+
+  57   L10:     POP_JUMP_IF_TRUE         3 (to L11)
+                NOT_TAKEN
+                JUMP_BACKWARD           25 (to L9)
+       L11:     LOAD_FAST_BORROW         7 (character_range)
+                LIST_APPEND              2
+                JUMP_BACKWARD           29 (to L9)
+
+  58   L12:     END_FOR
+                POP_ITER
+
+  56   L13:     SWAP                     2
+                STORE_FAST               7 (character_range)
+
+  55            CALL                     1
+                RETURN_VALUE
+
+  --   L14:     SWAP                     2
+                POP_TOP
+
+  56            SWAP                     2
+                STORE_FAST               7 (character_range)
+                RERAISE                  0
+ExceptionTable:
+  L8 to L10 -> L14 [4]
+  L11 to L13 -> L14 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "charset_normalizer\cd.py", line 64>:
+ 64           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('primary_range')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object unicode_range_languages at 0x7987c997f3f0, file "charset_normalizer\cd.py", line 64>:
+ 64           RESUME                   0
+
+ 68           BUILD_LIST               0
+              STORE_FAST               1 (languages)
+
+ 70           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_ATTR                2 (items)
+              PUSH_NULL
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                50 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (language, characters)
+
+ 71           LOAD_FAST_BORROW         3 (characters)
+              GET_ITER
+      L2:     FOR_ITER                39 (to L4)
+              STORE_FAST               4 (character)
+
+ 72           LOAD_GLOBAL              5 (unicode_range + NULL)
+              LOAD_FAST_BORROW         4 (character)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (primary_range)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           21 (to L2)
+
+ 73   L3:     LOAD_FAST_BORROW         1 (languages)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (language)
+              CALL                     1
+              POP_TOP
+
+ 74           POP_TOP
+              JUMP_BACKWARD           48 (to L1)
+
+ 71   L4:     END_FOR
+              POP_ITER
+              JUMP_BACKWARD           52 (to L1)
+
+ 70   L5:     END_FOR
+              POP_ITER
+
+ 76           LOAD_FAST_BORROW         1 (languages)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "charset_normalizer\cd.py", line 80>:
+ 80           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object encoding_languages at 0x7987c95834b0, file "charset_normalizer\cd.py", line 79>:
+ 79           RESUME                   0
+
+ 85           LOAD_GLOBAL              1 (encoding_unicode_range + NULL)
+              LOAD_FAST_BORROW         0 (iana_name)
+              CALL                     1
+              STORE_FAST               1 (unicode_ranges)
+
+ 86           LOAD_CONST               1 (None)
+              STORE_FAST               2 (primary_range)
+
+ 88           LOAD_FAST_BORROW         1 (unicode_ranges)
+              GET_ITER
+      L1:     FOR_ITER                14 (to L3)
+              STORE_FAST               3 (specified_range)
+
+ 89           LOAD_CONST               2 ('Latin')
+              LOAD_FAST_BORROW         3 (specified_range)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           12 (to L1)
+
+ 90   L2:     LOAD_FAST                3 (specified_range)
+              STORE_FAST               2 (primary_range)
+
+ 91           POP_TOP
+              JUMP_FORWARD             2 (to L4)
+
+ 88   L3:     END_FOR
+              POP_ITER
+
+ 93   L4:     LOAD_FAST_BORROW         2 (primary_range)
+              POP_JUMP_IF_NOT_NONE     4 (to L5)
+              NOT_TAKEN
+
+ 94           LOAD_CONST               3 ('Latin Based')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+ 96   L5:     LOAD_GLOBAL              3 (unicode_range_languages + NULL)
+              LOAD_FAST_BORROW         2 (primary_range)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "charset_normalizer\cd.py", line 100>:
+100           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object mb_encoding_languages at 0x128d6e80, file "charset_normalizer\cd.py", line 99>:
+ 99           RESUME                   0
+
+106           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               1 ('shift_')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        54 (to L1)
+              NOT_TAKEN
+
+107           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               2 ('iso2022_jp')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        31 (to L1)
+              NOT_TAKEN
+
+108           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               3 ('euc_j')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+              NOT_TAKEN
+
+109           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_CONST               4 ('cp932')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        4 (to L2)
+              NOT_TAKEN
+
+111   L1:     LOAD_CONST               5 ('Japanese')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+112   L2:     LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               6 ('gb')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_GLOBAL              2 (ZH_NAMES)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L4)
+              NOT_TAKEN
+
+113   L3:     LOAD_CONST               7 ('Chinese')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+114   L4:     LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               8 ('iso2022_kr')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_GLOBAL              4 (KO_NAMES)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L6)
+              NOT_TAKEN
+
+115   L5:     LOAD_CONST               9 ('Korean')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+117   L6:     BUILD_LIST               0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94863d0, file "charset_normalizer\cd.py", line 121>:
+121           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('language')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('tuple[bool, bool]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_target_features at 0x7987c99428b0, file "charset_normalizer\cd.py", line 120>:
+120           RESUME                   0
+
+125           LOAD_CONST               1 (False)
+              STORE_FAST               1 (target_have_accents)
+
+126           LOAD_CONST               2 (True)
+              STORE_FAST               2 (target_pure_latin)
+
+128           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              GET_ITER
+      L1:     FOR_ITER                59 (to L5)
+              STORE_FAST               3 (character)
+
+129           LOAD_FAST_BORROW         1 (target_have_accents)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (is_accentuated + NULL)
+              LOAD_FAST_BORROW         3 (character)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+130           LOAD_CONST               2 (True)
+              STORE_FAST               1 (target_have_accents)
+
+131   L2:     LOAD_FAST_BORROW         2 (target_pure_latin)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           40 (to L1)
+      L3:     LOAD_GLOBAL              5 (is_latin + NULL)
+              LOAD_FAST_BORROW         3 (character)
+              CALL                     1
+              LOAD_CONST               1 (False)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           57 (to L1)
+
+132   L4:     LOAD_CONST               1 (False)
+              STORE_FAST               2 (target_pure_latin)
+              JUMP_BACKWARD           61 (to L1)
+
+128   L5:     END_FOR
+              POP_ITER
+
+134           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (target_have_accents, target_pure_latin)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\cd.py", line 137>:
+137           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('characters')
+
+138           LOAD_CONST               2 ('list[str]')
+
+137           LOAD_CONST               3 ('ignore_non_latin')
+
+138           LOAD_CONST               4 ('bool')
+
+137           LOAD_CONST               5 ('return')
+
+139           LOAD_CONST               2 ('list[str]')
+
+137           BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object alphabet_languages at 0x12927190, file "charset_normalizer\cd.py", line 137>:
+ 137            RESUME                   0
+
+ 143            BUILD_LIST               0
+                STORE_FAST               2 (languages)
+
+ 145            LOAD_GLOBAL              0 (any)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       28 (to L4)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         0 (characters)
+                GET_ITER
+                CALL                     0
+        L1:     FOR_ITER                12 (to L3)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L1)
+        L2:     POP_ITER
+                LOAD_CONST               2 (True)
+                JUMP_FORWARD            17 (to L5)
+        L3:     END_FOR
+                POP_ITER
+                LOAD_CONST               3 (False)
+                JUMP_FORWARD            13 (to L5)
+        L4:     PUSH_NULL
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         0 (characters)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L5:     STORE_FAST               3 (source_have_accents)
+
+ 147            LOAD_GLOBAL              2 (FREQUENCIES)
+                LOAD_ATTR                4 (items)
+                PUSH_NULL
+                CALL                     0
+                GET_ITER
+        L6:     FOR_ITER               131 (to L16)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (language, language_characters)
+
+ 148            LOAD_GLOBAL              7 (get_target_features + NULL)
+                LOAD_FAST_BORROW         4 (language)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (target_have_accents, target_pure_latin)
+
+ 150            LOAD_FAST_BORROW         1 (ignore_non_latin)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         7 (target_pure_latin)
+                LOAD_CONST               3 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE        3 (to L7)
+                NOT_TAKEN
+
+ 151            JUMP_BACKWARD           34 (to L6)
+
+ 153    L7:     LOAD_FAST_BORROW         6 (target_have_accents)
+                LOAD_CONST               3 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       11 (to L8)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         3 (source_have_accents)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L8)
+                NOT_TAKEN
+
+ 154            JUMP_BACKWARD           50 (to L6)
+
+ 156    L8:     LOAD_GLOBAL              9 (len + NULL)
+                LOAD_FAST_BORROW         5 (language_characters)
+                CALL                     1
+                STORE_FAST               8 (character_count)
+
+ 158            LOAD_GLOBAL              9 (len + NULL)
+
+ 159            LOAD_FAST_BORROW         5 (language_characters)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      9 (c)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                13 (to L13)
+                STORE_FAST_LOAD_FAST   153 (c, c)
+                LOAD_FAST_BORROW         0 (characters)
+                CONTAINS_OP              0 (in)
+       L11:     POP_JUMP_IF_TRUE         3 (to L12)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L10)
+       L12:     LOAD_FAST_BORROW         9 (c)
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L10)
+       L13:     END_FOR
+                POP_ITER
+       L14:     SWAP                     2
+                STORE_FAST               9 (c)
+
+ 158            CALL                     1
+                STORE_FAST              10 (character_match_count)
+
+ 162            LOAD_FAST_BORROW_LOAD_FAST_BORROW 168 (character_match_count, character_count)
+                BINARY_OP               11 (/)
+                STORE_FAST              11 (ratio)
+
+ 164            LOAD_FAST_BORROW        11 (ratio)
+                LOAD_CONST               4 (0.2)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                JUMP_BACKWARD          113 (to L6)
+
+ 165   L15:     LOAD_FAST_BORROW         2 (languages)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 75 (language, ratio)
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          133 (to L6)
+
+ 147   L16:     END_FOR
+                POP_ITER
+
+ 167            LOAD_GLOBAL             13 (sorted + NULL)
+                LOAD_FAST_BORROW         2 (languages)
+                LOAD_CONST               5 (<code object <lambda> at 0x7987c9486100, file "charset_normalizer\cd.py", line 167>)
+                MAKE_FUNCTION
+                LOAD_CONST               2 (True)
+                LOAD_CONST               6 (('key', 'reverse'))
+                CALL_KW                  3
+                STORE_FAST               2 (languages)
+
+ 169            LOAD_FAST_BORROW         2 (languages)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     12 (compatible_language)
+                SWAP                     2
+       L17:     BUILD_LIST               0
+                SWAP                     2
+       L18:     FOR_ITER                11 (to L19)
+                STORE_FAST_LOAD_FAST   204 (compatible_language, compatible_language)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LIST_APPEND              2
+                JUMP_BACKWARD           13 (to L18)
+       L19:     END_FOR
+                POP_ITER
+       L20:     SWAP                     2
+                STORE_FAST              12 (compatible_language)
+                RETURN_VALUE
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+ 159            SWAP                     2
+                STORE_FAST               9 (c)
+                RERAISE                  0
+
+  --   L22:     SWAP                     2
+                POP_TOP
+
+ 169            SWAP                     2
+                STORE_FAST              12 (compatible_language)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L11 -> L21 [5]
+  L12 to L14 -> L21 [5]
+  L17 to L20 -> L22 [2]
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>:
+ 145           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (character)
+               LOAD_GLOBAL              1 (is_accentuated + NULL)
+               LOAD_FAST_BORROW         1 (character)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c9486100, file "charset_normalizer\cd.py", line 167>:
+167           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553330, file "charset_normalizer\cd.py", line 172>:
+172           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('language')
+
+173           LOAD_CONST               2 ('str')
+
+172           LOAD_CONST               3 ('ordered_characters')
+
+173           LOAD_CONST               4 ('list[str]')
+
+172           LOAD_CONST               5 ('return')
+
+174           LOAD_CONST               6 ('float')
+
+172           BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object characters_popularity_compare at 0x1290c340, file "charset_normalizer\cd.py", line 172>:
+172           RESUME                   0
+
+180           LOAD_FAST_BORROW         0 (language)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+
+181           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_FAST_BORROW         0 (language)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' not available')
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+183   L1:     LOAD_SMALL_INT           0
+              STORE_FAST               2 (character_approved_count)
+
+184           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               3 (FREQUENCIES_language_set)
+
+186           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (ordered_characters)
+              CALL                     1
+              STORE_FAST               4 (ordered_characters_count)
+
+187           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               5 (target_language_characters_count)
+
+189           LOAD_FAST_BORROW         5 (target_language_characters_count)
+              LOAD_SMALL_INT          26
+              COMPARE_OP             132 (>)
+              STORE_FAST               6 (large_alphabet)
+
+191           LOAD_GLOBAL              9 (zip + NULL)
+
+192           LOAD_FAST_BORROW         1 (ordered_characters)
+              LOAD_GLOBAL             11 (range + NULL)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         4 (ordered_characters_count)
+              CALL                     2
+
+191           CALL                     2
+              GET_ITER
+      L2:     EXTENDED_ARG             1
+              FOR_ITER               384 (to L9)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (character, character_rank)
+
+194           LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (character, FREQUENCIES_language_set)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+195           JUMP_BACKWARD           14 (to L2)
+
+197   L3:     LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               13 (index + NULL|self)
+              LOAD_FAST_BORROW         7 (character)
+              CALL                     1
+              STORE_FAST               9 (character_rank_in_language)
+
+199           LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (target_language_characters_count, ordered_characters_count)
+              BINARY_OP               11 (/)
+
+198           STORE_FAST              10 (expected_projection_ratio)
+
+201           LOAD_GLOBAL             15 (int + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (character_rank, expected_projection_ratio)
+              BINARY_OP                5 (*)
+              CALL                     1
+              STORE_FAST              11 (character_rank_projection)
+
+204           LOAD_FAST_BORROW         6 (large_alphabet)
+              LOAD_CONST               2 (False)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       25 (to L4)
+              NOT_TAKEN
+
+205           LOAD_GLOBAL             17 (abs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (character_rank_projection, character_rank_in_language)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_SMALL_INT           4
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+207           JUMP_BACKWARD           97 (to L2)
+
+210   L4:     LOAD_FAST_BORROW         6 (large_alphabet)
+              LOAD_CONST               3 (True)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       41 (to L5)
+              NOT_TAKEN
+
+211           LOAD_GLOBAL             17 (abs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (character_rank_projection, character_rank_in_language)
+              BINARY_OP               10 (-)
+              CALL                     1
+
+212           LOAD_FAST_BORROW         5 (target_language_characters_count)
+              LOAD_SMALL_INT           3
+              BINARY_OP               11 (/)
+
+211           COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L5)
+              NOT_TAKEN
+
+214           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+215           JUMP_BACKWARD          143 (to L2)
+
+217   L5:     LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+
+218           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         9 (character_rank_in_language)
+
+217           BINARY_SLICE
+              STORE_FAST              12 (characters_before_source)
+
+220           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+
+221           LOAD_FAST_BORROW         9 (character_rank_in_language)
+              LOAD_CONST               4 (None)
+
+220           BINARY_SLICE
+              STORE_FAST              13 (characters_after_source)
+
+223           LOAD_FAST_BORROW         1 (ordered_characters)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         8 (character_rank)
+              BINARY_SLICE
+              STORE_FAST              14 (characters_before)
+
+224           LOAD_FAST_BORROW_LOAD_FAST_BORROW 24 (ordered_characters, character_rank)
+              LOAD_CONST               4 (None)
+              BINARY_SLICE
+              STORE_FAST              15 (characters_after)
+
+226           LOAD_GLOBAL              7 (len + NULL)
+
+227           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        14 (characters_before)
+              CALL                     1
+              LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              BINARY_OP                1 (&)
+
+226           CALL                     1
+              STORE_FAST              16 (before_match_count)
+
+230           LOAD_GLOBAL              7 (len + NULL)
+
+231           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        15 (characters_after)
+              CALL                     1
+              LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              BINARY_OP                1 (&)
+
+230           CALL                     1
+              STORE_FAST              17 (after_match_count)
+
+234           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW        16 (before_match_count)
+              LOAD_SMALL_INT           4
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       13 (to L6)
+              NOT_TAKEN
+
+235           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+236           EXTENDED_ARG             1
+              JUMP_BACKWARD          291 (to L2)
+
+238   L6:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW        17 (after_match_count)
+              LOAD_SMALL_INT           4
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       13 (to L7)
+              NOT_TAKEN
+
+239           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+240           EXTENDED_ARG             1
+              JUMP_BACKWARD          326 (to L2)
+
+243   L7:     LOAD_FAST_BORROW        16 (before_match_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              BINARY_OP               11 (/)
+              LOAD_CONST               5 (0.4)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE        27 (to L8)
+              NOT_TAKEN
+
+244           LOAD_FAST_BORROW        17 (after_match_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              BINARY_OP               11 (/)
+              LOAD_CONST               5 (0.4)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         4 (to L8)
+              NOT_TAKEN
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          375 (to L2)
+
+246   L8:     LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+247           EXTENDED_ARG             1
+              JUMP_BACKWARD          387 (to L2)
+
+191   L9:     END_FOR
+              POP_ITER
+
+249           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (ordered_characters)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9485b60, file "charset_normalizer\cd.py", line 252>:
+252           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('decoded_sequence')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object alpha_unicode_split at 0x128ead90, file "charset_normalizer\cd.py", line 252>:
+252            RESUME                   0
+
+258            BUILD_MAP                0
+               STORE_FAST               1 (layers)
+
+260            LOAD_FAST_BORROW         0 (decoded_sequence)
+               GET_ITER
+       L1:     FOR_ITER               138 (to L10)
+               STORE_FAST               2 (character)
+
+261            LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                1 (isalpha + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+262            JUMP_BACKWARD           25 (to L1)
+
+264    L2:     LOAD_GLOBAL              3 (unicode_range + NULL)
+               LOAD_FAST_BORROW         2 (character)
+               CALL                     1
+               STORE_FAST               3 (character_range)
+
+266            LOAD_FAST_BORROW         3 (character_range)
+               POP_JUMP_IF_NOT_NONE     3 (to L3)
+               NOT_TAKEN
+
+267            JUMP_BACKWARD           42 (to L1)
+
+269    L3:     LOAD_CONST               2 (None)
+               STORE_FAST               4 (layer_target_range)
+
+271            LOAD_FAST_BORROW         1 (layers)
+               GET_ITER
+       L4:     FOR_ITER                22 (to L6)
+               STORE_FAST               5 (discovered_range)
+
+273            LOAD_GLOBAL              5 (is_suspiciously_successive_range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 83 (discovered_range, character_range)
+               CALL                     2
+
+274            LOAD_CONST               1 (False)
+
+273            IS_OP                    0 (is)
+               POP_JUMP_IF_TRUE         3 (to L5)
+               NOT_TAKEN
+               JUMP_BACKWARD           20 (to L4)
+
+276    L5:     LOAD_FAST                5 (discovered_range)
+               STORE_FAST               4 (layer_target_range)
+
+277            POP_TOP
+               JUMP_FORWARD             2 (to L7)
+
+271    L6:     END_FOR
+               POP_ITER
+
+279    L7:     LOAD_FAST_BORROW         4 (layer_target_range)
+               POP_JUMP_IF_NOT_NONE     3 (to L8)
+               NOT_TAKEN
+
+280            LOAD_FAST                3 (character_range)
+               STORE_FAST               4 (layer_target_range)
+
+282    L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (layer_target_range, layers)
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       21 (to L9)
+               NOT_TAKEN
+
+283            LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                7 (lower + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (layers, layer_target_range)
+               STORE_SUBSCR
+
+284            JUMP_BACKWARD          104 (to L1)
+
+286    L9:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (layers, layer_target_range)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                7 (lower + NULL|self)
+               CALL                     0
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD          140 (to L1)
+
+260   L10:     END_FOR
+               POP_ITER
+
+288            LOAD_GLOBAL              9 (list + NULL)
+               LOAD_FAST_BORROW         1 (layers)
+               LOAD_ATTR               11 (values + NULL|self)
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94861f0, file "charset_normalizer\cd.py", line 291>:
+291           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('results')
+              LOAD_CONST               2 ('list[CoherenceMatches]')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('CoherenceMatches')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object merge_coherence_ratios at 0x7987c98e6a30, file "charset_normalizer\cd.py", line 291>:
+ 291            RESUME                   0
+
+ 296            BUILD_MAP                0
+                STORE_FAST               1 (per_language_ratios)
+
+ 297            LOAD_FAST_BORROW         0 (results)
+                GET_ITER
+        L1:     FOR_ITER                52 (to L5)
+                STORE_FAST               2 (result)
+
+ 298            LOAD_FAST_BORROW         2 (result)
+                GET_ITER
+        L2:     FOR_ITER                43 (to L4)
+                STORE_FAST               3 (sub_result)
+
+ 299            LOAD_FAST_BORROW         3 (sub_result)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (language, ratio)
+
+ 300            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (language, per_language_ratios)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        8 (to L3)
+                NOT_TAKEN
+
+ 301            LOAD_FAST_BORROW         5 (ratio)
+                BUILD_LIST               1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                STORE_SUBSCR
+
+ 302            JUMP_BACKWARD           20 (to L2)
+
+ 303    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         5 (ratio)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           45 (to L2)
+
+ 298    L4:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           54 (to L1)
+
+ 297    L5:     END_FOR
+                POP_ITER
+
+ 313            LOAD_FAST_BORROW         1 (per_language_ratios)
+                GET_ITER
+
+ 305            LOAD_FAST_AND_CLEAR      4 (language)
+                SWAP                     2
+        L6:     BUILD_LIST               0
+                SWAP                     2
+
+ 313    L7:     FOR_ITER                54 (to L8)
+                STORE_FAST               4 (language)
+
+ 307            LOAD_FAST_BORROW         4 (language)
+
+ 308            LOAD_GLOBAL              3 (round + NULL)
+
+ 309            LOAD_GLOBAL              5 (sum + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP               11 (/)
+
+ 310            LOAD_SMALL_INT           4
+
+ 308            CALL                     2
+
+ 306            BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           56 (to L7)
+
+ 313    L8:     END_FOR
+                POP_ITER
+
+ 305    L9:     STORE_FAST               6 (merge)
+                STORE_FAST               4 (language)
+
+ 316            LOAD_GLOBAL              9 (sorted + NULL)
+                LOAD_FAST_BORROW         6 (merge)
+                LOAD_CONST               1 (<code object <lambda> at 0x7987c9486a60, file "charset_normalizer\cd.py", line 316>)
+                MAKE_FUNCTION
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('key', 'reverse'))
+                CALL_KW                  3
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 305            SWAP                     2
+                STORE_FAST               4 (language)
+                RERAISE                  0
+ExceptionTable:
+  L6 to L9 -> L10 [2]
+
+Disassembly of <code object <lambda> at 0x7987c9486a60, file "charset_normalizer\cd.py", line 316>:
+316           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9486b50, file "charset_normalizer\cd.py", line 319>:
+319           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('results')
+              LOAD_CONST               2 ('CoherenceMatches')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               2 ('CoherenceMatches')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object filter_alt_coherence_matches at 0x128dd470, file "charset_normalizer\cd.py", line 319>:
+  --            MAKE_CELL                6 (index_results)
+
+ 319            RESUME                   0
+
+ 324            LOAD_GLOBAL              1 (dict + NULL)
+                CALL                     0
+                STORE_DEREF              6 (index_results)
+
+ 326            LOAD_FAST_BORROW         0 (results)
+                GET_ITER
+        L1:     FOR_ITER                61 (to L3)
+                STORE_FAST               1 (result)
+
+ 327            LOAD_FAST_BORROW         1 (result)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (language, ratio)
+
+ 328            LOAD_FAST_BORROW         2 (language)
+                LOAD_ATTR                3 (replace + NULL|self)
+                LOAD_CONST               1 ('—')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                STORE_FAST               4 (no_em_name)
+
+ 330            LOAD_FAST_BORROW         4 (no_em_name)
+                LOAD_DEREF               6 (index_results)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        6 (to L2)
+                NOT_TAKEN
+
+ 331            BUILD_LIST               0
+                LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         4 (no_em_name)
+                STORE_SUBSCR
+
+ 333    L2:     LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         4 (no_em_name)
+                BINARY_OP               26 ([])
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW         3 (ratio)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           63 (to L1)
+
+ 326    L3:     END_FOR
+                POP_ITER
+
+ 335            LOAD_GLOBAL              6 (any)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       31 (to L7)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_FAST_BORROW         6 (index_results)
+                BUILD_TUPLE              1
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_DEREF               6 (index_results)
+                GET_ITER
+                CALL                     0
+        L4:     FOR_ITER                12 (to L6)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L4)
+        L5:     POP_ITER
+                LOAD_CONST               4 (True)
+                JUMP_FORWARD            20 (to L8)
+        L6:     END_FOR
+                POP_ITER
+                LOAD_CONST               5 (False)
+                JUMP_FORWARD            16 (to L8)
+        L7:     PUSH_NULL
+                LOAD_FAST_BORROW         6 (index_results)
+                BUILD_TUPLE              1
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_DEREF               6 (index_results)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L8:     TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L11)
+                NOT_TAKEN
+
+ 336            BUILD_LIST               0
+                STORE_FAST               5 (filtered_results)
+
+ 338            LOAD_DEREF               6 (index_results)
+                GET_ITER
+        L9:     FOR_ITER                38 (to L10)
+                STORE_FAST               2 (language)
+
+ 339            LOAD_FAST_BORROW         5 (filtered_results)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW         2 (language)
+                LOAD_GLOBAL              9 (max + NULL)
+                LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         2 (language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           40 (to L9)
+
+ 338   L10:     END_FOR
+                POP_ITER
+
+ 341            LOAD_FAST_BORROW         5 (filtered_results)
+                RETURN_VALUE
+
+ 343   L11:     LOAD_FAST_BORROW         0 (results)
+                RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>:
+  --           COPY_FREE_VARS           1
+
+ 335           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                26 (to L3)
+               STORE_FAST               1 (e)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               2 (index_results)
+               LOAD_FAST_BORROW         1 (e)
+               BINARY_OP               26 ([])
+               CALL                     1
+               LOAD_SMALL_INT           1
+               COMPARE_OP             132 (>)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           28 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "charset_normalizer\cd.py", line 347>:
+347           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('decoded_sequence')
+
+348           LOAD_CONST               2 ('str')
+
+347           LOAD_CONST               3 ('threshold')
+
+348           LOAD_CONST               4 ('float')
+
+347           LOAD_CONST               5 ('lg_inclusion')
+
+348           LOAD_CONST               6 ('str | None')
+
+347           LOAD_CONST               7 ('return')
+
+349           LOAD_CONST               8 ('CoherenceMatches')
+
+347           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object coherence_ratio at 0x128d23b0, file "charset_normalizer\cd.py", line 346>:
+ 346            RESUME                   0
+
+ 355            BUILD_LIST               0
+                STORE_FAST               3 (results)
+
+ 356            LOAD_CONST               1 (False)
+                STORE_FAST               4 (ignore_non_latin)
+
+ 358            LOAD_SMALL_INT           0
+                STORE_FAST               5 (sufficient_match_count)
+
+ 360            LOAD_FAST_BORROW         2 (lg_inclusion)
+                POP_JUMP_IF_NONE        18 (to L1)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         2 (lg_inclusion)
+                LOAD_ATTR                1 (split + NULL|self)
+                LOAD_CONST               2 (',')
+                CALL                     1
+                JUMP_FORWARD             1 (to L2)
+        L1:     BUILD_LIST               0
+        L2:     STORE_FAST               6 (lg_inclusion_list)
+
+ 361            LOAD_CONST               3 ('Latin Based')
+                LOAD_FAST_BORROW         6 (lg_inclusion_list)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       20 (to L3)
+                NOT_TAKEN
+
+ 362            LOAD_CONST               4 (True)
+                STORE_FAST               4 (ignore_non_latin)
+
+ 363            LOAD_FAST_BORROW         6 (lg_inclusion_list)
+                LOAD_ATTR                3 (remove + NULL|self)
+                LOAD_CONST               3 ('Latin Based')
+                CALL                     1
+                POP_TOP
+
+ 365    L3:     LOAD_GLOBAL              5 (alpha_unicode_split + NULL)
+                LOAD_FAST_BORROW         0 (decoded_sequence)
+                CALL                     1
+                GET_ITER
+        L4:     FOR_ITER               184 (to L16)
+                STORE_FAST               7 (layer)
+
+ 366            LOAD_GLOBAL              7 (Counter + NULL)
+                LOAD_FAST_BORROW         7 (layer)
+                CALL                     1
+                STORE_FAST               8 (sequence_frequencies)
+
+ 367            LOAD_FAST_BORROW         8 (sequence_frequencies)
+                LOAD_ATTR                9 (most_common + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (most_common)
+
+ 369            LOAD_GLOBAL             11 (sum + NULL)
+                LOAD_CONST               5 (<code object <genexpr> at 0x7987c9553530, file "charset_normalizer\cd.py", line 369>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         9 (most_common)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                STORE_FAST              10 (character_count)
+
+ 371            LOAD_FAST_BORROW        10 (character_count)
+                LOAD_GLOBAL             12 (TOO_SMALL_SEQUENCE)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+
+ 372            JUMP_BACKWARD           61 (to L4)
+
+ 374    L5:     LOAD_FAST_BORROW         9 (most_common)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     11 (c)
+                LOAD_FAST_AND_CLEAR     12 (o)
+                SWAP                     3
+        L6:     BUILD_LIST               0
+                SWAP                     2
+        L7:     FOR_ITER                 7 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (c, o)
+                LOAD_FAST_BORROW        11 (c)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L7)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST              13 (popular_character_ordered)
+                STORE_FAST              11 (c)
+                STORE_FAST              12 (o)
+
+ 376            LOAD_FAST                6 (lg_inclusion_list)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L10)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL             15 (alphabet_languages + NULL)
+
+ 377            LOAD_FAST_BORROW_LOAD_FAST_BORROW 212 (popular_character_ordered, ignore_non_latin)
+
+ 376            CALL                     2
+       L10:     GET_ITER
+       L11:     FOR_ITER                77 (to L15)
+                STORE_FAST              14 (language)
+
+ 379            LOAD_GLOBAL             17 (characters_popularity_compare + NULL)
+
+ 380            LOAD_FAST_BORROW_LOAD_FAST_BORROW 237 (language, popular_character_ordered)
+
+ 379            CALL                     2
+                STORE_FAST              15 (ratio)
+
+ 383            LOAD_FAST_BORROW_LOAD_FAST_BORROW 241 (ratio, threshold)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L12)
+                NOT_TAKEN
+
+ 384            JUMP_BACKWARD           22 (to L11)
+
+ 385   L12:     LOAD_FAST_BORROW        15 (ratio)
+                LOAD_CONST               6 (0.8)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       10 (to L13)
+                NOT_TAKEN
+
+ 386            LOAD_FAST_BORROW         5 (sufficient_match_count)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (sufficient_match_count)
+
+ 388   L13:     LOAD_FAST_BORROW         3 (results)
+                LOAD_ATTR               19 (append + NULL|self)
+                LOAD_FAST_BORROW        14 (language)
+                LOAD_GLOBAL             21 (round + NULL)
+                LOAD_FAST_BORROW        15 (ratio)
+                LOAD_SMALL_INT           4
+                CALL                     2
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+
+ 390            LOAD_FAST_BORROW         5 (sufficient_match_count)
+                LOAD_SMALL_INT           3
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         3 (to L14)
+                NOT_TAKEN
+                JUMP_BACKWARD           76 (to L11)
+
+ 391   L14:     POP_TOP
+                JUMP_BACKWARD          182 (to L4)
+
+ 376   L15:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          186 (to L4)
+
+ 365   L16:     END_FOR
+                POP_ITER
+
+ 393            LOAD_GLOBAL             23 (sorted + NULL)
+
+ 394            LOAD_GLOBAL             25 (filter_alt_coherence_matches + NULL)
+                LOAD_FAST_BORROW         3 (results)
+                CALL                     1
+                LOAD_CONST               7 (<code object <lambda> at 0x7987c94865b0, file "charset_normalizer\cd.py", line 394>)
+                MAKE_FUNCTION
+                LOAD_CONST               4 (True)
+
+ 393            LOAD_CONST               8 (('key', 'reverse'))
+                CALL_KW                  3
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+ 374            SWAP                     3
+                STORE_FAST              12 (o)
+                STORE_FAST              11 (c)
+                RERAISE                  0
+ExceptionTable:
+  L6 to L9 -> L17 [4]
+
+Disassembly of <code object <genexpr> at 0x7987c9553530, file "charset_normalizer\cd.py", line 369>:
+ 369           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 9 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (c, o)
+               LOAD_FAST_BORROW         2 (o)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c94865b0, file "charset_normalizer\cd.py", line 394>:
+394           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = encoding_unicode_range (file: charset_normalizer\cd.py) ---
+
+  27            RESUME                   0
+
+  31            LOAD_GLOBAL              1 (is_multi_byte_encoding + NULL)
+                LOAD_FAST_BORROW         0 (iana_name)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L1)
+                NOT_TAKEN
+
+  32            LOAD_GLOBAL              3 (OSError + NULL)
+                LOAD_CONST               1 ('Function not supported on multi-byte code page')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  34    L1:     LOAD_GLOBAL              4 (importlib)
+                LOAD_ATTR                6 (import_module)
+                PUSH_NULL
+                LOAD_CONST               2 ('encodings.')
+                LOAD_FAST_BORROW         0 (iana_name)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                LOAD_ATTR                8 (IncrementalDecoder)
+                STORE_FAST               1 (decoder)
+
+  36            LOAD_FAST_BORROW         1 (decoder)
+                PUSH_NULL
+                LOAD_CONST               3 ('ignore')
+                LOAD_CONST               4 (('errors',))
+                CALL_KW                  1
+                STORE_FAST               2 (p)
+
+  37            BUILD_MAP                0
+                STORE_FAST               3 (seen_ranges)
+
+  38            LOAD_SMALL_INT           0
+                STORE_FAST               4 (character_count)
+
+  40            LOAD_GLOBAL             11 (range + NULL)
+                LOAD_SMALL_INT          64
+                LOAD_SMALL_INT         255
+                CALL                     2
+                GET_ITER
+        L2:     FOR_ITER               113 (to L7)
+                STORE_FAST               5 (i)
+
+  41            LOAD_FAST_BORROW         2 (p)
+                LOAD_ATTR               13 (decode + NULL|self)
+                LOAD_GLOBAL             15 (bytes + NULL)
+                LOAD_FAST_BORROW         5 (i)
+                BUILD_LIST               1
+                CALL                     1
+                CALL                     1
+                STORE_FAST               6 (chunk)
+
+  43            LOAD_FAST_BORROW         6 (chunk)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                JUMP_BACKWARD           40 (to L2)
+
+  44    L3:     LOAD_GLOBAL             17 (unicode_range + NULL)
+                LOAD_FAST_BORROW         6 (chunk)
+                CALL                     1
+                STORE_FAST               7 (character_range)
+
+  46            LOAD_FAST_BORROW         7 (character_range)
+                POP_JUMP_IF_NOT_NONE     3 (to L4)
+                NOT_TAKEN
+
+  47            JUMP_BACKWARD           57 (to L2)
+
+  49    L4:     LOAD_GLOBAL             19 (is_unicode_range_secondary + NULL)
+                LOAD_FAST_BORROW         7 (character_range)
+                CALL                     1
+                LOAD_CONST               5 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           74 (to L2)
+
+  50    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (character_range, seen_ranges)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        5 (to L6)
+                NOT_TAKEN
+
+  51            LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                STORE_SUBSCR
+
+  52    L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+
+  53            LOAD_FAST_BORROW         4 (character_count)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (character_count)
+                JUMP_BACKWARD          115 (to L2)
+
+  40    L7:     END_FOR
+                POP_ITER
+
+  55            LOAD_GLOBAL             21 (sorted + NULL)
+
+  58            LOAD_FAST_BORROW         3 (seen_ranges)
+                GET_ITER
+
+  56            LOAD_FAST_AND_CLEAR      7 (character_range)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+
+  58    L9:     FOR_ITER                27 (to L12)
+                STORE_FAST               7 (character_range)
+
+  59            LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (seen_ranges, character_range)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         4 (character_count)
+                BINARY_OP               11 (/)
+                LOAD_CONST               6 (0.15)
+                COMPARE_OP             188 (bool(>=))
+
+  57   L10:     POP_JUMP_IF_TRUE         3 (to L11)
+                NOT_TAKEN
+                JUMP_BACKWARD           25 (to L9)
+       L11:     LOAD_FAST_BORROW         7 (character_range)
+                LIST_APPEND              2
+                JUMP_BACKWARD           29 (to L9)
+
+  58   L12:     END_FOR
+                POP_ITER
+
+  56   L13:     SWAP                     2
+                STORE_FAST               7 (character_range)
+
+  55            CALL                     1
+                RETURN_VALUE
+
+  --   L14:     SWAP                     2
+                POP_TOP
+
+  56            SWAP                     2
+                STORE_FAST               7 (character_range)
+                RERAISE                  0
+ExceptionTable:
+  L8 to L10 -> L14 [4]
+  L11 to L13 -> L14 [4]
+
+
+# --- Nested code: const[12] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+ 64           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('primary_range')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = unicode_range_languages (file: charset_normalizer\cd.py) ---
+
+ 64           RESUME                   0
+
+ 68           BUILD_LIST               0
+              STORE_FAST               1 (languages)
+
+ 70           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_ATTR                2 (items)
+              PUSH_NULL
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                50 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (language, characters)
+
+ 71           LOAD_FAST_BORROW         3 (characters)
+              GET_ITER
+      L2:     FOR_ITER                39 (to L4)
+              STORE_FAST               4 (character)
+
+ 72           LOAD_GLOBAL              5 (unicode_range + NULL)
+              LOAD_FAST_BORROW         4 (character)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (primary_range)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           21 (to L2)
+
+ 73   L3:     LOAD_FAST_BORROW         1 (languages)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (language)
+              CALL                     1
+              POP_TOP
+
+ 74           POP_TOP
+              JUMP_BACKWARD           48 (to L1)
+
+ 71   L4:     END_FOR
+              POP_ITER
+              JUMP_BACKWARD           52 (to L1)
+
+ 70   L5:     END_FOR
+              POP_ITER
+
+ 76           LOAD_FAST_BORROW         1 (languages)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+ 80           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = encoding_languages (file: charset_normalizer\cd.py) ---
+
+ 79           RESUME                   0
+
+ 85           LOAD_GLOBAL              1 (encoding_unicode_range + NULL)
+              LOAD_FAST_BORROW         0 (iana_name)
+              CALL                     1
+              STORE_FAST               1 (unicode_ranges)
+
+ 86           LOAD_CONST               1 (None)
+              STORE_FAST               2 (primary_range)
+
+ 88           LOAD_FAST_BORROW         1 (unicode_ranges)
+              GET_ITER
+      L1:     FOR_ITER                14 (to L3)
+              STORE_FAST               3 (specified_range)
+
+ 89           LOAD_CONST               2 ('Latin')
+              LOAD_FAST_BORROW         3 (specified_range)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           12 (to L1)
+
+ 90   L2:     LOAD_FAST                3 (specified_range)
+              STORE_FAST               2 (primary_range)
+
+ 91           POP_TOP
+              JUMP_FORWARD             2 (to L4)
+
+ 88   L3:     END_FOR
+              POP_ITER
+
+ 93   L4:     LOAD_FAST_BORROW         2 (primary_range)
+              POP_JUMP_IF_NOT_NONE     4 (to L5)
+              NOT_TAKEN
+
+ 94           LOAD_CONST               3 ('Latin Based')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+ 96   L5:     LOAD_GLOBAL              3 (unicode_range_languages + NULL)
+              LOAD_FAST_BORROW         2 (primary_range)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+100           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('iana_name')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = mb_encoding_languages (file: charset_normalizer\cd.py) ---
+
+ 99           RESUME                   0
+
+106           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               1 ('shift_')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        54 (to L1)
+              NOT_TAKEN
+
+107           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               2 ('iso2022_jp')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        31 (to L1)
+              NOT_TAKEN
+
+108           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               3 ('euc_j')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+              NOT_TAKEN
+
+109           LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_CONST               4 ('cp932')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        4 (to L2)
+              NOT_TAKEN
+
+111   L1:     LOAD_CONST               5 ('Japanese')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+112   L2:     LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               6 ('gb')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_GLOBAL              2 (ZH_NAMES)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L4)
+              NOT_TAKEN
+
+113   L3:     LOAD_CONST               7 ('Chinese')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+114   L4:     LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_CONST               8 ('iso2022_kr')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (iana_name)
+              LOAD_GLOBAL              4 (KO_NAMES)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L6)
+              NOT_TAKEN
+
+115   L5:     LOAD_CONST               9 ('Korean')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+117   L6:     BUILD_LIST               0
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+121           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('language')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('tuple[bool, bool]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = get_target_features (file: charset_normalizer\cd.py) ---
+
+120           RESUME                   0
+
+125           LOAD_CONST               1 (False)
+              STORE_FAST               1 (target_have_accents)
+
+126           LOAD_CONST               2 (True)
+              STORE_FAST               2 (target_pure_latin)
+
+128           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              GET_ITER
+      L1:     FOR_ITER                59 (to L5)
+              STORE_FAST               3 (character)
+
+129           LOAD_FAST_BORROW         1 (target_have_accents)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (is_accentuated + NULL)
+              LOAD_FAST_BORROW         3 (character)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+130           LOAD_CONST               2 (True)
+              STORE_FAST               1 (target_have_accents)
+
+131   L2:     LOAD_FAST_BORROW         2 (target_pure_latin)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           40 (to L1)
+      L3:     LOAD_GLOBAL              5 (is_latin + NULL)
+              LOAD_FAST_BORROW         3 (character)
+              CALL                     1
+              LOAD_CONST               1 (False)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           57 (to L1)
+
+132   L4:     LOAD_CONST               1 (False)
+              STORE_FAST               2 (target_pure_latin)
+              JUMP_BACKWARD           61 (to L1)
+
+128   L5:     END_FOR
+              POP_ITER
+
+134           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (target_have_accents, target_pure_latin)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+137           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('characters')
+
+138           LOAD_CONST               2 ('list[str]')
+
+137           LOAD_CONST               3 ('ignore_non_latin')
+
+138           LOAD_CONST               4 ('bool')
+
+137           LOAD_CONST               5 ('return')
+
+139           LOAD_CONST               2 ('list[str]')
+
+137           BUILD_MAP                3
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = alphabet_languages (file: charset_normalizer\cd.py) ---
+
+ 137            RESUME                   0
+
+ 143            BUILD_LIST               0
+                STORE_FAST               2 (languages)
+
+ 145            LOAD_GLOBAL              0 (any)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       28 (to L4)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         0 (characters)
+                GET_ITER
+                CALL                     0
+        L1:     FOR_ITER                12 (to L3)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L1)
+        L2:     POP_ITER
+                LOAD_CONST               2 (True)
+                JUMP_FORWARD            17 (to L5)
+        L3:     END_FOR
+                POP_ITER
+                LOAD_CONST               3 (False)
+                JUMP_FORWARD            13 (to L5)
+        L4:     PUSH_NULL
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         0 (characters)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L5:     STORE_FAST               3 (source_have_accents)
+
+ 147            LOAD_GLOBAL              2 (FREQUENCIES)
+                LOAD_ATTR                4 (items)
+                PUSH_NULL
+                CALL                     0
+                GET_ITER
+        L6:     FOR_ITER               131 (to L16)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (language, language_characters)
+
+ 148            LOAD_GLOBAL              7 (get_target_features + NULL)
+                LOAD_FAST_BORROW         4 (language)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (target_have_accents, target_pure_latin)
+
+ 150            LOAD_FAST_BORROW         1 (ignore_non_latin)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         7 (target_pure_latin)
+                LOAD_CONST               3 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE        3 (to L7)
+                NOT_TAKEN
+
+ 151            JUMP_BACKWARD           34 (to L6)
+
+ 153    L7:     LOAD_FAST_BORROW         6 (target_have_accents)
+                LOAD_CONST               3 (False)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       11 (to L8)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         3 (source_have_accents)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L8)
+                NOT_TAKEN
+
+ 154            JUMP_BACKWARD           50 (to L6)
+
+ 156    L8:     LOAD_GLOBAL              9 (len + NULL)
+                LOAD_FAST_BORROW         5 (language_characters)
+                CALL                     1
+                STORE_FAST               8 (character_count)
+
+ 158            LOAD_GLOBAL              9 (len + NULL)
+
+ 159            LOAD_FAST_BORROW         5 (language_characters)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      9 (c)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                13 (to L13)
+                STORE_FAST_LOAD_FAST   153 (c, c)
+                LOAD_FAST_BORROW         0 (characters)
+                CONTAINS_OP              0 (in)
+       L11:     POP_JUMP_IF_TRUE         3 (to L12)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L10)
+       L12:     LOAD_FAST_BORROW         9 (c)
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L10)
+       L13:     END_FOR
+                POP_ITER
+       L14:     SWAP                     2
+                STORE_FAST               9 (c)
+
+ 158            CALL                     1
+                STORE_FAST              10 (character_match_count)
+
+ 162            LOAD_FAST_BORROW_LOAD_FAST_BORROW 168 (character_match_count, character_count)
+                BINARY_OP               11 (/)
+                STORE_FAST              11 (ratio)
+
+ 164            LOAD_FAST_BORROW        11 (ratio)
+                LOAD_CONST               4 (0.2)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                JUMP_BACKWARD          113 (to L6)
+
+ 165   L15:     LOAD_FAST_BORROW         2 (languages)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 75 (language, ratio)
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          133 (to L6)
+
+ 147   L16:     END_FOR
+                POP_ITER
+
+ 167            LOAD_GLOBAL             13 (sorted + NULL)
+                LOAD_FAST_BORROW         2 (languages)
+                LOAD_CONST               5 (<code object <lambda> at 0x7987c9486100, file "charset_normalizer\cd.py", line 167>)
+                MAKE_FUNCTION
+                LOAD_CONST               2 (True)
+                LOAD_CONST               6 (('key', 'reverse'))
+                CALL_KW                  3
+                STORE_FAST               2 (languages)
+
+ 169            LOAD_FAST_BORROW         2 (languages)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     12 (compatible_language)
+                SWAP                     2
+       L17:     BUILD_LIST               0
+                SWAP                     2
+       L18:     FOR_ITER                11 (to L19)
+                STORE_FAST_LOAD_FAST   204 (compatible_language, compatible_language)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LIST_APPEND              2
+                JUMP_BACKWARD           13 (to L18)
+       L19:     END_FOR
+                POP_ITER
+       L20:     SWAP                     2
+                STORE_FAST              12 (compatible_language)
+                RETURN_VALUE
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+ 159            SWAP                     2
+                STORE_FAST               9 (c)
+                RERAISE                  0
+
+  --   L22:     SWAP                     2
+                POP_TOP
+
+ 169            SWAP                     2
+                STORE_FAST              12 (compatible_language)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L11 -> L21 [5]
+  L12 to L14 -> L21 [5]
+  L17 to L20 -> L22 [2]
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "charset_normalizer\cd.py", line 145>:
+ 145           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (character)
+               LOAD_GLOBAL              1 (is_accentuated + NULL)
+               LOAD_FAST_BORROW         1 (character)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c9486100, file "charset_normalizer\cd.py", line 167>:
+167           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+172           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('language')
+
+173           LOAD_CONST               2 ('str')
+
+172           LOAD_CONST               3 ('ordered_characters')
+
+173           LOAD_CONST               4 ('list[str]')
+
+172           LOAD_CONST               5 ('return')
+
+174           LOAD_CONST               6 ('float')
+
+172           BUILD_MAP                3
+              RETURN_VALUE
+
+
+# --- Nested code: const[24] = characters_popularity_compare (file: charset_normalizer\cd.py) ---
+
+172           RESUME                   0
+
+180           LOAD_FAST_BORROW         0 (language)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+
+181           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_FAST_BORROW         0 (language)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' not available')
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+183   L1:     LOAD_SMALL_INT           0
+              STORE_FAST               2 (character_approved_count)
+
+184           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               3 (FREQUENCIES_language_set)
+
+186           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (ordered_characters)
+              CALL                     1
+              STORE_FAST               4 (ordered_characters_count)
+
+187           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               5 (target_language_characters_count)
+
+189           LOAD_FAST_BORROW         5 (target_language_characters_count)
+              LOAD_SMALL_INT          26
+              COMPARE_OP             132 (>)
+              STORE_FAST               6 (large_alphabet)
+
+191           LOAD_GLOBAL              9 (zip + NULL)
+
+192           LOAD_FAST_BORROW         1 (ordered_characters)
+              LOAD_GLOBAL             11 (range + NULL)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         4 (ordered_characters_count)
+              CALL                     2
+
+191           CALL                     2
+              GET_ITER
+      L2:     EXTENDED_ARG             1
+              FOR_ITER               384 (to L9)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (character, character_rank)
+
+194           LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (character, FREQUENCIES_language_set)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+195           JUMP_BACKWARD           14 (to L2)
+
+197   L3:     LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               13 (index + NULL|self)
+              LOAD_FAST_BORROW         7 (character)
+              CALL                     1
+              STORE_FAST               9 (character_rank_in_language)
+
+199           LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (target_language_characters_count, ordered_characters_count)
+              BINARY_OP               11 (/)
+
+198           STORE_FAST              10 (expected_projection_ratio)
+
+201           LOAD_GLOBAL             15 (int + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (character_rank, expected_projection_ratio)
+              BINARY_OP                5 (*)
+              CALL                     1
+              STORE_FAST              11 (character_rank_projection)
+
+204           LOAD_FAST_BORROW         6 (large_alphabet)
+              LOAD_CONST               2 (False)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       25 (to L4)
+              NOT_TAKEN
+
+205           LOAD_GLOBAL             17 (abs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (character_rank_projection, character_rank_in_language)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_SMALL_INT           4
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+207           JUMP_BACKWARD           97 (to L2)
+
+210   L4:     LOAD_FAST_BORROW         6 (large_alphabet)
+              LOAD_CONST               3 (True)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       41 (to L5)
+              NOT_TAKEN
+
+211           LOAD_GLOBAL             17 (abs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (character_rank_projection, character_rank_in_language)
+              BINARY_OP               10 (-)
+              CALL                     1
+
+212           LOAD_FAST_BORROW         5 (target_language_characters_count)
+              LOAD_SMALL_INT           3
+              BINARY_OP               11 (/)
+
+211           COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L5)
+              NOT_TAKEN
+
+214           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+215           JUMP_BACKWARD          143 (to L2)
+
+217   L5:     LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+
+218           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         9 (character_rank_in_language)
+
+217           BINARY_SLICE
+              STORE_FAST              12 (characters_before_source)
+
+220           LOAD_GLOBAL              0 (FREQUENCIES)
+              LOAD_FAST_BORROW         0 (language)
+              BINARY_OP               26 ([])
+
+221           LOAD_FAST_BORROW         9 (character_rank_in_language)
+              LOAD_CONST               4 (None)
+
+220           BINARY_SLICE
+              STORE_FAST              13 (characters_after_source)
+
+223           LOAD_FAST_BORROW         1 (ordered_characters)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         8 (character_rank)
+              BINARY_SLICE
+              STORE_FAST              14 (characters_before)
+
+224           LOAD_FAST_BORROW_LOAD_FAST_BORROW 24 (ordered_characters, character_rank)
+              LOAD_CONST               4 (None)
+              BINARY_SLICE
+              STORE_FAST              15 (characters_after)
+
+226           LOAD_GLOBAL              7 (len + NULL)
+
+227           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        14 (characters_before)
+              CALL                     1
+              LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              BINARY_OP                1 (&)
+
+226           CALL                     1
+              STORE_FAST              16 (before_match_count)
+
+230           LOAD_GLOBAL              7 (len + NULL)
+
+231           LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        15 (characters_after)
+              CALL                     1
+              LOAD_GLOBAL              5 (set + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              BINARY_OP                1 (&)
+
+230           CALL                     1
+              STORE_FAST              17 (after_match_count)
+
+234           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW        16 (before_match_count)
+              LOAD_SMALL_INT           4
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       13 (to L6)
+              NOT_TAKEN
+
+235           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+236           EXTENDED_ARG             1
+              JUMP_BACKWARD          291 (to L2)
+
+238   L6:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW        17 (after_match_count)
+              LOAD_SMALL_INT           4
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       13 (to L7)
+              NOT_TAKEN
+
+239           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+240           EXTENDED_ARG             1
+              JUMP_BACKWARD          326 (to L2)
+
+243   L7:     LOAD_FAST_BORROW        16 (before_match_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        12 (characters_before_source)
+              CALL                     1
+              BINARY_OP               11 (/)
+              LOAD_CONST               5 (0.4)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE        27 (to L8)
+              NOT_TAKEN
+
+244           LOAD_FAST_BORROW        17 (after_match_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW        13 (characters_after_source)
+              CALL                     1
+              BINARY_OP               11 (/)
+              LOAD_CONST               5 (0.4)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         4 (to L8)
+              NOT_TAKEN
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          375 (to L2)
+
+246   L8:     LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (character_approved_count)
+
+247           EXTENDED_ARG             1
+              JUMP_BACKWARD          387 (to L2)
+
+191   L9:     END_FOR
+              POP_ITER
+
+249           LOAD_FAST_BORROW         2 (character_approved_count)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (ordered_characters)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+
+# --- Nested code: const[25] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+252           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('decoded_sequence')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[26] = alpha_unicode_split (file: charset_normalizer\cd.py) ---
+
+252            RESUME                   0
+
+258            BUILD_MAP                0
+               STORE_FAST               1 (layers)
+
+260            LOAD_FAST_BORROW         0 (decoded_sequence)
+               GET_ITER
+       L1:     FOR_ITER               138 (to L10)
+               STORE_FAST               2 (character)
+
+261            LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                1 (isalpha + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+262            JUMP_BACKWARD           25 (to L1)
+
+264    L2:     LOAD_GLOBAL              3 (unicode_range + NULL)
+               LOAD_FAST_BORROW         2 (character)
+               CALL                     1
+               STORE_FAST               3 (character_range)
+
+266            LOAD_FAST_BORROW         3 (character_range)
+               POP_JUMP_IF_NOT_NONE     3 (to L3)
+               NOT_TAKEN
+
+267            JUMP_BACKWARD           42 (to L1)
+
+269    L3:     LOAD_CONST               2 (None)
+               STORE_FAST               4 (layer_target_range)
+
+271            LOAD_FAST_BORROW         1 (layers)
+               GET_ITER
+       L4:     FOR_ITER                22 (to L6)
+               STORE_FAST               5 (discovered_range)
+
+273            LOAD_GLOBAL              5 (is_suspiciously_successive_range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 83 (discovered_range, character_range)
+               CALL                     2
+
+274            LOAD_CONST               1 (False)
+
+273            IS_OP                    0 (is)
+               POP_JUMP_IF_TRUE         3 (to L5)
+               NOT_TAKEN
+               JUMP_BACKWARD           20 (to L4)
+
+276    L5:     LOAD_FAST                5 (discovered_range)
+               STORE_FAST               4 (layer_target_range)
+
+277            POP_TOP
+               JUMP_FORWARD             2 (to L7)
+
+271    L6:     END_FOR
+               POP_ITER
+
+279    L7:     LOAD_FAST_BORROW         4 (layer_target_range)
+               POP_JUMP_IF_NOT_NONE     3 (to L8)
+               NOT_TAKEN
+
+280            LOAD_FAST                3 (character_range)
+               STORE_FAST               4 (layer_target_range)
+
+282    L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (layer_target_range, layers)
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       21 (to L9)
+               NOT_TAKEN
+
+283            LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                7 (lower + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (layers, layer_target_range)
+               STORE_SUBSCR
+
+284            JUMP_BACKWARD          104 (to L1)
+
+286    L9:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (layers, layer_target_range)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (character)
+               LOAD_ATTR                7 (lower + NULL|self)
+               CALL                     0
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD          140 (to L1)
+
+260   L10:     END_FOR
+               POP_ITER
+
+288            LOAD_GLOBAL              9 (list + NULL)
+               LOAD_FAST_BORROW         1 (layers)
+               LOAD_ATTR               11 (values + NULL|self)
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+
+# --- Nested code: const[27] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+291           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('results')
+              LOAD_CONST               2 ('list[CoherenceMatches]')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('CoherenceMatches')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[28] = merge_coherence_ratios (file: charset_normalizer\cd.py) ---
+
+ 291            RESUME                   0
+
+ 296            BUILD_MAP                0
+                STORE_FAST               1 (per_language_ratios)
+
+ 297            LOAD_FAST_BORROW         0 (results)
+                GET_ITER
+        L1:     FOR_ITER                52 (to L5)
+                STORE_FAST               2 (result)
+
+ 298            LOAD_FAST_BORROW         2 (result)
+                GET_ITER
+        L2:     FOR_ITER                43 (to L4)
+                STORE_FAST               3 (sub_result)
+
+ 299            LOAD_FAST_BORROW         3 (sub_result)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (language, ratio)
+
+ 300            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (language, per_language_ratios)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        8 (to L3)
+                NOT_TAKEN
+
+ 301            LOAD_FAST_BORROW         5 (ratio)
+                BUILD_LIST               1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                STORE_SUBSCR
+
+ 302            JUMP_BACKWARD           20 (to L2)
+
+ 303    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         5 (ratio)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           45 (to L2)
+
+ 298    L4:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           54 (to L1)
+
+ 297    L5:     END_FOR
+                POP_ITER
+
+ 313            LOAD_FAST_BORROW         1 (per_language_ratios)
+                GET_ITER
+
+ 305            LOAD_FAST_AND_CLEAR      4 (language)
+                SWAP                     2
+        L6:     BUILD_LIST               0
+                SWAP                     2
+
+ 313    L7:     FOR_ITER                54 (to L8)
+                STORE_FAST               4 (language)
+
+ 307            LOAD_FAST_BORROW         4 (language)
+
+ 308            LOAD_GLOBAL              3 (round + NULL)
+
+ 309            LOAD_GLOBAL              5 (sum + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (per_language_ratios, language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP               11 (/)
+
+ 310            LOAD_SMALL_INT           4
+
+ 308            CALL                     2
+
+ 306            BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           56 (to L7)
+
+ 313    L8:     END_FOR
+                POP_ITER
+
+ 305    L9:     STORE_FAST               6 (merge)
+                STORE_FAST               4 (language)
+
+ 316            LOAD_GLOBAL              9 (sorted + NULL)
+                LOAD_FAST_BORROW         6 (merge)
+                LOAD_CONST               1 (<code object <lambda> at 0x7987c9486a60, file "charset_normalizer\cd.py", line 316>)
+                MAKE_FUNCTION
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('key', 'reverse'))
+                CALL_KW                  3
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 305            SWAP                     2
+                STORE_FAST               4 (language)
+                RERAISE                  0
+ExceptionTable:
+  L6 to L9 -> L10 [2]
+
+Disassembly of <code object <lambda> at 0x7987c9486a60, file "charset_normalizer\cd.py", line 316>:
+316           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[29] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+319           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('results')
+              LOAD_CONST               2 ('CoherenceMatches')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               2 ('CoherenceMatches')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[30] = filter_alt_coherence_matches (file: charset_normalizer\cd.py) ---
+
+  --            MAKE_CELL                6 (index_results)
+
+ 319            RESUME                   0
+
+ 324            LOAD_GLOBAL              1 (dict + NULL)
+                CALL                     0
+                STORE_DEREF              6 (index_results)
+
+ 326            LOAD_FAST_BORROW         0 (results)
+                GET_ITER
+        L1:     FOR_ITER                61 (to L3)
+                STORE_FAST               1 (result)
+
+ 327            LOAD_FAST_BORROW         1 (result)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (language, ratio)
+
+ 328            LOAD_FAST_BORROW         2 (language)
+                LOAD_ATTR                3 (replace + NULL|self)
+                LOAD_CONST               1 ('—')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                STORE_FAST               4 (no_em_name)
+
+ 330            LOAD_FAST_BORROW         4 (no_em_name)
+                LOAD_DEREF               6 (index_results)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        6 (to L2)
+                NOT_TAKEN
+
+ 331            BUILD_LIST               0
+                LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         4 (no_em_name)
+                STORE_SUBSCR
+
+ 333    L2:     LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         4 (no_em_name)
+                BINARY_OP               26 ([])
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW         3 (ratio)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           63 (to L1)
+
+ 326    L3:     END_FOR
+                POP_ITER
+
+ 335            LOAD_GLOBAL              6 (any)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       31 (to L7)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_FAST_BORROW         6 (index_results)
+                BUILD_TUPLE              1
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_DEREF               6 (index_results)
+                GET_ITER
+                CALL                     0
+        L4:     FOR_ITER                12 (to L6)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L4)
+        L5:     POP_ITER
+                LOAD_CONST               4 (True)
+                JUMP_FORWARD            20 (to L8)
+        L6:     END_FOR
+                POP_ITER
+                LOAD_CONST               5 (False)
+                JUMP_FORWARD            16 (to L8)
+        L7:     PUSH_NULL
+                LOAD_FAST_BORROW         6 (index_results)
+                BUILD_TUPLE              1
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_DEREF               6 (index_results)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L8:     TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L11)
+                NOT_TAKEN
+
+ 336            BUILD_LIST               0
+                STORE_FAST               5 (filtered_results)
+
+ 338            LOAD_DEREF               6 (index_results)
+                GET_ITER
+        L9:     FOR_ITER                38 (to L10)
+                STORE_FAST               2 (language)
+
+ 339            LOAD_FAST_BORROW         5 (filtered_results)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW         2 (language)
+                LOAD_GLOBAL              9 (max + NULL)
+                LOAD_DEREF               6 (index_results)
+                LOAD_FAST_BORROW         2 (language)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           40 (to L9)
+
+ 338   L10:     END_FOR
+                POP_ITER
+
+ 341            LOAD_FAST_BORROW         5 (filtered_results)
+                RETURN_VALUE
+
+ 343   L11:     LOAD_FAST_BORROW         0 (results)
+                RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c94cbbd0, file "charset_normalizer\cd.py", line 335>:
+  --           COPY_FREE_VARS           1
+
+ 335           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                26 (to L3)
+               STORE_FAST               1 (e)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               2 (index_results)
+               LOAD_FAST_BORROW         1 (e)
+               BINARY_OP               26 ([])
+               CALL                     1
+               LOAD_SMALL_INT           1
+               COMPARE_OP             132 (>)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           28 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[32] = __annotate__ (file: charset_normalizer\cd.py) ---
+
+347           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('decoded_sequence')
+
+348           LOAD_CONST               2 ('str')
+
+347           LOAD_CONST               3 ('threshold')
+
+348           LOAD_CONST               4 ('float')
+
+347           LOAD_CONST               5 ('lg_inclusion')
+
+348           LOAD_CONST               6 ('str | None')
+
+347           LOAD_CONST               7 ('return')
+
+349           LOAD_CONST               8 ('CoherenceMatches')
+
+347           BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[33] = coherence_ratio (file: charset_normalizer\cd.py) ---
+
+ 346            RESUME                   0
+
+ 355            BUILD_LIST               0
+                STORE_FAST               3 (results)
+
+ 356            LOAD_CONST               1 (False)
+                STORE_FAST               4 (ignore_non_latin)
+
+ 358            LOAD_SMALL_INT           0
+                STORE_FAST               5 (sufficient_match_count)
+
+ 360            LOAD_FAST_BORROW         2 (lg_inclusion)
+                POP_JUMP_IF_NONE        18 (to L1)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         2 (lg_inclusion)
+                LOAD_ATTR                1 (split + NULL|self)
+                LOAD_CONST               2 (',')
+                CALL                     1
+                JUMP_FORWARD             1 (to L2)
+        L1:     BUILD_LIST               0
+        L2:     STORE_FAST               6 (lg_inclusion_list)
+
+ 361            LOAD_CONST               3 ('Latin Based')
+                LOAD_FAST_BORROW         6 (lg_inclusion_list)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       20 (to L3)
+                NOT_TAKEN
+
+ 362            LOAD_CONST               4 (True)
+                STORE_FAST               4 (ignore_non_latin)
+
+ 363            LOAD_FAST_BORROW         6 (lg_inclusion_list)
+                LOAD_ATTR                3 (remove + NULL|self)
+                LOAD_CONST               3 ('Latin Based')
+                CALL                     1
+                POP_TOP
+
+ 365    L3:     LOAD_GLOBAL              5 (alpha_unicode_split + NULL)
+                LOAD_FAST_BORROW         0 (decoded_sequence)
+                CALL                     1
+                GET_ITER
+        L4:     FOR_ITER               184 (to L16)
+                STORE_FAST               7 (layer)
+
+ 366            LOAD_GLOBAL              7 (Counter + NULL)
+                LOAD_FAST_BORROW         7 (layer)
+                CALL                     1
+                STORE_FAST               8 (sequence_frequencies)
+
+ 367            LOAD_FAST_BORROW         8 (sequence_frequencies)
+                LOAD_ATTR                9 (most_common + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (most_common)
+
+ 369            LOAD_GLOBAL             11 (sum + NULL)
+                LOAD_CONST               5 (<code object <genexpr> at 0x7987c9553530, file "charset_normalizer\cd.py", line 369>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         9 (most_common)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                STORE_FAST              10 (character_count)
+
+ 371            LOAD_FAST_BORROW        10 (character_count)
+                LOAD_GLOBAL             12 (TOO_SMALL_SEQUENCE)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+
+ 372            JUMP_BACKWARD           61 (to L4)
+
+ 374    L5:     LOAD_FAST_BORROW         9 (most_common)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     11 (c)
+                LOAD_FAST_AND_CLEAR     12 (o)
+                SWAP                     3
+        L6:     BUILD_LIST               0
+                SWAP                     2
+        L7:     FOR_ITER                 7 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (c, o)
+                LOAD_FAST_BORROW        11 (c)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L7)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST              13 (popular_character_ordered)
+                STORE_FAST              11 (c)
+                STORE_FAST              12 (o)
+
+ 376            LOAD_FAST                6 (lg_inclusion_list)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L10)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL             15 (alphabet_languages + NULL)
+
+ 377            LOAD_FAST_BORROW_LOAD_FAST_BORROW 212 (popular_character_ordered, ignore_non_latin)
+
+ 376            CALL                     2
+       L10:     GET_ITER
+       L11:     FOR_ITER                77 (to L15)
+                STORE_FAST              14 (language)
+
+ 379            LOAD_GLOBAL             17 (characters_popularity_compare + NULL)
+
+ 380            LOAD_FAST_BORROW_LOAD_FAST_BORROW 237 (language, popular_character_ordered)
+
+ 379            CALL                     2
+                STORE_FAST              15 (ratio)
+
+ 383            LOAD_FAST_BORROW_LOAD_FAST_BORROW 241 (ratio, threshold)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L12)
+                NOT_TAKEN
+
+ 384            JUMP_BACKWARD           22 (to L11)
+
+ 385   L12:     LOAD_FAST_BORROW        15 (ratio)
+                LOAD_CONST               6 (0.8)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       10 (to L13)
+                NOT_TAKEN
+
+ 386            LOAD_FAST_BORROW         5 (sufficient_match_count)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (sufficient_match_count)
+
+ 388   L13:     LOAD_FAST_BORROW         3 (results)
+                LOAD_ATTR               19 (append + NULL|self)
+                LOAD_FAST_BORROW        14 (language)
+                LOAD_GLOBAL             21 (round + NULL)
+                LOAD_FAST_BORROW        15 (ratio)
+                LOAD_SMALL_INT           4
+                CALL                     2
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+
+ 390            LOAD_FAST_BORROW         5 (sufficient_match_count)
+                LOAD_SMALL_INT           3
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         3 (to L14)
+                NOT_TAKEN
+                JUMP_BACKWARD           76 (to L11)
+
+ 391   L14:     POP_TOP
+                JUMP_BACKWARD          182 (to L4)
+
+ 376   L15:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          186 (to L4)
+
+ 365   L16:     END_FOR
+                POP_ITER
+
+ 393            LOAD_GLOBAL             23 (sorted + NULL)
+
+ 394            LOAD_GLOBAL             25 (filter_alt_coherence_matches + NULL)
+                LOAD_FAST_BORROW         3 (results)
+                CALL                     1
+                LOAD_CONST               7 (<code object <lambda> at 0x7987c94865b0, file "charset_normalizer\cd.py", line 394>)
+                MAKE_FUNCTION
+                LOAD_CONST               4 (True)
+
+ 393            LOAD_CONST               8 (('key', 'reverse'))
+                CALL_KW                  3
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+ 374            SWAP                     3
+                STORE_FAST              12 (o)
+                STORE_FAST              11 (c)
+                RERAISE                  0
+ExceptionTable:
+  L6 to L9 -> L17 [4]
+
+Disassembly of <code object <genexpr> at 0x7987c9553530, file "charset_normalizer\cd.py", line 369>:
+ 369           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 9 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (c, o)
+               LOAD_FAST_BORROW         2 (o)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c94865b0, file "charset_normalizer\cd.py", line 394>:
+394           RESUME                   0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              RETURN_VALUE

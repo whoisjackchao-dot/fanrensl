@@ -1,0 +1,1846 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/timeouts.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\timeouts.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('TracebackType',)
+#   3: ('events',)
+#   4: ('exceptions',)
+#   5: ('tasks',)
+#   6: 'Timeout'
+#   7: <code object _State at 0x7987c9551b30, file "asyncio\timeouts.py", line 17>
+#   8: '_State'
+#   9: <code object Timeout at 0x7987c98fb910, file "asyncio\timeouts.py", line 25>
+#   10: <code object __annotate__ at 0x7987c95cf220, file "asyncio\timeouts.py", line 143>
+#   11: <code object timeout at 0x7987c9594d50, file "asyncio\timeouts.py", line 143>
+#   12: <code object __annotate__ at 0x7987c95cf330, file "asyncio\timeouts.py", line 163>
+#   13: <code object timeout_at at 0x7987c9486100, file "asyncio\timeouts.py", line 163>
+#   14: ('Timeout', 'timeout', 'timeout_at')
+
+# Names:
+#   0: enum
+#   1: types
+#   2: TracebackType
+#   3: 
+#   4: events
+#   5: exceptions
+#   6: tasks
+#   7: __all__
+#   8: Enum
+#   9: _State
+#   10: Timeout
+#   11: timeout
+#   12: timeout_at
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (enum)
+              STORE_NAME               0 (enum)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('TracebackType',))
+              IMPORT_NAME              1 (types)
+              IMPORT_FROM              2 (TracebackType)
+              STORE_NAME               2 (TracebackType)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('events',))
+              IMPORT_NAME              3
+              IMPORT_FROM              4 (events)
+              STORE_NAME               4 (events)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('exceptions',))
+              IMPORT_NAME              3
+              IMPORT_FROM              5 (exceptions)
+              STORE_NAME               5 (exceptions)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('tasks',))
+              IMPORT_NAME              3
+              IMPORT_FROM              6 (tasks)
+              STORE_NAME               6 (tasks)
+              POP_TOP
+
+ 10           LOAD_CONST              14 (('Timeout', 'timeout', 'timeout_at'))
+              STORE_NAME               7 (__all__)
+
+ 17           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object _State at 0x7987c9551b30, file "asyncio\timeouts.py", line 17>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('_State')
+              LOAD_NAME                0 (enum)
+              LOAD_ATTR               16 (Enum)
+              CALL                     3
+              STORE_NAME               9 (_State)
+
+ 25           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object Timeout at 0x7987c98fb910, file "asyncio\timeouts.py", line 25>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('Timeout')
+              CALL                     2
+              STORE_NAME              10 (Timeout)
+
+143           LOAD_CONST              10 (<code object __annotate__ at 0x7987c95cf220, file "asyncio\timeouts.py", line 143>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 (<code object timeout at 0x7987c9594d50, file "asyncio\timeouts.py", line 143>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              11 (timeout)
+
+163           LOAD_CONST              12 (<code object __annotate__ at 0x7987c95cf330, file "asyncio\timeouts.py", line 163>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 (<code object timeout_at at 0x7987c9486100, file "asyncio\timeouts.py", line 163>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              12 (timeout_at)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _State at 0x7987c9551b30, file "asyncio\timeouts.py", line 17>:
+ 17           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_State')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          17
+              STORE_NAME               3 (__firstlineno__)
+
+ 18           LOAD_CONST               1 ('created')
+              STORE_NAME               4 (CREATED)
+
+ 19           LOAD_CONST               2 ('active')
+              STORE_NAME               5 (ENTERED)
+
+ 20           LOAD_CONST               3 ('expiring')
+              STORE_NAME               6 (EXPIRING)
+
+ 21           LOAD_CONST               4 ('expired')
+              STORE_NAME               7 (EXPIRED)
+
+ 22           LOAD_CONST               5 ('finished')
+              STORE_NAME               8 (EXITED)
+              LOAD_CONST               6 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST               7 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Timeout at 0x7987c98fb910, file "asyncio\timeouts.py", line 25>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  25           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Timeout')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          25
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  26           LOAD_CONST               1 ('Asynchronous context manager for cancelling overdue coroutines.\n\nUse `timeout()` or `timeout_at()` rather than instantiating this class directly.\n')
+               STORE_NAME               4 (__doc__)
+
+  31           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c942cad0, file "asyncio\timeouts.py", line 31>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __init__ at 0x7987c997bcc0, file "asyncio\timeouts.py", line 31>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__init__)
+
+  44           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553430, file "asyncio\timeouts.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object when at 0x7987c94866a0, file "asyncio\timeouts.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (when)
+
+  48           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c942d8a0, file "asyncio\timeouts.py", line 48>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object reschedule at 0x1289f700, file "asyncio\timeouts.py", line 48>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (reschedule)
+
+  71           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94863d0, file "asyncio\timeouts.py", line 71>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object expired at 0x7987c95d9f10, file "asyncio\timeouts.py", line 71>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (expired)
+
+  75           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c9485b60, file "asyncio\timeouts.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object __repr__ at 0x7987c99328e0, file "asyncio\timeouts.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (__repr__)
+
+  83           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c94864c0, file "asyncio\timeouts.py", line 83>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object __aenter__ at 0x128ef960, file "asyncio\timeouts.py", line 83>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (__aenter__)
+
+  95           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9596e20, file "asyncio\timeouts.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object __aexit__ at 0x128e8aa0, file "asyncio\timeouts.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (__aexit__)
+
+ 125           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (<code object __annotate__ at 0x7987c9486010, file "asyncio\timeouts.py", line 125>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              17 (<code object _on_timeout at 0x7987c95ffb90, file "asyncio\timeouts.py", line 125>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              12 (_on_timeout)
+
+ 132           LOAD_NAME               13 (staticmethod)
+
+ 133           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              18 (<code object __annotate__ at 0x7987c9553630, file "asyncio\timeouts.py", line 133>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              19 (<code object _insert_timeout_error at 0x7987c992a4f0, file "asyncio\timeouts.py", line 132>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+ 132           CALL                     0
+
+ 133           STORE_NAME              14 (_insert_timeout_error)
+               LOAD_CONST              20 (('_cancelling', '_state', '_task', '_timeout_handler', '_when'))
+               STORE_NAME              15 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              16 (__classdictcell__)
+               LOAD_CONST              21 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942cad0, file "asyncio\timeouts.py", line 31>:
+  --           COPY_FREE_VARS           1
+
+  31           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('when')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               LOAD_CONST               3 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997bcc0, file "asyncio\timeouts.py", line 31>:
+ 31           RESUME                   0
+
+ 38           LOAD_GLOBAL              0 (_State)
+              LOAD_ATTR                2 (CREATED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_state)
+
+ 40           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_timeout_handler)
+
+ 41           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_task)
+
+ 42           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              STORE_ATTR               5 (_when)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553430, file "asyncio\timeouts.py", line 44>:
+  --           COPY_FREE_VARS           1
+
+  44           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object when at 0x7987c94866a0, file "asyncio\timeouts.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_when)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942d8a0, file "asyncio\timeouts.py", line 48>:
+  --           COPY_FREE_VARS           1
+
+  48           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('when')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               LOAD_CONST               3 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object reschedule at 0x1289f700, file "asyncio\timeouts.py", line 48>:
+ 48           RESUME                   0
+
+ 50           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       77 (to L2)
+              NOT_TAKEN
+
+ 51           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                6 (CREATED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              9 (RuntimeError + NULL)
+              LOAD_CONST               1 ('Timeout has not been entered')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 53   L1:     LOAD_GLOBAL              9 (RuntimeError + NULL)
+
+ 54           LOAD_CONST               2 ('Cannot change state of ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR               10 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' Timeout')
+              BUILD_STRING             3
+
+ 53           CALL                     1
+              RAISE_VARARGS            1
+
+ 57   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              STORE_ATTR               6 (_when)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_timeout_handler)
+              POP_JUMP_IF_NONE        27 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_timeout_handler)
+              LOAD_ATTR               17 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 62   L3:     LOAD_FAST_BORROW         1 (when)
+              POP_JUMP_IF_NOT_NONE    10 (to L4)
+              NOT_TAKEN
+
+ 63           LOAD_CONST               4 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+ 65   L4:     LOAD_GLOBAL             18 (events)
+              LOAD_ATTR               20 (get_running_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               2 (loop)
+
+ 66           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (when, loop)
+              LOAD_ATTR               23 (time + NULL|self)
+              CALL                     0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       35 (to L5)
+              NOT_TAKEN
+
+ 67           LOAD_FAST_BORROW         2 (loop)
+              LOAD_ATTR               25 (call_soon + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               26 (_on_timeout)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+ 69   L5:     LOAD_FAST_BORROW         2 (loop)
+              LOAD_ATTR               29 (call_at + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              LOAD_ATTR               26 (_on_timeout)
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94863d0, file "asyncio\timeouts.py", line 71>:
+  --           COPY_FREE_VARS           1
+
+  71           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (bool)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object expired at 0x7987c95d9f10, file "asyncio\timeouts.py", line 71>:
+ 71           RESUME                   0
+
+ 73           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (EXPIRING)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                6 (EXPIRED)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9485b60, file "asyncio\timeouts.py", line 75>:
+  --           COPY_FREE_VARS           1
+
+  75           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c99328e0, file "asyncio\timeouts.py", line 75>:
+ 75           RESUME                   0
+
+ 76           LOAD_CONST               0 ('')
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 77           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       59 (to L3)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_when)
+              POP_JUMP_IF_NONE        23 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL              9 (round + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_when)
+              LOAD_SMALL_INT           3
+              CALL                     2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               1 (None)
+      L2:     STORE_FAST               2 (when)
+
+ 79           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_CONST               2 ('when=')
+              LOAD_FAST_BORROW         2 (when)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 80   L3:     LOAD_CONST               3 (' ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (info)
+              CALL                     1
+              STORE_FAST               3 (info_str)
+
+ 81           LOAD_CONST               4 ('<Timeout [')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR               14 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              LOAD_FAST_BORROW         3 (info_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "asyncio\timeouts.py", line 83>:
+  --           COPY_FREE_VARS           1
+
+  83           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Timeout')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __aenter__ at 0x128ef960, file "asyncio\timeouts.py", line 83>:
+  83           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  84           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (CREATED)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE       12 (to L2)
+               NOT_TAKEN
+
+  85           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               0 ('Timeout has already been entered')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  86   L2:     LOAD_GLOBAL              8 (tasks)
+               LOAD_ATTR               10 (current_task)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               1 (task)
+
+  87           LOAD_FAST_BORROW         1 (task)
+               POP_JUMP_IF_NOT_NONE    12 (to L3)
+               NOT_TAKEN
+
+  88           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               1 ('Timeout should be used inside a task')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  89   L3:     LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               12 (ENTERED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+
+  90           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (task, self)
+               STORE_ATTR               7 (_task)
+
+  91           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (_task)
+               LOAD_ATTR               17 (cancelling + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (_cancelling)
+
+  92           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               21 (reschedule + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_when)
+               CALL                     1
+               POP_TOP
+
+  93           LOAD_FAST_BORROW         0 (self)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9596e20, file "asyncio\timeouts.py", line 95>:
+  --           COPY_FREE_VARS           1
+
+  95           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('exc_type')
+
+  97           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (type)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (BaseException)
+               BINARY_OP               26 ([])
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               3 ('exc_val')
+
+  98           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (BaseException)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               4 ('exc_tb')
+
+  99           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (TracebackType)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               5 ('return')
+
+ 100           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (bool)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           BUILD_MAP                4
+               RETURN_VALUE
+
+Disassembly of <code object __aexit__ at 0x128e8aa0, file "asyncio\timeouts.py", line 95>:
+  95            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 101            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                4 (ENTERED)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                6 (EXPIRING)
+                BUILD_TUPLE              2
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 103    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_timeout_handler)
+                POP_JUMP_IF_NONE        34 (to L3)
+                NOT_TAKEN
+
+ 104            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_timeout_handler)
+                LOAD_ATTR               11 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 105            LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               4 (_timeout_handler)
+
+ 107    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                6 (EXPIRING)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE      187 (to L8)
+                NOT_TAKEN
+
+ 108            LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR               12 (EXPIRED)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_state)
+
+ 110            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (_task)
+                LOAD_ATTR               17 (uncancel + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               18 (_cancelling)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE      123 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         1 (exc_type)
+                POP_JUMP_IF_NONE       119 (to L7)
+                NOT_TAKEN
+
+ 113            LOAD_GLOBAL             21 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (exc_type)
+                LOAD_GLOBAL             22 (exceptions)
+                LOAD_ATTR               24 (CancelledError)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L4)
+                NOT_TAKEN
+
+ 114            LOAD_GLOBAL             26 (TimeoutError)
+                LOAD_FAST_BORROW         2 (exc_val)
+                RAISE_VARARGS            2
+
+ 115    L4:     LOAD_FAST_BORROW         2 (exc_val)
+                POP_JUMP_IF_NONE        76 (to L7)
+                NOT_TAKEN
+
+ 116            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               29 (_insert_timeout_error + NULL|self)
+                LOAD_FAST_BORROW         2 (exc_val)
+                CALL                     1
+                POP_TOP
+
+ 117            LOAD_GLOBAL             31 (isinstance + NULL)
+                LOAD_FAST_BORROW         2 (exc_val)
+                LOAD_GLOBAL             32 (ExceptionGroup)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       37 (to L7)
+                NOT_TAKEN
+
+ 118            LOAD_FAST_BORROW         2 (exc_val)
+                LOAD_ATTR               22 (exceptions)
+                GET_ITER
+        L5:     FOR_ITER                20 (to L6)
+                STORE_FAST               4 (exc)
+
+ 119            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               29 (_insert_timeout_error + NULL|self)
+                LOAD_FAST_BORROW         4 (exc)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           22 (to L5)
+
+ 118    L6:     END_FOR
+                POP_ITER
+
+ 123    L7:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 120    L8:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                4 (ENTERED)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       22 (to L9)
+                NOT_TAKEN
+
+ 121            LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR               34 (EXITED)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_state)
+
+ 123    L9:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L10 -> L10 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "asyncio\timeouts.py", line 125>:
+  --           COPY_FREE_VARS           1
+
+ 125           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object _on_timeout at 0x7987c95ffb90, file "asyncio\timeouts.py", line 125>:
+125           RESUME                   0
+
+126           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+127   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_task)
+              LOAD_ATTR                9 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+128           LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR               10 (EXPIRING)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+130           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_timeout_handler)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "asyncio\timeouts.py", line 133>:
+  --           COPY_FREE_VARS           1
+
+ 133           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('exc_val')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (BaseException)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object _insert_timeout_error at 0x7987c992a4f0, file "asyncio\timeouts.py", line 132>:
+132           RESUME                   0
+
+134   L1:     LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              POP_JUMP_IF_NONE        99 (to L3)
+              NOT_TAKEN
+
+135           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       43 (to L2)
+              NOT_TAKEN
+
+136           LOAD_GLOBAL              9 (TimeoutError + NULL)
+              CALL                     0
+              STORE_FAST               1 (te)
+
+137           LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              COPY                     1
+              LOAD_FAST_BORROW         1 (te)
+              STORE_ATTR               0 (__context__)
+              LOAD_FAST_BORROW         1 (te)
+              STORE_ATTR               5 (__cause__)
+
+138           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (te, exc_val)
+              STORE_ATTR               0 (__context__)
+
+139           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+140   L2:     LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              STORE_FAST               0 (exc_val)
+              JUMP_BACKWARD          112 (to L1)
+
+134   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95cf220, file "asyncio\timeouts.py", line 143>:
+143           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('delay')
+              LOAD_GLOBAL              0 (float)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              LOAD_CONST               3 ('return')
+              LOAD_GLOBAL              2 (Timeout)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object timeout at 0x7987c9594d50, file "asyncio\timeouts.py", line 143>:
+143           RESUME                   0
+
+159           LOAD_GLOBAL              0 (events)
+              LOAD_ATTR                2 (get_running_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (loop)
+
+160           LOAD_GLOBAL              5 (Timeout + NULL)
+              LOAD_FAST_BORROW         0 (delay)
+              POP_JUMP_IF_NONE        28 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (loop)
+              LOAD_ATTR                7 (time + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (delay)
+              BINARY_OP                0 (+)
+              CALL                     1
+              RETURN_VALUE
+      L1:     LOAD_CONST               1 (None)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95cf330, file "asyncio\timeouts.py", line 163>:
+163           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('when')
+              LOAD_GLOBAL              0 (float)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              LOAD_CONST               3 ('return')
+              LOAD_GLOBAL              2 (Timeout)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object timeout_at at 0x7987c9486100, file "asyncio\timeouts.py", line 163>:
+163           RESUME                   0
+
+182           LOAD_GLOBAL              1 (Timeout + NULL)
+              LOAD_FAST_BORROW         0 (when)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _State (file: asyncio\timeouts.py) ---
+
+ 17           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_State')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          17
+              STORE_NAME               3 (__firstlineno__)
+
+ 18           LOAD_CONST               1 ('created')
+              STORE_NAME               4 (CREATED)
+
+ 19           LOAD_CONST               2 ('active')
+              STORE_NAME               5 (ENTERED)
+
+ 20           LOAD_CONST               3 ('expiring')
+              STORE_NAME               6 (EXPIRING)
+
+ 21           LOAD_CONST               4 ('expired')
+              STORE_NAME               7 (EXPIRED)
+
+ 22           LOAD_CONST               5 ('finished')
+              STORE_NAME               8 (EXITED)
+              LOAD_CONST               6 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST               7 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = Timeout (file: asyncio\timeouts.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  25           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Timeout')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          25
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  26           LOAD_CONST               1 ('Asynchronous context manager for cancelling overdue coroutines.\n\nUse `timeout()` or `timeout_at()` rather than instantiating this class directly.\n')
+               STORE_NAME               4 (__doc__)
+
+  31           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c942cad0, file "asyncio\timeouts.py", line 31>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __init__ at 0x7987c997bcc0, file "asyncio\timeouts.py", line 31>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__init__)
+
+  44           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553430, file "asyncio\timeouts.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object when at 0x7987c94866a0, file "asyncio\timeouts.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (when)
+
+  48           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c942d8a0, file "asyncio\timeouts.py", line 48>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object reschedule at 0x1289f700, file "asyncio\timeouts.py", line 48>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (reschedule)
+
+  71           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94863d0, file "asyncio\timeouts.py", line 71>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object expired at 0x7987c95d9f10, file "asyncio\timeouts.py", line 71>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (expired)
+
+  75           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c9485b60, file "asyncio\timeouts.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object __repr__ at 0x7987c99328e0, file "asyncio\timeouts.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (__repr__)
+
+  83           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c94864c0, file "asyncio\timeouts.py", line 83>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object __aenter__ at 0x128ef960, file "asyncio\timeouts.py", line 83>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (__aenter__)
+
+  95           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9596e20, file "asyncio\timeouts.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object __aexit__ at 0x128e8aa0, file "asyncio\timeouts.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (__aexit__)
+
+ 125           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (<code object __annotate__ at 0x7987c9486010, file "asyncio\timeouts.py", line 125>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              17 (<code object _on_timeout at 0x7987c95ffb90, file "asyncio\timeouts.py", line 125>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              12 (_on_timeout)
+
+ 132           LOAD_NAME               13 (staticmethod)
+
+ 133           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              18 (<code object __annotate__ at 0x7987c9553630, file "asyncio\timeouts.py", line 133>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              19 (<code object _insert_timeout_error at 0x7987c992a4f0, file "asyncio\timeouts.py", line 132>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+ 132           CALL                     0
+
+ 133           STORE_NAME              14 (_insert_timeout_error)
+               LOAD_CONST              20 (('_cancelling', '_state', '_task', '_timeout_handler', '_when'))
+               STORE_NAME              15 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              16 (__classdictcell__)
+               LOAD_CONST              21 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942cad0, file "asyncio\timeouts.py", line 31>:
+  --           COPY_FREE_VARS           1
+
+  31           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('when')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               LOAD_CONST               3 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997bcc0, file "asyncio\timeouts.py", line 31>:
+ 31           RESUME                   0
+
+ 38           LOAD_GLOBAL              0 (_State)
+              LOAD_ATTR                2 (CREATED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_state)
+
+ 40           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_timeout_handler)
+
+ 41           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_task)
+
+ 42           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              STORE_ATTR               5 (_when)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553430, file "asyncio\timeouts.py", line 44>:
+  --           COPY_FREE_VARS           1
+
+  44           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object when at 0x7987c94866a0, file "asyncio\timeouts.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_when)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942d8a0, file "asyncio\timeouts.py", line 48>:
+  --           COPY_FREE_VARS           1
+
+  48           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('when')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (float)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+               LOAD_CONST               3 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object reschedule at 0x1289f700, file "asyncio\timeouts.py", line 48>:
+ 48           RESUME                   0
+
+ 50           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       77 (to L2)
+              NOT_TAKEN
+
+ 51           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                6 (CREATED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              9 (RuntimeError + NULL)
+              LOAD_CONST               1 ('Timeout has not been entered')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 53   L1:     LOAD_GLOBAL              9 (RuntimeError + NULL)
+
+ 54           LOAD_CONST               2 ('Cannot change state of ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR               10 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' Timeout')
+              BUILD_STRING             3
+
+ 53           CALL                     1
+              RAISE_VARARGS            1
+
+ 57   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              STORE_ATTR               6 (_when)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_timeout_handler)
+              POP_JUMP_IF_NONE        27 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_timeout_handler)
+              LOAD_ATTR               17 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 62   L3:     LOAD_FAST_BORROW         1 (when)
+              POP_JUMP_IF_NOT_NONE    10 (to L4)
+              NOT_TAKEN
+
+ 63           LOAD_CONST               4 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+ 65   L4:     LOAD_GLOBAL             18 (events)
+              LOAD_ATTR               20 (get_running_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               2 (loop)
+
+ 66           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (when, loop)
+              LOAD_ATTR               23 (time + NULL|self)
+              CALL                     0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       35 (to L5)
+              NOT_TAKEN
+
+ 67           LOAD_FAST_BORROW         2 (loop)
+              LOAD_ATTR               25 (call_soon + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               26 (_on_timeout)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+ 69   L5:     LOAD_FAST_BORROW         2 (loop)
+              LOAD_ATTR               29 (call_at + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (when, self)
+              LOAD_ATTR               26 (_on_timeout)
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_timeout_handler)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94863d0, file "asyncio\timeouts.py", line 71>:
+  --           COPY_FREE_VARS           1
+
+  71           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (bool)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object expired at 0x7987c95d9f10, file "asyncio\timeouts.py", line 71>:
+ 71           RESUME                   0
+
+ 73           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (EXPIRING)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                6 (EXPIRED)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9485b60, file "asyncio\timeouts.py", line 75>:
+  --           COPY_FREE_VARS           1
+
+  75           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c99328e0, file "asyncio\timeouts.py", line 75>:
+ 75           RESUME                   0
+
+ 76           LOAD_CONST               0 ('')
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 77           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       59 (to L3)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_when)
+              POP_JUMP_IF_NONE        23 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL              9 (round + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_when)
+              LOAD_SMALL_INT           3
+              CALL                     2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               1 (None)
+      L2:     STORE_FAST               2 (when)
+
+ 79           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_CONST               2 ('when=')
+              LOAD_FAST_BORROW         2 (when)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 80   L3:     LOAD_CONST               3 (' ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (info)
+              CALL                     1
+              STORE_FAST               3 (info_str)
+
+ 81           LOAD_CONST               4 ('<Timeout [')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR               14 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              LOAD_FAST_BORROW         3 (info_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "asyncio\timeouts.py", line 83>:
+  --           COPY_FREE_VARS           1
+
+  83           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Timeout')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __aenter__ at 0x128ef960, file "asyncio\timeouts.py", line 83>:
+  83           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  84           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (CREATED)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE       12 (to L2)
+               NOT_TAKEN
+
+  85           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               0 ('Timeout has already been entered')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  86   L2:     LOAD_GLOBAL              8 (tasks)
+               LOAD_ATTR               10 (current_task)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               1 (task)
+
+  87           LOAD_FAST_BORROW         1 (task)
+               POP_JUMP_IF_NOT_NONE    12 (to L3)
+               NOT_TAKEN
+
+  88           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               1 ('Timeout should be used inside a task')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  89   L3:     LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               12 (ENTERED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+
+  90           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (task, self)
+               STORE_ATTR               7 (_task)
+
+  91           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (_task)
+               LOAD_ATTR               17 (cancelling + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (_cancelling)
+
+  92           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               21 (reschedule + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_when)
+               CALL                     1
+               POP_TOP
+
+  93           LOAD_FAST_BORROW         0 (self)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9596e20, file "asyncio\timeouts.py", line 95>:
+  --           COPY_FREE_VARS           1
+
+  95           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('exc_type')
+
+  97           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (type)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (BaseException)
+               BINARY_OP               26 ([])
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               3 ('exc_val')
+
+  98           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (BaseException)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               4 ('exc_tb')
+
+  99           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (TracebackType)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           LOAD_CONST               5 ('return')
+
+ 100           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (bool)
+               LOAD_CONST               2 (None)
+               BINARY_OP                7 (|)
+
+  95           BUILD_MAP                4
+               RETURN_VALUE
+
+Disassembly of <code object __aexit__ at 0x128e8aa0, file "asyncio\timeouts.py", line 95>:
+  95            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 101            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                4 (ENTERED)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                6 (EXPIRING)
+                BUILD_TUPLE              2
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 103    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_timeout_handler)
+                POP_JUMP_IF_NONE        34 (to L3)
+                NOT_TAKEN
+
+ 104            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_timeout_handler)
+                LOAD_ATTR               11 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 105            LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               4 (_timeout_handler)
+
+ 107    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                6 (EXPIRING)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE      187 (to L8)
+                NOT_TAKEN
+
+ 108            LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR               12 (EXPIRED)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_state)
+
+ 110            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (_task)
+                LOAD_ATTR               17 (uncancel + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               18 (_cancelling)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE      123 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         1 (exc_type)
+                POP_JUMP_IF_NONE       119 (to L7)
+                NOT_TAKEN
+
+ 113            LOAD_GLOBAL             21 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (exc_type)
+                LOAD_GLOBAL             22 (exceptions)
+                LOAD_ATTR               24 (CancelledError)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L4)
+                NOT_TAKEN
+
+ 114            LOAD_GLOBAL             26 (TimeoutError)
+                LOAD_FAST_BORROW         2 (exc_val)
+                RAISE_VARARGS            2
+
+ 115    L4:     LOAD_FAST_BORROW         2 (exc_val)
+                POP_JUMP_IF_NONE        76 (to L7)
+                NOT_TAKEN
+
+ 116            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               29 (_insert_timeout_error + NULL|self)
+                LOAD_FAST_BORROW         2 (exc_val)
+                CALL                     1
+                POP_TOP
+
+ 117            LOAD_GLOBAL             31 (isinstance + NULL)
+                LOAD_FAST_BORROW         2 (exc_val)
+                LOAD_GLOBAL             32 (ExceptionGroup)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       37 (to L7)
+                NOT_TAKEN
+
+ 118            LOAD_FAST_BORROW         2 (exc_val)
+                LOAD_ATTR               22 (exceptions)
+                GET_ITER
+        L5:     FOR_ITER                20 (to L6)
+                STORE_FAST               4 (exc)
+
+ 119            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               29 (_insert_timeout_error + NULL|self)
+                LOAD_FAST_BORROW         4 (exc)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           22 (to L5)
+
+ 118    L6:     END_FOR
+                POP_ITER
+
+ 123    L7:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 120    L8:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_state)
+                LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR                4 (ENTERED)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       22 (to L9)
+                NOT_TAKEN
+
+ 121            LOAD_GLOBAL              2 (_State)
+                LOAD_ATTR               34 (EXITED)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               0 (_state)
+
+ 123    L9:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L10 -> L10 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "asyncio\timeouts.py", line 125>:
+  --           COPY_FREE_VARS           1
+
+ 125           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object _on_timeout at 0x7987c95ffb90, file "asyncio\timeouts.py", line 125>:
+125           RESUME                   0
+
+126           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR                4 (ENTERED)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+127   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_task)
+              LOAD_ATTR                9 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+128           LOAD_GLOBAL              2 (_State)
+              LOAD_ATTR               10 (EXPIRING)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+130           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_timeout_handler)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "asyncio\timeouts.py", line 133>:
+  --           COPY_FREE_VARS           1
+
+ 133           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('exc_val')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (BaseException)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object _insert_timeout_error at 0x7987c992a4f0, file "asyncio\timeouts.py", line 132>:
+132           RESUME                   0
+
+134   L1:     LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              POP_JUMP_IF_NONE        99 (to L3)
+              NOT_TAKEN
+
+135           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       43 (to L2)
+              NOT_TAKEN
+
+136           LOAD_GLOBAL              9 (TimeoutError + NULL)
+              CALL                     0
+              STORE_FAST               1 (te)
+
+137           LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              COPY                     1
+              LOAD_FAST_BORROW         1 (te)
+              STORE_ATTR               0 (__context__)
+              LOAD_FAST_BORROW         1 (te)
+              STORE_ATTR               5 (__cause__)
+
+138           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (te, exc_val)
+              STORE_ATTR               0 (__context__)
+
+139           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+140   L2:     LOAD_FAST_BORROW         0 (exc_val)
+              LOAD_ATTR                0 (__context__)
+              STORE_FAST               0 (exc_val)
+              JUMP_BACKWARD          112 (to L1)
+
+134   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = __annotate__ (file: asyncio\timeouts.py) ---
+
+143           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('delay')
+              LOAD_GLOBAL              0 (float)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              LOAD_CONST               3 ('return')
+              LOAD_GLOBAL              2 (Timeout)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = timeout (file: asyncio\timeouts.py) ---
+
+143           RESUME                   0
+
+159           LOAD_GLOBAL              0 (events)
+              LOAD_ATTR                2 (get_running_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (loop)
+
+160           LOAD_GLOBAL              5 (Timeout + NULL)
+              LOAD_FAST_BORROW         0 (delay)
+              POP_JUMP_IF_NONE        28 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (loop)
+              LOAD_ATTR                7 (time + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (delay)
+              BINARY_OP                0 (+)
+              CALL                     1
+              RETURN_VALUE
+      L1:     LOAD_CONST               1 (None)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = __annotate__ (file: asyncio\timeouts.py) ---
+
+163           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('when')
+              LOAD_GLOBAL              0 (float)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              LOAD_CONST               3 ('return')
+              LOAD_GLOBAL              2 (Timeout)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = timeout_at (file: asyncio\timeouts.py) ---
+
+163           RESUME                   0
+
+182           LOAD_GLOBAL              1 (Timeout + NULL)
+              LOAD_FAST_BORROW         0 (when)
+              CALL                     1
+              RETURN_VALUE

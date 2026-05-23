@@ -1,0 +1,134 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_utils/_convertions.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\_utils\_convertions.py
+
+# Constants:
+#   0: '\nA set of methods retained from np.compat module that\nare still used across codebase.\n'
+#   1: 'asunicode'
+#   2: 'asbytes'
+#   3: <code object asunicode at 0x7987c95811b0, file "numpy\_utils\_convertions.py", line 9>
+#   4: <code object asbytes at 0x7987c95816b0, file "numpy\_utils\_convertions.py", line 15>
+#   5: None
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: asunicode
+#   3: asbytes
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nA set of methods retained from np.compat module that\nare still used across codebase.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_CONST               1 ('asunicode')
+              LOAD_CONST               2 ('asbytes')
+              BUILD_LIST               2
+              STORE_NAME               1 (__all__)
+
+  9           LOAD_CONST               3 (<code object asunicode at 0x7987c95811b0, file "numpy\_utils\_convertions.py", line 9>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (asunicode)
+
+ 15           LOAD_CONST               4 (<code object asbytes at 0x7987c95816b0, file "numpy\_utils\_convertions.py", line 15>)
+              MAKE_FUNCTION
+              STORE_NAME               3 (asbytes)
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object asunicode at 0x7987c95811b0, file "numpy\_utils\_convertions.py", line 9>:
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 11           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                5 (decode + NULL|self)
+              LOAD_CONST               0 ('latin1')
+              CALL                     1
+              RETURN_VALUE
+
+ 12   L1:     LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object asbytes at 0x7987c95816b0, file "numpy\_utils\_convertions.py", line 15>:
+ 15           RESUME                   0
+
+ 16           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 17           LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE
+
+ 18   L1:     LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_ATTR                7 (encode + NULL|self)
+              LOAD_CONST               0 ('latin1')
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[3] = asunicode (file: numpy\_utils\_convertions.py) ---
+
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 11           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                5 (decode + NULL|self)
+              LOAD_CONST               0 ('latin1')
+              CALL                     1
+              RETURN_VALUE
+
+ 12   L1:     LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = asbytes (file: numpy\_utils\_convertions.py) ---
+
+ 15           RESUME                   0
+
+ 16           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 17           LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE
+
+ 18   L1:     LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_ATTR                7 (encode + NULL|self)
+              LOAD_CONST               0 ('latin1')
+              CALL                     1
+              RETURN_VALUE

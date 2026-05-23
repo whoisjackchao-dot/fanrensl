@@ -1,0 +1,1542 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/testing/_private/extbuild.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\testing\_private\extbuild.py
+
+# Constants:
+#   0: '\nBuild a c-extension module on-the-fly in tests.\nSee build_and_import_extensions for usage hints\n\n'
+#   1: None
+#   2: 'build_and_import_extension'
+#   3: 'compile_extension_module'
+#   4: 'prologue'
+#   5: ''
+#   6: 'build_dir'
+#   7: 'include_dirs'
+#   8: 'more_init'
+#   9: <code object build_and_import_extension at 0x1292c060, file "numpy\testing\_private\extbuild.py", line 17>
+#   10: <code object compile_extension_module at 0x7987c949c8f0, file "numpy\testing\_private\extbuild.py", line 82>
+#   11: <code object _convert_str_to_file at 0x7987c95ffb90, file "numpy\testing\_private\extbuild.py", line 118>
+#   12: <code object _make_methods at 0x7987c98e6a30, file "numpy\testing\_private\extbuild.py", line 128>
+#   13: <code object _make_source at 0x7987c9553530, file "numpy\testing\_private\extbuild.py", line 168>
+#   14: <code object _c_compile at 0x7987c98fa0b0, file "numpy\testing\_private\extbuild.py", line 186>
+#   15: <code object build at 0x128dea60, file "numpy\testing\_private\extbuild.py", line 204>
+#   16: <code object get_so_suffix at 0x7987c9920930, file "numpy\testing\_private\extbuild.py", line 247>
+#   17: (None, None)
+
+# Names:
+#   0: __doc__
+#   1: os
+#   2: pathlib
+#   3: subprocess
+#   4: sys
+#   5: sysconfig
+#   6: textwrap
+#   7: __all__
+#   8: build_and_import_extension
+#   9: compile_extension_module
+#   10: _convert_str_to_file
+#   11: _make_methods
+#   12: _make_source
+#   13: _c_compile
+#   14: build
+#   15: get_so_suffix
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nBuild a c-extension module on-the-fly in tests.\nSee build_and_import_extensions for usage hints\n\n')
+              STORE_NAME               0 (__doc__)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (pathlib)
+              STORE_NAME               2 (pathlib)
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (subprocess)
+              STORE_NAME               3 (subprocess)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (sys)
+              STORE_NAME               4 (sys)
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (sysconfig)
+              STORE_NAME               5 (sysconfig)
+
+ 12           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              6 (textwrap)
+              STORE_NAME               6 (textwrap)
+
+ 14           LOAD_CONST               2 ('build_and_import_extension')
+              LOAD_CONST               3 ('compile_extension_module')
+              BUILD_LIST               2
+              STORE_NAME               7 (__all__)
+
+ 17           LOAD_CONST               4 ('prologue')
+
+ 18           LOAD_CONST               5 ('')
+
+ 17           LOAD_CONST               6 ('build_dir')
+
+ 18           LOAD_CONST               1 (None)
+
+ 17           LOAD_CONST               7 ('include_dirs')
+
+ 19           LOAD_CONST               1 (None)
+
+ 17           LOAD_CONST               8 ('more_init')
+
+ 19           LOAD_CONST               5 ('')
+
+ 17           BUILD_MAP                4
+              LOAD_CONST               9 (<code object build_and_import_extension at 0x1292c060, file "numpy\testing\_private\extbuild.py", line 17>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               8 (build_and_import_extension)
+
+ 82           LOAD_CONST              17 ((None, None))
+              LOAD_CONST              10 (<code object compile_extension_module at 0x7987c949c8f0, file "numpy\testing\_private\extbuild.py", line 82>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (compile_extension_module)
+
+118           LOAD_CONST              11 (<code object _convert_str_to_file at 0x7987c95ffb90, file "numpy\testing\_private\extbuild.py", line 118>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_convert_str_to_file)
+
+128           LOAD_CONST              12 (<code object _make_methods at 0x7987c98e6a30, file "numpy\testing\_private\extbuild.py", line 128>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_make_methods)
+
+168           LOAD_CONST              13 (<code object _make_source at 0x7987c9553530, file "numpy\testing\_private\extbuild.py", line 168>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (_make_source)
+
+186           LOAD_CONST              14 (<code object _c_compile at 0x7987c98fa0b0, file "numpy\testing\_private\extbuild.py", line 186>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_c_compile)
+
+204           LOAD_CONST              15 (<code object build at 0x128dea60, file "numpy\testing\_private\extbuild.py", line 204>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (build)
+
+247           LOAD_CONST              16 (<code object get_so_suffix at 0x7987c9920930, file "numpy\testing\_private\extbuild.py", line 247>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (get_so_suffix)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object build_and_import_extension at 0x1292c060, file "numpy\testing\_private\extbuild.py", line 17>:
+ 17           RESUME                   0
+
+ 56           LOAD_FAST_BORROW         4 (include_dirs)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 57           BUILD_LIST               0
+              STORE_FAST               4 (include_dirs)
+
+ 58   L1:     LOAD_FAST_BORROW         2 (prologue)
+              LOAD_GLOBAL              1 (_make_methods + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (functions, modname)
+              CALL                     2
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (body)
+
+ 59           LOAD_CONST               2 ('\n    PyObject *mod = PyModule_Create(&moduledef);\n    #ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(mod, Py_MOD_GIL_NOT_USED);\n    #endif\n           ')
+              STORE_FAST               7 (init)
+
+ 65           LOAD_FAST_BORROW         3 (build_dir)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+              NOT_TAKEN
+
+ 66           LOAD_GLOBAL              2 (pathlib)
+              LOAD_ATTR                4 (Path)
+              PUSH_NULL
+              LOAD_CONST               3 ('.')
+              CALL                     1
+              STORE_FAST               3 (build_dir)
+
+ 67   L2:     LOAD_FAST_BORROW         5 (more_init)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L3)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         7 (init)
+              LOAD_CONST               4 ('#define INITERROR return NULL\n                ')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 70           LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (init, more_init)
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 71   L3:     LOAD_FAST_BORROW         7 (init)
+              LOAD_CONST               5 ('\nreturn mod;')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 72           LOAD_GLOBAL              7 (_make_source + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (modname, init)
+              LOAD_FAST_BORROW         6 (body)
+              CALL                     3
+              STORE_FAST               8 (source_string)
+
+ 73           LOAD_GLOBAL              9 (compile_extension_module + NULL)
+
+ 74           LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (modname, build_dir)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 72 (include_dirs, source_string)
+
+ 73           CALL                     4
+              STORE_FAST               9 (mod_so)
+
+ 75           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (importlib.util)
+              STORE_FAST              10 (importlib)
+
+ 76           LOAD_FAST_BORROW        10 (importlib)
+              LOAD_ATTR               12 (util)
+              LOAD_ATTR               15 (spec_from_file_location + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (modname, mod_so)
+              CALL                     2
+              STORE_FAST              11 (spec)
+
+ 77           LOAD_FAST_BORROW        10 (importlib)
+              LOAD_ATTR               12 (util)
+              LOAD_ATTR               17 (module_from_spec + NULL|self)
+              LOAD_FAST_BORROW        11 (spec)
+              CALL                     1
+              STORE_FAST              12 (foo)
+
+ 78           LOAD_FAST_BORROW        11 (spec)
+              LOAD_ATTR               18 (loader)
+              LOAD_ATTR               21 (exec_module + NULL|self)
+              LOAD_FAST_BORROW        12 (foo)
+              CALL                     1
+              POP_TOP
+
+ 79           LOAD_FAST_BORROW        12 (foo)
+              RETURN_VALUE
+
+Disassembly of <code object compile_extension_module at 0x7987c949c8f0, file "numpy\testing\_private\extbuild.py", line 82>:
+ 82           RESUME                   0
+
+103           LOAD_FAST_BORROW         0 (name)
+              LOAD_ATTR                1 (split + NULL|self)
+              LOAD_CONST               1 ('.')
+              CALL                     1
+              LOAD_CONST               5 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (modname)
+
+104           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (builddir, name)
+              BINARY_OP               11 (/)
+              STORE_FAST               7 (dirname)
+
+105           LOAD_FAST_BORROW         7 (dirname)
+              LOAD_ATTR                3 (mkdir + NULL|self)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('exist_ok',))
+              CALL_KW                  1
+              POP_TOP
+
+106           LOAD_GLOBAL              5 (_convert_str_to_file + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (source_string, dirname)
+              CALL                     2
+              STORE_FAST               8 (cfile)
+
+107           LOAD_FAST                2 (include_dirs)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L1:     STORE_FAST               2 (include_dirs)
+
+108           LOAD_FAST                4 (libraries)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L2:     STORE_FAST               4 (libraries)
+
+109           LOAD_FAST                5 (library_dirs)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L3:     STORE_FAST               5 (library_dirs)
+
+111           LOAD_GLOBAL              7 (_c_compile + NULL)
+
+112           LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (cfile, dirname)
+              LOAD_FAST_BORROW         6 (modname)
+              BINARY_OP               11 (/)
+
+113           LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (include_dirs, libraries)
+
+114           LOAD_FAST_BORROW         5 (library_dirs)
+
+111           LOAD_CONST               4 (('outputfilename', 'include_dirs', 'libraries', 'library_dirs'))
+              CALL_KW                  5
+              RETURN_VALUE
+
+Disassembly of <code object _convert_str_to_file at 0x7987c95ffb90, file "numpy\testing\_private\extbuild.py", line 118>:
+ 118           RESUME                   0
+
+ 122           LOAD_FAST_BORROW         1 (dirname)
+               LOAD_CONST               1 ('source.c')
+               BINARY_OP               11 (/)
+               STORE_FAST               2 (filename)
+
+ 123           LOAD_FAST_BORROW         2 (filename)
+               LOAD_ATTR                1 (open + NULL|self)
+               LOAD_CONST               2 ('w')
+               CALL                     1
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     STORE_FAST               3 (f)
+
+ 124           LOAD_FAST_BORROW         3 (f)
+               LOAD_ATTR                3 (write + NULL|self)
+               LOAD_GLOBAL              5 (str + NULL)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 123   L2:     LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               CALL                     3
+               POP_TOP
+
+ 125           LOAD_FAST_BORROW         2 (filename)
+               RETURN_VALUE
+
+ 123   L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+
+ 125           LOAD_FAST                2 (filename)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+Disassembly of <code object _make_methods at 0x7987c98e6a30, file "numpy\testing\_private\extbuild.py", line 128>:
+128           RESUME                   0
+
+134           BUILD_LIST               0
+              STORE_FAST               2 (methods_table)
+
+135           BUILD_LIST               0
+              STORE_FAST               3 (codes)
+
+136           LOAD_FAST_BORROW         0 (functions)
+              GET_ITER
+      L1:     FOR_ITER                83 (to L4)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   69 (funcname, flags)
+              STORE_FAST               6 (code)
+
+137           LOAD_FAST_BORROW         1 (modname)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('_')
+              LOAD_FAST_BORROW         4 (funcname)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              STORE_FAST               7 (cfuncname)
+
+138           LOAD_CONST               2 ('METH_KEYWORDS')
+              LOAD_FAST_BORROW         5 (flags)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L2)
+              NOT_TAKEN
+
+139           LOAD_CONST               3 ('(PyObject *self, PyObject *args, PyObject *kwargs)')
+              STORE_FAST               8 (signature)
+              JUMP_FORWARD             2 (to L3)
+
+141   L2:     LOAD_CONST               4 ('(PyObject *self, PyObject *args)')
+              STORE_FAST               8 (signature)
+
+142   L3:     LOAD_FAST_BORROW         2 (methods_table)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_CONST               5 ('{"')
+
+143           LOAD_FAST_BORROW         4 (funcname)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('", (PyCFunction)')
+              LOAD_FAST_BORROW         7 (cfuncname)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (', ')
+              LOAD_FAST_BORROW         5 (flags)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               8 ('},')
+              BUILD_STRING             7
+
+142           CALL                     1
+              POP_TOP
+
+144           LOAD_CONST               9 ('\n        static PyObject* ')
+
+145           LOAD_FAST_BORROW         7 (cfuncname)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         8 (signature)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\n        {\n        ')
+
+147           LOAD_FAST_BORROW         6 (code)
+              FORMAT_SIMPLE
+              LOAD_CONST              11 ('\n        }\n        ')
+
+144           BUILD_STRING             6
+              STORE_FAST               9 (func_code)
+
+150           LOAD_FAST_BORROW         3 (codes)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (func_code)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           85 (to L1)
+
+136   L4:     END_FOR
+              POP_ITER
+
+152           LOAD_CONST              12 ('\n')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (codes)
+              CALL                     1
+              LOAD_CONST              13 ('\n    static PyMethodDef methods[] = {\n    %(methods)s\n    { NULL }\n    };\n    static struct PyModuleDef moduledef = {\n        PyModuleDef_HEAD_INIT,\n        "%(modname)s",  /* m_name */\n        NULL,           /* m_doc */\n        -1,             /* m_size */\n        methods,        /* m_methods */\n    };\n    ')
+
+164           LOAD_CONST              14 ('methods')
+              LOAD_CONST              12 ('\n')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST_BORROW         2 (methods_table)
+              CALL                     1
+              LOAD_CONST              15 ('modname')
+              LOAD_FAST_BORROW         1 (modname)
+              BUILD_MAP                2
+
+152           BINARY_OP                6 (%)
+              BINARY_OP                0 (+)
+              STORE_FAST              10 (body)
+
+165           LOAD_FAST_BORROW        10 (body)
+              RETURN_VALUE
+
+Disassembly of <code object _make_source at 0x7987c9553530, file "numpy\testing\_private\extbuild.py", line 168>:
+168           RESUME                   0
+
+171           LOAD_CONST               1 ('\n    #include <Python.h>\n\n    %(body)s\n\n    PyMODINIT_FUNC\n    PyInit_%(name)s(void) {\n    %(init)s\n    }\n    ')
+
+181           LOAD_CONST               2 ('name')
+              LOAD_FAST_BORROW         0 (name)
+              LOAD_CONST               3 ('init')
+              LOAD_FAST_BORROW         1 (init)
+              LOAD_CONST               4 ('body')
+              LOAD_FAST_BORROW         2 (body)
+
+180           BUILD_MAP                3
+
+171           BINARY_OP                6 (%)
+              STORE_FAST               3 (code)
+
+183           LOAD_FAST_BORROW         3 (code)
+              RETURN_VALUE
+
+Disassembly of <code object _c_compile at 0x7987c98fa0b0, file "numpy\testing\_private\extbuild.py", line 186>:
+186           RESUME                   0
+
+188           BUILD_LIST               0
+              STORE_FAST               5 (link_extra)
+
+189           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (platform)
+              LOAD_CONST               0 ('win32')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       22 (to L1)
+              NOT_TAKEN
+
+190           LOAD_CONST               1 ('/we4013')
+              BUILD_LIST               1
+              STORE_FAST               6 (compile_extra)
+
+191           LOAD_FAST_BORROW         5 (link_extra)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               2 ('/DEBUG')
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            44 (to L3)
+
+192   L1:     LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (platform)
+              LOAD_ATTR                7 (startswith + NULL|self)
+              LOAD_CONST               3 ('linux')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+              NOT_TAKEN
+
+193           BUILD_LIST               0
+              LOAD_CONST               4 (('-O0', '-g', '-Werror=implicit-function-declaration', '-fPIC'))
+              LIST_EXTEND              1
+              STORE_FAST               6 (compile_extra)
+              JUMP_FORWARD             2 (to L3)
+
+196   L2:     BUILD_LIST               0
+              STORE_FAST               6 (compile_extra)
+
+198   L3:     LOAD_GLOBAL              9 (build + NULL)
+
+199           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (cfile, outputfilename)
+
+200           LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (compile_extra, link_extra)
+
+201           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (include_dirs, libraries)
+              LOAD_FAST_BORROW         4 (library_dirs)
+
+198           CALL                     7
+              RETURN_VALUE
+
+Disassembly of <code object build at 0x128dea60, file "numpy\testing\_private\extbuild.py", line 204>:
+ 204            RESUME                   0
+
+ 208            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST               1 ('build')
+                BINARY_OP               11 (/)
+                STORE_FAST               7 (build_dir)
+
+ 209            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR                4 (makedirs)
+                PUSH_NULL
+                LOAD_FAST_BORROW         7 (build_dir)
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('exist_ok',))
+                CALL_KW                  2
+                POP_TOP
+
+ 210            LOAD_GLOBAL              7 (open + NULL)
+                LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST               4 ('meson.build')
+                BINARY_OP               11 (/)
+                LOAD_CONST               5 ('wt')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L1:     STORE_FAST               8 (fid)
+
+ 211            LOAD_FAST_BORROW         6 (library_dirs)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      9 (d)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                12 (to L4)
+                STORE_FAST               9 (d)
+                LOAD_CONST               6 ('-L')
+                LOAD_FAST_BORROW         9 (d)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L3)
+        L4:     END_FOR
+                POP_ITER
+        L5:     STORE_FAST              10 (link_dirs)
+                STORE_FAST               9 (d)
+
+ 212            LOAD_FAST_BORROW         8 (fid)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             10 (textwrap)
+                LOAD_ATTR               12 (dedent)
+                PUSH_NULL
+                LOAD_CONST               7 ("            project('foo', 'c')\n            py = import('python').find_installation(pure: false)\n            py.extension_module(\n                '")
+
+ 216            LOAD_FAST_BORROW         1 (outputfilename)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST               8 ("',\n                '")
+
+ 217            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST               9 ("',\n                c_args: ")
+
+ 218            LOAD_FAST_BORROW         2 (compile_extra)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',\n                link_args: ')
+
+ 219            LOAD_FAST_BORROW        10 (link_dirs)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (',\n                include_directories: ')
+
+ 220            LOAD_FAST_BORROW         4 (include_dirs)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (',\n            )\n        ')
+
+ 212            BUILD_STRING            11
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 210    L6:     LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     3
+                POP_TOP
+
+ 223    L7:     LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST              14 ('.mesonpy-native-file.ini')
+                BINARY_OP               11 (/)
+                STORE_FAST              11 (native_file_name)
+
+ 224            LOAD_GLOBAL              7 (open + NULL)
+                LOAD_FAST_BORROW        11 (native_file_name)
+                LOAD_CONST               5 ('wt')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     STORE_FAST               8 (fid)
+
+ 225            LOAD_FAST_BORROW         8 (fid)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             10 (textwrap)
+                LOAD_ATTR               12 (dedent)
+                PUSH_NULL
+                LOAD_CONST              15 ("            [binaries]\n            python = '")
+
+ 227            LOAD_GLOBAL             16 (sys)
+                LOAD_ATTR               18 (executable)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 ("'\n        ")
+
+ 225            BUILD_STRING             3
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 224    L9:     LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     3
+                POP_TOP
+
+ 229   L10:     LOAD_GLOBAL             16 (sys)
+                LOAD_ATTR               20 (platform)
+                LOAD_CONST              17 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       28 (to L11)
+                NOT_TAKEN
+
+ 230            LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                BUILD_LIST               0
+                LOAD_CONST              26 (('meson', 'setup', '--buildtype=release', '--vsenv', '..'))
+                LIST_EXTEND              1
+
+ 233            LOAD_FAST_BORROW         7 (build_dir)
+
+ 230            LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+                JUMP_FORWARD            52 (to L12)
+
+ 236   L11:     LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                LOAD_CONST              18 ('meson')
+                LOAD_CONST              19 ('setup')
+                LOAD_CONST              20 ('--vsenv')
+
+ 237            LOAD_CONST              21 ('..')
+                LOAD_CONST              23 ('--native-file=')
+                LOAD_GLOBAL              2 (os)
+                LOAD_ATTR               26 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW        11 (native_file_name)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+
+ 236            BUILD_LIST               5
+
+ 238            LOAD_FAST_BORROW         7 (build_dir)
+
+ 236            LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+
+ 241   L12:     LOAD_FAST_BORROW         1 (outputfilename)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             29 (get_so_suffix + NULL)
+                CALL                     0
+                BINARY_OP                0 (+)
+                STORE_FAST              12 (so_name)
+
+ 242            LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                LOAD_CONST              18 ('meson')
+                LOAD_CONST              24 ('compile')
+                BUILD_LIST               2
+                LOAD_FAST_BORROW         7 (build_dir)
+                LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+
+ 243            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR               30 (rename)
+                PUSH_NULL
+                LOAD_GLOBAL             33 (str + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (build_dir, so_name)
+                BINARY_OP               11 (/)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_FAST_BORROW        12 (so_name)
+                BINARY_OP               11 (/)
+                CALL                     2
+                POP_TOP
+
+ 244            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_FAST_BORROW        12 (so_name)
+                BINARY_OP               11 (/)
+                RETURN_VALUE
+
+  --   L13:     SWAP                     2
+                POP_TOP
+
+ 211            SWAP                     2
+                STORE_FAST               9 (d)
+                RERAISE                  0
+
+ 210   L14:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L15)
+                NOT_TAKEN
+                RERAISE                  2
+       L15:     POP_TOP
+       L16:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 359 (to L7)
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 224   L18:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L19)
+                NOT_TAKEN
+                RERAISE                  2
+       L19:     POP_TOP
+       L20:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 276 (to L10)
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [2] lasti
+  L2 to L5 -> L13 [4]
+  L5 to L6 -> L14 [2] lasti
+  L8 to L9 -> L18 [2] lasti
+  L13 to L14 -> L14 [2] lasti
+  L14 to L16 -> L17 [4] lasti
+  L18 to L20 -> L21 [4] lasti
+
+Disassembly of <code object get_so_suffix at 0x7987c9920930, file "numpy\testing\_private\extbuild.py", line 247>:
+247           RESUME                   0
+
+248           LOAD_GLOBAL              0 (sysconfig)
+              LOAD_ATTR                2 (get_config_var)
+              PUSH_NULL
+              LOAD_CONST               0 ('EXT_SUFFIX')
+              CALL                     1
+              STORE_FAST               0 (ret)
+
+249           LOAD_FAST_BORROW         0 (ret)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+250   L1:     LOAD_FAST_BORROW         0 (ret)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = build_and_import_extension (file: numpy\testing\_private\extbuild.py) ---
+
+ 17           RESUME                   0
+
+ 56           LOAD_FAST_BORROW         4 (include_dirs)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 57           BUILD_LIST               0
+              STORE_FAST               4 (include_dirs)
+
+ 58   L1:     LOAD_FAST_BORROW         2 (prologue)
+              LOAD_GLOBAL              1 (_make_methods + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (functions, modname)
+              CALL                     2
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (body)
+
+ 59           LOAD_CONST               2 ('\n    PyObject *mod = PyModule_Create(&moduledef);\n    #ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(mod, Py_MOD_GIL_NOT_USED);\n    #endif\n           ')
+              STORE_FAST               7 (init)
+
+ 65           LOAD_FAST_BORROW         3 (build_dir)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+              NOT_TAKEN
+
+ 66           LOAD_GLOBAL              2 (pathlib)
+              LOAD_ATTR                4 (Path)
+              PUSH_NULL
+              LOAD_CONST               3 ('.')
+              CALL                     1
+              STORE_FAST               3 (build_dir)
+
+ 67   L2:     LOAD_FAST_BORROW         5 (more_init)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L3)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         7 (init)
+              LOAD_CONST               4 ('#define INITERROR return NULL\n                ')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 70           LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (init, more_init)
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 71   L3:     LOAD_FAST_BORROW         7 (init)
+              LOAD_CONST               5 ('\nreturn mod;')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+ 72           LOAD_GLOBAL              7 (_make_source + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (modname, init)
+              LOAD_FAST_BORROW         6 (body)
+              CALL                     3
+              STORE_FAST               8 (source_string)
+
+ 73           LOAD_GLOBAL              9 (compile_extension_module + NULL)
+
+ 74           LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (modname, build_dir)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 72 (include_dirs, source_string)
+
+ 73           CALL                     4
+              STORE_FAST               9 (mod_so)
+
+ 75           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (importlib.util)
+              STORE_FAST              10 (importlib)
+
+ 76           LOAD_FAST_BORROW        10 (importlib)
+              LOAD_ATTR               12 (util)
+              LOAD_ATTR               15 (spec_from_file_location + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (modname, mod_so)
+              CALL                     2
+              STORE_FAST              11 (spec)
+
+ 77           LOAD_FAST_BORROW        10 (importlib)
+              LOAD_ATTR               12 (util)
+              LOAD_ATTR               17 (module_from_spec + NULL|self)
+              LOAD_FAST_BORROW        11 (spec)
+              CALL                     1
+              STORE_FAST              12 (foo)
+
+ 78           LOAD_FAST_BORROW        11 (spec)
+              LOAD_ATTR               18 (loader)
+              LOAD_ATTR               21 (exec_module + NULL|self)
+              LOAD_FAST_BORROW        12 (foo)
+              CALL                     1
+              POP_TOP
+
+ 79           LOAD_FAST_BORROW        12 (foo)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = compile_extension_module (file: numpy\testing\_private\extbuild.py) ---
+
+ 82           RESUME                   0
+
+103           LOAD_FAST_BORROW         0 (name)
+              LOAD_ATTR                1 (split + NULL|self)
+              LOAD_CONST               1 ('.')
+              CALL                     1
+              LOAD_CONST               5 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (modname)
+
+104           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (builddir, name)
+              BINARY_OP               11 (/)
+              STORE_FAST               7 (dirname)
+
+105           LOAD_FAST_BORROW         7 (dirname)
+              LOAD_ATTR                3 (mkdir + NULL|self)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('exist_ok',))
+              CALL_KW                  1
+              POP_TOP
+
+106           LOAD_GLOBAL              5 (_convert_str_to_file + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (source_string, dirname)
+              CALL                     2
+              STORE_FAST               8 (cfile)
+
+107           LOAD_FAST                2 (include_dirs)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L1:     STORE_FAST               2 (include_dirs)
+
+108           LOAD_FAST                4 (libraries)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L2:     STORE_FAST               4 (libraries)
+
+109           LOAD_FAST                5 (library_dirs)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+      L3:     STORE_FAST               5 (library_dirs)
+
+111           LOAD_GLOBAL              7 (_c_compile + NULL)
+
+112           LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (cfile, dirname)
+              LOAD_FAST_BORROW         6 (modname)
+              BINARY_OP               11 (/)
+
+113           LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (include_dirs, libraries)
+
+114           LOAD_FAST_BORROW         5 (library_dirs)
+
+111           LOAD_CONST               4 (('outputfilename', 'include_dirs', 'libraries', 'library_dirs'))
+              CALL_KW                  5
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _convert_str_to_file (file: numpy\testing\_private\extbuild.py) ---
+
+ 118           RESUME                   0
+
+ 122           LOAD_FAST_BORROW         1 (dirname)
+               LOAD_CONST               1 ('source.c')
+               BINARY_OP               11 (/)
+               STORE_FAST               2 (filename)
+
+ 123           LOAD_FAST_BORROW         2 (filename)
+               LOAD_ATTR                1 (open + NULL|self)
+               LOAD_CONST               2 ('w')
+               CALL                     1
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     STORE_FAST               3 (f)
+
+ 124           LOAD_FAST_BORROW         3 (f)
+               LOAD_ATTR                3 (write + NULL|self)
+               LOAD_GLOBAL              5 (str + NULL)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 123   L2:     LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               CALL                     3
+               POP_TOP
+
+ 125           LOAD_FAST_BORROW         2 (filename)
+               RETURN_VALUE
+
+ 123   L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+
+ 125           LOAD_FAST                2 (filename)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+
+# --- Nested code: const[12] = _make_methods (file: numpy\testing\_private\extbuild.py) ---
+
+128           RESUME                   0
+
+134           BUILD_LIST               0
+              STORE_FAST               2 (methods_table)
+
+135           BUILD_LIST               0
+              STORE_FAST               3 (codes)
+
+136           LOAD_FAST_BORROW         0 (functions)
+              GET_ITER
+      L1:     FOR_ITER                83 (to L4)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   69 (funcname, flags)
+              STORE_FAST               6 (code)
+
+137           LOAD_FAST_BORROW         1 (modname)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('_')
+              LOAD_FAST_BORROW         4 (funcname)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              STORE_FAST               7 (cfuncname)
+
+138           LOAD_CONST               2 ('METH_KEYWORDS')
+              LOAD_FAST_BORROW         5 (flags)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        4 (to L2)
+              NOT_TAKEN
+
+139           LOAD_CONST               3 ('(PyObject *self, PyObject *args, PyObject *kwargs)')
+              STORE_FAST               8 (signature)
+              JUMP_FORWARD             2 (to L3)
+
+141   L2:     LOAD_CONST               4 ('(PyObject *self, PyObject *args)')
+              STORE_FAST               8 (signature)
+
+142   L3:     LOAD_FAST_BORROW         2 (methods_table)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_CONST               5 ('{"')
+
+143           LOAD_FAST_BORROW         4 (funcname)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('", (PyCFunction)')
+              LOAD_FAST_BORROW         7 (cfuncname)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (', ')
+              LOAD_FAST_BORROW         5 (flags)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               8 ('},')
+              BUILD_STRING             7
+
+142           CALL                     1
+              POP_TOP
+
+144           LOAD_CONST               9 ('\n        static PyObject* ')
+
+145           LOAD_FAST_BORROW         7 (cfuncname)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         8 (signature)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\n        {\n        ')
+
+147           LOAD_FAST_BORROW         6 (code)
+              FORMAT_SIMPLE
+              LOAD_CONST              11 ('\n        }\n        ')
+
+144           BUILD_STRING             6
+              STORE_FAST               9 (func_code)
+
+150           LOAD_FAST_BORROW         3 (codes)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (func_code)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           85 (to L1)
+
+136   L4:     END_FOR
+              POP_ITER
+
+152           LOAD_CONST              12 ('\n')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (codes)
+              CALL                     1
+              LOAD_CONST              13 ('\n    static PyMethodDef methods[] = {\n    %(methods)s\n    { NULL }\n    };\n    static struct PyModuleDef moduledef = {\n        PyModuleDef_HEAD_INIT,\n        "%(modname)s",  /* m_name */\n        NULL,           /* m_doc */\n        -1,             /* m_size */\n        methods,        /* m_methods */\n    };\n    ')
+
+164           LOAD_CONST              14 ('methods')
+              LOAD_CONST              12 ('\n')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST_BORROW         2 (methods_table)
+              CALL                     1
+              LOAD_CONST              15 ('modname')
+              LOAD_FAST_BORROW         1 (modname)
+              BUILD_MAP                2
+
+152           BINARY_OP                6 (%)
+              BINARY_OP                0 (+)
+              STORE_FAST              10 (body)
+
+165           LOAD_FAST_BORROW        10 (body)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _make_source (file: numpy\testing\_private\extbuild.py) ---
+
+168           RESUME                   0
+
+171           LOAD_CONST               1 ('\n    #include <Python.h>\n\n    %(body)s\n\n    PyMODINIT_FUNC\n    PyInit_%(name)s(void) {\n    %(init)s\n    }\n    ')
+
+181           LOAD_CONST               2 ('name')
+              LOAD_FAST_BORROW         0 (name)
+              LOAD_CONST               3 ('init')
+              LOAD_FAST_BORROW         1 (init)
+              LOAD_CONST               4 ('body')
+              LOAD_FAST_BORROW         2 (body)
+
+180           BUILD_MAP                3
+
+171           BINARY_OP                6 (%)
+              STORE_FAST               3 (code)
+
+183           LOAD_FAST_BORROW         3 (code)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = _c_compile (file: numpy\testing\_private\extbuild.py) ---
+
+186           RESUME                   0
+
+188           BUILD_LIST               0
+              STORE_FAST               5 (link_extra)
+
+189           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (platform)
+              LOAD_CONST               0 ('win32')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       22 (to L1)
+              NOT_TAKEN
+
+190           LOAD_CONST               1 ('/we4013')
+              BUILD_LIST               1
+              STORE_FAST               6 (compile_extra)
+
+191           LOAD_FAST_BORROW         5 (link_extra)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               2 ('/DEBUG')
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            44 (to L3)
+
+192   L1:     LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (platform)
+              LOAD_ATTR                7 (startswith + NULL|self)
+              LOAD_CONST               3 ('linux')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+              NOT_TAKEN
+
+193           BUILD_LIST               0
+              LOAD_CONST               4 (('-O0', '-g', '-Werror=implicit-function-declaration', '-fPIC'))
+              LIST_EXTEND              1
+              STORE_FAST               6 (compile_extra)
+              JUMP_FORWARD             2 (to L3)
+
+196   L2:     BUILD_LIST               0
+              STORE_FAST               6 (compile_extra)
+
+198   L3:     LOAD_GLOBAL              9 (build + NULL)
+
+199           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (cfile, outputfilename)
+
+200           LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (compile_extra, link_extra)
+
+201           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (include_dirs, libraries)
+              LOAD_FAST_BORROW         4 (library_dirs)
+
+198           CALL                     7
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = build (file: numpy\testing\_private\extbuild.py) ---
+
+ 204            RESUME                   0
+
+ 208            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST               1 ('build')
+                BINARY_OP               11 (/)
+                STORE_FAST               7 (build_dir)
+
+ 209            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR                4 (makedirs)
+                PUSH_NULL
+                LOAD_FAST_BORROW         7 (build_dir)
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('exist_ok',))
+                CALL_KW                  2
+                POP_TOP
+
+ 210            LOAD_GLOBAL              7 (open + NULL)
+                LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST               4 ('meson.build')
+                BINARY_OP               11 (/)
+                LOAD_CONST               5 ('wt')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L1:     STORE_FAST               8 (fid)
+
+ 211            LOAD_FAST_BORROW         6 (library_dirs)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      9 (d)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                12 (to L4)
+                STORE_FAST               9 (d)
+                LOAD_CONST               6 ('-L')
+                LOAD_FAST_BORROW         9 (d)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L3)
+        L4:     END_FOR
+                POP_ITER
+        L5:     STORE_FAST              10 (link_dirs)
+                STORE_FAST               9 (d)
+
+ 212            LOAD_FAST_BORROW         8 (fid)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             10 (textwrap)
+                LOAD_ATTR               12 (dedent)
+                PUSH_NULL
+                LOAD_CONST               7 ("            project('foo', 'c')\n            py = import('python').find_installation(pure: false)\n            py.extension_module(\n                '")
+
+ 216            LOAD_FAST_BORROW         1 (outputfilename)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST               8 ("',\n                '")
+
+ 217            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST               9 ("',\n                c_args: ")
+
+ 218            LOAD_FAST_BORROW         2 (compile_extra)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',\n                link_args: ')
+
+ 219            LOAD_FAST_BORROW        10 (link_dirs)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (',\n                include_directories: ')
+
+ 220            LOAD_FAST_BORROW         4 (include_dirs)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (',\n            )\n        ')
+
+ 212            BUILD_STRING            11
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 210    L6:     LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     3
+                POP_TOP
+
+ 223    L7:     LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_CONST              14 ('.mesonpy-native-file.ini')
+                BINARY_OP               11 (/)
+                STORE_FAST              11 (native_file_name)
+
+ 224            LOAD_GLOBAL              7 (open + NULL)
+                LOAD_FAST_BORROW        11 (native_file_name)
+                LOAD_CONST               5 ('wt')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     STORE_FAST               8 (fid)
+
+ 225            LOAD_FAST_BORROW         8 (fid)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             10 (textwrap)
+                LOAD_ATTR               12 (dedent)
+                PUSH_NULL
+                LOAD_CONST              15 ("            [binaries]\n            python = '")
+
+ 227            LOAD_GLOBAL             16 (sys)
+                LOAD_ATTR               18 (executable)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 ("'\n        ")
+
+ 225            BUILD_STRING             3
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 224    L9:     LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     3
+                POP_TOP
+
+ 229   L10:     LOAD_GLOBAL             16 (sys)
+                LOAD_ATTR               20 (platform)
+                LOAD_CONST              17 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       28 (to L11)
+                NOT_TAKEN
+
+ 230            LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                BUILD_LIST               0
+                LOAD_CONST              26 (('meson', 'setup', '--buildtype=release', '--vsenv', '..'))
+                LIST_EXTEND              1
+
+ 233            LOAD_FAST_BORROW         7 (build_dir)
+
+ 230            LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+                JUMP_FORWARD            52 (to L12)
+
+ 236   L11:     LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                LOAD_CONST              18 ('meson')
+                LOAD_CONST              19 ('setup')
+                LOAD_CONST              20 ('--vsenv')
+
+ 237            LOAD_CONST              21 ('..')
+                LOAD_CONST              23 ('--native-file=')
+                LOAD_GLOBAL              2 (os)
+                LOAD_ATTR               26 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW        11 (native_file_name)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+
+ 236            BUILD_LIST               5
+
+ 238            LOAD_FAST_BORROW         7 (build_dir)
+
+ 236            LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+
+ 241   L12:     LOAD_FAST_BORROW         1 (outputfilename)
+                LOAD_ATTR               14 (parts)
+                LOAD_CONST              25 (-1)
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             29 (get_so_suffix + NULL)
+                CALL                     0
+                BINARY_OP                0 (+)
+                STORE_FAST              12 (so_name)
+
+ 242            LOAD_GLOBAL             22 (subprocess)
+                LOAD_ATTR               24 (check_call)
+                PUSH_NULL
+                LOAD_CONST              18 ('meson')
+                LOAD_CONST              24 ('compile')
+                BUILD_LIST               2
+                LOAD_FAST_BORROW         7 (build_dir)
+                LOAD_CONST              22 (('cwd',))
+                CALL_KW                  2
+                POP_TOP
+
+ 243            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR               30 (rename)
+                PUSH_NULL
+                LOAD_GLOBAL             33 (str + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (build_dir, so_name)
+                BINARY_OP               11 (/)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_FAST_BORROW        12 (so_name)
+                BINARY_OP               11 (/)
+                CALL                     2
+                POP_TOP
+
+ 244            LOAD_FAST_BORROW         0 (cfile)
+                LOAD_ATTR                0 (parent)
+                LOAD_FAST_BORROW        12 (so_name)
+                BINARY_OP               11 (/)
+                RETURN_VALUE
+
+  --   L13:     SWAP                     2
+                POP_TOP
+
+ 211            SWAP                     2
+                STORE_FAST               9 (d)
+                RERAISE                  0
+
+ 210   L14:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L15)
+                NOT_TAKEN
+                RERAISE                  2
+       L15:     POP_TOP
+       L16:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 359 (to L7)
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 224   L18:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L19)
+                NOT_TAKEN
+                RERAISE                  2
+       L19:     POP_TOP
+       L20:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 276 (to L10)
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [2] lasti
+  L2 to L5 -> L13 [4]
+  L5 to L6 -> L14 [2] lasti
+  L8 to L9 -> L18 [2] lasti
+  L13 to L14 -> L14 [2] lasti
+  L14 to L16 -> L17 [4] lasti
+  L18 to L20 -> L21 [4] lasti
+
+
+# --- Nested code: const[16] = get_so_suffix (file: numpy\testing\_private\extbuild.py) ---
+
+247           RESUME                   0
+
+248           LOAD_GLOBAL              0 (sysconfig)
+              LOAD_ATTR                2 (get_config_var)
+              PUSH_NULL
+              LOAD_CONST               0 ('EXT_SUFFIX')
+              CALL                     1
+              STORE_FAST               0 (ret)
+
+249           LOAD_FAST_BORROW         0 (ret)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+250   L1:     LOAD_FAST_BORROW         0 (ret)
+              RETURN_VALUE

@@ -1,0 +1,1058 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/mixins.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\lib\mixins.py
+
+# Constants:
+#   0: "\nMixin classes for custom array types that don't inherit from ndarray.\n"
+#   1: 'NDArrayOperatorsMixin'
+#   2: <code object _disables_array_ufunc at 0x7987c9920930, file "numpy\lib\mixins.py", line 8>
+#   3: <code object _binary_method at 0x7987c9551b30, file "numpy\lib\mixins.py", line 16>
+#   4: <code object _reflected_binary_method at 0x7987c9553530, file "numpy\lib\mixins.py", line 26>
+#   5: <code object _inplace_binary_method at 0x7987c9553430, file "numpy\lib\mixins.py", line 36>
+#   6: <code object _numeric_methods at 0x7987c9576c10, file "numpy\lib\mixins.py", line 44>
+#   7: <code object _unary_method at 0x7987c9553630, file "numpy\lib\mixins.py", line 51>
+#   8: <code object NDArrayOperatorsMixin at 0x1290f990, file "numpy\lib\mixins.py", line 59>
+#   9: None
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: _disables_array_ufunc
+#   3: _binary_method
+#   4: _reflected_binary_method
+#   5: _inplace_binary_method
+#   6: _numeric_methods
+#   7: _unary_method
+#   8: NDArrayOperatorsMixin
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("\nMixin classes for custom array types that don't inherit from ndarray.\n")
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 ('NDArrayOperatorsMixin')
+              BUILD_LIST               1
+              STORE_NAME               1 (__all__)
+
+  8           LOAD_CONST               2 (<code object _disables_array_ufunc at 0x7987c9920930, file "numpy\lib\mixins.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (_disables_array_ufunc)
+
+ 16           LOAD_CONST               3 (<code object _binary_method at 0x7987c9551b30, file "numpy\lib\mixins.py", line 16>)
+              MAKE_FUNCTION
+              STORE_NAME               3 (_binary_method)
+
+ 26           LOAD_CONST               4 (<code object _reflected_binary_method at 0x7987c9553530, file "numpy\lib\mixins.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_reflected_binary_method)
+
+ 36           LOAD_CONST               5 (<code object _inplace_binary_method at 0x7987c9553430, file "numpy\lib\mixins.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_inplace_binary_method)
+
+ 44           LOAD_CONST               6 (<code object _numeric_methods at 0x7987c9576c10, file "numpy\lib\mixins.py", line 44>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_numeric_methods)
+
+ 51           LOAD_CONST               7 (<code object _unary_method at 0x7987c9553630, file "numpy\lib\mixins.py", line 51>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_unary_method)
+
+ 59           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object NDArrayOperatorsMixin at 0x1290f990, file "numpy\lib\mixins.py", line 59>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('NDArrayOperatorsMixin')
+              CALL                     2
+              STORE_NAME               8 (NDArrayOperatorsMixin)
+              LOAD_CONST               9 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _disables_array_ufunc at 0x7987c9920930, file "numpy\lib\mixins.py", line 8>:
+   8           RESUME                   0
+
+  10           NOP
+
+  11   L1:     LOAD_FAST_BORROW         0 (obj)
+               LOAD_ATTR                0 (__array_ufunc__)
+               LOAD_CONST               1 (None)
+               IS_OP                    0 (is)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  12           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+  13   L4:     POP_EXCEPT
+               LOAD_CONST               2 (False)
+               RETURN_VALUE
+
+  12   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _binary_method at 0x7987c9551b30, file "numpy\lib\mixins.py", line 16>:
+  --           MAKE_CELL                0 (ufunc)
+
+  16           RESUME                   0
+
+  18           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c95771b0, file "numpy\lib\mixins.py", line 18>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  22           LOAD_CONST               2 ('__')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  23           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c95771b0, file "numpy\lib\mixins.py", line 18>:
+  --           COPY_FREE_VARS           1
+
+  18           RESUME                   0
+
+  19           LOAD_GLOBAL              1 (_disables_array_ufunc + NULL)
+               LOAD_FAST_BORROW         1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+  20           LOAD_GLOBAL              2 (NotImplemented)
+               RETURN_VALUE
+
+  21   L1:     LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, other)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object _reflected_binary_method at 0x7987c9553530, file "numpy\lib\mixins.py", line 26>:
+  --           MAKE_CELL                0 (ufunc)
+
+  26           RESUME                   0
+
+  28           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c9576e50, file "numpy\lib\mixins.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  32           LOAD_CONST               2 ('__r')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  33           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c9576e50, file "numpy\lib\mixins.py", line 28>:
+  --           COPY_FREE_VARS           1
+
+  28           RESUME                   0
+
+  29           LOAD_GLOBAL              1 (_disables_array_ufunc + NULL)
+               LOAD_FAST_BORROW         1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+  30           LOAD_GLOBAL              2 (NotImplemented)
+               RETURN_VALUE
+
+  31   L1:     LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (other, self)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object _inplace_binary_method at 0x7987c9553430, file "numpy\lib\mixins.py", line 36>:
+  --           MAKE_CELL                0 (ufunc)
+
+  36           RESUME                   0
+
+  38           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c9486010, file "numpy\lib\mixins.py", line 38>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  40           LOAD_CONST               2 ('__i')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  41           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c9486010, file "numpy\lib\mixins.py", line 38>:
+  --           COPY_FREE_VARS           1
+
+  38           RESUME                   0
+
+  39           LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, other)
+               LOAD_FAST_BORROW         0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (('out',))
+               CALL_KW                  3
+               RETURN_VALUE
+
+Disassembly of <code object _numeric_methods at 0x7987c9576c10, file "numpy\lib\mixins.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_GLOBAL              1 (_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 47           LOAD_GLOBAL              3 (_reflected_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 48           LOAD_GLOBAL              5 (_inplace_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 46           BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object _unary_method at 0x7987c9553630, file "numpy\lib\mixins.py", line 51>:
+  --           MAKE_CELL                0 (ufunc)
+
+  51           RESUME                   0
+
+  53           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c94864c0, file "numpy\lib\mixins.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  55           LOAD_CONST               2 ('__')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  56           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c94864c0, file "numpy\lib\mixins.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+
+  54           LOAD_DEREF               1 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object NDArrayOperatorsMixin at 0x1290f990, file "numpy\lib\mixins.py", line 59>:
+ 59           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NDArrayOperatorsMixin')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          59
+              STORE_NAME               3 (__firstlineno__)
+
+ 60           LOAD_CONST               1 ("Mixin defining all operator special methods using __array_ufunc__.\n\nThis class implements the special methods for almost all of Python's\nbuiltin operators defined in the `operator` module, including comparisons\n(``==``, ``>``, etc.) and arithmetic (``+``, ``*``, ``-``, etc.), by\ndeferring to the ``__array_ufunc__`` method, which subclasses must\nimplement.\n\nIt is useful for writing classes that do not inherit from `numpy.ndarray`,\nbut that should support arithmetic and numpy universal functions like\narrays as described in :external+neps:doc:`nep-0013-ufunc-overrides`.\n\nAs an trivial example, consider this implementation of an ``ArrayLike``\nclass that simply wraps a NumPy array and ensures that the result of any\narithmetic operation is also an ``ArrayLike`` object:\n\n    >>> import numbers\n    >>> class ArrayLike(np.lib.mixins.NDArrayOperatorsMixin):\n    ...     def __init__(self, value):\n    ...         self.value = np.asarray(value)\n    ...\n    ...     # One might also consider adding the built-in list type to this\n    ...     # list, to support operations like np.add(array_like, list)\n    ...     _HANDLED_TYPES = (np.ndarray, numbers.Number)\n    ...\n    ...     def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):\n    ...         out = kwargs.get('out', ())\n    ...         for x in inputs + out:\n    ...             # Only support operations with instances of\n    ...             # _HANDLED_TYPES. Use ArrayLike instead of type(self)\n    ...             # for isinstance to allow subclasses that don't\n    ...             # override __array_ufunc__ to handle ArrayLike objects.\n    ...             if not isinstance(\n    ...                 x, self._HANDLED_TYPES + (ArrayLike,)\n    ...             ):\n    ...                 return NotImplemented\n    ...\n    ...         # Defer to the implementation of the ufunc\n    ...         # on unwrapped values.\n    ...         inputs = tuple(x.value if isinstance(x, ArrayLike) else x\n    ...                     for x in inputs)\n    ...         if out:\n    ...             kwargs['out'] = tuple(\n    ...                 x.value if isinstance(x, ArrayLike) else x\n    ...                 for x in out)\n    ...         result = getattr(ufunc, method)(*inputs, **kwargs)\n    ...\n    ...         if type(result) is tuple:\n    ...             # multiple return values\n    ...             return tuple(type(self)(x) for x in result)\n    ...         elif method == 'at':\n    ...             # no return value\n    ...             return None\n    ...         else:\n    ...             # one return value\n    ...             return type(self)(result)\n    ...\n    ...     def __repr__(self):\n    ...         return '%s(%r)' % (type(self).__name__, self.value)\n\nIn interactions between ``ArrayLike`` objects and numbers or numpy arrays,\nthe result is always another ``ArrayLike``:\n\n    >>> x = ArrayLike([1, 2, 3])\n    >>> x - 1\n    ArrayLike(array([0, 1, 2]))\n    >>> 1 - x\n    ArrayLike(array([ 0, -1, -2]))\n    >>> np.arange(3) - x\n    ArrayLike(array([-1, -1, -1]))\n    >>> x - np.arange(3)\n    ArrayLike(array([1, 1, 1]))\n\nNote that unlike ``numpy.ndarray``, ``ArrayLike`` does not allow operations\nwith arbitrary, unrecognized types. This ensures that interactions with\nArrayLike preserve a well-defined casting hierarchy.\n\n")
+              STORE_NAME               4 (__doc__)
+
+138           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('umath',))
+              IMPORT_NAME              5 (numpy._core)
+              IMPORT_FROM              6 (umath)
+              STORE_NAME               7 (um)
+              POP_TOP
+
+140           LOAD_CONST              27 (())
+              STORE_NAME               8 (__slots__)
+
+145           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               20 (less)
+              LOAD_CONST               3 ('lt')
+              CALL                     2
+              STORE_NAME              11 (__lt__)
+
+146           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               24 (less_equal)
+              LOAD_CONST               4 ('le')
+              CALL                     2
+              STORE_NAME              13 (__le__)
+
+147           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               28 (equal)
+              LOAD_CONST               5 ('eq')
+              CALL                     2
+              STORE_NAME              15 (__eq__)
+
+148           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               32 (not_equal)
+              LOAD_CONST               6 ('ne')
+              CALL                     2
+              STORE_NAME              17 (__ne__)
+
+149           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               36 (greater)
+              LOAD_CONST               7 ('gt')
+              CALL                     2
+              STORE_NAME              19 (__gt__)
+
+150           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               40 (greater_equal)
+              LOAD_CONST               8 ('ge')
+              CALL                     2
+              STORE_NAME              21 (__ge__)
+
+153           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               46 (add)
+              LOAD_CONST               9 ('add')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              24 (__add__)
+              STORE_NAME              25 (__radd__)
+              STORE_NAME              26 (__iadd__)
+
+154           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               54 (subtract)
+              LOAD_CONST              10 ('sub')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              28 (__sub__)
+              STORE_NAME              29 (__rsub__)
+              STORE_NAME              30 (__isub__)
+
+155           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               62 (multiply)
+              LOAD_CONST              11 ('mul')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              32 (__mul__)
+              STORE_NAME              33 (__rmul__)
+              STORE_NAME              34 (__imul__)
+
+156           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+157           LOAD_NAME                7 (um)
+              LOAD_ATTR               70 (matmul)
+              LOAD_CONST              12 ('matmul')
+
+156           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              36 (__matmul__)
+              STORE_NAME              37 (__rmatmul__)
+              STORE_NAME              38 (__imatmul__)
+
+158           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+159           LOAD_NAME                7 (um)
+              LOAD_ATTR               78 (true_divide)
+              LOAD_CONST              13 ('truediv')
+
+158           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              40 (__truediv__)
+              STORE_NAME              41 (__rtruediv__)
+              STORE_NAME              42 (__itruediv__)
+
+160           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+161           LOAD_NAME                7 (um)
+              LOAD_ATTR               86 (floor_divide)
+              LOAD_CONST              14 ('floordiv')
+
+160           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              44 (__floordiv__)
+              STORE_NAME              45 (__rfloordiv__)
+              STORE_NAME              46 (__ifloordiv__)
+
+162           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               94 (remainder)
+              LOAD_CONST              15 ('mod')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              48 (__mod__)
+              STORE_NAME              49 (__rmod__)
+              STORE_NAME              50 (__imod__)
+
+163           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              102 (divmod)
+              LOAD_CONST              16 ('divmod')
+              CALL                     2
+              STORE_NAME              52 (__divmod__)
+
+164           LOAD_NAME               53 (_reflected_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              102 (divmod)
+              LOAD_CONST              16 ('divmod')
+              CALL                     2
+              STORE_NAME              54 (__rdivmod__)
+
+167           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              110 (power)
+              LOAD_CONST              17 ('pow')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              56 (__pow__)
+              STORE_NAME              57 (__rpow__)
+              STORE_NAME              58 (__ipow__)
+
+168           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+169           LOAD_NAME                7 (um)
+              LOAD_ATTR              118 (left_shift)
+              LOAD_CONST              18 ('lshift')
+
+168           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              60 (__lshift__)
+              STORE_NAME              61 (__rlshift__)
+              STORE_NAME              62 (__ilshift__)
+
+170           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+171           LOAD_NAME                7 (um)
+              LOAD_ATTR              126 (right_shift)
+              LOAD_CONST              19 ('rshift')
+
+170           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              64 (__rshift__)
+              STORE_NAME              65 (__rrshift__)
+              STORE_NAME              66 (__irshift__)
+
+172           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              134 (bitwise_and)
+              LOAD_CONST              20 ('and')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              68 (__and__)
+              STORE_NAME              69 (__rand__)
+              STORE_NAME              70 (__iand__)
+
+173           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              142 (bitwise_xor)
+              LOAD_CONST              21 ('xor')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              72 (__xor__)
+              STORE_NAME              73 (__rxor__)
+              STORE_NAME              74 (__ixor__)
+
+174           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              150 (bitwise_or)
+              LOAD_CONST              22 ('or')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              76 (__or__)
+              STORE_NAME              77 (__ror__)
+              STORE_NAME              78 (__ior__)
+
+177           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              160 (negative)
+              LOAD_CONST              23 ('neg')
+              CALL                     2
+              STORE_NAME              81 (__neg__)
+
+178           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              164 (positive)
+              LOAD_CONST              24 ('pos')
+              CALL                     2
+              STORE_NAME              83 (__pos__)
+
+179           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              168 (absolute)
+              LOAD_CONST              25 ('abs')
+              CALL                     2
+              STORE_NAME              85 (__abs__)
+
+180           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              172 (invert)
+              LOAD_CONST              26 ('invert')
+              CALL                     2
+              STORE_NAME              87 (__invert__)
+              LOAD_CONST              27 (())
+              STORE_NAME              88 (__static_attributes__)
+              LOAD_CONST              28 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[2] = _disables_array_ufunc (file: numpy\lib\mixins.py) ---
+
+   8           RESUME                   0
+
+  10           NOP
+
+  11   L1:     LOAD_FAST_BORROW         0 (obj)
+               LOAD_ATTR                0 (__array_ufunc__)
+               LOAD_CONST               1 (None)
+               IS_OP                    0 (is)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  12           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+  13   L4:     POP_EXCEPT
+               LOAD_CONST               2 (False)
+               RETURN_VALUE
+
+  12   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[3] = _binary_method (file: numpy\lib\mixins.py) ---
+
+  --           MAKE_CELL                0 (ufunc)
+
+  16           RESUME                   0
+
+  18           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c95771b0, file "numpy\lib\mixins.py", line 18>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  22           LOAD_CONST               2 ('__')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  23           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c95771b0, file "numpy\lib\mixins.py", line 18>:
+  --           COPY_FREE_VARS           1
+
+  18           RESUME                   0
+
+  19           LOAD_GLOBAL              1 (_disables_array_ufunc + NULL)
+               LOAD_FAST_BORROW         1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+  20           LOAD_GLOBAL              2 (NotImplemented)
+               RETURN_VALUE
+
+  21   L1:     LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, other)
+               CALL                     2
+               RETURN_VALUE
+
+
+# --- Nested code: const[4] = _reflected_binary_method (file: numpy\lib\mixins.py) ---
+
+  --           MAKE_CELL                0 (ufunc)
+
+  26           RESUME                   0
+
+  28           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c9576e50, file "numpy\lib\mixins.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  32           LOAD_CONST               2 ('__r')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  33           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c9576e50, file "numpy\lib\mixins.py", line 28>:
+  --           COPY_FREE_VARS           1
+
+  28           RESUME                   0
+
+  29           LOAD_GLOBAL              1 (_disables_array_ufunc + NULL)
+               LOAD_FAST_BORROW         1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+  30           LOAD_GLOBAL              2 (NotImplemented)
+               RETURN_VALUE
+
+  31   L1:     LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (other, self)
+               CALL                     2
+               RETURN_VALUE
+
+
+# --- Nested code: const[5] = _inplace_binary_method (file: numpy\lib\mixins.py) ---
+
+  --           MAKE_CELL                0 (ufunc)
+
+  36           RESUME                   0
+
+  38           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c9486010, file "numpy\lib\mixins.py", line 38>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  40           LOAD_CONST               2 ('__i')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  41           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c9486010, file "numpy\lib\mixins.py", line 38>:
+  --           COPY_FREE_VARS           1
+
+  38           RESUME                   0
+
+  39           LOAD_DEREF               2 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, other)
+               LOAD_FAST_BORROW         0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (('out',))
+               CALL_KW                  3
+               RETURN_VALUE
+
+
+# --- Nested code: const[6] = _numeric_methods (file: numpy\lib\mixins.py) ---
+
+ 44           RESUME                   0
+
+ 46           LOAD_GLOBAL              1 (_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 47           LOAD_GLOBAL              3 (_reflected_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 48           LOAD_GLOBAL              5 (_inplace_binary_method + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ufunc, name)
+              CALL                     2
+
+ 46           BUILD_TUPLE              3
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _unary_method (file: numpy\lib\mixins.py) ---
+
+  --           MAKE_CELL                0 (ufunc)
+
+  51           RESUME                   0
+
+  53           LOAD_FAST_BORROW         0 (ufunc)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x7987c94864c0, file "numpy\lib\mixins.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (func)
+
+  55           LOAD_CONST               2 ('__')
+               LOAD_FAST_BORROW         1 (name)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('__')
+               BUILD_STRING             3
+               LOAD_FAST_BORROW         2 (func)
+               STORE_ATTR               0 (__name__)
+
+  56           LOAD_FAST_BORROW         2 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x7987c94864c0, file "numpy\lib\mixins.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+
+  54           LOAD_DEREF               1 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               CALL                     1
+               RETURN_VALUE
+
+
+# --- Nested code: const[8] = NDArrayOperatorsMixin (file: numpy\lib\mixins.py) ---
+
+ 59           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NDArrayOperatorsMixin')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          59
+              STORE_NAME               3 (__firstlineno__)
+
+ 60           LOAD_CONST               1 ("Mixin defining all operator special methods using __array_ufunc__.\n\nThis class implements the special methods for almost all of Python's\nbuiltin operators defined in the `operator` module, including comparisons\n(``==``, ``>``, etc.) and arithmetic (``+``, ``*``, ``-``, etc.), by\ndeferring to the ``__array_ufunc__`` method, which subclasses must\nimplement.\n\nIt is useful for writing classes that do not inherit from `numpy.ndarray`,\nbut that should support arithmetic and numpy universal functions like\narrays as described in :external+neps:doc:`nep-0013-ufunc-overrides`.\n\nAs an trivial example, consider this implementation of an ``ArrayLike``\nclass that simply wraps a NumPy array and ensures that the result of any\narithmetic operation is also an ``ArrayLike`` object:\n\n    >>> import numbers\n    >>> class ArrayLike(np.lib.mixins.NDArrayOperatorsMixin):\n    ...     def __init__(self, value):\n    ...         self.value = np.asarray(value)\n    ...\n    ...     # One might also consider adding the built-in list type to this\n    ...     # list, to support operations like np.add(array_like, list)\n    ...     _HANDLED_TYPES = (np.ndarray, numbers.Number)\n    ...\n    ...     def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):\n    ...         out = kwargs.get('out', ())\n    ...         for x in inputs + out:\n    ...             # Only support operations with instances of\n    ...             # _HANDLED_TYPES. Use ArrayLike instead of type(self)\n    ...             # for isinstance to allow subclasses that don't\n    ...             # override __array_ufunc__ to handle ArrayLike objects.\n    ...             if not isinstance(\n    ...                 x, self._HANDLED_TYPES + (ArrayLike,)\n    ...             ):\n    ...                 return NotImplemented\n    ...\n    ...         # Defer to the implementation of the ufunc\n    ...         # on unwrapped values.\n    ...         inputs = tuple(x.value if isinstance(x, ArrayLike) else x\n    ...                     for x in inputs)\n    ...         if out:\n    ...             kwargs['out'] = tuple(\n    ...                 x.value if isinstance(x, ArrayLike) else x\n    ...                 for x in out)\n    ...         result = getattr(ufunc, method)(*inputs, **kwargs)\n    ...\n    ...         if type(result) is tuple:\n    ...             # multiple return values\n    ...             return tuple(type(self)(x) for x in result)\n    ...         elif method == 'at':\n    ...             # no return value\n    ...             return None\n    ...         else:\n    ...             # one return value\n    ...             return type(self)(result)\n    ...\n    ...     def __repr__(self):\n    ...         return '%s(%r)' % (type(self).__name__, self.value)\n\nIn interactions between ``ArrayLike`` objects and numbers or numpy arrays,\nthe result is always another ``ArrayLike``:\n\n    >>> x = ArrayLike([1, 2, 3])\n    >>> x - 1\n    ArrayLike(array([0, 1, 2]))\n    >>> 1 - x\n    ArrayLike(array([ 0, -1, -2]))\n    >>> np.arange(3) - x\n    ArrayLike(array([-1, -1, -1]))\n    >>> x - np.arange(3)\n    ArrayLike(array([1, 1, 1]))\n\nNote that unlike ``numpy.ndarray``, ``ArrayLike`` does not allow operations\nwith arbitrary, unrecognized types. This ensures that interactions with\nArrayLike preserve a well-defined casting hierarchy.\n\n")
+              STORE_NAME               4 (__doc__)
+
+138           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('umath',))
+              IMPORT_NAME              5 (numpy._core)
+              IMPORT_FROM              6 (umath)
+              STORE_NAME               7 (um)
+              POP_TOP
+
+140           LOAD_CONST              27 (())
+              STORE_NAME               8 (__slots__)
+
+145           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               20 (less)
+              LOAD_CONST               3 ('lt')
+              CALL                     2
+              STORE_NAME              11 (__lt__)
+
+146           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               24 (less_equal)
+              LOAD_CONST               4 ('le')
+              CALL                     2
+              STORE_NAME              13 (__le__)
+
+147           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               28 (equal)
+              LOAD_CONST               5 ('eq')
+              CALL                     2
+              STORE_NAME              15 (__eq__)
+
+148           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               32 (not_equal)
+              LOAD_CONST               6 ('ne')
+              CALL                     2
+              STORE_NAME              17 (__ne__)
+
+149           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               36 (greater)
+              LOAD_CONST               7 ('gt')
+              CALL                     2
+              STORE_NAME              19 (__gt__)
+
+150           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               40 (greater_equal)
+              LOAD_CONST               8 ('ge')
+              CALL                     2
+              STORE_NAME              21 (__ge__)
+
+153           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               46 (add)
+              LOAD_CONST               9 ('add')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              24 (__add__)
+              STORE_NAME              25 (__radd__)
+              STORE_NAME              26 (__iadd__)
+
+154           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               54 (subtract)
+              LOAD_CONST              10 ('sub')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              28 (__sub__)
+              STORE_NAME              29 (__rsub__)
+              STORE_NAME              30 (__isub__)
+
+155           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               62 (multiply)
+              LOAD_CONST              11 ('mul')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              32 (__mul__)
+              STORE_NAME              33 (__rmul__)
+              STORE_NAME              34 (__imul__)
+
+156           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+157           LOAD_NAME                7 (um)
+              LOAD_ATTR               70 (matmul)
+              LOAD_CONST              12 ('matmul')
+
+156           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              36 (__matmul__)
+              STORE_NAME              37 (__rmatmul__)
+              STORE_NAME              38 (__imatmul__)
+
+158           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+159           LOAD_NAME                7 (um)
+              LOAD_ATTR               78 (true_divide)
+              LOAD_CONST              13 ('truediv')
+
+158           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              40 (__truediv__)
+              STORE_NAME              41 (__rtruediv__)
+              STORE_NAME              42 (__itruediv__)
+
+160           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+161           LOAD_NAME                7 (um)
+              LOAD_ATTR               86 (floor_divide)
+              LOAD_CONST              14 ('floordiv')
+
+160           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              44 (__floordiv__)
+              STORE_NAME              45 (__rfloordiv__)
+              STORE_NAME              46 (__ifloordiv__)
+
+162           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR               94 (remainder)
+              LOAD_CONST              15 ('mod')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              48 (__mod__)
+              STORE_NAME              49 (__rmod__)
+              STORE_NAME              50 (__imod__)
+
+163           LOAD_NAME                9 (_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              102 (divmod)
+              LOAD_CONST              16 ('divmod')
+              CALL                     2
+              STORE_NAME              52 (__divmod__)
+
+164           LOAD_NAME               53 (_reflected_binary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              102 (divmod)
+              LOAD_CONST              16 ('divmod')
+              CALL                     2
+              STORE_NAME              54 (__rdivmod__)
+
+167           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              110 (power)
+              LOAD_CONST              17 ('pow')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              56 (__pow__)
+              STORE_NAME              57 (__rpow__)
+              STORE_NAME              58 (__ipow__)
+
+168           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+169           LOAD_NAME                7 (um)
+              LOAD_ATTR              118 (left_shift)
+              LOAD_CONST              18 ('lshift')
+
+168           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              60 (__lshift__)
+              STORE_NAME              61 (__rlshift__)
+              STORE_NAME              62 (__ilshift__)
+
+170           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+
+171           LOAD_NAME                7 (um)
+              LOAD_ATTR              126 (right_shift)
+              LOAD_CONST              19 ('rshift')
+
+170           CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              64 (__rshift__)
+              STORE_NAME              65 (__rrshift__)
+              STORE_NAME              66 (__irshift__)
+
+172           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              134 (bitwise_and)
+              LOAD_CONST              20 ('and')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              68 (__and__)
+              STORE_NAME              69 (__rand__)
+              STORE_NAME              70 (__iand__)
+
+173           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              142 (bitwise_xor)
+              LOAD_CONST              21 ('xor')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              72 (__xor__)
+              STORE_NAME              73 (__rxor__)
+              STORE_NAME              74 (__ixor__)
+
+174           LOAD_NAME               22 (_numeric_methods)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              150 (bitwise_or)
+              LOAD_CONST              22 ('or')
+              CALL                     2
+              UNPACK_SEQUENCE          3
+              STORE_NAME              76 (__or__)
+              STORE_NAME              77 (__ror__)
+              STORE_NAME              78 (__ior__)
+
+177           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              160 (negative)
+              LOAD_CONST              23 ('neg')
+              CALL                     2
+              STORE_NAME              81 (__neg__)
+
+178           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              164 (positive)
+              LOAD_CONST              24 ('pos')
+              CALL                     2
+              STORE_NAME              83 (__pos__)
+
+179           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              168 (absolute)
+              LOAD_CONST              25 ('abs')
+              CALL                     2
+              STORE_NAME              85 (__abs__)
+
+180           LOAD_NAME               79 (_unary_method)
+              PUSH_NULL
+              LOAD_NAME                7 (um)
+              LOAD_ATTR              172 (invert)
+              LOAD_CONST              26 ('invert')
+              CALL                     2
+              STORE_NAME              87 (__invert__)
+              LOAD_CONST              27 (())
+              STORE_NAME              88 (__static_attributes__)
+              LOAD_CONST              28 (None)
+              RETURN_VALUE

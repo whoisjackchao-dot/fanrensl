@@ -1,0 +1,2368 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/graph.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\graph.py
+
+# Constants:
+#   0: 'Introspection utils for tasks call graphs.'
+#   1: None
+#   2: ('events',)
+#   3: ('futures',)
+#   4: ('tasks',)
+#   5: 'FrameCallGraphEntry'
+#   6: 'FutureCallGraph'
+#   7: True
+#   8: ('frozen', 'slots')
+#   9: <code object FrameCallGraphEntry at 0x7987c9553530, file "asyncio\graph.py", line 28>
+#   10: <code object FutureCallGraph at 0x7987c9553330, file "asyncio\graph.py", line 33>
+#   11: 'limit'
+#   12: <code object __annotate__ at 0x7987c997bcc0, file "asyncio\graph.py", line 40>
+#   13: <code object _build_graph_for_future at 0x128e8aa0, file "asyncio\graph.py", line 40>
+#   14: 'depth'
+#   15: <code object __annotate__ at 0x7987c98fdbb0, file "asyncio\graph.py", line 83>
+#   16: <code object capture_call_graph at 0x1291d670, file "asyncio\graph.py", line 83>
+#   17: <code object __annotate__ at 0x7987c9596e20, file "asyncio\graph.py", line 185>
+#   18: <code object format_call_graph at 0x7987c95e33f0, file "asyncio\graph.py", line 185>
+#   19: 'file'
+#   20: <code object __annotate__ at 0x7987c95ffb90, file "asyncio\graph.py", line 267>
+#   21: <code object print_call_graph at 0x7987c942d8a0, file "asyncio\graph.py", line 267>
+#   22: ('capture_call_graph', 'format_call_graph', 'print_call_graph', 'FrameCallGraphEntry', 'FutureCallGraph')
+#   23: (None,)
+
+# Names:
+#   0: __doc__
+#   1: dataclasses
+#   2: io
+#   3: sys
+#   4: types
+#   5: 
+#   6: events
+#   7: futures
+#   8: tasks
+#   9: __all__
+#   10: dataclass
+#   11: FrameCallGraphEntry
+#   12: FutureCallGraph
+#   13: _build_graph_for_future
+#   14: capture_call_graph
+#   15: format_call_graph
+#   16: print_call_graph
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Introspection utils for tasks call graphs.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (dataclasses)
+              STORE_NAME               1 (dataclasses)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (io)
+              STORE_NAME               2 (io)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (types)
+              STORE_NAME               4 (types)
+
+  8           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('events',))
+              IMPORT_NAME              5
+              IMPORT_FROM              6 (events)
+              STORE_NAME               6 (events)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('futures',))
+              IMPORT_NAME              5
+              IMPORT_FROM              7 (futures)
+              STORE_NAME               7 (futures)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('tasks',))
+              IMPORT_NAME              5
+              IMPORT_FROM              8 (tasks)
+              STORE_NAME               8 (tasks)
+              POP_TOP
+
+ 12           LOAD_CONST              22 (('capture_call_graph', 'format_call_graph', 'print_call_graph', 'FrameCallGraphEntry', 'FutureCallGraph'))
+              STORE_NAME               9 (__all__)
+
+ 28           LOAD_NAME                1 (dataclasses)
+              LOAD_ATTR               20 (dataclass)
+              PUSH_NULL
+              LOAD_CONST               7 (True)
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('frozen', 'slots'))
+              CALL_KW                  2
+
+ 29           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object FrameCallGraphEntry at 0x7987c9553530, file "asyncio\graph.py", line 28>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('FrameCallGraphEntry')
+              CALL                     2
+
+ 28           CALL                     0
+
+ 29           STORE_NAME              11 (FrameCallGraphEntry)
+
+ 33           LOAD_NAME                1 (dataclasses)
+              LOAD_ATTR               20 (dataclass)
+              PUSH_NULL
+              LOAD_CONST               7 (True)
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('frozen', 'slots'))
+              CALL_KW                  2
+
+ 34           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object FutureCallGraph at 0x7987c9553330, file "asyncio\graph.py", line 33>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('FutureCallGraph')
+              CALL                     2
+
+ 33           CALL                     0
+
+ 34           STORE_NAME              12 (FutureCallGraph)
+
+ 40           LOAD_CONST              11 ('limit')
+
+ 43           LOAD_CONST               1 (None)
+
+ 40           BUILD_MAP                1
+              LOAD_CONST              12 (<code object __annotate__ at 0x7987c997bcc0, file "asyncio\graph.py", line 40>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 (<code object _build_graph_for_future at 0x128e8aa0, file "asyncio\graph.py", line 40>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              13 (_build_graph_for_future)
+
+ 83           LOAD_CONST              23 ((None,))
+              LOAD_CONST              14 ('depth')
+
+ 87           LOAD_SMALL_INT           1
+
+ 83           LOAD_CONST              11 ('limit')
+
+ 88           LOAD_CONST               1 (None)
+
+ 83           BUILD_MAP                2
+              LOAD_CONST              15 (<code object __annotate__ at 0x7987c98fdbb0, file "asyncio\graph.py", line 83>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 (<code object capture_call_graph at 0x1291d670, file "asyncio\graph.py", line 83>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (capture_call_graph)
+
+185           LOAD_CONST              23 ((None,))
+              LOAD_CONST              14 ('depth')
+
+189           LOAD_SMALL_INT           1
+
+185           LOAD_CONST              11 ('limit')
+
+190           LOAD_CONST               1 (None)
+
+185           BUILD_MAP                2
+              LOAD_CONST              17 (<code object __annotate__ at 0x7987c9596e20, file "asyncio\graph.py", line 185>)
+              MAKE_FUNCTION
+              LOAD_CONST              18 (<code object format_call_graph at 0x7987c95e33f0, file "asyncio\graph.py", line 185>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (format_call_graph)
+
+267           LOAD_CONST              23 ((None,))
+              LOAD_CONST              19 ('file')
+
+271           LOAD_CONST               1 (None)
+
+267           LOAD_CONST              14 ('depth')
+
+272           LOAD_SMALL_INT           1
+
+267           LOAD_CONST              11 ('limit')
+
+273           LOAD_CONST               1 (None)
+
+267           BUILD_MAP                3
+              LOAD_CONST              20 (<code object __annotate__ at 0x7987c95ffb90, file "asyncio\graph.py", line 267>)
+              MAKE_FUNCTION
+              LOAD_CONST              21 (<code object print_call_graph at 0x7987c942d8a0, file "asyncio\graph.py", line 267>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (print_call_graph)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object FrameCallGraphEntry at 0x7987c9553530, file "asyncio\graph.py", line 28>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  28           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('FrameCallGraphEntry')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          28
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c942cad0, file "asyncio\graph.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942cad0, file "asyncio\graph.py", line 28>:
+  --           COPY_FREE_VARS           1
+
+  28           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  30           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (types)
+               LOAD_ATTR                2 (FrameType)
+               COPY                     2
+               LOAD_CONST               1 ('frame')
+
+  28           STORE_SUBSCR
+               RETURN_VALUE
+
+Disassembly of <code object FutureCallGraph at 0x7987c9553330, file "asyncio\graph.py", line 33>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  33           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('FutureCallGraph')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          33
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c95811b0, file "asyncio\graph.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95811b0, file "asyncio\graph.py", line 33>:
+  --           COPY_FREE_VARS           1
+
+  33           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  35           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (futures)
+               LOAD_ATTR                2 (Future)
+               COPY                     2
+               LOAD_CONST               1 ('future')
+
+  33           STORE_SUBSCR
+
+  36           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (tuple)
+               LOAD_CONST               4 (('FrameCallGraphEntry', Ellipsis))
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('call_stack')
+
+  33           STORE_SUBSCR
+
+  37           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (tuple)
+               LOAD_CONST               5 (('FutureCallGraph', Ellipsis))
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               3 ('awaited_by')
+
+  33           STORE_SUBSCR
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c997bcc0, file "asyncio\graph.py", line 40>:
+ 40           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+ 41           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+
+ 40           LOAD_CONST               2 ('limit')
+
+ 43           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               3 (None)
+              BINARY_OP                7 (|)
+
+ 40           LOAD_CONST               4 ('return')
+
+ 44           LOAD_GLOBAL              6 (FutureCallGraph)
+
+ 40           BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object _build_graph_for_future at 0x128e8aa0, file "asyncio\graph.py", line 40>:
+ 40            RESUME                   0
+
+ 45            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_GLOBAL              2 (futures)
+               LOAD_ATTR                4 (Future)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        16 (to L1)
+               NOT_TAKEN
+
+ 46            LOAD_GLOBAL              7 (TypeError + NULL)
+
+ 47            LOAD_FAST_BORROW         0 (future)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 (' object does not appear to be compatible with asyncio.Future')
+               BUILD_STRING             2
+
+ 46            CALL                     1
+               RAISE_VARARGS            1
+
+ 51    L1:     LOAD_CONST               1 (None)
+               STORE_FAST               2 (coro)
+
+ 52            LOAD_GLOBAL              9 (getattr + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_CONST               2 ('get_coro')
+               LOAD_CONST               1 (None)
+               CALL                     3
+               COPY                     1
+               STORE_FAST               3 (get_coro)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L4)
+               NOT_TAKEN
+
+ 53            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        8 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (get_coro)
+               PUSH_NULL
+               CALL                     0
+               JUMP_FORWARD             1 (to L3)
+       L2:     LOAD_CONST               1 (None)
+       L3:     STORE_FAST               2 (coro)
+
+ 55    L4:     BUILD_LIST               0
+               STORE_FAST               4 (st)
+
+ 56            BUILD_LIST               0
+               STORE_FAST               5 (awaited_by)
+
+ 58    L5:     LOAD_FAST_BORROW         2 (coro)
+               POP_JUMP_IF_NONE       138 (to L8)
+               NOT_TAKEN
+
+ 59            LOAD_GLOBAL             11 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_CONST               3 ('cr_await')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L6)
+               NOT_TAKEN
+
+ 61            LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             15 (FrameCallGraphEntry + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               16 (cr_frame)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 62            LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               18 (cr_await)
+               STORE_FAST               2 (coro)
+               JUMP_BACKWARD           72 (to L5)
+
+ 63    L6:     LOAD_GLOBAL             11 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_CONST               4 ('ag_await')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L7)
+               NOT_TAKEN
+
+ 65            LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             15 (FrameCallGraphEntry + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               16 (cr_frame)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 66            LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               20 (ag_await)
+               STORE_FAST               2 (coro)
+               JUMP_BACKWARD          140 (to L5)
+
+ 68    L7:     NOP
+
+ 70    L8:     LOAD_FAST_BORROW         0 (future)
+               LOAD_ATTR               22 (_asyncio_awaited_by)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       47 (to L11)
+               NOT_TAKEN
+
+ 71            LOAD_FAST_BORROW         0 (future)
+               LOAD_ATTR               22 (_asyncio_awaited_by)
+               GET_ITER
+       L9:     FOR_ITER                30 (to L10)
+               STORE_FAST               6 (parent)
+
+ 72            LOAD_FAST_BORROW         5 (awaited_by)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             25 (_build_graph_for_future + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (parent, limit)
+               LOAD_CONST               5 (('limit',))
+               CALL_KW                  2
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           32 (to L9)
+
+ 71   L10:     END_FOR
+               POP_ITER
+
+ 74   L11:     LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        25 (to L13)
+               NOT_TAKEN
+
+ 75            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        7 (to L12)
+               NOT_TAKEN
+
+ 76            LOAD_FAST_BORROW         4 (st)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         1 (limit)
+               BINARY_SLICE
+               STORE_FAST               4 (st)
+               JUMP_FORWARD            11 (to L13)
+
+ 77   L12:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        5 (to L13)
+               NOT_TAKEN
+
+ 78            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (st, limit)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               STORE_FAST               4 (st)
+
+ 79   L13:     LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               27 (reverse + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 80            LOAD_GLOBAL             29 (FutureCallGraph + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_GLOBAL             31 (tuple + NULL)
+               LOAD_FAST_BORROW         4 (st)
+               CALL                     1
+               LOAD_GLOBAL             31 (tuple + NULL)
+               LOAD_FAST_BORROW         5 (awaited_by)
+               CALL                     1
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c98fdbb0, file "asyncio\graph.py", line 83>:
+ 83           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+ 84           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           LOAD_CONST               3 ('depth')
+
+ 87           LOAD_GLOBAL              4 (int)
+
+ 83           LOAD_CONST               4 ('limit')
+
+ 88           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           LOAD_CONST               5 ('return')
+
+ 89           LOAD_GLOBAL              6 (FutureCallGraph)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object capture_call_graph at 0x1291d670, file "asyncio\graph.py", line 83>:
+  83            RESUME                   0
+
+ 124            LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (_get_running_loop)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               3 (loop)
+
+ 126            LOAD_FAST_BORROW         0 (future)
+                POP_JUMP_IF_NONE        45 (to L3)
+                NOT_TAKEN
+
+ 130            LOAD_FAST_BORROW         3 (loop)
+                POP_JUMP_IF_NONE        28 (to L1)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_FAST_BORROW         3 (loop)
+                LOAD_CONST               2 (('loop',))
+                CALL_KW                  1
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       13 (to L2)
+                NOT_TAKEN
+
+ 131    L1:     LOAD_GLOBAL              9 (_build_graph_for_future + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, limit)
+                LOAD_CONST               3 (('limit',))
+                CALL_KW                  2
+                RETURN_VALUE
+
+ 130    L2:     JUMP_FORWARD            38 (to L5)
+
+ 134    L3:     LOAD_FAST_BORROW         3 (loop)
+                POP_JUMP_IF_NOT_NONE    12 (to L4)
+                NOT_TAKEN
+
+ 135            LOAD_GLOBAL             11 (RuntimeError + NULL)
+
+ 136            LOAD_CONST               4 ('capture_call_graph() is called outside of a running event loop and no *future* to introspect was provided')
+
+ 135            CALL                     1
+                RAISE_VARARGS            1
+
+ 138    L4:     LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_FAST_BORROW         3 (loop)
+                LOAD_CONST               2 (('loop',))
+                CALL_KW                  1
+                STORE_FAST               0 (future)
+
+ 140    L5:     LOAD_FAST_BORROW         0 (future)
+                POP_JUMP_IF_NOT_NONE     3 (to L6)
+                NOT_TAKEN
+
+ 144            LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 146    L6:     LOAD_GLOBAL             13 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL             14 (futures)
+                LOAD_ATTR               16 (Future)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        16 (to L7)
+                NOT_TAKEN
+
+ 147            LOAD_GLOBAL             19 (TypeError + NULL)
+
+ 148            LOAD_FAST_BORROW         0 (future)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (' object does not appear to be compatible with asyncio.Future')
+                BUILD_STRING             2
+
+ 147            CALL                     1
+                RAISE_VARARGS            1
+
+ 152    L7:     BUILD_LIST               0
+                STORE_FAST               4 (call_stack)
+
+ 154            LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       23 (to L8)
+                NOT_TAKEN
+                LOAD_GLOBAL             20 (sys)
+                LOAD_ATTR               22 (_getframe)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (depth)
+                CALL                     1
+                JUMP_FORWARD             1 (to L9)
+        L8:     LOAD_CONST               1 (None)
+        L9:     STORE_FAST               5 (f)
+
+ 155            NOP
+
+ 156   L10:     LOAD_FAST_BORROW         5 (f)
+                POP_JUMP_IF_NONE       102 (to L12)
+                NOT_TAKEN
+
+ 157            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               24 (f_generator)
+                LOAD_CONST               1 (None)
+                IS_OP                    1 (is not)
+                STORE_FAST               6 (is_async)
+
+ 158            LOAD_FAST_BORROW         4 (call_stack)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_GLOBAL             29 (FrameCallGraphEntry + NULL)
+                LOAD_FAST_BORROW         5 (f)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 160            LOAD_FAST_BORROW         6 (is_async)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       40 (to L11)
+                NOT_TAKEN
+
+ 161            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                POP_JUMP_IF_NONE        26 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                LOAD_ATTR               24 (f_generator)
+                POP_JUMP_IF_NOT_NONE     2 (to L11)
+                NOT_TAKEN
+
+ 164            JUMP_FORWARD            14 (to L12)
+
+ 166   L11:     LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                STORE_FAST               5 (f)
+                JUMP_BACKWARD          105 (to L10)
+
+ 168   L12:     DELETE_FAST              5 (f)
+
+ 170            BUILD_LIST               0
+                STORE_FAST               7 (awaited_by)
+
+ 171            LOAD_FAST_BORROW         0 (future)
+                LOAD_ATTR               32 (_asyncio_awaited_by)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L15)
+                NOT_TAKEN
+
+ 172            LOAD_FAST_BORROW         0 (future)
+                LOAD_ATTR               32 (_asyncio_awaited_by)
+                GET_ITER
+       L13:     FOR_ITER                30 (to L14)
+                STORE_FAST               8 (parent)
+
+ 173            LOAD_FAST_BORROW         7 (awaited_by)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_GLOBAL              9 (_build_graph_for_future + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 130 (parent, limit)
+                LOAD_CONST               3 (('limit',))
+                CALL_KW                  2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           32 (to L13)
+
+ 172   L14:     END_FOR
+                POP_ITER
+
+ 175   L15:     LOAD_FAST_BORROW         2 (limit)
+                POP_JUMP_IF_NONE        34 (to L17)
+                NOT_TAKEN
+
+ 176            LOAD_FAST_BORROW         2 (limit)
+                LOAD_CONST               6 (-1)
+                BINARY_OP               18 (*=)
+                STORE_FAST               2 (limit)
+
+ 177            LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE        7 (to L16)
+                NOT_TAKEN
+
+ 178            LOAD_FAST_BORROW         4 (call_stack)
+                LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW         2 (limit)
+                BINARY_SLICE
+                STORE_FAST               4 (call_stack)
+                JUMP_FORWARD            11 (to L17)
+
+ 179   L16:     LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        5 (to L17)
+                NOT_TAKEN
+
+ 180            LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (call_stack, limit)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                STORE_FAST               4 (call_stack)
+
+ 182   L17:     LOAD_GLOBAL             35 (FutureCallGraph + NULL)
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL             37 (tuple + NULL)
+                LOAD_FAST_BORROW         4 (call_stack)
+                CALL                     1
+                LOAD_GLOBAL             37 (tuple + NULL)
+                LOAD_FAST_BORROW         7 (awaited_by)
+                CALL                     1
+                CALL                     3
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+ 168            DELETE_FAST              5 (f)
+                RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L10 to L12 -> L18 [0]
+  L18 to L19 -> L19 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9596e20, file "asyncio\graph.py", line 185>:
+185           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+186           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+185           LOAD_CONST               3 ('depth')
+
+189           LOAD_GLOBAL              4 (int)
+
+185           LOAD_CONST               4 ('limit')
+
+190           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+185           LOAD_CONST               5 ('return')
+
+191           LOAD_GLOBAL              6 (str)
+
+185           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object format_call_graph at 0x7987c95e33f0, file "asyncio\graph.py", line 185>:
+  --           MAKE_CELL                5 (render_level)
+
+ 185           RESUME                   0
+
+ 197           LOAD_CONST               1 (<code object __annotate__ at 0x7987c95d9f10, file "asyncio\graph.py", line 197>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (render_level)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object render_level at 0x128f6860, file "asyncio\graph.py", line 197>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_DEREF              5 (render_level)
+
+ 254           LOAD_GLOBAL              1 (capture_call_graph + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (future, depth)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         2 (limit)
+               LOAD_CONST               3 (('depth', 'limit'))
+               CALL_KW                  3
+               STORE_FAST               3 (graph)
+
+ 255           LOAD_FAST_BORROW         3 (graph)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+
+ 256           LOAD_CONST               4 ('')
+               RETURN_VALUE
+
+ 258   L1:     BUILD_LIST               0
+               STORE_FAST               4 (buf)
+
+ 259           NOP
+
+ 260   L2:     LOAD_DEREF               5 (render_level)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (graph, buf)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               POP_TOP
+
+ 264   L3:     DELETE_FAST              3 (graph)
+
+ 265           LOAD_CONST               5 ('\n')
+               LOAD_ATTR                3 (join + NULL|self)
+               LOAD_FAST_BORROW         4 (buf)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 264           DELETE_FAST              3 (graph)
+               RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c95d9f10, file "asyncio\graph.py", line 197>:
+197           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('st')
+              LOAD_GLOBAL              0 (FutureCallGraph)
+              LOAD_CONST               2 ('buf')
+              LOAD_GLOBAL              2 (list)
+              LOAD_GLOBAL              4 (str)
+              BINARY_OP               26 ([])
+              LOAD_CONST               3 ('level')
+              LOAD_GLOBAL              6 (int)
+              LOAD_CONST               4 ('return')
+              LOAD_CONST               5 (None)
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object render_level at 0x128f6860, file "asyncio\graph.py", line 197>:
+  --            COPY_FREE_VARS           1
+                MAKE_CELL                1 (buf)
+                MAKE_CELL                2 (level)
+
+ 197            RESUME                   0
+
+ 198            LOAD_CONST               0 (<code object __annotate__ at 0x7987c9551b30, file "asyncio\graph.py", line 198>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         1 (buf)
+                LOAD_FAST_BORROW         2 (level)
+                BUILD_TUPLE              2
+                LOAD_CONST               1 (<code object add_line at 0x7987c9920930, file "asyncio\graph.py", line 198>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE  16 (annotate)
+                STORE_FAST               3 (add_line)
+
+ 201            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (Task)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       62 (to L1)
+                NOT_TAKEN
+
+ 202            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 203            LOAD_CONST               2 ('* Task(name=')
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                LOAD_ATTR                9 (get_name + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 (', id=')
+                LOAD_GLOBAL             11 (id + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                CALL                     1
+                LOAD_CONST               4 ('#x')
+                FORMAT_WITH_SPEC
+                LOAD_CONST               5 (')')
+                BUILD_STRING             5
+
+ 202            CALL                     1
+                POP_TOP
+                JUMP_FORWARD            32 (to L2)
+
+ 206    L1:     LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 207            LOAD_CONST               6 ('* Future(id=')
+                LOAD_GLOBAL             11 (id + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                CALL                     1
+                LOAD_CONST               4 ('#x')
+                FORMAT_WITH_SPEC
+                LOAD_CONST               5 (')')
+                BUILD_STRING             3
+
+ 206            CALL                     1
+                POP_TOP
+
+ 210    L2:     LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               12 (call_stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      238 (to L8)
+                NOT_TAKEN
+
+ 211            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 212            LOAD_CONST               7 ('  + Call stack:')
+
+ 211            CALL                     1
+                POP_TOP
+
+ 214            LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               12 (call_stack)
+                GET_ITER
+        L3:     FOR_ITER               213 (to L7)
+                STORE_FAST               4 (ste)
+
+ 215            LOAD_FAST_BORROW         4 (ste)
+                LOAD_ATTR               14 (frame)
+                STORE_FAST               5 (f)
+
+ 217            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               16 (f_generator)
+                POP_JUMP_IF_NOT_NONE    84 (to L4)
+                NOT_TAKEN
+
+ 218            LOAD_FAST_BORROW         4 (ste)
+                LOAD_ATTR               14 (frame)
+                STORE_FAST               5 (f)
+
+ 219            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 220            LOAD_CONST               9 ('  |   File ')
+                LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               20 (co_filename)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (', line ')
+
+ 221            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               22 (f_lineno)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (', in ')
+
+ 222            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               24 (co_qualname)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('()')
+
+ 220            BUILD_STRING             7
+
+ 219            CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          112 (to L3)
+
+ 225    L4:     LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               16 (f_generator)
+                STORE_FAST               6 (c)
+
+ 227            NOP
+
+ 228    L5:     LOAD_FAST_BORROW         6 (c)
+                LOAD_ATTR               26 (cr_frame)
+                STORE_FAST               5 (f)
+
+ 229            LOAD_FAST_BORROW         6 (c)
+                LOAD_ATTR               28 (cr_code)
+                STORE_FAST               7 (code)
+
+ 230            LOAD_CONST              13 ('async')
+                STORE_FAST               8 (tag)
+
+ 241    L6:     LOAD_FAST                3 (add_line)
+                PUSH_NULL
+
+ 242            LOAD_CONST               9 ('  |   File ')
+                LOAD_FAST                5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               20 (co_filename)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (', line ')
+
+ 243            LOAD_FAST                5 (f)
+                LOAD_ATTR               22 (f_lineno)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (', in ')
+
+ 244            LOAD_FAST                8 (tag)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (' ')
+                LOAD_FAST                7 (code)
+                LOAD_ATTR               24 (co_qualname)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('()')
+
+ 242            BUILD_STRING             9
+
+ 241            CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          215 (to L3)
+
+ 214    L7:     END_FOR
+                POP_ITER
+
+ 247    L8:     LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               40 (awaited_by)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L11)
+                NOT_TAKEN
+
+ 248            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 249            LOAD_CONST              17 ('  + Awaited by:')
+
+ 248            CALL                     1
+                POP_TOP
+
+ 251            LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               40 (awaited_by)
+                GET_ITER
+        L9:     FOR_ITER                20 (to L10)
+                STORE_FAST               9 (fut)
+
+ 252            LOAD_DEREF              10 (render_level)
+                PUSH_NULL
+                LOAD_FAST_BORROW         9 (fut)
+                LOAD_DEREF               1 (buf)
+                LOAD_DEREF               2 (level)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD           22 (to L9)
+
+ 251   L10:     END_FOR
+                POP_ITER
+                LOAD_CONST               8 (None)
+                RETURN_VALUE
+
+ 247   L11:     LOAD_CONST               8 (None)
+                RETURN_VALUE
+
+  --   L12:     PUSH_EXC_INFO
+
+ 231            LOAD_GLOBAL             30 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       75 (to L21)
+                NOT_TAKEN
+                POP_TOP
+
+ 232   L13:     NOP
+
+ 233   L14:     LOAD_FAST                6 (c)
+                LOAD_ATTR               32 (ag_frame)
+                STORE_FAST               5 (f)
+
+ 234            LOAD_FAST                6 (c)
+                LOAD_ATTR               34 (ag_code)
+                STORE_FAST               7 (code)
+
+ 235            LOAD_CONST              14 ('async generator')
+                STORE_FAST               8 (tag)
+       L15:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 172 (to L6)
+
+  --   L16:     PUSH_EXC_INFO
+
+ 236            LOAD_GLOBAL             30 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       31 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 237            LOAD_FAST                6 (c)
+                LOAD_ATTR               36 (gi_frame)
+                STORE_FAST               5 (f)
+
+ 238            LOAD_FAST                6 (c)
+                LOAD_ATTR               38 (gi_code)
+                STORE_FAST               7 (code)
+
+ 239            LOAD_CONST              15 ('generator')
+                STORE_FAST               8 (tag)
+       L17:     POP_EXCEPT
+       L18:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 212 (to L6)
+
+ 236   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 231   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L12 [1]
+  L12 to L13 -> L22 [2] lasti
+  L14 to L15 -> L16 [2]
+  L16 to L17 -> L20 [3] lasti
+  L17 to L18 -> L22 [2] lasti
+  L19 to L20 -> L20 [3] lasti
+  L20 to L22 -> L22 [2] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "asyncio\graph.py", line 198>:
+198           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('return')
+              LOAD_CONST               3 (None)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object add_line at 0x7987c9920930, file "asyncio\graph.py", line 198>:
+  --           COPY_FREE_VARS           2
+
+ 198           RESUME                   0
+
+ 199           LOAD_DEREF               1 (buf)
+               LOAD_ATTR                1 (append + NULL|self)
+               LOAD_DEREF               2 (level)
+               LOAD_CONST               0 ('    ')
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         0 (line)
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95ffb90, file "asyncio\graph.py", line 267>:
+267           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+268           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               3 ('file')
+
+271           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (Writer)
+              LOAD_GLOBAL              8 (str)
+              BINARY_OP               26 ([])
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               4 ('depth')
+
+272           LOAD_GLOBAL             10 (int)
+
+267           LOAD_CONST               5 ('limit')
+
+273           LOAD_GLOBAL             10 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               6 ('return')
+
+274           LOAD_CONST               2 (None)
+
+267           BUILD_MAP                5
+              RETURN_VALUE
+
+Disassembly of <code object print_call_graph at 0x7987c942d8a0, file "asyncio\graph.py", line 267>:
+267           RESUME                   0
+
+276           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_GLOBAL              3 (format_call_graph + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, depth)
+              LOAD_FAST_BORROW         3 (limit)
+              LOAD_CONST               1 (('depth', 'limit'))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         1 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = FrameCallGraphEntry (file: asyncio\graph.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  28           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('FrameCallGraphEntry')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          28
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c942cad0, file "asyncio\graph.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942cad0, file "asyncio\graph.py", line 28>:
+  --           COPY_FREE_VARS           1
+
+  28           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  30           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (types)
+               LOAD_ATTR                2 (FrameType)
+               COPY                     2
+               LOAD_CONST               1 ('frame')
+
+  28           STORE_SUBSCR
+               RETURN_VALUE
+
+
+# --- Nested code: const[10] = FutureCallGraph (file: asyncio\graph.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  33           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('FutureCallGraph')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          33
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c95811b0, file "asyncio\graph.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95811b0, file "asyncio\graph.py", line 33>:
+  --           COPY_FREE_VARS           1
+
+  33           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  35           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (futures)
+               LOAD_ATTR                2 (Future)
+               COPY                     2
+               LOAD_CONST               1 ('future')
+
+  33           STORE_SUBSCR
+
+  36           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (tuple)
+               LOAD_CONST               4 (('FrameCallGraphEntry', Ellipsis))
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('call_stack')
+
+  33           STORE_SUBSCR
+
+  37           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (tuple)
+               LOAD_CONST               5 (('FutureCallGraph', Ellipsis))
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               3 ('awaited_by')
+
+  33           STORE_SUBSCR
+               RETURN_VALUE
+
+
+# --- Nested code: const[12] = __annotate__ (file: asyncio\graph.py) ---
+
+ 40           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+ 41           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+
+ 40           LOAD_CONST               2 ('limit')
+
+ 43           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               3 (None)
+              BINARY_OP                7 (|)
+
+ 40           LOAD_CONST               4 ('return')
+
+ 44           LOAD_GLOBAL              6 (FutureCallGraph)
+
+ 40           BUILD_MAP                3
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _build_graph_for_future (file: asyncio\graph.py) ---
+
+ 40            RESUME                   0
+
+ 45            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_GLOBAL              2 (futures)
+               LOAD_ATTR                4 (Future)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        16 (to L1)
+               NOT_TAKEN
+
+ 46            LOAD_GLOBAL              7 (TypeError + NULL)
+
+ 47            LOAD_FAST_BORROW         0 (future)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 (' object does not appear to be compatible with asyncio.Future')
+               BUILD_STRING             2
+
+ 46            CALL                     1
+               RAISE_VARARGS            1
+
+ 51    L1:     LOAD_CONST               1 (None)
+               STORE_FAST               2 (coro)
+
+ 52            LOAD_GLOBAL              9 (getattr + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_CONST               2 ('get_coro')
+               LOAD_CONST               1 (None)
+               CALL                     3
+               COPY                     1
+               STORE_FAST               3 (get_coro)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L4)
+               NOT_TAKEN
+
+ 53            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        8 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (get_coro)
+               PUSH_NULL
+               CALL                     0
+               JUMP_FORWARD             1 (to L3)
+       L2:     LOAD_CONST               1 (None)
+       L3:     STORE_FAST               2 (coro)
+
+ 55    L4:     BUILD_LIST               0
+               STORE_FAST               4 (st)
+
+ 56            BUILD_LIST               0
+               STORE_FAST               5 (awaited_by)
+
+ 58    L5:     LOAD_FAST_BORROW         2 (coro)
+               POP_JUMP_IF_NONE       138 (to L8)
+               NOT_TAKEN
+
+ 59            LOAD_GLOBAL             11 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_CONST               3 ('cr_await')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L6)
+               NOT_TAKEN
+
+ 61            LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             15 (FrameCallGraphEntry + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               16 (cr_frame)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 62            LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               18 (cr_await)
+               STORE_FAST               2 (coro)
+               JUMP_BACKWARD           72 (to L5)
+
+ 63    L6:     LOAD_GLOBAL             11 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_CONST               4 ('ag_await')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L7)
+               NOT_TAKEN
+
+ 65            LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             15 (FrameCallGraphEntry + NULL)
+               LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               16 (cr_frame)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 66            LOAD_FAST_BORROW         2 (coro)
+               LOAD_ATTR               20 (ag_await)
+               STORE_FAST               2 (coro)
+               JUMP_BACKWARD          140 (to L5)
+
+ 68    L7:     NOP
+
+ 70    L8:     LOAD_FAST_BORROW         0 (future)
+               LOAD_ATTR               22 (_asyncio_awaited_by)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       47 (to L11)
+               NOT_TAKEN
+
+ 71            LOAD_FAST_BORROW         0 (future)
+               LOAD_ATTR               22 (_asyncio_awaited_by)
+               GET_ITER
+       L9:     FOR_ITER                30 (to L10)
+               STORE_FAST               6 (parent)
+
+ 72            LOAD_FAST_BORROW         5 (awaited_by)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_GLOBAL             25 (_build_graph_for_future + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (parent, limit)
+               LOAD_CONST               5 (('limit',))
+               CALL_KW                  2
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           32 (to L9)
+
+ 71   L10:     END_FOR
+               POP_ITER
+
+ 74   L11:     LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        25 (to L13)
+               NOT_TAKEN
+
+ 75            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        7 (to L12)
+               NOT_TAKEN
+
+ 76            LOAD_FAST_BORROW         4 (st)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         1 (limit)
+               BINARY_SLICE
+               STORE_FAST               4 (st)
+               JUMP_FORWARD            11 (to L13)
+
+ 77   L12:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        5 (to L13)
+               NOT_TAKEN
+
+ 78            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (st, limit)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               STORE_FAST               4 (st)
+
+ 79   L13:     LOAD_FAST_BORROW         4 (st)
+               LOAD_ATTR               27 (reverse + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 80            LOAD_GLOBAL             29 (FutureCallGraph + NULL)
+               LOAD_FAST_BORROW         0 (future)
+               LOAD_GLOBAL             31 (tuple + NULL)
+               LOAD_FAST_BORROW         4 (st)
+               CALL                     1
+               LOAD_GLOBAL             31 (tuple + NULL)
+               LOAD_FAST_BORROW         5 (awaited_by)
+               CALL                     1
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[15] = __annotate__ (file: asyncio\graph.py) ---
+
+ 83           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+ 84           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           LOAD_CONST               3 ('depth')
+
+ 87           LOAD_GLOBAL              4 (int)
+
+ 83           LOAD_CONST               4 ('limit')
+
+ 88           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           LOAD_CONST               5 ('return')
+
+ 89           LOAD_GLOBAL              6 (FutureCallGraph)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+ 83           BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = capture_call_graph (file: asyncio\graph.py) ---
+
+  83            RESUME                   0
+
+ 124            LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (_get_running_loop)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               3 (loop)
+
+ 126            LOAD_FAST_BORROW         0 (future)
+                POP_JUMP_IF_NONE        45 (to L3)
+                NOT_TAKEN
+
+ 130            LOAD_FAST_BORROW         3 (loop)
+                POP_JUMP_IF_NONE        28 (to L1)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_FAST_BORROW         3 (loop)
+                LOAD_CONST               2 (('loop',))
+                CALL_KW                  1
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       13 (to L2)
+                NOT_TAKEN
+
+ 131    L1:     LOAD_GLOBAL              9 (_build_graph_for_future + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, limit)
+                LOAD_CONST               3 (('limit',))
+                CALL_KW                  2
+                RETURN_VALUE
+
+ 130    L2:     JUMP_FORWARD            38 (to L5)
+
+ 134    L3:     LOAD_FAST_BORROW         3 (loop)
+                POP_JUMP_IF_NOT_NONE    12 (to L4)
+                NOT_TAKEN
+
+ 135            LOAD_GLOBAL             11 (RuntimeError + NULL)
+
+ 136            LOAD_CONST               4 ('capture_call_graph() is called outside of a running event loop and no *future* to introspect was provided')
+
+ 135            CALL                     1
+                RAISE_VARARGS            1
+
+ 138    L4:     LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_FAST_BORROW         3 (loop)
+                LOAD_CONST               2 (('loop',))
+                CALL_KW                  1
+                STORE_FAST               0 (future)
+
+ 140    L5:     LOAD_FAST_BORROW         0 (future)
+                POP_JUMP_IF_NOT_NONE     3 (to L6)
+                NOT_TAKEN
+
+ 144            LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 146    L6:     LOAD_GLOBAL             13 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL             14 (futures)
+                LOAD_ATTR               16 (Future)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        16 (to L7)
+                NOT_TAKEN
+
+ 147            LOAD_GLOBAL             19 (TypeError + NULL)
+
+ 148            LOAD_FAST_BORROW         0 (future)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (' object does not appear to be compatible with asyncio.Future')
+                BUILD_STRING             2
+
+ 147            CALL                     1
+                RAISE_VARARGS            1
+
+ 152    L7:     BUILD_LIST               0
+                STORE_FAST               4 (call_stack)
+
+ 154            LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       23 (to L8)
+                NOT_TAKEN
+                LOAD_GLOBAL             20 (sys)
+                LOAD_ATTR               22 (_getframe)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (depth)
+                CALL                     1
+                JUMP_FORWARD             1 (to L9)
+        L8:     LOAD_CONST               1 (None)
+        L9:     STORE_FAST               5 (f)
+
+ 155            NOP
+
+ 156   L10:     LOAD_FAST_BORROW         5 (f)
+                POP_JUMP_IF_NONE       102 (to L12)
+                NOT_TAKEN
+
+ 157            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               24 (f_generator)
+                LOAD_CONST               1 (None)
+                IS_OP                    1 (is not)
+                STORE_FAST               6 (is_async)
+
+ 158            LOAD_FAST_BORROW         4 (call_stack)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_GLOBAL             29 (FrameCallGraphEntry + NULL)
+                LOAD_FAST_BORROW         5 (f)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 160            LOAD_FAST_BORROW         6 (is_async)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       40 (to L11)
+                NOT_TAKEN
+
+ 161            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                POP_JUMP_IF_NONE        26 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                LOAD_ATTR               24 (f_generator)
+                POP_JUMP_IF_NOT_NONE     2 (to L11)
+                NOT_TAKEN
+
+ 164            JUMP_FORWARD            14 (to L12)
+
+ 166   L11:     LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               30 (f_back)
+                STORE_FAST               5 (f)
+                JUMP_BACKWARD          105 (to L10)
+
+ 168   L12:     DELETE_FAST              5 (f)
+
+ 170            BUILD_LIST               0
+                STORE_FAST               7 (awaited_by)
+
+ 171            LOAD_FAST_BORROW         0 (future)
+                LOAD_ATTR               32 (_asyncio_awaited_by)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L15)
+                NOT_TAKEN
+
+ 172            LOAD_FAST_BORROW         0 (future)
+                LOAD_ATTR               32 (_asyncio_awaited_by)
+                GET_ITER
+       L13:     FOR_ITER                30 (to L14)
+                STORE_FAST               8 (parent)
+
+ 173            LOAD_FAST_BORROW         7 (awaited_by)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_GLOBAL              9 (_build_graph_for_future + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 130 (parent, limit)
+                LOAD_CONST               3 (('limit',))
+                CALL_KW                  2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           32 (to L13)
+
+ 172   L14:     END_FOR
+                POP_ITER
+
+ 175   L15:     LOAD_FAST_BORROW         2 (limit)
+                POP_JUMP_IF_NONE        34 (to L17)
+                NOT_TAKEN
+
+ 176            LOAD_FAST_BORROW         2 (limit)
+                LOAD_CONST               6 (-1)
+                BINARY_OP               18 (*=)
+                STORE_FAST               2 (limit)
+
+ 177            LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE        7 (to L16)
+                NOT_TAKEN
+
+ 178            LOAD_FAST_BORROW         4 (call_stack)
+                LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW         2 (limit)
+                BINARY_SLICE
+                STORE_FAST               4 (call_stack)
+                JUMP_FORWARD            11 (to L17)
+
+ 179   L16:     LOAD_FAST_BORROW         2 (limit)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        5 (to L17)
+                NOT_TAKEN
+
+ 180            LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (call_stack, limit)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                STORE_FAST               4 (call_stack)
+
+ 182   L17:     LOAD_GLOBAL             35 (FutureCallGraph + NULL)
+                LOAD_FAST_BORROW         0 (future)
+                LOAD_GLOBAL             37 (tuple + NULL)
+                LOAD_FAST_BORROW         4 (call_stack)
+                CALL                     1
+                LOAD_GLOBAL             37 (tuple + NULL)
+                LOAD_FAST_BORROW         7 (awaited_by)
+                CALL                     1
+                CALL                     3
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+ 168            DELETE_FAST              5 (f)
+                RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L10 to L12 -> L18 [0]
+  L18 to L19 -> L19 [1] lasti
+
+
+# --- Nested code: const[17] = __annotate__ (file: asyncio\graph.py) ---
+
+185           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+186           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+185           LOAD_CONST               3 ('depth')
+
+189           LOAD_GLOBAL              4 (int)
+
+185           LOAD_CONST               4 ('limit')
+
+190           LOAD_GLOBAL              4 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+185           LOAD_CONST               5 ('return')
+
+191           LOAD_GLOBAL              6 (str)
+
+185           BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = format_call_graph (file: asyncio\graph.py) ---
+
+  --           MAKE_CELL                5 (render_level)
+
+ 185           RESUME                   0
+
+ 197           LOAD_CONST               1 (<code object __annotate__ at 0x7987c95d9f10, file "asyncio\graph.py", line 197>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (render_level)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object render_level at 0x128f6860, file "asyncio\graph.py", line 197>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_DEREF              5 (render_level)
+
+ 254           LOAD_GLOBAL              1 (capture_call_graph + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (future, depth)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         2 (limit)
+               LOAD_CONST               3 (('depth', 'limit'))
+               CALL_KW                  3
+               STORE_FAST               3 (graph)
+
+ 255           LOAD_FAST_BORROW         3 (graph)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+
+ 256           LOAD_CONST               4 ('')
+               RETURN_VALUE
+
+ 258   L1:     BUILD_LIST               0
+               STORE_FAST               4 (buf)
+
+ 259           NOP
+
+ 260   L2:     LOAD_DEREF               5 (render_level)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (graph, buf)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               POP_TOP
+
+ 264   L3:     DELETE_FAST              3 (graph)
+
+ 265           LOAD_CONST               5 ('\n')
+               LOAD_ATTR                3 (join + NULL|self)
+               LOAD_FAST_BORROW         4 (buf)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 264           DELETE_FAST              3 (graph)
+               RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c95d9f10, file "asyncio\graph.py", line 197>:
+197           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('st')
+              LOAD_GLOBAL              0 (FutureCallGraph)
+              LOAD_CONST               2 ('buf')
+              LOAD_GLOBAL              2 (list)
+              LOAD_GLOBAL              4 (str)
+              BINARY_OP               26 ([])
+              LOAD_CONST               3 ('level')
+              LOAD_GLOBAL              6 (int)
+              LOAD_CONST               4 ('return')
+              LOAD_CONST               5 (None)
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object render_level at 0x128f6860, file "asyncio\graph.py", line 197>:
+  --            COPY_FREE_VARS           1
+                MAKE_CELL                1 (buf)
+                MAKE_CELL                2 (level)
+
+ 197            RESUME                   0
+
+ 198            LOAD_CONST               0 (<code object __annotate__ at 0x7987c9551b30, file "asyncio\graph.py", line 198>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         1 (buf)
+                LOAD_FAST_BORROW         2 (level)
+                BUILD_TUPLE              2
+                LOAD_CONST               1 (<code object add_line at 0x7987c9920930, file "asyncio\graph.py", line 198>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE  16 (annotate)
+                STORE_FAST               3 (add_line)
+
+ 201            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (Task)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       62 (to L1)
+                NOT_TAKEN
+
+ 202            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 203            LOAD_CONST               2 ('* Task(name=')
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                LOAD_ATTR                9 (get_name + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 (', id=')
+                LOAD_GLOBAL             11 (id + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                CALL                     1
+                LOAD_CONST               4 ('#x')
+                FORMAT_WITH_SPEC
+                LOAD_CONST               5 (')')
+                BUILD_STRING             5
+
+ 202            CALL                     1
+                POP_TOP
+                JUMP_FORWARD            32 (to L2)
+
+ 206    L1:     LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 207            LOAD_CONST               6 ('* Future(id=')
+                LOAD_GLOBAL             11 (id + NULL)
+                LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR                2 (future)
+                CALL                     1
+                LOAD_CONST               4 ('#x')
+                FORMAT_WITH_SPEC
+                LOAD_CONST               5 (')')
+                BUILD_STRING             3
+
+ 206            CALL                     1
+                POP_TOP
+
+ 210    L2:     LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               12 (call_stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      238 (to L8)
+                NOT_TAKEN
+
+ 211            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 212            LOAD_CONST               7 ('  + Call stack:')
+
+ 211            CALL                     1
+                POP_TOP
+
+ 214            LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               12 (call_stack)
+                GET_ITER
+        L3:     FOR_ITER               213 (to L7)
+                STORE_FAST               4 (ste)
+
+ 215            LOAD_FAST_BORROW         4 (ste)
+                LOAD_ATTR               14 (frame)
+                STORE_FAST               5 (f)
+
+ 217            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               16 (f_generator)
+                POP_JUMP_IF_NOT_NONE    84 (to L4)
+                NOT_TAKEN
+
+ 218            LOAD_FAST_BORROW         4 (ste)
+                LOAD_ATTR               14 (frame)
+                STORE_FAST               5 (f)
+
+ 219            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 220            LOAD_CONST               9 ('  |   File ')
+                LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               20 (co_filename)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (', line ')
+
+ 221            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               22 (f_lineno)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (', in ')
+
+ 222            LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               24 (co_qualname)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('()')
+
+ 220            BUILD_STRING             7
+
+ 219            CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          112 (to L3)
+
+ 225    L4:     LOAD_FAST_BORROW         5 (f)
+                LOAD_ATTR               16 (f_generator)
+                STORE_FAST               6 (c)
+
+ 227            NOP
+
+ 228    L5:     LOAD_FAST_BORROW         6 (c)
+                LOAD_ATTR               26 (cr_frame)
+                STORE_FAST               5 (f)
+
+ 229            LOAD_FAST_BORROW         6 (c)
+                LOAD_ATTR               28 (cr_code)
+                STORE_FAST               7 (code)
+
+ 230            LOAD_CONST              13 ('async')
+                STORE_FAST               8 (tag)
+
+ 241    L6:     LOAD_FAST                3 (add_line)
+                PUSH_NULL
+
+ 242            LOAD_CONST               9 ('  |   File ')
+                LOAD_FAST                5 (f)
+                LOAD_ATTR               18 (f_code)
+                LOAD_ATTR               20 (co_filename)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (', line ')
+
+ 243            LOAD_FAST                5 (f)
+                LOAD_ATTR               22 (f_lineno)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (', in ')
+
+ 244            LOAD_FAST                8 (tag)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (' ')
+                LOAD_FAST                7 (code)
+                LOAD_ATTR               24 (co_qualname)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('()')
+
+ 242            BUILD_STRING             9
+
+ 241            CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          215 (to L3)
+
+ 214    L7:     END_FOR
+                POP_ITER
+
+ 247    L8:     LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               40 (awaited_by)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L11)
+                NOT_TAKEN
+
+ 248            LOAD_FAST_BORROW         3 (add_line)
+                PUSH_NULL
+
+ 249            LOAD_CONST              17 ('  + Awaited by:')
+
+ 248            CALL                     1
+                POP_TOP
+
+ 251            LOAD_FAST_BORROW         0 (st)
+                LOAD_ATTR               40 (awaited_by)
+                GET_ITER
+        L9:     FOR_ITER                20 (to L10)
+                STORE_FAST               9 (fut)
+
+ 252            LOAD_DEREF              10 (render_level)
+                PUSH_NULL
+                LOAD_FAST_BORROW         9 (fut)
+                LOAD_DEREF               1 (buf)
+                LOAD_DEREF               2 (level)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD           22 (to L9)
+
+ 251   L10:     END_FOR
+                POP_ITER
+                LOAD_CONST               8 (None)
+                RETURN_VALUE
+
+ 247   L11:     LOAD_CONST               8 (None)
+                RETURN_VALUE
+
+  --   L12:     PUSH_EXC_INFO
+
+ 231            LOAD_GLOBAL             30 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       75 (to L21)
+                NOT_TAKEN
+                POP_TOP
+
+ 232   L13:     NOP
+
+ 233   L14:     LOAD_FAST                6 (c)
+                LOAD_ATTR               32 (ag_frame)
+                STORE_FAST               5 (f)
+
+ 234            LOAD_FAST                6 (c)
+                LOAD_ATTR               34 (ag_code)
+                STORE_FAST               7 (code)
+
+ 235            LOAD_CONST              14 ('async generator')
+                STORE_FAST               8 (tag)
+       L15:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 172 (to L6)
+
+  --   L16:     PUSH_EXC_INFO
+
+ 236            LOAD_GLOBAL             30 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       31 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 237            LOAD_FAST                6 (c)
+                LOAD_ATTR               36 (gi_frame)
+                STORE_FAST               5 (f)
+
+ 238            LOAD_FAST                6 (c)
+                LOAD_ATTR               38 (gi_code)
+                STORE_FAST               7 (code)
+
+ 239            LOAD_CONST              15 ('generator')
+                STORE_FAST               8 (tag)
+       L17:     POP_EXCEPT
+       L18:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 212 (to L6)
+
+ 236   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 231   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L12 [1]
+  L12 to L13 -> L22 [2] lasti
+  L14 to L15 -> L16 [2]
+  L16 to L17 -> L20 [3] lasti
+  L17 to L18 -> L22 [2] lasti
+  L19 to L20 -> L20 [3] lasti
+  L20 to L22 -> L22 [2] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "asyncio\graph.py", line 198>:
+198           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('return')
+              LOAD_CONST               3 (None)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object add_line at 0x7987c9920930, file "asyncio\graph.py", line 198>:
+  --           COPY_FREE_VARS           2
+
+ 198           RESUME                   0
+
+ 199           LOAD_DEREF               1 (buf)
+               LOAD_ATTR                1 (append + NULL|self)
+               LOAD_DEREF               2 (level)
+               LOAD_CONST               0 ('    ')
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         0 (line)
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[20] = __annotate__ (file: asyncio\graph.py) ---
+
+267           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('future')
+
+268           LOAD_GLOBAL              0 (futures)
+              LOAD_ATTR                2 (Future)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               3 ('file')
+
+271           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (Writer)
+              LOAD_GLOBAL              8 (str)
+              BINARY_OP               26 ([])
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               4 ('depth')
+
+272           LOAD_GLOBAL             10 (int)
+
+267           LOAD_CONST               5 ('limit')
+
+273           LOAD_GLOBAL             10 (int)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+
+267           LOAD_CONST               6 ('return')
+
+274           LOAD_CONST               2 (None)
+
+267           BUILD_MAP                5
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = print_call_graph (file: asyncio\graph.py) ---
+
+267           RESUME                   0
+
+276           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_GLOBAL              3 (format_call_graph + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, depth)
+              LOAD_FAST_BORROW         3 (limit)
+              LOAD_CONST               1 (('depth', 'limit'))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         1 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE

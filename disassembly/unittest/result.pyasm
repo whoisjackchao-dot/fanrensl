@@ -1,0 +1,2228 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/unittest/result.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:55:00 2026
+# Code object: <module>
+# File: unittest\result.py
+
+# Constants:
+#   0: 'Test result object'
+#   1: None
+#   2: ('util',)
+#   3: ('wraps',)
+#   4: True
+#   5: <code object failfast at 0x7987c9553530, file "unittest\result.py", line 12>
+#   6: '\nStdout:\n%s'
+#   7: '\nStderr:\n%s'
+#   8: <code object TestResult at 0x7987c99828b0, file "unittest\result.py", line 24>
+#   9: 'TestResult'
+
+# Names:
+#   0: __doc__
+#   1: io
+#   2: sys
+#   3: traceback
+#   4: 
+#   5: util
+#   6: functools
+#   7: wraps
+#   8: __unittest
+#   9: failfast
+#   10: STDOUT_LINE
+#   11: STDERR_LINE
+#   12: object
+#   13: TestResult
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Test result object')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (io)
+              STORE_NAME               1 (io)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (traceback)
+              STORE_NAME               3 (traceback)
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('util',))
+              IMPORT_NAME              4
+              IMPORT_FROM              5 (util)
+              STORE_NAME               5 (util)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('wraps',))
+              IMPORT_NAME              6 (functools)
+              IMPORT_FROM              7 (wraps)
+              STORE_NAME               7 (wraps)
+              POP_TOP
+
+ 10           LOAD_CONST               4 (True)
+              STORE_NAME               8 (__unittest)
+
+ 12           LOAD_CONST               5 (<code object failfast at 0x7987c9553530, file "unittest\result.py", line 12>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (failfast)
+
+ 20           LOAD_CONST               6 ('\nStdout:\n%s')
+              STORE_NAME              10 (STDOUT_LINE)
+
+ 21           LOAD_CONST               7 ('\nStderr:\n%s')
+              STORE_NAME              11 (STDERR_LINE)
+
+ 24           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object TestResult at 0x7987c99828b0, file "unittest\result.py", line 24>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('TestResult')
+              LOAD_NAME               12 (object)
+              CALL                     3
+              STORE_NAME              13 (TestResult)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object failfast at 0x7987c9553530, file "unittest\result.py", line 12>:
+  --           MAKE_CELL                0 (method)
+
+  12           RESUME                   0
+
+  13           LOAD_GLOBAL              1 (wraps + NULL)
+               LOAD_DEREF               0 (method)
+               CALL                     1
+
+  14           LOAD_FAST_BORROW         0 (method)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object inner at 0x7987c95834b0, file "unittest\result.py", line 13>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  13           CALL                     0
+
+  14           STORE_FAST               1 (inner)
+
+  18           LOAD_FAST_BORROW         1 (inner)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x7987c95834b0, file "unittest\result.py", line 13>:
+  --           COPY_FREE_VARS           1
+
+  13           RESUME                   0
+
+  15           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_CONST               0 ('failfast')
+               LOAD_CONST               1 (False)
+               CALL                     3
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L1)
+               NOT_TAKEN
+
+  16           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                3 (stop + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  17   L1:     LOAD_DEREF               3 (method)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         1 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kw)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               RETURN_VALUE
+
+Disassembly of <code object TestResult at 0x7987c99828b0, file "unittest\result.py", line 24>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  24           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('TestResult')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          24
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  25           LOAD_CONST               1 ('Holder for test result information.\n\nTest results are automatically managed by the TestCase and TestSuite\nclasses, and do not need to be explicitly manipulated by writers of tests.\n\nEach instance holds the total number of tests run, and collections of\nfailures and errors that occurred among those test runs. The collections\ncontain tuples of (testcase, exceptioninfo), where exceptioninfo is the\nformatted traceback of the error that occurred.\n')
+               STORE_NAME               4 (__doc__)
+
+  35           LOAD_CONST               2 (None)
+               STORE_NAME               5 (_previousTestClass)
+
+  36           LOAD_CONST               3 (False)
+               STORE_NAME               6 (_testRunEntered)
+
+  37           LOAD_CONST               3 (False)
+               STORE_NAME               7 (_moduleSetUpFailed)
+
+  38           LOAD_CONST              28 ((None, None, None))
+               LOAD_CONST               4 (<code object __init__ at 0x7987c9932120, file "unittest\result.py", line 38>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (__init__)
+
+  56           LOAD_CONST               5 (<code object printErrors at 0x7987c958edb0, file "unittest\result.py", line 56>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (printErrors)
+
+  59           LOAD_CONST               6 (<code object startTest at 0x7987c95812f0, file "unittest\result.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (startTest)
+
+  65           LOAD_CONST               7 (<code object _setupStdout at 0x7987c994fc30, file "unittest\result.py", line 65>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_setupStdout)
+
+  73           LOAD_CONST               8 (<code object startTestRun at 0x7987c941d1b0, file "unittest\result.py", line 73>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (startTestRun)
+
+  79           LOAD_CONST               9 (<code object stopTest at 0x7987c942d8a0, file "unittest\result.py", line 79>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (stopTest)
+
+  84           LOAD_CONST              10 (<code object _restoreStdout at 0x1291d670, file "unittest\result.py", line 84>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (_restoreStdout)
+
+ 105           LOAD_CONST              11 (<code object stopTestRun at 0x7987c941d0d0, file "unittest\result.py", line 105>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (stopTestRun)
+
+ 111           LOAD_NAME               16 (failfast)
+
+ 112           LOAD_CONST              12 (<code object addError at 0x7987c95811b0, file "unittest\result.py", line 111>)
+               MAKE_FUNCTION
+
+ 111           CALL                     0
+
+ 112           STORE_NAME              17 (addError)
+
+ 119           LOAD_NAME               16 (failfast)
+
+ 120           LOAD_CONST              13 (<code object addFailure at 0x7987c95816b0, file "unittest\result.py", line 119>)
+               MAKE_FUNCTION
+
+ 119           CALL                     0
+
+ 120           STORE_NAME              18 (addFailure)
+
+ 126           LOAD_CONST              14 (<code object addSubTest at 0x7987c9490fb0, file "unittest\result.py", line 126>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (addSubTest)
+
+ 143           LOAD_CONST              15 (<code object addSuccess at 0x7987c941cff0, file "unittest\result.py", line 143>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (addSuccess)
+
+ 147           LOAD_CONST              16 (<code object addSkip at 0x7987c942cad0, file "unittest\result.py", line 147>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (addSkip)
+
+ 151           LOAD_CONST              17 (<code object addExpectedFailure at 0x7987c95da040, file "unittest\result.py", line 151>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (addExpectedFailure)
+
+ 156           LOAD_NAME               16 (failfast)
+
+ 157           LOAD_CONST              18 (<code object addUnexpectedSuccess at 0x7987c95cf220, file "unittest\result.py", line 156>)
+               MAKE_FUNCTION
+
+ 156           CALL                     0
+
+ 157           STORE_NAME              23 (addUnexpectedSuccess)
+
+ 161           LOAD_CONST              19 (<code object addDuration at 0x7987c9595290, file "unittest\result.py", line 161>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (addDuration)
+
+ 172           LOAD_CONST              20 (<code object wasSuccessful at 0x7987c992a4f0, file "unittest\result.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (wasSuccessful)
+
+ 181           LOAD_CONST              21 (<code object stop at 0x7987c9485f20, file "unittest\result.py", line 181>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (stop)
+
+ 185           LOAD_CONST              22 (<code object _exc_info_to_string at 0x12929990, file "unittest\result.py", line 185>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_exc_info_to_string)
+
+ 210           LOAD_CONST              23 (<code object _clean_tracebacks at 0x1289f700, file "unittest\result.py", line 210>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (_clean_tracebacks)
+
+ 238           LOAD_CONST              24 (<code object _is_relevant_tb_level at 0x7987c95ceab0, file "unittest\result.py", line 238>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (_is_relevant_tb_level)
+
+ 241           LOAD_CONST              25 (<code object _remove_unittest_tb_frames at 0x7987c98fdbb0, file "unittest\result.py", line 241>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (_remove_unittest_tb_frames)
+
+ 256           LOAD_CONST              26 (<code object __repr__ at 0x7987c95ffb90, file "unittest\result.py", line 256>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (__repr__)
+               LOAD_CONST              27 (('_mirrorOutput', '_original_stderr', '_original_stdout', '_stderr_buffer', '_stdout_buffer', 'buffer', 'collectedDurations', 'errors', 'expectedFailures', 'failfast', 'failures', 'shouldStop', 'skipped', 'tb_locals', 'testsRun', 'unexpectedSuccesses'))
+               STORE_NAME              32 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              33 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9932120, file "unittest\result.py", line 38>:
+ 38           RESUME                   0
+
+ 39           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (failfast)
+
+ 40           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (failures)
+
+ 41           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (errors)
+
+ 42           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (testsRun)
+
+ 43           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (skipped)
+
+ 44           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (expectedFailures)
+
+ 45           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (unexpectedSuccesses)
+
+ 46           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (collectedDurations)
+
+ 47           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (shouldStop)
+
+ 48           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (buffer)
+
+ 49           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (tb_locals)
+
+ 50           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (_stdout_buffer)
+
+ 51           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (_stderr_buffer)
+
+ 52           LOAD_GLOBAL             26 (sys)
+              LOAD_ATTR               28 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (_original_stdout)
+
+ 53           LOAD_GLOBAL             26 (sys)
+              LOAD_ATTR               32 (stderr)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              17 (_original_stderr)
+
+ 54           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              18 (_mirrorOutput)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object printErrors at 0x7987c958edb0, file "unittest\result.py", line 56>:
+ 56           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object startTest at 0x7987c95812f0, file "unittest\result.py", line 59>:
+ 59           RESUME                   0
+
+ 61           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (testsRun)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (testsRun)
+
+ 62           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_mirrorOutput)
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_setupStdout + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _setupStdout at 0x7987c994fc30, file "unittest\result.py", line 65>:
+ 65           RESUME                   0
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      111 (to L2)
+              NOT_TAKEN
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stderr_buffer)
+              POP_JUMP_IF_NOT_NONE    53 (to L1)
+              NOT_TAKEN
+
+ 68           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_stderr_buffer)
+
+ 69           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_stdout_buffer)
+
+ 70   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_stdout_buffer)
+              LOAD_GLOBAL             10 (sys)
+              STORE_ATTR               6 (stdout)
+
+ 71           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stderr_buffer)
+              LOAD_GLOBAL             10 (sys)
+              STORE_ATTR               7 (stderr)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 66   L2:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object startTestRun at 0x7987c941d1b0, file "unittest\result.py", line 73>:
+ 73           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object stopTest at 0x7987c942d8a0, file "unittest\result.py", line 79>:
+ 79           RESUME                   0
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_restoreStdout + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 82           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _restoreStdout at 0x1291d670, file "unittest\result.py", line 84>:
+ 84           RESUME                   0
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (buffer)
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      385 (to L5)
+              NOT_TAKEN
+
+ 86           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_mirrorOutput)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      217 (to L4)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL              4 (sys)
+              LOAD_ATTR                6 (stdout)
+              LOAD_ATTR                9 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (output)
+
+ 88           LOAD_GLOBAL              4 (sys)
+              LOAD_ATTR               10 (stderr)
+              LOAD_ATTR                9 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (error)
+
+ 89           LOAD_FAST_BORROW         1 (output)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L2)
+              NOT_TAKEN
+
+ 90           LOAD_FAST_BORROW         1 (output)
+              LOAD_ATTR               13 (endswith + NULL|self)
+              LOAD_CONST               0 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         1 (output)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (output)
+
+ 92   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_original_stdout)
+              LOAD_ATTR               17 (write + NULL|self)
+              LOAD_GLOBAL             18 (STDOUT_LINE)
+              LOAD_FAST_BORROW         1 (output)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+ 93   L2:     LOAD_FAST_BORROW         2 (error)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L4)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         2 (error)
+              LOAD_ATTR               13 (endswith + NULL|self)
+              LOAD_CONST               0 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L3)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (error)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (error)
+
+ 96   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_original_stderr)
+              LOAD_ATTR               17 (write + NULL|self)
+              LOAD_GLOBAL             22 (STDERR_LINE)
+              LOAD_FAST_BORROW         2 (error)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+ 98   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_original_stdout)
+              LOAD_GLOBAL              4 (sys)
+              STORE_ATTR               3 (stdout)
+
+ 99           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_original_stderr)
+              LOAD_GLOBAL              4 (sys)
+              STORE_ATTR               5 (stderr)
+
+100           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (_stdout_buffer)
+              LOAD_ATTR               27 (seek + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              POP_TOP
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (_stdout_buffer)
+              LOAD_ATTR               29 (truncate + NULL|self)
+              CALL                     0
+              POP_TOP
+
+102           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               30 (_stderr_buffer)
+              LOAD_ATTR               27 (seek + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              POP_TOP
+
+103           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               30 (_stderr_buffer)
+              LOAD_ATTR               29 (truncate + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 85   L5:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object stopTestRun at 0x7987c941d0d0, file "unittest\result.py", line 105>:
+105           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addError at 0x7987c95811b0, file "unittest\result.py", line 111>:
+111           RESUME                   0
+
+116           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (errors)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+117           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addFailure at 0x7987c95816b0, file "unittest\result.py", line 119>:
+119           RESUME                   0
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (failures)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+124           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSubTest at 0x7987c9490fb0, file "unittest\result.py", line 126>:
+126           RESUME                   0
+
+133           LOAD_FAST_BORROW         3 (err)
+              POP_JUMP_IF_NONE       138 (to L4)
+              NOT_TAKEN
+
+134           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               2 ('failfast')
+              LOAD_CONST               3 (False)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+135           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (stop + NULL|self)
+              CALL                     0
+              POP_TOP
+
+136   L1:     LOAD_GLOBAL              5 (issubclass + NULL)
+              LOAD_FAST_BORROW         3 (err)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         1 (test)
+              LOAD_ATTR                6 (failureException)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (failures)
+              STORE_FAST               4 (errors)
+              JUMP_FORWARD            12 (to L3)
+
+139   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (errors)
+              STORE_FAST               4 (errors)
+
+140   L3:     LOAD_FAST_BORROW         4 (errors)
+              LOAD_ATTR               13 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (subtest, self)
+              LOAD_ATTR               15 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+141           LOAD_CONST               4 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_mirrorOutput)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+133   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSuccess at 0x7987c941cff0, file "unittest\result.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSkip at 0x7987c942cad0, file "unittest\result.py", line 147>:
+147           RESUME                   0
+
+149           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (skipped)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (test, reason)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addExpectedFailure at 0x7987c95da040, file "unittest\result.py", line 151>:
+151           RESUME                   0
+
+153           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (expectedFailures)
+              LOAD_ATTR                3 (append + NULL|self)
+
+154           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+
+153           CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addUnexpectedSuccess at 0x7987c95cf220, file "unittest\result.py", line 156>:
+156           RESUME                   0
+
+159           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (unexpectedSuccesses)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (test)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addDuration at 0x7987c9595290, file "unittest\result.py", line 161>:
+161           RESUME                   0
+
+168           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('collectedDurations')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       41 (to L1)
+              NOT_TAKEN
+
+170           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (collectedDurations)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST_BORROW         1 (test)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (elapsed)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+168   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object wasSuccessful at 0x7987c992a4f0, file "unittest\result.py", line 172>:
+172           RESUME                   0
+
+177           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (failures)
+              CALL                     1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (errors)
+              CALL                     1
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              JUMP_FORWARD             2 (to L2)
+      L1:     SWAP                     2
+              POP_TOP
+      L2:     COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L3)
+              NOT_TAKEN
+              POP_TOP
+
+178           LOAD_GLOBAL              7 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('unexpectedSuccesses')
+              CALL                     2
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        25 (to L3)
+              NOT_TAKEN
+              POP_TOP
+
+179           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (unexpectedSuccesses)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+
+177   L3:     RETURN_VALUE
+
+Disassembly of <code object stop at 0x7987c9485f20, file "unittest\result.py", line 181>:
+181           RESUME                   0
+
+183           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (shouldStop)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _exc_info_to_string at 0x12929990, file "unittest\result.py", line 185>:
+185           RESUME                   0
+
+187           LOAD_FAST_BORROW         1 (err)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (exctype, value)
+              STORE_FAST               5 (tb)
+
+188           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_clean_tracebacks + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (exctype, value)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (tb, test)
+              CALL                     4
+              STORE_FAST               5 (tb)
+
+189           LOAD_GLOBAL              2 (traceback)
+              LOAD_ATTR                4 (TracebackException)
+              PUSH_NULL
+
+190           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (exctype, value)
+              LOAD_FAST_BORROW         5 (tb)
+
+191           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (tb_locals)
+              LOAD_CONST               1 (True)
+
+189           LOAD_CONST               2 (('capture_locals', 'compact'))
+              CALL_KW                  5
+              STORE_FAST               6 (tb_e)
+
+192           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('can_colorize',))
+              IMPORT_NAME              4 (_colorize)
+              IMPORT_FROM              5 (can_colorize)
+              STORE_FAST               7 (can_colorize)
+              POP_TOP
+
+194           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               4 ('stream')
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST_BORROW         7 (can_colorize)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (stream)
+              LOAD_CONST               5 (('file',))
+              CALL_KW                  1
+      L1:     STORE_FAST               8 (colorize)
+
+195           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_FAST_BORROW         6 (tb_e)
+              LOAD_ATTR               19 (format + NULL|self)
+              LOAD_FAST_BORROW         8 (colorize)
+              LOAD_CONST               6 (('colorize',))
+              CALL_KW                  1
+              CALL                     1
+              STORE_FAST               9 (msgLines)
+
+197           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      197 (to L5)
+              NOT_TAKEN
+
+198           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               24 (stdout)
+              LOAD_ATTR               27 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST              10 (output)
+
+199           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               28 (stderr)
+              LOAD_ATTR               27 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST              11 (error)
+
+200           LOAD_FAST_BORROW        10 (output)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+
+201           LOAD_FAST_BORROW        10 (output)
+              LOAD_ATTR               31 (endswith + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L2)
+              NOT_TAKEN
+
+202           LOAD_FAST_BORROW        10 (output)
+              LOAD_CONST               7 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST              10 (output)
+
+203   L2:     LOAD_FAST_BORROW         9 (msgLines)
+              LOAD_ATTR               33 (append + NULL|self)
+              LOAD_GLOBAL             34 (STDOUT_LINE)
+              LOAD_FAST_BORROW        10 (output)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+204   L3:     LOAD_FAST_BORROW        11 (error)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       61 (to L5)
+              NOT_TAKEN
+
+205           LOAD_FAST_BORROW        11 (error)
+              LOAD_ATTR               31 (endswith + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L4)
+              NOT_TAKEN
+
+206           LOAD_FAST_BORROW        11 (error)
+              LOAD_CONST               7 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST              11 (error)
+
+207   L4:     LOAD_FAST_BORROW         9 (msgLines)
+              LOAD_ATTR               33 (append + NULL|self)
+              LOAD_GLOBAL             36 (STDERR_LINE)
+              LOAD_FAST_BORROW        11 (error)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+208   L5:     LOAD_CONST               8 ('')
+              LOAD_ATTR               39 (join + NULL|self)
+              LOAD_FAST_BORROW         9 (msgLines)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _clean_tracebacks at 0x1289f700, file "unittest\result.py", line 210>:
+210            RESUME                   0
+
+211            LOAD_CONST               0 (None)
+               STORE_FAST               5 (ret)
+
+212            LOAD_CONST               1 (True)
+               STORE_FAST               6 (first)
+
+213            LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exctype, value)
+               LOAD_FAST_BORROW         3 (tb)
+               BUILD_TUPLE              3
+               BUILD_LIST               1
+               STORE_FAST               7 (excs)
+
+214            LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         2 (value)
+               CALL                     1
+               BUILD_SET                1
+               STORE_FAST               8 (seen)
+
+215    L1:     LOAD_FAST_BORROW         7 (excs)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      243 (to L12)
+               NOT_TAKEN
+
+216            LOAD_FAST_BORROW         7 (excs)
+               LOAD_ATTR                3 (pop + NULL|self)
+               CALL                     0
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (exctype, value)
+               STORE_FAST               3 (tb)
+
+218    L2:     LOAD_FAST_BORROW         3 (tb)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       38 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                5 (_is_relevant_tb_level + NULL|self)
+               LOAD_FAST_BORROW         3 (tb)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L3)
+               NOT_TAKEN
+
+219            LOAD_FAST_BORROW         3 (tb)
+               LOAD_ATTR                6 (tb_next)
+               STORE_FAST               3 (tb)
+               JUMP_BACKWARD           45 (to L2)
+
+222    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (exctype, test)
+               LOAD_ATTR                8 (failureException)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+
+223            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               11 (_remove_unittest_tb_frames + NULL|self)
+               LOAD_FAST_BORROW         3 (tb)
+               CALL                     1
+               POP_TOP
+
+225    L4:     LOAD_FAST_BORROW         6 (first)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L5)
+               NOT_TAKEN
+
+226            LOAD_FAST                3 (tb)
+               STORE_FAST               5 (ret)
+
+227            LOAD_CONST               2 (False)
+               STORE_FAST               6 (first)
+               JUMP_FORWARD             6 (to L6)
+
+229    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tb, value)
+               STORE_ATTR               6 (__traceback__)
+
+231    L6:     LOAD_FAST_BORROW         2 (value)
+               POP_JUMP_IF_NOT_NONE     3 (to L7)
+               NOT_TAKEN
+               JUMP_BACKWARD          129 (to L1)
+
+232    L7:     LOAD_FAST_BORROW         2 (value)
+               LOAD_ATTR               14 (__cause__)
+               LOAD_FAST_BORROW         2 (value)
+               LOAD_ATTR               16 (__context__)
+               BUILD_TUPLE              2
+               GET_ITER
+       L8:     FOR_ITER                91 (to L11)
+               STORE_FAST               9 (c)
+
+233            LOAD_FAST_BORROW         9 (c)
+               POP_JUMP_IF_NOT_NONE     3 (to L9)
+               NOT_TAKEN
+               JUMP_BACKWARD            9 (to L8)
+       L9:     LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (seen)
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_TRUE         3 (to L10)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L8)
+
+234   L10:     LOAD_FAST_BORROW         7 (excs)
+               LOAD_ATTR               19 (append + NULL|self)
+               LOAD_GLOBAL             21 (type + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 153 (c, c)
+               LOAD_ATTR               12 (__traceback__)
+               BUILD_TUPLE              3
+               CALL                     1
+               POP_TOP
+
+235            LOAD_FAST_BORROW         8 (seen)
+               LOAD_ATTR               23 (add + NULL|self)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           93 (to L8)
+
+232   L11:     END_FOR
+               POP_ITER
+               JUMP_BACKWARD          250 (to L1)
+
+236   L12:     LOAD_FAST_BORROW         5 (ret)
+               RETURN_VALUE
+
+Disassembly of <code object _is_relevant_tb_level at 0x7987c95ceab0, file "unittest\result.py", line 238>:
+238           RESUME                   0
+
+239           LOAD_CONST               0 ('__unittest')
+              LOAD_FAST_BORROW         1 (tb)
+              LOAD_ATTR                0 (tb_frame)
+              LOAD_ATTR                2 (f_globals)
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE
+
+Disassembly of <code object _remove_unittest_tb_frames at 0x7987c98fdbb0, file "unittest\result.py", line 241>:
+241           RESUME                   0
+
+249           LOAD_CONST               1 (None)
+              STORE_FAST               2 (prev)
+
+250   L1:     LOAD_FAST_BORROW         1 (tb)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_is_relevant_tb_level + NULL|self)
+              LOAD_FAST_BORROW         1 (tb)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L2)
+              NOT_TAKEN
+
+251           LOAD_FAST                1 (tb)
+              STORE_FAST               2 (prev)
+
+252           LOAD_FAST_BORROW         1 (tb)
+              LOAD_ATTR                2 (tb_next)
+              STORE_FAST               1 (tb)
+              JUMP_BACKWARD           47 (to L1)
+
+253   L2:     LOAD_FAST_BORROW         2 (prev)
+              POP_JUMP_IF_NONE        10 (to L3)
+              NOT_TAKEN
+
+254           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (prev)
+              STORE_ATTR               1 (tb_next)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+253   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95ffb90, file "unittest\result.py", line 256>:
+256           RESUME                   0
+
+257           LOAD_CONST               0 ('<%s run=%i errors=%i failures=%i>')
+
+258           LOAD_GLOBAL              0 (util)
+              LOAD_ATTR                2 (strclass)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__class__)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (testsRun)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (errors)
+              CALL                     1
+
+259           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (failures)
+              CALL                     1
+
+258           BUILD_TUPLE              4
+
+257           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = failfast (file: unittest\result.py) ---
+
+  --           MAKE_CELL                0 (method)
+
+  12           RESUME                   0
+
+  13           LOAD_GLOBAL              1 (wraps + NULL)
+               LOAD_DEREF               0 (method)
+               CALL                     1
+
+  14           LOAD_FAST_BORROW         0 (method)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object inner at 0x7987c95834b0, file "unittest\result.py", line 13>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  13           CALL                     0
+
+  14           STORE_FAST               1 (inner)
+
+  18           LOAD_FAST_BORROW         1 (inner)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x7987c95834b0, file "unittest\result.py", line 13>:
+  --           COPY_FREE_VARS           1
+
+  13           RESUME                   0
+
+  15           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_CONST               0 ('failfast')
+               LOAD_CONST               1 (False)
+               CALL                     3
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L1)
+               NOT_TAKEN
+
+  16           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                3 (stop + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  17   L1:     LOAD_DEREF               3 (method)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         1 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kw)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               RETURN_VALUE
+
+
+# --- Nested code: const[8] = TestResult (file: unittest\result.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  24           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('TestResult')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          24
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  25           LOAD_CONST               1 ('Holder for test result information.\n\nTest results are automatically managed by the TestCase and TestSuite\nclasses, and do not need to be explicitly manipulated by writers of tests.\n\nEach instance holds the total number of tests run, and collections of\nfailures and errors that occurred among those test runs. The collections\ncontain tuples of (testcase, exceptioninfo), where exceptioninfo is the\nformatted traceback of the error that occurred.\n')
+               STORE_NAME               4 (__doc__)
+
+  35           LOAD_CONST               2 (None)
+               STORE_NAME               5 (_previousTestClass)
+
+  36           LOAD_CONST               3 (False)
+               STORE_NAME               6 (_testRunEntered)
+
+  37           LOAD_CONST               3 (False)
+               STORE_NAME               7 (_moduleSetUpFailed)
+
+  38           LOAD_CONST              28 ((None, None, None))
+               LOAD_CONST               4 (<code object __init__ at 0x7987c9932120, file "unittest\result.py", line 38>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (__init__)
+
+  56           LOAD_CONST               5 (<code object printErrors at 0x7987c958edb0, file "unittest\result.py", line 56>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (printErrors)
+
+  59           LOAD_CONST               6 (<code object startTest at 0x7987c95812f0, file "unittest\result.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (startTest)
+
+  65           LOAD_CONST               7 (<code object _setupStdout at 0x7987c994fc30, file "unittest\result.py", line 65>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_setupStdout)
+
+  73           LOAD_CONST               8 (<code object startTestRun at 0x7987c941d1b0, file "unittest\result.py", line 73>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (startTestRun)
+
+  79           LOAD_CONST               9 (<code object stopTest at 0x7987c942d8a0, file "unittest\result.py", line 79>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (stopTest)
+
+  84           LOAD_CONST              10 (<code object _restoreStdout at 0x1291d670, file "unittest\result.py", line 84>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (_restoreStdout)
+
+ 105           LOAD_CONST              11 (<code object stopTestRun at 0x7987c941d0d0, file "unittest\result.py", line 105>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (stopTestRun)
+
+ 111           LOAD_NAME               16 (failfast)
+
+ 112           LOAD_CONST              12 (<code object addError at 0x7987c95811b0, file "unittest\result.py", line 111>)
+               MAKE_FUNCTION
+
+ 111           CALL                     0
+
+ 112           STORE_NAME              17 (addError)
+
+ 119           LOAD_NAME               16 (failfast)
+
+ 120           LOAD_CONST              13 (<code object addFailure at 0x7987c95816b0, file "unittest\result.py", line 119>)
+               MAKE_FUNCTION
+
+ 119           CALL                     0
+
+ 120           STORE_NAME              18 (addFailure)
+
+ 126           LOAD_CONST              14 (<code object addSubTest at 0x7987c9490fb0, file "unittest\result.py", line 126>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (addSubTest)
+
+ 143           LOAD_CONST              15 (<code object addSuccess at 0x7987c941cff0, file "unittest\result.py", line 143>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (addSuccess)
+
+ 147           LOAD_CONST              16 (<code object addSkip at 0x7987c942cad0, file "unittest\result.py", line 147>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (addSkip)
+
+ 151           LOAD_CONST              17 (<code object addExpectedFailure at 0x7987c95da040, file "unittest\result.py", line 151>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (addExpectedFailure)
+
+ 156           LOAD_NAME               16 (failfast)
+
+ 157           LOAD_CONST              18 (<code object addUnexpectedSuccess at 0x7987c95cf220, file "unittest\result.py", line 156>)
+               MAKE_FUNCTION
+
+ 156           CALL                     0
+
+ 157           STORE_NAME              23 (addUnexpectedSuccess)
+
+ 161           LOAD_CONST              19 (<code object addDuration at 0x7987c9595290, file "unittest\result.py", line 161>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (addDuration)
+
+ 172           LOAD_CONST              20 (<code object wasSuccessful at 0x7987c992a4f0, file "unittest\result.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (wasSuccessful)
+
+ 181           LOAD_CONST              21 (<code object stop at 0x7987c9485f20, file "unittest\result.py", line 181>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (stop)
+
+ 185           LOAD_CONST              22 (<code object _exc_info_to_string at 0x12929990, file "unittest\result.py", line 185>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_exc_info_to_string)
+
+ 210           LOAD_CONST              23 (<code object _clean_tracebacks at 0x1289f700, file "unittest\result.py", line 210>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (_clean_tracebacks)
+
+ 238           LOAD_CONST              24 (<code object _is_relevant_tb_level at 0x7987c95ceab0, file "unittest\result.py", line 238>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (_is_relevant_tb_level)
+
+ 241           LOAD_CONST              25 (<code object _remove_unittest_tb_frames at 0x7987c98fdbb0, file "unittest\result.py", line 241>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (_remove_unittest_tb_frames)
+
+ 256           LOAD_CONST              26 (<code object __repr__ at 0x7987c95ffb90, file "unittest\result.py", line 256>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (__repr__)
+               LOAD_CONST              27 (('_mirrorOutput', '_original_stderr', '_original_stdout', '_stderr_buffer', '_stdout_buffer', 'buffer', 'collectedDurations', 'errors', 'expectedFailures', 'failfast', 'failures', 'shouldStop', 'skipped', 'tb_locals', 'testsRun', 'unexpectedSuccesses'))
+               STORE_NAME              32 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              33 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9932120, file "unittest\result.py", line 38>:
+ 38           RESUME                   0
+
+ 39           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (failfast)
+
+ 40           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (failures)
+
+ 41           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (errors)
+
+ 42           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (testsRun)
+
+ 43           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (skipped)
+
+ 44           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (expectedFailures)
+
+ 45           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (unexpectedSuccesses)
+
+ 46           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (collectedDurations)
+
+ 47           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (shouldStop)
+
+ 48           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (buffer)
+
+ 49           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (tb_locals)
+
+ 50           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (_stdout_buffer)
+
+ 51           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (_stderr_buffer)
+
+ 52           LOAD_GLOBAL             26 (sys)
+              LOAD_ATTR               28 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (_original_stdout)
+
+ 53           LOAD_GLOBAL             26 (sys)
+              LOAD_ATTR               32 (stderr)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              17 (_original_stderr)
+
+ 54           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              18 (_mirrorOutput)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object printErrors at 0x7987c958edb0, file "unittest\result.py", line 56>:
+ 56           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object startTest at 0x7987c95812f0, file "unittest\result.py", line 59>:
+ 59           RESUME                   0
+
+ 61           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (testsRun)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (testsRun)
+
+ 62           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_mirrorOutput)
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_setupStdout + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _setupStdout at 0x7987c994fc30, file "unittest\result.py", line 65>:
+ 65           RESUME                   0
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      111 (to L2)
+              NOT_TAKEN
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stderr_buffer)
+              POP_JUMP_IF_NOT_NONE    53 (to L1)
+              NOT_TAKEN
+
+ 68           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_stderr_buffer)
+
+ 69           LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_stdout_buffer)
+
+ 70   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_stdout_buffer)
+              LOAD_GLOBAL             10 (sys)
+              STORE_ATTR               6 (stdout)
+
+ 71           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stderr_buffer)
+              LOAD_GLOBAL             10 (sys)
+              STORE_ATTR               7 (stderr)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 66   L2:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object startTestRun at 0x7987c941d1b0, file "unittest\result.py", line 73>:
+ 73           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object stopTest at 0x7987c942d8a0, file "unittest\result.py", line 79>:
+ 79           RESUME                   0
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_restoreStdout + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 82           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _restoreStdout at 0x1291d670, file "unittest\result.py", line 84>:
+ 84           RESUME                   0
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (buffer)
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      385 (to L5)
+              NOT_TAKEN
+
+ 86           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_mirrorOutput)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      217 (to L4)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL              4 (sys)
+              LOAD_ATTR                6 (stdout)
+              LOAD_ATTR                9 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (output)
+
+ 88           LOAD_GLOBAL              4 (sys)
+              LOAD_ATTR               10 (stderr)
+              LOAD_ATTR                9 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (error)
+
+ 89           LOAD_FAST_BORROW         1 (output)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L2)
+              NOT_TAKEN
+
+ 90           LOAD_FAST_BORROW         1 (output)
+              LOAD_ATTR               13 (endswith + NULL|self)
+              LOAD_CONST               0 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         1 (output)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (output)
+
+ 92   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_original_stdout)
+              LOAD_ATTR               17 (write + NULL|self)
+              LOAD_GLOBAL             18 (STDOUT_LINE)
+              LOAD_FAST_BORROW         1 (output)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+ 93   L2:     LOAD_FAST_BORROW         2 (error)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L4)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         2 (error)
+              LOAD_ATTR               13 (endswith + NULL|self)
+              LOAD_CONST               0 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L3)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (error)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (error)
+
+ 96   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_original_stderr)
+              LOAD_ATTR               17 (write + NULL|self)
+              LOAD_GLOBAL             22 (STDERR_LINE)
+              LOAD_FAST_BORROW         2 (error)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+ 98   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_original_stdout)
+              LOAD_GLOBAL              4 (sys)
+              STORE_ATTR               3 (stdout)
+
+ 99           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_original_stderr)
+              LOAD_GLOBAL              4 (sys)
+              STORE_ATTR               5 (stderr)
+
+100           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (_stdout_buffer)
+              LOAD_ATTR               27 (seek + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              POP_TOP
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (_stdout_buffer)
+              LOAD_ATTR               29 (truncate + NULL|self)
+              CALL                     0
+              POP_TOP
+
+102           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               30 (_stderr_buffer)
+              LOAD_ATTR               27 (seek + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              POP_TOP
+
+103           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               30 (_stderr_buffer)
+              LOAD_ATTR               29 (truncate + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 85   L5:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object stopTestRun at 0x7987c941d0d0, file "unittest\result.py", line 105>:
+105           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addError at 0x7987c95811b0, file "unittest\result.py", line 111>:
+111           RESUME                   0
+
+116           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (errors)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+117           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addFailure at 0x7987c95816b0, file "unittest\result.py", line 119>:
+119           RESUME                   0
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (failures)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+124           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mirrorOutput)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSubTest at 0x7987c9490fb0, file "unittest\result.py", line 126>:
+126           RESUME                   0
+
+133           LOAD_FAST_BORROW         3 (err)
+              POP_JUMP_IF_NONE       138 (to L4)
+              NOT_TAKEN
+
+134           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               2 ('failfast')
+              LOAD_CONST               3 (False)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+135           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (stop + NULL|self)
+              CALL                     0
+              POP_TOP
+
+136   L1:     LOAD_GLOBAL              5 (issubclass + NULL)
+              LOAD_FAST_BORROW         3 (err)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         1 (test)
+              LOAD_ATTR                6 (failureException)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (failures)
+              STORE_FAST               4 (errors)
+              JUMP_FORWARD            12 (to L3)
+
+139   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (errors)
+              STORE_FAST               4 (errors)
+
+140   L3:     LOAD_FAST_BORROW         4 (errors)
+              LOAD_ATTR               13 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (subtest, self)
+              LOAD_ATTR               15 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+141           LOAD_CONST               4 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_mirrorOutput)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+133   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSuccess at 0x7987c941cff0, file "unittest\result.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addSkip at 0x7987c942cad0, file "unittest\result.py", line 147>:
+147           RESUME                   0
+
+149           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (skipped)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (test, reason)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addExpectedFailure at 0x7987c95da040, file "unittest\result.py", line 151>:
+151           RESUME                   0
+
+153           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (expectedFailures)
+              LOAD_ATTR                3 (append + NULL|self)
+
+154           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (test, self)
+              LOAD_ATTR                5 (_exc_info_to_string + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (err, test)
+              CALL                     2
+              BUILD_TUPLE              2
+
+153           CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addUnexpectedSuccess at 0x7987c95cf220, file "unittest\result.py", line 156>:
+156           RESUME                   0
+
+159           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (unexpectedSuccesses)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (test)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object addDuration at 0x7987c9595290, file "unittest\result.py", line 161>:
+161           RESUME                   0
+
+168           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('collectedDurations')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       41 (to L1)
+              NOT_TAKEN
+
+170           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (collectedDurations)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST_BORROW         1 (test)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (elapsed)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+168   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object wasSuccessful at 0x7987c992a4f0, file "unittest\result.py", line 172>:
+172           RESUME                   0
+
+177           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (failures)
+              CALL                     1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (errors)
+              CALL                     1
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              JUMP_FORWARD             2 (to L2)
+      L1:     SWAP                     2
+              POP_TOP
+      L2:     COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L3)
+              NOT_TAKEN
+              POP_TOP
+
+178           LOAD_GLOBAL              7 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('unexpectedSuccesses')
+              CALL                     2
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        25 (to L3)
+              NOT_TAKEN
+              POP_TOP
+
+179           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (unexpectedSuccesses)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+
+177   L3:     RETURN_VALUE
+
+Disassembly of <code object stop at 0x7987c9485f20, file "unittest\result.py", line 181>:
+181           RESUME                   0
+
+183           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (shouldStop)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _exc_info_to_string at 0x12929990, file "unittest\result.py", line 185>:
+185           RESUME                   0
+
+187           LOAD_FAST_BORROW         1 (err)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (exctype, value)
+              STORE_FAST               5 (tb)
+
+188           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_clean_tracebacks + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (exctype, value)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (tb, test)
+              CALL                     4
+              STORE_FAST               5 (tb)
+
+189           LOAD_GLOBAL              2 (traceback)
+              LOAD_ATTR                4 (TracebackException)
+              PUSH_NULL
+
+190           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (exctype, value)
+              LOAD_FAST_BORROW         5 (tb)
+
+191           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (tb_locals)
+              LOAD_CONST               1 (True)
+
+189           LOAD_CONST               2 (('capture_locals', 'compact'))
+              CALL_KW                  5
+              STORE_FAST               6 (tb_e)
+
+192           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('can_colorize',))
+              IMPORT_NAME              4 (_colorize)
+              IMPORT_FROM              5 (can_colorize)
+              STORE_FAST               7 (can_colorize)
+              POP_TOP
+
+194           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               4 ('stream')
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST_BORROW         7 (can_colorize)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (stream)
+              LOAD_CONST               5 (('file',))
+              CALL_KW                  1
+      L1:     STORE_FAST               8 (colorize)
+
+195           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_FAST_BORROW         6 (tb_e)
+              LOAD_ATTR               19 (format + NULL|self)
+              LOAD_FAST_BORROW         8 (colorize)
+              LOAD_CONST               6 (('colorize',))
+              CALL_KW                  1
+              CALL                     1
+              STORE_FAST               9 (msgLines)
+
+197           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      197 (to L5)
+              NOT_TAKEN
+
+198           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               24 (stdout)
+              LOAD_ATTR               27 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST              10 (output)
+
+199           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               28 (stderr)
+              LOAD_ATTR               27 (getvalue + NULL|self)
+              CALL                     0
+              STORE_FAST              11 (error)
+
+200           LOAD_FAST_BORROW        10 (output)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+
+201           LOAD_FAST_BORROW        10 (output)
+              LOAD_ATTR               31 (endswith + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L2)
+              NOT_TAKEN
+
+202           LOAD_FAST_BORROW        10 (output)
+              LOAD_CONST               7 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST              10 (output)
+
+203   L2:     LOAD_FAST_BORROW         9 (msgLines)
+              LOAD_ATTR               33 (append + NULL|self)
+              LOAD_GLOBAL             34 (STDOUT_LINE)
+              LOAD_FAST_BORROW        10 (output)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+204   L3:     LOAD_FAST_BORROW        11 (error)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       61 (to L5)
+              NOT_TAKEN
+
+205           LOAD_FAST_BORROW        11 (error)
+              LOAD_ATTR               31 (endswith + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L4)
+              NOT_TAKEN
+
+206           LOAD_FAST_BORROW        11 (error)
+              LOAD_CONST               7 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST              11 (error)
+
+207   L4:     LOAD_FAST_BORROW         9 (msgLines)
+              LOAD_ATTR               33 (append + NULL|self)
+              LOAD_GLOBAL             36 (STDERR_LINE)
+              LOAD_FAST_BORROW        11 (error)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+208   L5:     LOAD_CONST               8 ('')
+              LOAD_ATTR               39 (join + NULL|self)
+              LOAD_FAST_BORROW         9 (msgLines)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _clean_tracebacks at 0x1289f700, file "unittest\result.py", line 210>:
+210            RESUME                   0
+
+211            LOAD_CONST               0 (None)
+               STORE_FAST               5 (ret)
+
+212            LOAD_CONST               1 (True)
+               STORE_FAST               6 (first)
+
+213            LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exctype, value)
+               LOAD_FAST_BORROW         3 (tb)
+               BUILD_TUPLE              3
+               BUILD_LIST               1
+               STORE_FAST               7 (excs)
+
+214            LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         2 (value)
+               CALL                     1
+               BUILD_SET                1
+               STORE_FAST               8 (seen)
+
+215    L1:     LOAD_FAST_BORROW         7 (excs)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      243 (to L12)
+               NOT_TAKEN
+
+216            LOAD_FAST_BORROW         7 (excs)
+               LOAD_ATTR                3 (pop + NULL|self)
+               CALL                     0
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (exctype, value)
+               STORE_FAST               3 (tb)
+
+218    L2:     LOAD_FAST_BORROW         3 (tb)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       38 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                5 (_is_relevant_tb_level + NULL|self)
+               LOAD_FAST_BORROW         3 (tb)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L3)
+               NOT_TAKEN
+
+219            LOAD_FAST_BORROW         3 (tb)
+               LOAD_ATTR                6 (tb_next)
+               STORE_FAST               3 (tb)
+               JUMP_BACKWARD           45 (to L2)
+
+222    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (exctype, test)
+               LOAD_ATTR                8 (failureException)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+
+223            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               11 (_remove_unittest_tb_frames + NULL|self)
+               LOAD_FAST_BORROW         3 (tb)
+               CALL                     1
+               POP_TOP
+
+225    L4:     LOAD_FAST_BORROW         6 (first)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L5)
+               NOT_TAKEN
+
+226            LOAD_FAST                3 (tb)
+               STORE_FAST               5 (ret)
+
+227            LOAD_CONST               2 (False)
+               STORE_FAST               6 (first)
+               JUMP_FORWARD             6 (to L6)
+
+229    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tb, value)
+               STORE_ATTR               6 (__traceback__)
+
+231    L6:     LOAD_FAST_BORROW         2 (value)
+               POP_JUMP_IF_NOT_NONE     3 (to L7)
+               NOT_TAKEN
+               JUMP_BACKWARD          129 (to L1)
+
+232    L7:     LOAD_FAST_BORROW         2 (value)
+               LOAD_ATTR               14 (__cause__)
+               LOAD_FAST_BORROW         2 (value)
+               LOAD_ATTR               16 (__context__)
+               BUILD_TUPLE              2
+               GET_ITER
+       L8:     FOR_ITER                91 (to L11)
+               STORE_FAST               9 (c)
+
+233            LOAD_FAST_BORROW         9 (c)
+               POP_JUMP_IF_NOT_NONE     3 (to L9)
+               NOT_TAKEN
+               JUMP_BACKWARD            9 (to L8)
+       L9:     LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (seen)
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_TRUE         3 (to L10)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L8)
+
+234   L10:     LOAD_FAST_BORROW         7 (excs)
+               LOAD_ATTR               19 (append + NULL|self)
+               LOAD_GLOBAL             21 (type + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 153 (c, c)
+               LOAD_ATTR               12 (__traceback__)
+               BUILD_TUPLE              3
+               CALL                     1
+               POP_TOP
+
+235            LOAD_FAST_BORROW         8 (seen)
+               LOAD_ATTR               23 (add + NULL|self)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST_BORROW         9 (c)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           93 (to L8)
+
+232   L11:     END_FOR
+               POP_ITER
+               JUMP_BACKWARD          250 (to L1)
+
+236   L12:     LOAD_FAST_BORROW         5 (ret)
+               RETURN_VALUE
+
+Disassembly of <code object _is_relevant_tb_level at 0x7987c95ceab0, file "unittest\result.py", line 238>:
+238           RESUME                   0
+
+239           LOAD_CONST               0 ('__unittest')
+              LOAD_FAST_BORROW         1 (tb)
+              LOAD_ATTR                0 (tb_frame)
+              LOAD_ATTR                2 (f_globals)
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE
+
+Disassembly of <code object _remove_unittest_tb_frames at 0x7987c98fdbb0, file "unittest\result.py", line 241>:
+241           RESUME                   0
+
+249           LOAD_CONST               1 (None)
+              STORE_FAST               2 (prev)
+
+250   L1:     LOAD_FAST_BORROW         1 (tb)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_is_relevant_tb_level + NULL|self)
+              LOAD_FAST_BORROW         1 (tb)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L2)
+              NOT_TAKEN
+
+251           LOAD_FAST                1 (tb)
+              STORE_FAST               2 (prev)
+
+252           LOAD_FAST_BORROW         1 (tb)
+              LOAD_ATTR                2 (tb_next)
+              STORE_FAST               1 (tb)
+              JUMP_BACKWARD           47 (to L1)
+
+253   L2:     LOAD_FAST_BORROW         2 (prev)
+              POP_JUMP_IF_NONE        10 (to L3)
+              NOT_TAKEN
+
+254           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (prev)
+              STORE_ATTR               1 (tb_next)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+253   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95ffb90, file "unittest\result.py", line 256>:
+256           RESUME                   0
+
+257           LOAD_CONST               0 ('<%s run=%i errors=%i failures=%i>')
+
+258           LOAD_GLOBAL              0 (util)
+              LOAD_ATTR                2 (strclass)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__class__)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (testsRun)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (errors)
+              CALL                     1
+
+259           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (failures)
+              CALL                     1
+
+258           BUILD_TUPLE              4
+
+257           BINARY_OP                6 (%)
+              RETURN_VALUE

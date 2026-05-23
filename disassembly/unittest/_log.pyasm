@@ -1,0 +1,829 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/unittest/_log.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:59 2026
+# Code object: <module>
+# File: unittest\_log.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('_BaseTestCaseContext',)
+#   3: '_LoggingWatcher'
+#   4: 'records'
+#   5: 'output'
+#   6: <code object _CapturingHandler at 0x7987c942d8a0, file "unittest\_log.py", line 10>
+#   7: '_CapturingHandler'
+#   8: <code object _AssertLogsContext at 0x7987c95cf220, file "unittest\_log.py", line 28>
+#   9: '_AssertLogsContext'
+
+# Names:
+#   0: logging
+#   1: collections
+#   2: case
+#   3: _BaseTestCaseContext
+#   4: namedtuple
+#   5: _LoggingWatcher
+#   6: Handler
+#   7: _CapturingHandler
+#   8: _AssertLogsContext
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (logging)
+              STORE_NAME               0 (logging)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (collections)
+              STORE_NAME               1 (collections)
+
+  4           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('_BaseTestCaseContext',))
+              IMPORT_NAME              2 (case)
+              IMPORT_FROM              3 (_BaseTestCaseContext)
+              STORE_NAME               3 (_BaseTestCaseContext)
+              POP_TOP
+
+  7           LOAD_NAME                1 (collections)
+              LOAD_ATTR                8 (namedtuple)
+              PUSH_NULL
+              LOAD_CONST               3 ('_LoggingWatcher')
+
+  8           LOAD_CONST               4 ('records')
+              LOAD_CONST               5 ('output')
+              BUILD_LIST               2
+
+  7           CALL                     2
+              STORE_NAME               5 (_LoggingWatcher)
+
+ 10           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object _CapturingHandler at 0x7987c942d8a0, file "unittest\_log.py", line 10>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('_CapturingHandler')
+              LOAD_NAME                0 (logging)
+              LOAD_ATTR               12 (Handler)
+              CALL                     3
+              STORE_NAME               7 (_CapturingHandler)
+
+ 28           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object _AssertLogsContext at 0x7987c95cf220, file "unittest\_log.py", line 28>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('_AssertLogsContext')
+              LOAD_NAME                3 (_BaseTestCaseContext)
+              CALL                     3
+              STORE_NAME               8 (_AssertLogsContext)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _CapturingHandler at 0x7987c942d8a0, file "unittest\_log.py", line 10>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  10           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_CapturingHandler')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          10
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  11           LOAD_CONST               1 ('\nA logging handler capturing all (raw and formatted) logging output.\n')
+               STORE_NAME               4 (__doc__)
+
+  15           LOAD_CONST               2 (<code object __init__ at 0x7987c95839b0, file "unittest\_log.py", line 15>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+  19           LOAD_CONST               3 (<code object flush at 0x7987c958edb0, file "unittest\_log.py", line 19>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (flush)
+
+  22           LOAD_CONST               4 (<code object emit at 0x7987c95ffb90, file "unittest\_log.py", line 22>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (emit)
+               LOAD_CONST               5 (('watcher',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95839b0, file "unittest\_log.py", line 15>:
+ 15           RESUME                   0
+
+ 16           LOAD_GLOBAL              0 (logging)
+              LOAD_ATTR                2 (Handler)
+              LOAD_ATTR                5 (__init__ + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              POP_TOP
+
+ 17           LOAD_GLOBAL              7 (_LoggingWatcher + NULL)
+              BUILD_LIST               0
+              BUILD_LIST               0
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (watcher)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object flush at 0x7987c958edb0, file "unittest\_log.py", line 19>:
+ 19           RESUME                   0
+
+ 20           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object emit at 0x7987c95ffb90, file "unittest\_log.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (watcher)
+              LOAD_ATTR                2 (records)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (record)
+              CALL                     1
+              POP_TOP
+
+ 24           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST_BORROW         1 (record)
+              CALL                     1
+              STORE_FAST               2 (msg)
+
+ 25           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (watcher)
+              LOAD_ATTR                8 (output)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (msg)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _AssertLogsContext at 0x7987c95cf220, file "unittest\_log.py", line 28>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  28           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_AssertLogsContext')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          28
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  29           LOAD_CONST               1 ('A context manager for assertLogs() and assertNoLogs() ')
+               STORE_NAME               4 (__doc__)
+
+  31           LOAD_CONST               2 ('%(levelname)s:%(name)s:%(message)s')
+               STORE_NAME               5 (LOGGING_FORMAT)
+
+  33           LOAD_CONST               3 (<code object __init__ at 0x7987c99828b0, file "unittest\_log.py", line 33>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__init__)
+
+  43           LOAD_CONST               4 (<code object __enter__ at 0x128d0a10, file "unittest\_log.py", line 43>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__enter__)
+
+  63           LOAD_CONST               5 (<code object __exit__ at 0x1292c2d0, file "unittest\_log.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__exit__)
+               LOAD_CONST               6 (('level', 'logger', 'logger_name', 'msg', 'no_logs', 'old_handlers', 'old_level', 'old_propagate', 'watcher'))
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c99828b0, file "unittest\_log.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_GLOBAL              0 (_BaseTestCaseContext)
+              LOAD_ATTR                2 (__init__)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, test_case)
+              CALL                     2
+              POP_TOP
+
+ 35           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (logger_name, self)
+              STORE_ATTR               2 (logger_name)
+
+ 36           LOAD_FAST_BORROW         3 (level)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       38 (to L1)
+              NOT_TAKEN
+
+ 37           LOAD_GLOBAL              6 (logging)
+              LOAD_ATTR                8 (_nameToLevel)
+              LOAD_ATTR               11 (get + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (level, level)
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (level)
+              JUMP_FORWARD            21 (to L2)
+
+ 39   L1:     LOAD_GLOBAL              6 (logging)
+              LOAD_ATTR               14 (INFO)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (level)
+
+ 40   L2:     LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (msg)
+
+ 41           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (no_logs, self)
+              STORE_ATTR               9 (no_logs)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x128d0a10, file "unittest\_log.py", line 43>:
+ 43           RESUME                   0
+
+ 44           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR                6 (Logger)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+              NOT_TAKEN
+
+ 45           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              COPY                     1
+              STORE_FAST_LOAD_FAST    16 (logger, self)
+              STORE_ATTR               4 (logger)
+              JUMP_FORWARD            38 (to L2)
+
+ 47   L1:     LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR               10 (getLogger)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              CALL                     1
+              COPY                     1
+              STORE_FAST_LOAD_FAST    16 (logger, self)
+              STORE_ATTR               4 (logger)
+
+ 48   L2:     LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR               12 (Formatter)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (LOGGING_FORMAT)
+              CALL                     1
+              STORE_FAST               2 (formatter)
+
+ 49           LOAD_GLOBAL             17 (_CapturingHandler + NULL)
+              CALL                     0
+              STORE_FAST               3 (handler)
+
+ 50           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               19 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (level)
+              CALL                     1
+              POP_TOP
+
+ 51           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               23 (setFormatter + NULL|self)
+              LOAD_FAST_BORROW         2 (formatter)
+              CALL                     1
+              POP_TOP
+
+ 52           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               24 (watcher)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (watcher)
+
+ 53           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               26 (handlers)
+              LOAD_CONST               0 (slice(None, None, None))
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              14 (old_handlers)
+
+ 54           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               20 (level)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (old_level)
+
+ 55           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               32 (propagate)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              17 (old_propagate)
+
+ 56           LOAD_FAST_BORROW         3 (handler)
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         1 (logger)
+              STORE_ATTR              13 (handlers)
+
+ 57           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               19 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (level)
+              CALL                     1
+              POP_TOP
+
+ 58           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         1 (logger)
+              STORE_ATTR              16 (propagate)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               36 (no_logs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 61   L3:     LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               24 (watcher)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x1292c2d0, file "unittest\_log.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (old_handlers)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              STORE_ATTR               2 (handlers)
+
+ 65           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (old_propagate)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              STORE_ATTR               4 (propagate)
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              LOAD_ATTR               11 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (old_level)
+              CALL                     1
+              POP_TOP
+
+ 68           LOAD_FAST_BORROW         1 (exc_type)
+              POP_JUMP_IF_NONE         3 (to L1)
+              NOT_TAKEN
+
+ 70           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+ 72   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (no_logs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       93 (to L3)
+              NOT_TAKEN
+
+ 74           LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               20 (records)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       55 (to L2)
+              NOT_TAKEN
+
+ 75           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               23 (_raiseFailure + NULL|self)
+
+ 76           LOAD_CONST               2 ('Unexpected logs found: {!r}')
+              LOAD_ATTR               25 (format + NULL|self)
+
+ 77           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               26 (output)
+
+ 76           CALL                     1
+
+ 75           CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 74   L2:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 83   L3:     LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               20 (records)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       86 (to L4)
+              NOT_TAKEN
+
+ 84           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               23 (_raiseFailure + NULL|self)
+
+ 85           LOAD_CONST               3 ('no logs of level {} or higher triggered on {}')
+
+ 86           LOAD_ATTR               25 (format + NULL|self)
+              LOAD_GLOBAL             28 (logging)
+              LOAD_ATTR               30 (getLevelName)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               32 (level)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              LOAD_ATTR               34 (name)
+              CALL                     2
+
+ 84           CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 83   L4:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _CapturingHandler (file: unittest\_log.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  10           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_CapturingHandler')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          10
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  11           LOAD_CONST               1 ('\nA logging handler capturing all (raw and formatted) logging output.\n')
+               STORE_NAME               4 (__doc__)
+
+  15           LOAD_CONST               2 (<code object __init__ at 0x7987c95839b0, file "unittest\_log.py", line 15>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+  19           LOAD_CONST               3 (<code object flush at 0x7987c958edb0, file "unittest\_log.py", line 19>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (flush)
+
+  22           LOAD_CONST               4 (<code object emit at 0x7987c95ffb90, file "unittest\_log.py", line 22>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (emit)
+               LOAD_CONST               5 (('watcher',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95839b0, file "unittest\_log.py", line 15>:
+ 15           RESUME                   0
+
+ 16           LOAD_GLOBAL              0 (logging)
+              LOAD_ATTR                2 (Handler)
+              LOAD_ATTR                5 (__init__ + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              POP_TOP
+
+ 17           LOAD_GLOBAL              7 (_LoggingWatcher + NULL)
+              BUILD_LIST               0
+              BUILD_LIST               0
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (watcher)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object flush at 0x7987c958edb0, file "unittest\_log.py", line 19>:
+ 19           RESUME                   0
+
+ 20           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object emit at 0x7987c95ffb90, file "unittest\_log.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (watcher)
+              LOAD_ATTR                2 (records)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (record)
+              CALL                     1
+              POP_TOP
+
+ 24           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST_BORROW         1 (record)
+              CALL                     1
+              STORE_FAST               2 (msg)
+
+ 25           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (watcher)
+              LOAD_ATTR                8 (output)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (msg)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _AssertLogsContext (file: unittest\_log.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  28           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_AssertLogsContext')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          28
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  29           LOAD_CONST               1 ('A context manager for assertLogs() and assertNoLogs() ')
+               STORE_NAME               4 (__doc__)
+
+  31           LOAD_CONST               2 ('%(levelname)s:%(name)s:%(message)s')
+               STORE_NAME               5 (LOGGING_FORMAT)
+
+  33           LOAD_CONST               3 (<code object __init__ at 0x7987c99828b0, file "unittest\_log.py", line 33>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__init__)
+
+  43           LOAD_CONST               4 (<code object __enter__ at 0x128d0a10, file "unittest\_log.py", line 43>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__enter__)
+
+  63           LOAD_CONST               5 (<code object __exit__ at 0x1292c2d0, file "unittest\_log.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__exit__)
+               LOAD_CONST               6 (('level', 'logger', 'logger_name', 'msg', 'no_logs', 'old_handlers', 'old_level', 'old_propagate', 'watcher'))
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c99828b0, file "unittest\_log.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_GLOBAL              0 (_BaseTestCaseContext)
+              LOAD_ATTR                2 (__init__)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, test_case)
+              CALL                     2
+              POP_TOP
+
+ 35           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (logger_name, self)
+              STORE_ATTR               2 (logger_name)
+
+ 36           LOAD_FAST_BORROW         3 (level)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       38 (to L1)
+              NOT_TAKEN
+
+ 37           LOAD_GLOBAL              6 (logging)
+              LOAD_ATTR                8 (_nameToLevel)
+              LOAD_ATTR               11 (get + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (level, level)
+              CALL                     2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (level)
+              JUMP_FORWARD            21 (to L2)
+
+ 39   L1:     LOAD_GLOBAL              6 (logging)
+              LOAD_ATTR               14 (INFO)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (level)
+
+ 40   L2:     LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (msg)
+
+ 41           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (no_logs, self)
+              STORE_ATTR               9 (no_logs)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x128d0a10, file "unittest\_log.py", line 43>:
+ 43           RESUME                   0
+
+ 44           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR                6 (Logger)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+              NOT_TAKEN
+
+ 45           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              COPY                     1
+              STORE_FAST_LOAD_FAST    16 (logger, self)
+              STORE_ATTR               4 (logger)
+              JUMP_FORWARD            38 (to L2)
+
+ 47   L1:     LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR               10 (getLogger)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger_name)
+              CALL                     1
+              COPY                     1
+              STORE_FAST_LOAD_FAST    16 (logger, self)
+              STORE_ATTR               4 (logger)
+
+ 48   L2:     LOAD_GLOBAL              4 (logging)
+              LOAD_ATTR               12 (Formatter)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (LOGGING_FORMAT)
+              CALL                     1
+              STORE_FAST               2 (formatter)
+
+ 49           LOAD_GLOBAL             17 (_CapturingHandler + NULL)
+              CALL                     0
+              STORE_FAST               3 (handler)
+
+ 50           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               19 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (level)
+              CALL                     1
+              POP_TOP
+
+ 51           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               23 (setFormatter + NULL|self)
+              LOAD_FAST_BORROW         2 (formatter)
+              CALL                     1
+              POP_TOP
+
+ 52           LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               24 (watcher)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (watcher)
+
+ 53           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               26 (handlers)
+              LOAD_CONST               0 (slice(None, None, None))
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              14 (old_handlers)
+
+ 54           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               20 (level)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (old_level)
+
+ 55           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               32 (propagate)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              17 (old_propagate)
+
+ 56           LOAD_FAST_BORROW         3 (handler)
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         1 (logger)
+              STORE_ATTR              13 (handlers)
+
+ 57           LOAD_FAST_BORROW         1 (logger)
+              LOAD_ATTR               19 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (level)
+              CALL                     1
+              POP_TOP
+
+ 58           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         1 (logger)
+              STORE_ATTR              16 (propagate)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               36 (no_logs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 61   L3:     LOAD_FAST_BORROW         3 (handler)
+              LOAD_ATTR               24 (watcher)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x1292c2d0, file "unittest\_log.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (old_handlers)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              STORE_ATTR               2 (handlers)
+
+ 65           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (old_propagate)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              STORE_ATTR               4 (propagate)
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              LOAD_ATTR               11 (setLevel + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (old_level)
+              CALL                     1
+              POP_TOP
+
+ 68           LOAD_FAST_BORROW         1 (exc_type)
+              POP_JUMP_IF_NONE         3 (to L1)
+              NOT_TAKEN
+
+ 70           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+ 72   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (no_logs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       93 (to L3)
+              NOT_TAKEN
+
+ 74           LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               20 (records)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       55 (to L2)
+              NOT_TAKEN
+
+ 75           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               23 (_raiseFailure + NULL|self)
+
+ 76           LOAD_CONST               2 ('Unexpected logs found: {!r}')
+              LOAD_ATTR               25 (format + NULL|self)
+
+ 77           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               26 (output)
+
+ 76           CALL                     1
+
+ 75           CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 74   L2:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 83   L3:     LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (watcher)
+              LOAD_ATTR               20 (records)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       86 (to L4)
+              NOT_TAKEN
+
+ 84           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               23 (_raiseFailure + NULL|self)
+
+ 85           LOAD_CONST               3 ('no logs of level {} or higher triggered on {}')
+
+ 86           LOAD_ATTR               25 (format + NULL|self)
+              LOAD_GLOBAL             28 (logging)
+              LOAD_ATTR               30 (getLevelName)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               32 (level)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (logger)
+              LOAD_ATTR               34 (name)
+              CALL                     2
+
+ 84           CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 83   L4:     LOAD_CONST               0 (None)
+              RETURN_VALUE

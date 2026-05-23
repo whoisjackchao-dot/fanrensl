@@ -1,0 +1,709 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/f2py/_backends/_distutils.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\f2py\_backends\_distutils.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('Extension', 'setup')
+#   3: ('dict_append',)
+#   4: ('get_info',)
+#   5: ('VisibleDeprecationWarning',)
+#   6: ('Backend',)
+#   7: <code object DistutilsBackend at 0x7987c942d8a0, file "numpy\f2py\_backends\_distutils.py", line 14>
+#   8: 'DistutilsBackend'
+
+# Names:
+#   0: os
+#   1: shutil
+#   2: sys
+#   3: warnings
+#   4: numpy.distutils.core
+#   5: Extension
+#   6: setup
+#   7: numpy.distutils.misc_util
+#   8: dict_append
+#   9: numpy.distutils.system_info
+#   10: get_info
+#   11: numpy.exceptions
+#   12: VisibleDeprecationWarning
+#   13: _backend
+#   14: Backend
+#   15: DistutilsBackend
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (os)
+              STORE_NAME               0 (os)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (shutil)
+              STORE_NAME               1 (shutil)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (warnings)
+              STORE_NAME               3 (warnings)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('Extension', 'setup'))
+              IMPORT_NAME              4 (numpy.distutils.core)
+              IMPORT_FROM              5 (Extension)
+              STORE_NAME               5 (Extension)
+              IMPORT_FROM              6 (setup)
+              STORE_NAME               6 (setup)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('dict_append',))
+              IMPORT_NAME              7 (numpy.distutils.misc_util)
+              IMPORT_FROM              8 (dict_append)
+              STORE_NAME               8 (dict_append)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('get_info',))
+              IMPORT_NAME              9 (numpy.distutils.system_info)
+              IMPORT_FROM             10 (get_info)
+              STORE_NAME              10 (get_info)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('VisibleDeprecationWarning',))
+              IMPORT_NAME             11 (numpy.exceptions)
+              IMPORT_FROM             12 (VisibleDeprecationWarning)
+              STORE_NAME              12 (VisibleDeprecationWarning)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('Backend',))
+              IMPORT_NAME             13 (_backend)
+              IMPORT_FROM             14 (Backend)
+              STORE_NAME              14 (Backend)
+              POP_TOP
+
+ 14           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object DistutilsBackend at 0x7987c942d8a0, file "numpy\f2py\_backends\_distutils.py", line 14>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('DistutilsBackend')
+              LOAD_NAME               14 (Backend)
+              CALL                     3
+              STORE_NAME              15 (DistutilsBackend)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object DistutilsBackend at 0x7987c942d8a0, file "numpy\f2py\_backends\_distutils.py", line 14>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  14           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DistutilsBackend')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          14
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  15           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x7987c95811b0, file "numpy\f2py\_backends\_distutils.py", line 15>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+  25           LOAD_CONST               2 (<code object compile at 0x128dea60, file "numpy\f2py\_backends\_distutils.py", line 25>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (compile)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95811b0, file "numpy\f2py\_backends\_distutils.py", line 15>:
+  --           COPY_FREE_VARS           1
+
+  15           RESUME                   0
+
+  16           LOAD_GLOBAL              0 (warnings)
+               LOAD_ATTR                2 (warn)
+               PUSH_NULL
+
+  17           LOAD_CONST               0 ('\ndistutils has been deprecated since NumPy 1.26.x\nUse the Meson backend instead, or generate wrappers without -c and use a custom build script')
+
+  20           LOAD_GLOBAL              4 (VisibleDeprecationWarning)
+
+  21           LOAD_SMALL_INT           2
+
+  16           LOAD_CONST               1 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+  23           LOAD_GLOBAL              6 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (sef)
+               LOAD_SUPER_ATTR         16 (__init__)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object compile at 0x128dea60, file "numpy\f2py\_backends\_distutils.py", line 25>:
+ 25           RESUME                   0
+
+ 26           BUILD_MAP                0
+              STORE_FAST               1 (num_info)
+
+ 27           LOAD_FAST_BORROW         1 (num_info)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       44 (to L1)
+              NOT_TAKEN
+
+ 28           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (include_dirs)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_FAST_BORROW         1 (num_info)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               0 ('include_dirs')
+              BUILD_LIST               0
+              CALL                     2
+              CALL                     1
+              POP_TOP
+
+ 30   L1:     LOAD_CONST               1 ('name')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (modulename)
+
+ 31           LOAD_CONST               2 ('sources')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (sources)
+
+ 32           LOAD_CONST               0 ('include_dirs')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (include_dirs)
+
+ 33           LOAD_CONST               3 ('library_dirs')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (library_dirs)
+
+ 34           LOAD_CONST               4 ('libraries')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (libraries)
+
+ 35           LOAD_CONST               5 ('define_macros')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (define_macros)
+
+ 36           LOAD_CONST               6 ('undef_macros')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (undef_macros)
+
+ 37           LOAD_CONST               7 ('extra_objects')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (extra_objects)
+
+ 38           LOAD_CONST               8 ('f2py_options')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (f2py_flags)
+
+ 29           BUILD_MAP                9
+              STORE_FAST               2 (ext_args)
+
+ 41           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               22 (sysinfo_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       67 (to L5)
+              NOT_TAKEN
+
+ 42           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               22 (sysinfo_flags)
+              GET_ITER
+      L2:     FOR_ITER                50 (to L4)
+              STORE_FAST               3 (n)
+
+ 43           LOAD_GLOBAL             25 (get_info + NULL)
+              LOAD_FAST_BORROW         3 (n)
+              CALL                     1
+              STORE_FAST               4 (i)
+
+ 44           LOAD_FAST_BORROW         4 (i)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L3)
+              NOT_TAKEN
+
+ 45           LOAD_GLOBAL             27 (print + NULL)
+
+ 46           LOAD_CONST               9 ('No ')
+              LOAD_FAST_BORROW         3 (n)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' resources foundin system (try `f2py --help-link`)')
+              BUILD_STRING             3
+
+ 45           CALL                     1
+              POP_TOP
+
+ 49   L3:     LOAD_GLOBAL             29 (dict_append + NULL)
+              LOAD_FAST_BORROW         2 (ext_args)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         4 (i)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              POP_TOP
+              JUMP_BACKWARD           52 (to L2)
+
+ 42   L4:     END_FOR
+              POP_ITER
+
+ 51   L5:     LOAD_GLOBAL             31 (Extension + NULL)
+              LOAD_CONST              22 (())
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (ext_args)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               5 (ext)
+
+ 53           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               36 (setup_flags)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL             32 (sys)
+              STORE_ATTR              17 (argv)
+
+ 54           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+
+ 56           LOAD_CONST              11 ('build')
+
+ 57           LOAD_CONST              12 ('--build-temp')
+
+ 58           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+
+ 59           LOAD_CONST              13 ('--build-base')
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+
+ 61           LOAD_CONST              14 ('--build-platlib')
+
+ 62           LOAD_CONST              15 ('.')
+
+ 63           LOAD_CONST              16 ('--disable-optimization')
+
+ 55           BUILD_LIST               8
+
+ 54           CALL                     1
+              POP_TOP
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (fc_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L6)
+              NOT_TAKEN
+
+ 68           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_CONST              17 ('config_fc')
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (fc_flags)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 69   L6:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               42 (flib_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L7)
+              NOT_TAKEN
+
+ 70           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_CONST              18 ('build_ext')
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               42 (flib_flags)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 72   L7:     LOAD_GLOBAL             45 (setup + NULL)
+              LOAD_FAST_BORROW         5 (ext)
+              BUILD_LIST               1
+              LOAD_CONST              19 (('ext_modules',))
+              CALL_KW                  1
+              POP_TOP
+
+ 74           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               46 (remove_build_dir)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      108 (to L9)
+              NOT_TAKEN
+              LOAD_GLOBAL             48 (os)
+              LOAD_ATTR               50 (path)
+              LOAD_ATTR               53 (exists + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L8)
+              NOT_TAKEN
+
+ 75           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST              20 ('Removing build directory ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 76           LOAD_GLOBAL             54 (shutil)
+              LOAD_ATTR               56 (rmtree)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST              21 (None)
+              RETURN_VALUE
+
+ 74   L8:     LOAD_CONST              21 (None)
+              RETURN_VALUE
+      L9:     LOAD_CONST              21 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = DistutilsBackend (file: numpy\f2py\_backends\_distutils.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  14           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DistutilsBackend')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          14
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  15           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x7987c95811b0, file "numpy\f2py\_backends\_distutils.py", line 15>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+  25           LOAD_CONST               2 (<code object compile at 0x128dea60, file "numpy\f2py\_backends\_distutils.py", line 25>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (compile)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95811b0, file "numpy\f2py\_backends\_distutils.py", line 15>:
+  --           COPY_FREE_VARS           1
+
+  15           RESUME                   0
+
+  16           LOAD_GLOBAL              0 (warnings)
+               LOAD_ATTR                2 (warn)
+               PUSH_NULL
+
+  17           LOAD_CONST               0 ('\ndistutils has been deprecated since NumPy 1.26.x\nUse the Meson backend instead, or generate wrappers without -c and use a custom build script')
+
+  20           LOAD_GLOBAL              4 (VisibleDeprecationWarning)
+
+  21           LOAD_SMALL_INT           2
+
+  16           LOAD_CONST               1 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+  23           LOAD_GLOBAL              6 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (sef)
+               LOAD_SUPER_ATTR         16 (__init__)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object compile at 0x128dea60, file "numpy\f2py\_backends\_distutils.py", line 25>:
+ 25           RESUME                   0
+
+ 26           BUILD_MAP                0
+              STORE_FAST               1 (num_info)
+
+ 27           LOAD_FAST_BORROW         1 (num_info)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       44 (to L1)
+              NOT_TAKEN
+
+ 28           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (include_dirs)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_FAST_BORROW         1 (num_info)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               0 ('include_dirs')
+              BUILD_LIST               0
+              CALL                     2
+              CALL                     1
+              POP_TOP
+
+ 30   L1:     LOAD_CONST               1 ('name')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (modulename)
+
+ 31           LOAD_CONST               2 ('sources')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (sources)
+
+ 32           LOAD_CONST               0 ('include_dirs')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (include_dirs)
+
+ 33           LOAD_CONST               3 ('library_dirs')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (library_dirs)
+
+ 34           LOAD_CONST               4 ('libraries')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (libraries)
+
+ 35           LOAD_CONST               5 ('define_macros')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (define_macros)
+
+ 36           LOAD_CONST               6 ('undef_macros')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (undef_macros)
+
+ 37           LOAD_CONST               7 ('extra_objects')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (extra_objects)
+
+ 38           LOAD_CONST               8 ('f2py_options')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (f2py_flags)
+
+ 29           BUILD_MAP                9
+              STORE_FAST               2 (ext_args)
+
+ 41           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               22 (sysinfo_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       67 (to L5)
+              NOT_TAKEN
+
+ 42           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               22 (sysinfo_flags)
+              GET_ITER
+      L2:     FOR_ITER                50 (to L4)
+              STORE_FAST               3 (n)
+
+ 43           LOAD_GLOBAL             25 (get_info + NULL)
+              LOAD_FAST_BORROW         3 (n)
+              CALL                     1
+              STORE_FAST               4 (i)
+
+ 44           LOAD_FAST_BORROW         4 (i)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L3)
+              NOT_TAKEN
+
+ 45           LOAD_GLOBAL             27 (print + NULL)
+
+ 46           LOAD_CONST               9 ('No ')
+              LOAD_FAST_BORROW         3 (n)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' resources foundin system (try `f2py --help-link`)')
+              BUILD_STRING             3
+
+ 45           CALL                     1
+              POP_TOP
+
+ 49   L3:     LOAD_GLOBAL             29 (dict_append + NULL)
+              LOAD_FAST_BORROW         2 (ext_args)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         4 (i)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              POP_TOP
+              JUMP_BACKWARD           52 (to L2)
+
+ 42   L4:     END_FOR
+              POP_ITER
+
+ 51   L5:     LOAD_GLOBAL             31 (Extension + NULL)
+              LOAD_CONST              22 (())
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (ext_args)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               5 (ext)
+
+ 53           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               36 (setup_flags)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL             32 (sys)
+              STORE_ATTR              17 (argv)
+
+ 54           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+
+ 56           LOAD_CONST              11 ('build')
+
+ 57           LOAD_CONST              12 ('--build-temp')
+
+ 58           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+
+ 59           LOAD_CONST              13 ('--build-base')
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+
+ 61           LOAD_CONST              14 ('--build-platlib')
+
+ 62           LOAD_CONST              15 ('.')
+
+ 63           LOAD_CONST              16 ('--disable-optimization')
+
+ 55           BUILD_LIST               8
+
+ 54           CALL                     1
+              POP_TOP
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (fc_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L6)
+              NOT_TAKEN
+
+ 68           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_CONST              17 ('config_fc')
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (fc_flags)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 69   L6:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               42 (flib_flags)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L7)
+              NOT_TAKEN
+
+ 70           LOAD_GLOBAL             32 (sys)
+              LOAD_ATTR               34 (argv)
+              LOAD_ATTR                3 (extend + NULL|self)
+              LOAD_CONST              18 ('build_ext')
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               42 (flib_flags)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 72   L7:     LOAD_GLOBAL             45 (setup + NULL)
+              LOAD_FAST_BORROW         5 (ext)
+              BUILD_LIST               1
+              LOAD_CONST              19 (('ext_modules',))
+              CALL_KW                  1
+              POP_TOP
+
+ 74           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               46 (remove_build_dir)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      108 (to L9)
+              NOT_TAKEN
+              LOAD_GLOBAL             48 (os)
+              LOAD_ATTR               50 (path)
+              LOAD_ATTR               53 (exists + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L8)
+              NOT_TAKEN
+
+ 75           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST              20 ('Removing build directory ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 76           LOAD_GLOBAL             54 (shutil)
+              LOAD_ATTR               56 (rmtree)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               38 (build_dir)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST              21 (None)
+              RETURN_VALUE
+
+ 74   L8:     LOAD_CONST              21 (None)
+              RETURN_VALUE
+      L9:     LOAD_CONST              21 (None)
+              RETURN_VALUE

@@ -1,0 +1,3515 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/f2py/_backends/_meson.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\f2py\_backends\_meson.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('chain',)
+#   3: ('Path',)
+#   4: ('Template',)
+#   5: ('Backend',)
+#   6: <code object MesonTemplate at 0x7987c95fed80, file "numpy\f2py\_backends\_meson.py", line 14>
+#   7: 'MesonTemplate'
+#   8: <code object MesonBackend at 0x7987c9594d50, file "numpy\f2py\_backends\_meson.py", line 131>
+#   9: 'MesonBackend'
+#   10: <code object _prepare_sources at 0x128ec480, file "numpy\f2py\_backends\_meson.py", line 194>
+#   11: <code object _get_flags at 0x128dd470, file "numpy\f2py\_backends\_meson.py", line 220>
+
+# Names:
+#   0: errno
+#   1: os
+#   2: re
+#   3: shutil
+#   4: subprocess
+#   5: sys
+#   6: itertools
+#   7: chain
+#   8: pathlib
+#   9: Path
+#   10: string
+#   11: Template
+#   12: _backend
+#   13: Backend
+#   14: MesonTemplate
+#   15: MesonBackend
+#   16: _prepare_sources
+#   17: _get_flags
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (errno)
+              STORE_NAME               0 (errno)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (re)
+              STORE_NAME               2 (re)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (shutil)
+              STORE_NAME               3 (shutil)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (subprocess)
+              STORE_NAME               4 (subprocess)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (sys)
+              STORE_NAME               5 (sys)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('chain',))
+              IMPORT_NAME              6 (itertools)
+              IMPORT_FROM              7 (chain)
+              STORE_NAME               7 (chain)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('Path',))
+              IMPORT_NAME              8 (pathlib)
+              IMPORT_FROM              9 (Path)
+              STORE_NAME               9 (Path)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('Template',))
+              IMPORT_NAME             10 (string)
+              IMPORT_FROM             11 (Template)
+              STORE_NAME              11 (Template)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('Backend',))
+              IMPORT_NAME             12 (_backend)
+              IMPORT_FROM             13 (Backend)
+              STORE_NAME              13 (Backend)
+              POP_TOP
+
+ 14           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object MesonTemplate at 0x7987c95fed80, file "numpy\f2py\_backends\_meson.py", line 14>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('MesonTemplate')
+              CALL                     2
+              STORE_NAME              14 (MesonTemplate)
+
+131           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object MesonBackend at 0x7987c9594d50, file "numpy\f2py\_backends\_meson.py", line 131>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('MesonBackend')
+              LOAD_NAME               13 (Backend)
+              CALL                     3
+              STORE_NAME              15 (MesonBackend)
+
+194           LOAD_CONST              10 (<code object _prepare_sources at 0x128ec480, file "numpy\f2py\_backends\_meson.py", line 194>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_prepare_sources)
+
+220           LOAD_CONST              11 (<code object _get_flags at 0x128dd470, file "numpy\f2py\_backends\_meson.py", line 220>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_get_flags)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object MesonTemplate at 0x7987c95fed80, file "numpy\f2py\_backends\_meson.py", line 14>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  14           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MesonTemplate')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          14
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  15           LOAD_CONST               1 ('Template meson build file generation class.')
+               STORE_NAME               4 (__doc__)
+
+  17           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c99837e0, file "numpy\f2py\_backends\_meson.py", line 17>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __init__ at 0x128d23b0, file "numpy\f2py\_backends\_meson.py", line 17>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__init__)
+
+  62           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9486010, file "numpy\f2py\_backends\_meson.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object meson_build_template at 0x7987c992a4f0, file "numpy\f2py\_backends\_meson.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (meson_build_template)
+
+  72           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c94864c0, file "numpy\f2py\_backends\_meson.py", line 72>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object initialize_template at 0x7987c997f9b0, file "numpy\f2py\_backends\_meson.py", line 72>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (initialize_template)
+
+  77           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94866a0, file "numpy\f2py\_backends\_meson.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object sources_substitution at 0x7987c997f3f0, file "numpy\f2py\_backends\_meson.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (sources_substitution)
+
+  82           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c94863d0, file "numpy\f2py\_backends\_meson.py", line 82>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object deps_substitution at 0x7987c95fdc50, file "numpy\f2py\_backends\_meson.py", line 82>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (deps_substitution)
+
+  87           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c9485f20, file "numpy\f2py\_backends\_meson.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object libraries_substitution at 0x128ed400, file "numpy\f2py\_backends\_meson.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (libraries_substitution)
+
+ 109           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9486100, file "numpy\f2py\_backends\_meson.py", line 109>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object include_substitution at 0x7987c95ffb90, file "numpy\f2py\_backends\_meson.py", line 109>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (include_substitution)
+
+ 114           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (<code object __annotate__ at 0x7987c9485b60, file "numpy\f2py\_backends\_meson.py", line 114>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              17 (<code object fortran_args_substitution at 0x7987c98fb910, file "numpy\f2py\_backends\_meson.py", line 114>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              12 (fortran_args_substitution)
+
+ 122           LOAD_CONST              18 (<code object generate_meson_build at 0x7987c98fa250, file "numpy\f2py\_backends\_meson.py", line 122>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (generate_meson_build)
+               LOAD_CONST              19 (('build_template_path', 'build_type', 'deps', 'fortran_args', 'include_dirs', 'indent', 'libraries', 'library_dirs', 'modulename', 'objects', 'pipeline', 'python_exe', 'sources', 'substitutions'))
+               STORE_NAME              14 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              15 (__classdictcell__)
+               LOAD_CONST              20 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c99837e0, file "numpy\f2py\_backends\_meson.py", line 17>:
+  --           COPY_FREE_VARS           1
+
+  17           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('modulename')
+
+  19           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           LOAD_CONST               2 ('sources')
+
+  20           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               3 ('deps')
+
+  21           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               4 ('libraries')
+
+  22           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               5 ('library_dirs')
+
+  23           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               6 ('include_dirs')
+
+  24           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               7 ('object_files')
+
+  25           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               8 ('linker_args')
+
+  26           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               9 ('fortran_args')
+
+  27           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST              10 ('build_type')
+
+  28           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           LOAD_CONST              11 ('python_exe')
+
+  29           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           BUILD_MAP               11
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128d23b0, file "numpy\f2py\_backends\_meson.py", line 17>:
+  17            RESUME                   0
+
+  31            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (modulename, self)
+                STORE_ATTR               0 (modulename)
+
+  33            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_GLOBAL              4 (__file__)
+                CALL                     1
+                LOAD_ATTR                6 (parent)
+                LOAD_ATTR                9 (absolute + NULL|self)
+                CALL                     0
+                LOAD_CONST               0 ('meson.build.template')
+                BINARY_OP               11 (/)
+
+  32            LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (build_template_path)
+
+  35            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (sources, self)
+                STORE_ATTR               6 (sources)
+
+  36            LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (deps, self)
+                STORE_ATTR               7 (deps)
+
+  37            LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (libraries, self)
+                STORE_ATTR               8 (libraries)
+
+  38            LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (library_dirs, self)
+                STORE_ATTR               9 (library_dirs)
+
+  39            LOAD_FAST_BORROW         6 (include_dirs)
+                POP_JUMP_IF_NONE         8 (to L1)
+                NOT_TAKEN
+
+  40            LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (include_dirs, self)
+                STORE_ATTR              10 (include_dirs)
+                JUMP_FORWARD             7 (to L2)
+
+  42    L1:     BUILD_LIST               0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              10 (include_dirs)
+
+  43    L2:     BUILD_MAP                0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              11 (substitutions)
+
+  44            LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (object_files, self)
+                STORE_ATTR              12 (objects)
+
+  48            LOAD_FAST_BORROW         9 (fortran_args)
+                GET_ITER
+
+  46            LOAD_FAST_AND_CLEAR     12 (x)
+                SWAP                     2
+        L3:     BUILD_LIST               0
+                SWAP                     2
+
+  48    L4:     FOR_ITER                57 (to L11)
+                STORE_FAST              12 (x)
+
+  47            LOAD_FAST_BORROW        12 (x)
+                LOAD_ATTR               27 (startswith + NULL|self)
+                LOAD_CONST               2 ("'")
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L8)
+        L5:     NOT_TAKEN
+        L6:     LOAD_FAST_BORROW        12 (x)
+                LOAD_ATTR               29 (endswith + NULL|self)
+                LOAD_CONST               2 ("'")
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L9)
+        L7:     NOT_TAKEN
+        L8:     LOAD_CONST               2 ("'")
+                LOAD_FAST_BORROW        12 (x)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ("'")
+                BUILD_STRING             3
+                JUMP_FORWARD             1 (to L10)
+        L9:     LOAD_FAST               12 (x)
+       L10:     LIST_APPEND              2
+                JUMP_BACKWARD           59 (to L4)
+
+  48   L11:     END_FOR
+                POP_ITER
+
+  46   L12:     SWAP                     2
+                STORE_FAST              12 (x)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              15 (fortran_args)
+
+  51            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               32 (initialize_template)
+
+  52            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               34 (sources_substitution)
+
+  53            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (deps_substitution)
+
+  54            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               38 (include_substitution)
+
+  55            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               40 (libraries_substitution)
+
+  56            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (fortran_args_substitution)
+
+  50            BUILD_LIST               6
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              22 (pipeline)
+
+  58            LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (build_type, self)
+                STORE_ATTR              23 (build_type)
+
+  59            LOAD_FAST_BORROW_LOAD_FAST_BORROW 176 (python_exe, self)
+                STORE_ATTR              24 (python_exe)
+
+  60            LOAD_CONST               3 ('                     ')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              25 (indent)
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L13:     SWAP                     2
+                POP_TOP
+
+  46            SWAP                     2
+                STORE_FAST              12 (x)
+                RERAISE                  0
+ExceptionTable:
+  L3 to L5 -> L13 [2]
+  L6 to L7 -> L13 [2]
+  L8 to L12 -> L13 [2]
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "numpy\f2py\_backends\_meson.py", line 62>:
+  --           COPY_FREE_VARS           1
+
+  62           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object meson_build_template at 0x7987c992a4f0, file "numpy\f2py\_backends\_meson.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR                3 (is_file + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        55 (to L1)
+              NOT_TAKEN
+
+ 64           LOAD_GLOBAL              5 (FileNotFoundError + NULL)
+
+ 65           LOAD_GLOBAL              6 (errno)
+              LOAD_ATTR                8 (ENOENT)
+
+ 66           LOAD_CONST               0 ('Meson build template ')
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR               11 (absolute + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+
+ 68           LOAD_CONST               1 (' does not exist.')
+
+ 66           BUILD_STRING             3
+
+ 64           CALL                     2
+              RAISE_VARARGS            1
+
+ 70   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR               13 (read_text + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "numpy\f2py\_backends\_meson.py", line 72>:
+  --           COPY_FREE_VARS           1
+
+  72           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object initialize_template at 0x7987c997f9b0, file "numpy\f2py\_backends\_meson.py", line 72>:
+ 72           RESUME                   0
+
+ 73           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (modulename)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               0 ('modulename')
+              STORE_SUBSCR
+
+ 74           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (build_type)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               1 ('buildtype')
+              STORE_SUBSCR
+
+ 75           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (python_exe)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               2 ('python')
+              STORE_SUBSCR
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\f2py\_backends\_meson.py", line 77>:
+  --           COPY_FREE_VARS           1
+
+  77           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object sources_substitution at 0x7987c997f3f0, file "numpy\f2py\_backends\_meson.py", line 77>:
+  77           RESUME                   0
+
+  78           LOAD_CONST               0 (',\n')
+               LOAD_ATTR                1 (join + NULL|self)
+
+  79           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (sources)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (source)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (source, self)
+               LOAD_ATTR                4 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("'''")
+               LOAD_FAST_BORROW         1 (source)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("''',")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (source)
+
+  78           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('source_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  79           SWAP                     2
+               STORE_FAST               1 (source)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c94863d0, file "numpy\f2py\_backends\_meson.py", line 82>:
+  --           COPY_FREE_VARS           1
+
+  82           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object deps_substitution at 0x7987c95fdc50, file "numpy\f2py\_backends\_meson.py", line 82>:
+  82           RESUME                   0
+
+  83           LOAD_CONST               0 (',\n')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               LOAD_ATTR                3 (join + NULL|self)
+
+  84           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (deps)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (dep)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (dep, self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("dependency('")
+               LOAD_FAST_BORROW         1 (dep)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("'),")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (dep)
+
+  83           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('dep_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  84           SWAP                     2
+               STORE_FAST               1 (dep)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9485f20, file "numpy\f2py\_backends\_meson.py", line 87>:
+  --           COPY_FREE_VARS           1
+
+  87           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object libraries_substitution at 0x128ed400, file "numpy\f2py\_backends\_meson.py", line 87>:
+  87            RESUME                   0
+
+  88            LOAD_CONST               0 ('\n')
+                LOAD_ATTR                1 (join + NULL|self)
+
+  91            LOAD_GLOBAL              3 (enumerate + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (library_dirs)
+                CALL                     1
+                GET_ITER
+
+  89            LOAD_FAST_AND_CLEAR      1 (i)
+                LOAD_FAST_AND_CLEAR      2 (lib_dir)
+                SWAP                     3
+        L1:     BUILD_LIST               0
+                SWAP                     2
+
+  91    L2:     FOR_ITER                14 (to L3)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (i, lib_dir)
+
+  90            LOAD_CONST               1 ('lib_dir_')
+                LOAD_FAST_BORROW         1 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (" = declare_dependency(link_args : ['''-L")
+                LOAD_FAST_BORROW         2 (lib_dir)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ("'''])")
+                BUILD_STRING             5
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L2)
+
+  91    L3:     END_FOR
+                POP_ITER
+
+  89    L4:     SWAP                     3
+                STORE_FAST               2 (lib_dir)
+                STORE_FAST               1 (i)
+
+  88            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST               4 ('lib_dir_declarations')
+                STORE_SUBSCR
+
+  95            LOAD_CONST               0 ('\n')
+                LOAD_ATTR                1 (join + NULL|self)
+
+  98            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (libraries)
+                GET_ITER
+
+  96            LOAD_FAST_AND_CLEAR      3 (lib)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+
+  98    L6:     FOR_ITER                27 (to L7)
+                STORE_FAST               3 (lib)
+
+  97            LOAD_FAST_BORROW         3 (lib)
+                LOAD_ATTR               11 (replace + NULL|self)
+                LOAD_CONST               5 ('.')
+                LOAD_CONST               6 ('_')
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (" = declare_dependency(link_args : ['-l")
+                LOAD_FAST_BORROW         3 (lib)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 ("'])")
+                BUILD_STRING             4
+                LIST_APPEND              2
+                JUMP_BACKWARD           29 (to L6)
+
+  98    L7:     END_FOR
+                POP_ITER
+
+  96    L8:     SWAP                     2
+                STORE_FAST               3 (lib)
+
+  95            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST               9 ('lib_declarations')
+                STORE_SUBSCR
+
+ 102            LOAD_CONST               0 ('\n')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                LOAD_ATTR                1 (join + NULL|self)
+
+ 103            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (libraries)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (lib)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                35 (to L11)
+                STORE_FAST_LOAD_FAST    48 (lib, self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                LOAD_FAST_BORROW         3 (lib)
+                LOAD_ATTR               11 (replace + NULL|self)
+                LOAD_CONST               5 ('.')
+                LOAD_CONST               6 ('_')
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',')
+                BUILD_STRING             3
+                LIST_APPEND              2
+                JUMP_BACKWARD           37 (to L10)
+       L11:     END_FOR
+                POP_ITER
+       L12:     SWAP                     2
+                STORE_FAST               3 (lib)
+
+ 102            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST              11 ('lib_list')
+                STORE_SUBSCR
+
+ 105            LOAD_CONST               0 ('\n')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                LOAD_ATTR                1 (join + NULL|self)
+
+ 106            LOAD_GLOBAL             15 (range + NULL)
+                LOAD_GLOBAL             17 (len + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (library_dirs)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (i)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+       L14:     FOR_ITER                20 (to L15)
+                STORE_FAST_LOAD_FAST    16 (i, self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                LOAD_CONST               1 ('lib_dir_')
+                LOAD_FAST_BORROW         1 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',')
+                BUILD_STRING             4
+                LIST_APPEND              2
+                JUMP_BACKWARD           22 (to L14)
+       L15:     END_FOR
+                POP_ITER
+       L16:     SWAP                     2
+                STORE_FAST               1 (i)
+
+ 105            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST              12 ('lib_dir_list')
+                STORE_SUBSCR
+                LOAD_CONST              13 (None)
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+  89            SWAP                     3
+                STORE_FAST               2 (lib_dir)
+                STORE_FAST               1 (i)
+                RERAISE                  0
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+  96            SWAP                     2
+                STORE_FAST               3 (lib)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+ 103            SWAP                     2
+                STORE_FAST               3 (lib)
+                RERAISE                  0
+
+  --   L20:     SWAP                     2
+                POP_TOP
+
+ 106            SWAP                     2
+                STORE_FAST               1 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L17 [5]
+  L5 to L8 -> L18 [4]
+  L9 to L12 -> L19 [4]
+  L13 to L16 -> L20 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9486100, file "numpy\f2py\_backends\_meson.py", line 109>:
+  --           COPY_FREE_VARS           1
+
+ 109           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object include_substitution at 0x7987c95ffb90, file "numpy\f2py\_backends\_meson.py", line 109>:
+ 109           RESUME                   0
+
+ 110           LOAD_CONST               0 (',\n')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               LOAD_ATTR                3 (join + NULL|self)
+
+ 111           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (include_dirs)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (inc)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (inc, self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("'''")
+               LOAD_FAST_BORROW         1 (inc)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("''',")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (inc)
+
+ 110           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('inc_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 111           SWAP                     2
+               STORE_FAST               1 (inc)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9485b60, file "numpy\f2py\_backends\_meson.py", line 114>:
+  --           COPY_FREE_VARS           1
+
+ 114           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object fortran_args_substitution at 0x7987c98fb910, file "numpy\f2py\_backends\_meson.py", line 114>:
+114           RESUME                   0
+
+115           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (fortran_args)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       68 (to L1)
+              NOT_TAKEN
+
+117           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (indent)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('fortran_args: [')
+              LOAD_CONST               1 (', ')
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_GLOBAL              7 (list + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (fortran_args)
+              CALL                     1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('],')
+              BUILD_STRING             4
+
+116           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              LOAD_CONST               3 ('fortran_args')
+              STORE_SUBSCR
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+120   L1:     LOAD_CONST               4 ('')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              LOAD_CONST               3 ('fortran_args')
+              STORE_SUBSCR
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object generate_meson_build at 0x7987c98fa250, file "numpy\f2py\_backends\_meson.py", line 122>:
+122           RESUME                   0
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pipeline)
+              GET_ITER
+      L1:     FOR_ITER                10 (to L2)
+              STORE_FAST               1 (node)
+
+124           LOAD_FAST_BORROW         1 (node)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           12 (to L1)
+
+123   L2:     END_FOR
+              POP_ITER
+
+125           LOAD_GLOBAL              3 (Template + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (meson_build_template + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               2 (template)
+
+126           LOAD_FAST_BORROW         2 (template)
+              LOAD_ATTR                7 (substitute + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              CALL                     1
+              STORE_FAST               3 (meson_build)
+
+127           LOAD_FAST_BORROW         3 (meson_build)
+              LOAD_ATTR               11 (replace + NULL|self)
+              LOAD_CONST               0 (',,')
+              LOAD_CONST               1 (',')
+              CALL                     2
+              STORE_FAST               3 (meson_build)
+
+128           LOAD_FAST_BORROW         3 (meson_build)
+              RETURN_VALUE
+
+Disassembly of <code object MesonBackend at 0x7987c9594d50, file "numpy\f2py\_backends\_meson.py", line 131>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+ 131           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MesonBackend')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         131
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+ 132           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x1291deb0, file "numpy\f2py\_backends\_meson.py", line 132>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+ 141           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c9486b50, file "numpy\f2py\_backends\_meson.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object _move_exec_to_root at 0x1280e260, file "numpy\f2py\_backends\_meson.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (_move_exec_to_root)
+
+ 157           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553630, file "numpy\f2py\_backends\_meson.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object write_meson_build at 0x1284f550, file "numpy\f2py\_backends\_meson.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (write_meson_build)
+
+ 178           LOAD_CONST               6 (<code object _run_subprocess_command at 0x7987c942cad0, file "numpy\f2py\_backends\_meson.py", line 178>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_run_subprocess_command)
+
+ 181           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object __annotate__ at 0x7987c94865b0, file "numpy\f2py\_backends\_meson.py", line 181>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               8 (<code object run_meson at 0x7987c98fd370, file "numpy\f2py\_backends\_meson.py", line 181>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (run_meson)
+
+ 187           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object __annotate__ at 0x7987c94862e0, file "numpy\f2py\_backends\_meson.py", line 187>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              10 (<code object compile at 0x7987c994fe10, file "numpy\f2py\_backends\_meson.py", line 187>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (compile)
+               LOAD_CONST              11 (('build_type', 'dependencies', 'fc_flags', 'meson_build_dir', 'sources'))
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              12 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x1291deb0, file "numpy\f2py\_backends\_meson.py", line 132>:
+  --           COPY_FREE_VARS           1
+
+ 132           RESUME                   0
+
+ 133           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          4 (__init__)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+
+ 134           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (extra_dat)
+               LOAD_ATTR                7 (get + NULL|self)
+               LOAD_CONST               0 ('dependencies')
+               BUILD_LIST               0
+               CALL                     2
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (dependencies)
+
+ 135           LOAD_CONST               1 ('bbdir')
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               5 (meson_build_dir)
+
+ 137           LOAD_GLOBAL             12 (any)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       38 (to L4)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_CONST               2 (<code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               GET_ITER
+               CALL                     0
+       L1:     FOR_ITER                12 (to L3)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L1)
+       L2:     POP_ITER
+               LOAD_CONST               3 (True)
+               JUMP_FORWARD            27 (to L5)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               4 (False)
+               JUMP_FORWARD            23 (to L5)
+       L4:     PUSH_NULL
+               LOAD_CONST               2 (<code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+       L5:     TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L6)
+               NOT_TAKEN
+               LOAD_CONST               5 ('debug')
+               JUMP_FORWARD             1 (to L7)
+       L6:     LOAD_CONST               6 ('release')
+
+ 136   L7:     LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (build_type)
+
+ 139           LOAD_GLOBAL             19 (_get_flags + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (fc_flags)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>:
+ 137           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                10 (to L3)
+               STORE_FAST               1 (flag)
+               LOAD_CONST               0 ('debug')
+               LOAD_FAST_BORROW         1 (flag)
+               CONTAINS_OP              0 (in)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           12 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9486b50, file "numpy\f2py\_backends\_meson.py", line 141>:
+  --           COPY_FREE_VARS           1
+
+ 141           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object _move_exec_to_root at 0x1280e260, file "numpy\f2py\_backends\_meson.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_GLOBAL              1 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (meson_build_dir)
+              BINARY_OP               11 (/)
+              STORE_FAST               2 (walk_dir)
+
+143           LOAD_GLOBAL              5 (chain + NULL)
+
+144           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('*.so')
+              BUILD_STRING             2
+              CALL                     1
+
+145           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('*.pyd')
+              BUILD_STRING             2
+              CALL                     1
+
+146           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('*.dll')
+              BUILD_STRING             2
+              CALL                     1
+
+143           CALL                     3
+              STORE_FAST               3 (path_objects)
+
+150           LOAD_FAST_BORROW         3 (path_objects)
+              GET_ITER
+      L1:     FOR_ITER               123 (to L3)
+              STORE_FAST               4 (path_object)
+
+151           LOAD_GLOBAL              0 (Path)
+              LOAD_ATTR               10 (cwd)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         4 (path_object)
+              LOAD_ATTR               12 (name)
+              BINARY_OP               11 (/)
+              STORE_FAST               5 (dest_path)
+
+152           LOAD_FAST_BORROW         5 (dest_path)
+              LOAD_ATTR               15 (exists + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L2)
+              NOT_TAKEN
+
+153           LOAD_FAST_BORROW         5 (dest_path)
+              LOAD_ATTR               17 (unlink + NULL|self)
+              CALL                     0
+              POP_TOP
+
+154   L2:     LOAD_GLOBAL             18 (shutil)
+              LOAD_ATTR               20 (copy2)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (path_object, dest_path)
+              CALL                     2
+              POP_TOP
+
+155           LOAD_GLOBAL             22 (os)
+              LOAD_ATTR               24 (remove)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (path_object)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          125 (to L1)
+
+150   L3:     END_FOR
+              POP_ITER
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "numpy\f2py\_backends\_meson.py", line 157>:
+  --           COPY_FREE_VARS           1
+
+ 157           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object write_meson_build at 0x1284f550, file "numpy\f2py\_backends\_meson.py", line 157>:
+157           RESUME                   0
+
+159           LOAD_GLOBAL              1 (MesonTemplate + NULL)
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (modulename)
+
+161           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (sources)
+
+162           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dependencies)
+
+163           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (libraries)
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (library_dirs)
+
+165           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (include_dirs)
+
+166           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (extra_objects)
+
+167           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (flib_flags)
+
+168           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (fc_flags)
+
+169           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (build_type)
+
+170           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               24 (executable)
+
+159           CALL                    11
+              STORE_FAST               2 (meson_template)
+
+172           LOAD_FAST_BORROW         2 (meson_template)
+              LOAD_ATTR               27 (generate_meson_build + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (src)
+
+173           LOAD_GLOBAL             29 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_ATTR               31 (mkdir + NULL|self)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('parents', 'exist_ok'))
+              CALL_KW                  2
+              POP_TOP
+
+174           LOAD_GLOBAL             29 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_CONST               3 ('meson.build')
+              BINARY_OP               11 (/)
+              STORE_FAST               4 (meson_build_file)
+
+175           LOAD_FAST_BORROW         4 (meson_build_file)
+              LOAD_ATTR               33 (write_text + NULL|self)
+              LOAD_FAST_BORROW         3 (src)
+              CALL                     1
+              POP_TOP
+
+176           LOAD_FAST_BORROW         4 (meson_build_file)
+              RETURN_VALUE
+
+Disassembly of <code object _run_subprocess_command at 0x7987c942cad0, file "numpy\f2py\_backends\_meson.py", line 178>:
+178           RESUME                   0
+
+179           LOAD_GLOBAL              0 (subprocess)
+              LOAD_ATTR                2 (run)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (command, cwd)
+              LOAD_CONST               0 (True)
+              LOAD_CONST               1 (('cwd', 'check'))
+              CALL_KW                  3
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94865b0, file "numpy\f2py\_backends\_meson.py", line 181>:
+  --           COPY_FREE_VARS           1
+
+ 181           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object run_meson at 0x7987c98fd370, file "numpy\f2py\_backends\_meson.py", line 181>:
+181           RESUME                   0
+
+182           LOAD_CONST               0 ('meson')
+              LOAD_CONST               1 ('setup')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (meson_build_dir)
+              BUILD_LIST               3
+              STORE_FAST               2 (setup_command)
+
+183           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_run_subprocess_command + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (setup_command, build_dir)
+              CALL                     2
+              POP_TOP
+
+184           LOAD_CONST               0 ('meson')
+              LOAD_CONST               2 ('compile')
+              LOAD_CONST               3 ('-C')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (meson_build_dir)
+              BUILD_LIST               4
+              STORE_FAST               3 (compile_command)
+
+185           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_run_subprocess_command + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (compile_command, build_dir)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94862e0, file "numpy\f2py\_backends\_meson.py", line 187>:
+  --           COPY_FREE_VARS           1
+
+ 187           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object compile at 0x7987c994fe10, file "numpy\f2py\_backends\_meson.py", line 187>:
+187           RESUME                   0
+
+188           LOAD_GLOBAL              1 (_prepare_sources + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (modulename)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (sources)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     3
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (sources)
+
+189           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (write_meson_build + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+
+190           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (run_meson + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+
+191           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_move_exec_to_root + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _prepare_sources at 0x128ec480, file "numpy\f2py\_backends\_meson.py", line 194>:
+ 194            RESUME                   0
+
+ 195            LOAD_FAST_BORROW         1 (sources)
+                LOAD_ATTR                1 (copy + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (extended_sources)
+
+ 196            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         2 (bdir)
+                CALL                     1
+                LOAD_ATTR                5 (mkdir + NULL|self)
+                LOAD_CONST               0 (True)
+                LOAD_CONST               0 (True)
+                LOAD_CONST               1 (('parents', 'exist_ok'))
+                CALL_KW                  2
+                POP_TOP
+
+ 198            LOAD_FAST_BORROW         1 (sources)
+                GET_ITER
+        L1:     FOR_ITER                91 (to L4)
+                STORE_FAST               4 (source)
+
+ 199            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR                7 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                JUMP_BACKWARD           36 (to L1)
+        L2:     LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR                9 (is_file + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                JUMP_BACKWARD           69 (to L1)
+
+ 200    L3:     LOAD_GLOBAL             10 (shutil)
+                LOAD_ATTR                0 (copy)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (source, bdir)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           93 (to L1)
+
+ 198    L4:     END_FOR
+                POP_ITER
+
+ 202            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('module.c')
+                BUILD_STRING             2
+                CALL                     1
+
+ 203            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ('-f2pywrappers2.f90')
+                BUILD_STRING             2
+                CALL                     1
+
+ 204            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 ('-f2pywrappers.f')
+                BUILD_STRING             2
+                CALL                     1
+
+ 201            BUILD_LIST               3
+                STORE_FAST               5 (generated_sources)
+
+ 206            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         2 (bdir)
+                CALL                     1
+                STORE_FAST               2 (bdir)
+
+ 207            LOAD_FAST_BORROW         5 (generated_sources)
+                GET_ITER
+        L5:     FOR_ITER               109 (to L7)
+                STORE_FAST               6 (generated_source)
+
+ 208            LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR                7 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L6)
+                NOT_TAKEN
+                JUMP_BACKWARD           27 (to L5)
+
+ 209    L6:     LOAD_GLOBAL             10 (shutil)
+                LOAD_ATTR                0 (copy)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (generated_source, bdir)
+                LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               12 (name)
+                BINARY_OP               11 (/)
+                CALL                     2
+                POP_TOP
+
+ 210            LOAD_FAST_BORROW         3 (extended_sources)
+                LOAD_ATTR               15 (append + NULL|self)
+                LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               12 (name)
+                CALL                     1
+                POP_TOP
+
+ 211            LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               17 (unlink + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD          111 (to L5)
+
+ 207    L7:     END_FOR
+                POP_ITER
+
+ 214            LOAD_FAST_BORROW         3 (extended_sources)
+                GET_ITER
+
+ 212            LOAD_FAST_AND_CLEAR      4 (source)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+
+ 214    L9:     FOR_ITER                52 (to L12)
+                STORE_FAST               4 (source)
+
+ 215            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR               18 (suffix)
+                LOAD_CONST               5 ('.pyf')
+                COMPARE_OP              88 (bool(==))
+
+ 213   L10:     POP_JUMP_IF_FALSE        3 (to L11)
+                NOT_TAKEN
+                JUMP_BACKWARD           31 (to L9)
+       L11:     LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR               12 (name)
+                LIST_APPEND              2
+                JUMP_BACKWARD           54 (to L9)
+
+ 214   L12:     END_FOR
+                POP_ITER
+
+ 212   L13:     STORE_FAST               3 (extended_sources)
+                STORE_FAST               4 (source)
+
+ 217            LOAD_FAST_BORROW         3 (extended_sources)
+                RETURN_VALUE
+
+  --   L14:     SWAP                     2
+                POP_TOP
+
+ 212            SWAP                     2
+                STORE_FAST               4 (source)
+                RERAISE                  0
+ExceptionTable:
+  L8 to L10 -> L14 [2]
+  L11 to L13 -> L14 [2]
+
+Disassembly of <code object _get_flags at 0x128dd470, file "numpy\f2py\_backends\_meson.py", line 220>:
+ 220           RESUME                   0
+
+ 221           BUILD_LIST               0
+               STORE_FAST               1 (flag_values)
+
+ 222           LOAD_GLOBAL              0 (re)
+               LOAD_ATTR                2 (compile)
+               PUSH_NULL
+               LOAD_CONST               0 ('--f(77|90)flags=(.*)')
+               CALL                     1
+               STORE_FAST               2 (flag_pattern)
+
+ 223           LOAD_FAST_BORROW         0 (fc_flags)
+               GET_ITER
+       L1:     FOR_ITER               123 (to L7)
+               STORE_FAST               3 (flag)
+
+ 224           LOAD_FAST_BORROW         2 (flag_pattern)
+               LOAD_ATTR                5 (match + NULL|self)
+               LOAD_FAST_BORROW         3 (flag)
+               CALL                     1
+               STORE_FAST               4 (match_result)
+
+ 225           LOAD_FAST_BORROW         4 (match_result)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           30 (to L1)
+
+ 226   L2:     LOAD_FAST_BORROW         4 (match_result)
+               LOAD_ATTR                7 (group + NULL|self)
+               LOAD_SMALL_INT           2
+               CALL                     1
+               LOAD_ATTR                9 (strip + NULL|self)
+               CALL                     0
+               LOAD_ATTR               11 (split + NULL|self)
+               CALL                     0
+               STORE_FAST               5 (values)
+
+ 227           LOAD_FAST_BORROW         5 (values)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      6 (val)
+               SWAP                     2
+       L3:     BUILD_LIST               0
+               SWAP                     2
+       L4:     FOR_ITER                19 (to L5)
+               STORE_FAST_LOAD_FAST   102 (val, val)
+               LOAD_ATTR                9 (strip + NULL|self)
+               LOAD_CONST               1 ('\'"')
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           21 (to L4)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               5 (values)
+               STORE_FAST               6 (val)
+
+ 228           LOAD_FAST_BORROW         1 (flag_values)
+               LOAD_ATTR               13 (extend + NULL|self)
+               LOAD_FAST_BORROW         5 (values)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          125 (to L1)
+
+ 223   L7:     END_FOR
+               POP_ITER
+
+ 230           LOAD_GLOBAL             15 (list + NULL)
+               LOAD_GLOBAL             16 (dict)
+               LOAD_ATTR               19 (fromkeys + NULL|self)
+               LOAD_FAST_BORROW         1 (flag_values)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               7 (unique_flags)
+
+ 231           LOAD_FAST_BORROW         7 (unique_flags)
+               RETURN_VALUE
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+ 227           SWAP                     2
+               STORE_FAST               6 (val)
+               RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L8 [3]
+
+
+# --- Nested code: const[6] = MesonTemplate (file: numpy\f2py\_backends\_meson.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  14           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MesonTemplate')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          14
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  15           LOAD_CONST               1 ('Template meson build file generation class.')
+               STORE_NAME               4 (__doc__)
+
+  17           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c99837e0, file "numpy\f2py\_backends\_meson.py", line 17>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __init__ at 0x128d23b0, file "numpy\f2py\_backends\_meson.py", line 17>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__init__)
+
+  62           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9486010, file "numpy\f2py\_backends\_meson.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object meson_build_template at 0x7987c992a4f0, file "numpy\f2py\_backends\_meson.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (meson_build_template)
+
+  72           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c94864c0, file "numpy\f2py\_backends\_meson.py", line 72>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object initialize_template at 0x7987c997f9b0, file "numpy\f2py\_backends\_meson.py", line 72>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (initialize_template)
+
+  77           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94866a0, file "numpy\f2py\_backends\_meson.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object sources_substitution at 0x7987c997f3f0, file "numpy\f2py\_backends\_meson.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (sources_substitution)
+
+  82           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c94863d0, file "numpy\f2py\_backends\_meson.py", line 82>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object deps_substitution at 0x7987c95fdc50, file "numpy\f2py\_backends\_meson.py", line 82>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (deps_substitution)
+
+  87           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c9485f20, file "numpy\f2py\_backends\_meson.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object libraries_substitution at 0x128ed400, file "numpy\f2py\_backends\_meson.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (libraries_substitution)
+
+ 109           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9486100, file "numpy\f2py\_backends\_meson.py", line 109>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object include_substitution at 0x7987c95ffb90, file "numpy\f2py\_backends\_meson.py", line 109>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (include_substitution)
+
+ 114           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (<code object __annotate__ at 0x7987c9485b60, file "numpy\f2py\_backends\_meson.py", line 114>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              17 (<code object fortran_args_substitution at 0x7987c98fb910, file "numpy\f2py\_backends\_meson.py", line 114>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              12 (fortran_args_substitution)
+
+ 122           LOAD_CONST              18 (<code object generate_meson_build at 0x7987c98fa250, file "numpy\f2py\_backends\_meson.py", line 122>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (generate_meson_build)
+               LOAD_CONST              19 (('build_template_path', 'build_type', 'deps', 'fortran_args', 'include_dirs', 'indent', 'libraries', 'library_dirs', 'modulename', 'objects', 'pipeline', 'python_exe', 'sources', 'substitutions'))
+               STORE_NAME              14 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              15 (__classdictcell__)
+               LOAD_CONST              20 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c99837e0, file "numpy\f2py\_backends\_meson.py", line 17>:
+  --           COPY_FREE_VARS           1
+
+  17           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('modulename')
+
+  19           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           LOAD_CONST               2 ('sources')
+
+  20           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               3 ('deps')
+
+  21           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               4 ('libraries')
+
+  22           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               5 ('library_dirs')
+
+  23           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               6 ('include_dirs')
+
+  24           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               7 ('object_files')
+
+  25           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Path)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               8 ('linker_args')
+
+  26           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST               9 ('fortran_args')
+
+  27           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (list)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BINARY_OP               26 ([])
+
+  17           LOAD_CONST              10 ('build_type')
+
+  28           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           LOAD_CONST              11 ('python_exe')
+
+  29           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+
+  17           BUILD_MAP               11
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128d23b0, file "numpy\f2py\_backends\_meson.py", line 17>:
+  17            RESUME                   0
+
+  31            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (modulename, self)
+                STORE_ATTR               0 (modulename)
+
+  33            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_GLOBAL              4 (__file__)
+                CALL                     1
+                LOAD_ATTR                6 (parent)
+                LOAD_ATTR                9 (absolute + NULL|self)
+                CALL                     0
+                LOAD_CONST               0 ('meson.build.template')
+                BINARY_OP               11 (/)
+
+  32            LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (build_template_path)
+
+  35            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (sources, self)
+                STORE_ATTR               6 (sources)
+
+  36            LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (deps, self)
+                STORE_ATTR               7 (deps)
+
+  37            LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (libraries, self)
+                STORE_ATTR               8 (libraries)
+
+  38            LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (library_dirs, self)
+                STORE_ATTR               9 (library_dirs)
+
+  39            LOAD_FAST_BORROW         6 (include_dirs)
+                POP_JUMP_IF_NONE         8 (to L1)
+                NOT_TAKEN
+
+  40            LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (include_dirs, self)
+                STORE_ATTR              10 (include_dirs)
+                JUMP_FORWARD             7 (to L2)
+
+  42    L1:     BUILD_LIST               0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              10 (include_dirs)
+
+  43    L2:     BUILD_MAP                0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              11 (substitutions)
+
+  44            LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (object_files, self)
+                STORE_ATTR              12 (objects)
+
+  48            LOAD_FAST_BORROW         9 (fortran_args)
+                GET_ITER
+
+  46            LOAD_FAST_AND_CLEAR     12 (x)
+                SWAP                     2
+        L3:     BUILD_LIST               0
+                SWAP                     2
+
+  48    L4:     FOR_ITER                57 (to L11)
+                STORE_FAST              12 (x)
+
+  47            LOAD_FAST_BORROW        12 (x)
+                LOAD_ATTR               27 (startswith + NULL|self)
+                LOAD_CONST               2 ("'")
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L8)
+        L5:     NOT_TAKEN
+        L6:     LOAD_FAST_BORROW        12 (x)
+                LOAD_ATTR               29 (endswith + NULL|self)
+                LOAD_CONST               2 ("'")
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L9)
+        L7:     NOT_TAKEN
+        L8:     LOAD_CONST               2 ("'")
+                LOAD_FAST_BORROW        12 (x)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ("'")
+                BUILD_STRING             3
+                JUMP_FORWARD             1 (to L10)
+        L9:     LOAD_FAST               12 (x)
+       L10:     LIST_APPEND              2
+                JUMP_BACKWARD           59 (to L4)
+
+  48   L11:     END_FOR
+                POP_ITER
+
+  46   L12:     SWAP                     2
+                STORE_FAST              12 (x)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              15 (fortran_args)
+
+  51            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               32 (initialize_template)
+
+  52            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               34 (sources_substitution)
+
+  53            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (deps_substitution)
+
+  54            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               38 (include_substitution)
+
+  55            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               40 (libraries_substitution)
+
+  56            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (fortran_args_substitution)
+
+  50            BUILD_LIST               6
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              22 (pipeline)
+
+  58            LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (build_type, self)
+                STORE_ATTR              23 (build_type)
+
+  59            LOAD_FAST_BORROW_LOAD_FAST_BORROW 176 (python_exe, self)
+                STORE_ATTR              24 (python_exe)
+
+  60            LOAD_CONST               3 ('                     ')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              25 (indent)
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L13:     SWAP                     2
+                POP_TOP
+
+  46            SWAP                     2
+                STORE_FAST              12 (x)
+                RERAISE                  0
+ExceptionTable:
+  L3 to L5 -> L13 [2]
+  L6 to L7 -> L13 [2]
+  L8 to L12 -> L13 [2]
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "numpy\f2py\_backends\_meson.py", line 62>:
+  --           COPY_FREE_VARS           1
+
+  62           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (str)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object meson_build_template at 0x7987c992a4f0, file "numpy\f2py\_backends\_meson.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR                3 (is_file + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        55 (to L1)
+              NOT_TAKEN
+
+ 64           LOAD_GLOBAL              5 (FileNotFoundError + NULL)
+
+ 65           LOAD_GLOBAL              6 (errno)
+              LOAD_ATTR                8 (ENOENT)
+
+ 66           LOAD_CONST               0 ('Meson build template ')
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR               11 (absolute + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+
+ 68           LOAD_CONST               1 (' does not exist.')
+
+ 66           BUILD_STRING             3
+
+ 64           CALL                     2
+              RAISE_VARARGS            1
+
+ 70   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (build_template_path)
+              LOAD_ATTR               13 (read_text + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "numpy\f2py\_backends\_meson.py", line 72>:
+  --           COPY_FREE_VARS           1
+
+  72           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object initialize_template at 0x7987c997f9b0, file "numpy\f2py\_backends\_meson.py", line 72>:
+ 72           RESUME                   0
+
+ 73           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (modulename)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               0 ('modulename')
+              STORE_SUBSCR
+
+ 74           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (build_type)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               1 ('buildtype')
+              STORE_SUBSCR
+
+ 75           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (python_exe)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (substitutions)
+              LOAD_CONST               2 ('python')
+              STORE_SUBSCR
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\f2py\_backends\_meson.py", line 77>:
+  --           COPY_FREE_VARS           1
+
+  77           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object sources_substitution at 0x7987c997f3f0, file "numpy\f2py\_backends\_meson.py", line 77>:
+  77           RESUME                   0
+
+  78           LOAD_CONST               0 (',\n')
+               LOAD_ATTR                1 (join + NULL|self)
+
+  79           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (sources)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (source)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (source, self)
+               LOAD_ATTR                4 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("'''")
+               LOAD_FAST_BORROW         1 (source)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("''',")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (source)
+
+  78           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('source_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  79           SWAP                     2
+               STORE_FAST               1 (source)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c94863d0, file "numpy\f2py\_backends\_meson.py", line 82>:
+  --           COPY_FREE_VARS           1
+
+  82           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object deps_substitution at 0x7987c95fdc50, file "numpy\f2py\_backends\_meson.py", line 82>:
+  82           RESUME                   0
+
+  83           LOAD_CONST               0 (',\n')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               LOAD_ATTR                3 (join + NULL|self)
+
+  84           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (deps)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (dep)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (dep, self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("dependency('")
+               LOAD_FAST_BORROW         1 (dep)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("'),")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (dep)
+
+  83           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('dep_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  84           SWAP                     2
+               STORE_FAST               1 (dep)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9485f20, file "numpy\f2py\_backends\_meson.py", line 87>:
+  --           COPY_FREE_VARS           1
+
+  87           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object libraries_substitution at 0x128ed400, file "numpy\f2py\_backends\_meson.py", line 87>:
+  87            RESUME                   0
+
+  88            LOAD_CONST               0 ('\n')
+                LOAD_ATTR                1 (join + NULL|self)
+
+  91            LOAD_GLOBAL              3 (enumerate + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (library_dirs)
+                CALL                     1
+                GET_ITER
+
+  89            LOAD_FAST_AND_CLEAR      1 (i)
+                LOAD_FAST_AND_CLEAR      2 (lib_dir)
+                SWAP                     3
+        L1:     BUILD_LIST               0
+                SWAP                     2
+
+  91    L2:     FOR_ITER                14 (to L3)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (i, lib_dir)
+
+  90            LOAD_CONST               1 ('lib_dir_')
+                LOAD_FAST_BORROW         1 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (" = declare_dependency(link_args : ['''-L")
+                LOAD_FAST_BORROW         2 (lib_dir)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ("'''])")
+                BUILD_STRING             5
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L2)
+
+  91    L3:     END_FOR
+                POP_ITER
+
+  89    L4:     SWAP                     3
+                STORE_FAST               2 (lib_dir)
+                STORE_FAST               1 (i)
+
+  88            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST               4 ('lib_dir_declarations')
+                STORE_SUBSCR
+
+  95            LOAD_CONST               0 ('\n')
+                LOAD_ATTR                1 (join + NULL|self)
+
+  98            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (libraries)
+                GET_ITER
+
+  96            LOAD_FAST_AND_CLEAR      3 (lib)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+
+  98    L6:     FOR_ITER                27 (to L7)
+                STORE_FAST               3 (lib)
+
+  97            LOAD_FAST_BORROW         3 (lib)
+                LOAD_ATTR               11 (replace + NULL|self)
+                LOAD_CONST               5 ('.')
+                LOAD_CONST               6 ('_')
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (" = declare_dependency(link_args : ['-l")
+                LOAD_FAST_BORROW         3 (lib)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 ("'])")
+                BUILD_STRING             4
+                LIST_APPEND              2
+                JUMP_BACKWARD           29 (to L6)
+
+  98    L7:     END_FOR
+                POP_ITER
+
+  96    L8:     SWAP                     2
+                STORE_FAST               3 (lib)
+
+  95            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST               9 ('lib_declarations')
+                STORE_SUBSCR
+
+ 102            LOAD_CONST               0 ('\n')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                LOAD_ATTR                1 (join + NULL|self)
+
+ 103            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (libraries)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (lib)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                35 (to L11)
+                STORE_FAST_LOAD_FAST    48 (lib, self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                LOAD_FAST_BORROW         3 (lib)
+                LOAD_ATTR               11 (replace + NULL|self)
+                LOAD_CONST               5 ('.')
+                LOAD_CONST               6 ('_')
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',')
+                BUILD_STRING             3
+                LIST_APPEND              2
+                JUMP_BACKWARD           37 (to L10)
+       L11:     END_FOR
+                POP_ITER
+       L12:     SWAP                     2
+                STORE_FAST               3 (lib)
+
+ 102            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST              11 ('lib_list')
+                STORE_SUBSCR
+
+ 105            LOAD_CONST               0 ('\n')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                LOAD_ATTR                1 (join + NULL|self)
+
+ 106            LOAD_GLOBAL             15 (range + NULL)
+                LOAD_GLOBAL             17 (len + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (library_dirs)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (i)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+       L14:     FOR_ITER                20 (to L15)
+                STORE_FAST_LOAD_FAST    16 (i, self)
+                LOAD_ATTR               12 (indent)
+                FORMAT_SIMPLE
+                LOAD_CONST               1 ('lib_dir_')
+                LOAD_FAST_BORROW         1 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (',')
+                BUILD_STRING             4
+                LIST_APPEND              2
+                JUMP_BACKWARD           22 (to L14)
+       L15:     END_FOR
+                POP_ITER
+       L16:     SWAP                     2
+                STORE_FAST               1 (i)
+
+ 105            CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (substitutions)
+                LOAD_CONST              12 ('lib_dir_list')
+                STORE_SUBSCR
+                LOAD_CONST              13 (None)
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+  89            SWAP                     3
+                STORE_FAST               2 (lib_dir)
+                STORE_FAST               1 (i)
+                RERAISE                  0
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+  96            SWAP                     2
+                STORE_FAST               3 (lib)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+ 103            SWAP                     2
+                STORE_FAST               3 (lib)
+                RERAISE                  0
+
+  --   L20:     SWAP                     2
+                POP_TOP
+
+ 106            SWAP                     2
+                STORE_FAST               1 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L17 [5]
+  L5 to L8 -> L18 [4]
+  L9 to L12 -> L19 [4]
+  L13 to L16 -> L20 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9486100, file "numpy\f2py\_backends\_meson.py", line 109>:
+  --           COPY_FREE_VARS           1
+
+ 109           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object include_substitution at 0x7987c95ffb90, file "numpy\f2py\_backends\_meson.py", line 109>:
+ 109           RESUME                   0
+
+ 110           LOAD_CONST               0 (',\n')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               LOAD_ATTR                3 (join + NULL|self)
+
+ 111           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (include_dirs)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (inc)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    16 (inc, self)
+               LOAD_ATTR                0 (indent)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ("'''")
+               LOAD_FAST_BORROW         1 (inc)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ("''',")
+               BUILD_STRING             4
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     2
+               STORE_FAST               1 (inc)
+
+ 110           CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (substitutions)
+               LOAD_CONST               3 ('inc_list')
+               STORE_SUBSCR
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 111           SWAP                     2
+               STORE_FAST               1 (inc)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __annotate__ at 0x7987c9485b60, file "numpy\f2py\_backends\_meson.py", line 114>:
+  --           COPY_FREE_VARS           1
+
+ 114           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object fortran_args_substitution at 0x7987c98fb910, file "numpy\f2py\_backends\_meson.py", line 114>:
+114           RESUME                   0
+
+115           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (fortran_args)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       68 (to L1)
+              NOT_TAKEN
+
+117           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (indent)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('fortran_args: [')
+              LOAD_CONST               1 (', ')
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_GLOBAL              7 (list + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (fortran_args)
+              CALL                     1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('],')
+              BUILD_STRING             4
+
+116           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              LOAD_CONST               3 ('fortran_args')
+              STORE_SUBSCR
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+120   L1:     LOAD_CONST               4 ('')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              LOAD_CONST               3 ('fortran_args')
+              STORE_SUBSCR
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object generate_meson_build at 0x7987c98fa250, file "numpy\f2py\_backends\_meson.py", line 122>:
+122           RESUME                   0
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pipeline)
+              GET_ITER
+      L1:     FOR_ITER                10 (to L2)
+              STORE_FAST               1 (node)
+
+124           LOAD_FAST_BORROW         1 (node)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           12 (to L1)
+
+123   L2:     END_FOR
+              POP_ITER
+
+125           LOAD_GLOBAL              3 (Template + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (meson_build_template + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               2 (template)
+
+126           LOAD_FAST_BORROW         2 (template)
+              LOAD_ATTR                7 (substitute + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (substitutions)
+              CALL                     1
+              STORE_FAST               3 (meson_build)
+
+127           LOAD_FAST_BORROW         3 (meson_build)
+              LOAD_ATTR               11 (replace + NULL|self)
+              LOAD_CONST               0 (',,')
+              LOAD_CONST               1 (',')
+              CALL                     2
+              STORE_FAST               3 (meson_build)
+
+128           LOAD_FAST_BORROW         3 (meson_build)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = MesonBackend (file: numpy\f2py\_backends\_meson.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+ 131           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MesonBackend')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         131
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+ 132           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x1291deb0, file "numpy\f2py\_backends\_meson.py", line 132>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+ 141           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c9486b50, file "numpy\f2py\_backends\_meson.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object _move_exec_to_root at 0x1280e260, file "numpy\f2py\_backends\_meson.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (_move_exec_to_root)
+
+ 157           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553630, file "numpy\f2py\_backends\_meson.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object write_meson_build at 0x1284f550, file "numpy\f2py\_backends\_meson.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (write_meson_build)
+
+ 178           LOAD_CONST               6 (<code object _run_subprocess_command at 0x7987c942cad0, file "numpy\f2py\_backends\_meson.py", line 178>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_run_subprocess_command)
+
+ 181           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object __annotate__ at 0x7987c94865b0, file "numpy\f2py\_backends\_meson.py", line 181>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               8 (<code object run_meson at 0x7987c98fd370, file "numpy\f2py\_backends\_meson.py", line 181>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (run_meson)
+
+ 187           LOAD_FAST_BORROW         1 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object __annotate__ at 0x7987c94862e0, file "numpy\f2py\_backends\_meson.py", line 187>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              10 (<code object compile at 0x7987c994fe10, file "numpy\f2py\_backends\_meson.py", line 187>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (compile)
+               LOAD_CONST              11 (('build_type', 'dependencies', 'fc_flags', 'meson_build_dir', 'sources'))
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              12 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x1291deb0, file "numpy\f2py\_backends\_meson.py", line 132>:
+  --           COPY_FREE_VARS           1
+
+ 132           RESUME                   0
+
+ 133           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          4 (__init__)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+
+ 134           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (extra_dat)
+               LOAD_ATTR                7 (get + NULL|self)
+               LOAD_CONST               0 ('dependencies')
+               BUILD_LIST               0
+               CALL                     2
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (dependencies)
+
+ 135           LOAD_CONST               1 ('bbdir')
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               5 (meson_build_dir)
+
+ 137           LOAD_GLOBAL             12 (any)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       38 (to L4)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_CONST               2 (<code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               GET_ITER
+               CALL                     0
+       L1:     FOR_ITER                12 (to L3)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L1)
+       L2:     POP_ITER
+               LOAD_CONST               3 (True)
+               JUMP_FORWARD            27 (to L5)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               4 (False)
+               JUMP_FORWARD            23 (to L5)
+       L4:     PUSH_NULL
+               LOAD_CONST               2 (<code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+       L5:     TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L6)
+               NOT_TAKEN
+               LOAD_CONST               5 ('debug')
+               JUMP_FORWARD             1 (to L7)
+       L6:     LOAD_CONST               6 ('release')
+
+ 136   L7:     LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (build_type)
+
+ 139           LOAD_GLOBAL             19 (_get_flags + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               14 (fc_flags)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (fc_flags)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9551b30, file "numpy\f2py\_backends\_meson.py", line 137>:
+ 137           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                10 (to L3)
+               STORE_FAST               1 (flag)
+               LOAD_CONST               0 ('debug')
+               LOAD_FAST_BORROW         1 (flag)
+               CONTAINS_OP              0 (in)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           12 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c9486b50, file "numpy\f2py\_backends\_meson.py", line 141>:
+  --           COPY_FREE_VARS           1
+
+ 141           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object _move_exec_to_root at 0x1280e260, file "numpy\f2py\_backends\_meson.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_GLOBAL              1 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (meson_build_dir)
+              BINARY_OP               11 (/)
+              STORE_FAST               2 (walk_dir)
+
+143           LOAD_GLOBAL              5 (chain + NULL)
+
+144           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('*.so')
+              BUILD_STRING             2
+              CALL                     1
+
+145           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('*.pyd')
+              BUILD_STRING             2
+              CALL                     1
+
+146           LOAD_FAST_BORROW         2 (walk_dir)
+              LOAD_ATTR                7 (glob + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (modulename)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('*.dll')
+              BUILD_STRING             2
+              CALL                     1
+
+143           CALL                     3
+              STORE_FAST               3 (path_objects)
+
+150           LOAD_FAST_BORROW         3 (path_objects)
+              GET_ITER
+      L1:     FOR_ITER               123 (to L3)
+              STORE_FAST               4 (path_object)
+
+151           LOAD_GLOBAL              0 (Path)
+              LOAD_ATTR               10 (cwd)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         4 (path_object)
+              LOAD_ATTR               12 (name)
+              BINARY_OP               11 (/)
+              STORE_FAST               5 (dest_path)
+
+152           LOAD_FAST_BORROW         5 (dest_path)
+              LOAD_ATTR               15 (exists + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L2)
+              NOT_TAKEN
+
+153           LOAD_FAST_BORROW         5 (dest_path)
+              LOAD_ATTR               17 (unlink + NULL|self)
+              CALL                     0
+              POP_TOP
+
+154   L2:     LOAD_GLOBAL             18 (shutil)
+              LOAD_ATTR               20 (copy2)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (path_object, dest_path)
+              CALL                     2
+              POP_TOP
+
+155           LOAD_GLOBAL             22 (os)
+              LOAD_ATTR               24 (remove)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (path_object)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          125 (to L1)
+
+150   L3:     END_FOR
+              POP_ITER
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "numpy\f2py\_backends\_meson.py", line 157>:
+  --           COPY_FREE_VARS           1
+
+ 157           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object write_meson_build at 0x1284f550, file "numpy\f2py\_backends\_meson.py", line 157>:
+157           RESUME                   0
+
+159           LOAD_GLOBAL              1 (MesonTemplate + NULL)
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (modulename)
+
+161           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (sources)
+
+162           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dependencies)
+
+163           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (libraries)
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (library_dirs)
+
+165           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (include_dirs)
+
+166           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (extra_objects)
+
+167           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (flib_flags)
+
+168           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (fc_flags)
+
+169           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (build_type)
+
+170           LOAD_GLOBAL             22 (sys)
+              LOAD_ATTR               24 (executable)
+
+159           CALL                    11
+              STORE_FAST               2 (meson_template)
+
+172           LOAD_FAST_BORROW         2 (meson_template)
+              LOAD_ATTR               27 (generate_meson_build + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (src)
+
+173           LOAD_GLOBAL             29 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_ATTR               31 (mkdir + NULL|self)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('parents', 'exist_ok'))
+              CALL_KW                  2
+              POP_TOP
+
+174           LOAD_GLOBAL             29 (Path + NULL)
+              LOAD_FAST_BORROW         1 (build_dir)
+              CALL                     1
+              LOAD_CONST               3 ('meson.build')
+              BINARY_OP               11 (/)
+              STORE_FAST               4 (meson_build_file)
+
+175           LOAD_FAST_BORROW         4 (meson_build_file)
+              LOAD_ATTR               33 (write_text + NULL|self)
+              LOAD_FAST_BORROW         3 (src)
+              CALL                     1
+              POP_TOP
+
+176           LOAD_FAST_BORROW         4 (meson_build_file)
+              RETURN_VALUE
+
+Disassembly of <code object _run_subprocess_command at 0x7987c942cad0, file "numpy\f2py\_backends\_meson.py", line 178>:
+178           RESUME                   0
+
+179           LOAD_GLOBAL              0 (subprocess)
+              LOAD_ATTR                2 (run)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (command, cwd)
+              LOAD_CONST               0 (True)
+              LOAD_CONST               1 (('cwd', 'check'))
+              CALL_KW                  3
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94865b0, file "numpy\f2py\_backends\_meson.py", line 181>:
+  --           COPY_FREE_VARS           1
+
+ 181           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('build_dir')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Path)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object run_meson at 0x7987c98fd370, file "numpy\f2py\_backends\_meson.py", line 181>:
+181           RESUME                   0
+
+182           LOAD_CONST               0 ('meson')
+              LOAD_CONST               1 ('setup')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (meson_build_dir)
+              BUILD_LIST               3
+              STORE_FAST               2 (setup_command)
+
+183           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_run_subprocess_command + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (setup_command, build_dir)
+              CALL                     2
+              POP_TOP
+
+184           LOAD_CONST               0 ('meson')
+              LOAD_CONST               2 ('compile')
+              LOAD_CONST               3 ('-C')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (meson_build_dir)
+              BUILD_LIST               4
+              STORE_FAST               3 (compile_command)
+
+185           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_run_subprocess_command + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (compile_command, build_dir)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94862e0, file "numpy\f2py\_backends\_meson.py", line 187>:
+  --           COPY_FREE_VARS           1
+
+ 187           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object compile at 0x7987c994fe10, file "numpy\f2py\_backends\_meson.py", line 187>:
+187           RESUME                   0
+
+188           LOAD_GLOBAL              1 (_prepare_sources + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (modulename)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (sources)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     3
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (sources)
+
+189           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (write_meson_build + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+
+190           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (run_meson + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+
+191           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_move_exec_to_root + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (build_dir)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = _prepare_sources (file: numpy\f2py\_backends\_meson.py) ---
+
+ 194            RESUME                   0
+
+ 195            LOAD_FAST_BORROW         1 (sources)
+                LOAD_ATTR                1 (copy + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (extended_sources)
+
+ 196            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         2 (bdir)
+                CALL                     1
+                LOAD_ATTR                5 (mkdir + NULL|self)
+                LOAD_CONST               0 (True)
+                LOAD_CONST               0 (True)
+                LOAD_CONST               1 (('parents', 'exist_ok'))
+                CALL_KW                  2
+                POP_TOP
+
+ 198            LOAD_FAST_BORROW         1 (sources)
+                GET_ITER
+        L1:     FOR_ITER                91 (to L4)
+                STORE_FAST               4 (source)
+
+ 199            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR                7 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L2)
+                NOT_TAKEN
+                JUMP_BACKWARD           36 (to L1)
+        L2:     LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR                9 (is_file + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                JUMP_BACKWARD           69 (to L1)
+
+ 200    L3:     LOAD_GLOBAL             10 (shutil)
+                LOAD_ATTR                0 (copy)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (source, bdir)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           93 (to L1)
+
+ 198    L4:     END_FOR
+                POP_ITER
+
+ 202            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('module.c')
+                BUILD_STRING             2
+                CALL                     1
+
+ 203            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ('-f2pywrappers2.f90')
+                BUILD_STRING             2
+                CALL                     1
+
+ 204            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         0 (mname)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 ('-f2pywrappers.f')
+                BUILD_STRING             2
+                CALL                     1
+
+ 201            BUILD_LIST               3
+                STORE_FAST               5 (generated_sources)
+
+ 206            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         2 (bdir)
+                CALL                     1
+                STORE_FAST               2 (bdir)
+
+ 207            LOAD_FAST_BORROW         5 (generated_sources)
+                GET_ITER
+        L5:     FOR_ITER               109 (to L7)
+                STORE_FAST               6 (generated_source)
+
+ 208            LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR                7 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L6)
+                NOT_TAKEN
+                JUMP_BACKWARD           27 (to L5)
+
+ 209    L6:     LOAD_GLOBAL             10 (shutil)
+                LOAD_ATTR                0 (copy)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (generated_source, bdir)
+                LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               12 (name)
+                BINARY_OP               11 (/)
+                CALL                     2
+                POP_TOP
+
+ 210            LOAD_FAST_BORROW         3 (extended_sources)
+                LOAD_ATTR               15 (append + NULL|self)
+                LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               12 (name)
+                CALL                     1
+                POP_TOP
+
+ 211            LOAD_FAST_BORROW         6 (generated_source)
+                LOAD_ATTR               17 (unlink + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD          111 (to L5)
+
+ 207    L7:     END_FOR
+                POP_ITER
+
+ 214            LOAD_FAST_BORROW         3 (extended_sources)
+                GET_ITER
+
+ 212            LOAD_FAST_AND_CLEAR      4 (source)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+
+ 214    L9:     FOR_ITER                52 (to L12)
+                STORE_FAST               4 (source)
+
+ 215            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR               18 (suffix)
+                LOAD_CONST               5 ('.pyf')
+                COMPARE_OP              88 (bool(==))
+
+ 213   L10:     POP_JUMP_IF_FALSE        3 (to L11)
+                NOT_TAKEN
+                JUMP_BACKWARD           31 (to L9)
+       L11:     LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST_BORROW         4 (source)
+                CALL                     1
+                LOAD_ATTR               12 (name)
+                LIST_APPEND              2
+                JUMP_BACKWARD           54 (to L9)
+
+ 214   L12:     END_FOR
+                POP_ITER
+
+ 212   L13:     STORE_FAST               3 (extended_sources)
+                STORE_FAST               4 (source)
+
+ 217            LOAD_FAST_BORROW         3 (extended_sources)
+                RETURN_VALUE
+
+  --   L14:     SWAP                     2
+                POP_TOP
+
+ 212            SWAP                     2
+                STORE_FAST               4 (source)
+                RERAISE                  0
+ExceptionTable:
+  L8 to L10 -> L14 [2]
+  L11 to L13 -> L14 [2]
+
+
+# --- Nested code: const[11] = _get_flags (file: numpy\f2py\_backends\_meson.py) ---
+
+ 220           RESUME                   0
+
+ 221           BUILD_LIST               0
+               STORE_FAST               1 (flag_values)
+
+ 222           LOAD_GLOBAL              0 (re)
+               LOAD_ATTR                2 (compile)
+               PUSH_NULL
+               LOAD_CONST               0 ('--f(77|90)flags=(.*)')
+               CALL                     1
+               STORE_FAST               2 (flag_pattern)
+
+ 223           LOAD_FAST_BORROW         0 (fc_flags)
+               GET_ITER
+       L1:     FOR_ITER               123 (to L7)
+               STORE_FAST               3 (flag)
+
+ 224           LOAD_FAST_BORROW         2 (flag_pattern)
+               LOAD_ATTR                5 (match + NULL|self)
+               LOAD_FAST_BORROW         3 (flag)
+               CALL                     1
+               STORE_FAST               4 (match_result)
+
+ 225           LOAD_FAST_BORROW         4 (match_result)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           30 (to L1)
+
+ 226   L2:     LOAD_FAST_BORROW         4 (match_result)
+               LOAD_ATTR                7 (group + NULL|self)
+               LOAD_SMALL_INT           2
+               CALL                     1
+               LOAD_ATTR                9 (strip + NULL|self)
+               CALL                     0
+               LOAD_ATTR               11 (split + NULL|self)
+               CALL                     0
+               STORE_FAST               5 (values)
+
+ 227           LOAD_FAST_BORROW         5 (values)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      6 (val)
+               SWAP                     2
+       L3:     BUILD_LIST               0
+               SWAP                     2
+       L4:     FOR_ITER                19 (to L5)
+               STORE_FAST_LOAD_FAST   102 (val, val)
+               LOAD_ATTR                9 (strip + NULL|self)
+               LOAD_CONST               1 ('\'"')
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           21 (to L4)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               5 (values)
+               STORE_FAST               6 (val)
+
+ 228           LOAD_FAST_BORROW         1 (flag_values)
+               LOAD_ATTR               13 (extend + NULL|self)
+               LOAD_FAST_BORROW         5 (values)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          125 (to L1)
+
+ 223   L7:     END_FOR
+               POP_ITER
+
+ 230           LOAD_GLOBAL             15 (list + NULL)
+               LOAD_GLOBAL             16 (dict)
+               LOAD_ATTR               19 (fromkeys + NULL|self)
+               LOAD_FAST_BORROW         1 (flag_values)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               7 (unique_flags)
+
+ 231           LOAD_FAST_BORROW         7 (unique_flags)
+               RETURN_VALUE
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+ 227           SWAP                     2
+               STORE_FAST               6 (val)
+               RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L8 [3]

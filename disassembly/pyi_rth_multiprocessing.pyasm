@@ -1,0 +1,404 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/pyi_rth_multiprocessing.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:50 2026
+# Code object: <module>
+# File: pyi_rth_multiprocessing.py
+
+# Constants:
+#   0: <code object _pyi_rthook at 0x7987c997f9b0, file "pyi_rth_multiprocessing.py", line 13>
+#   1: None
+
+# Names:
+#   0: _pyi_rthook
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+ 13           LOAD_CONST               0 (<code object _pyi_rthook at 0x7987c997f9b0, file "pyi_rth_multiprocessing.py", line 13>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (_pyi_rthook)
+
+ 54           LOAD_NAME                0 (_pyi_rthook)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+
+ 55           DELETE_NAME              0 (_pyi_rthook)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _pyi_rthook at 0x7987c997f9b0, file "pyi_rth_multiprocessing.py", line 13>:
+  --           MAKE_CELL                1 (_args_from_interpreter_flags)
+               MAKE_CELL                2 (multiprocessing)
+               MAKE_CELL                3 (sys)
+
+  13           RESUME                   0
+
+  14           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_DEREF              3 (sys)
+
+  16           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (multiprocessing)
+               STORE_DEREF              2 (multiprocessing)
+
+  17           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (multiprocessing.spawn)
+               STORE_DEREF              2 (multiprocessing)
+
+  19           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('_args_from_interpreter_flags',))
+               IMPORT_NAME              3 (subprocess)
+               IMPORT_FROM              4 (_args_from_interpreter_flags)
+               STORE_DEREF              1 (_args_from_interpreter_flags)
+               POP_TOP
+
+  22           LOAD_CONST               1 (None)
+               LOAD_DEREF               2 (multiprocessing)
+               LOAD_ATTR               10 (process)
+               STORE_ATTR               6 (ORIGINAL_DIR)
+
+  24           LOAD_FAST_BORROW         1 (_args_from_interpreter_flags)
+               LOAD_FAST_BORROW         2 (multiprocessing)
+               LOAD_FAST_BORROW         3 (sys)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object _freeze_support at 0x128e47b0, file "pyi_rth_multiprocessing.py", line 24>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               0 (_freeze_support)
+
+  51           LOAD_FAST_BORROW         0 (_freeze_support)
+               COPY                     1
+               LOAD_DEREF               2 (multiprocessing)
+               STORE_ATTR               7 (freeze_support)
+               LOAD_DEREF               2 (multiprocessing)
+               LOAD_ATTR               16 (spawn)
+               STORE_ATTR               7 (freeze_support)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _freeze_support at 0x128e47b0, file "pyi_rth_multiprocessing.py", line 24>:
+  --           COPY_FREE_VARS           3
+
+  24           RESUME                   0
+
+  33           LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE      152 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               6 (-2)
+               BINARY_OP               26 ([])
+               LOAD_CONST               1 ('-c')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      128 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               7 (-1)
+               BINARY_OP               26 ([])
+               LOAD_ATTR                5 (startswith + NULL|self)
+
+  34           LOAD_CONST               8 (('from multiprocessing.resource_tracker import main', 'from multiprocessing.forkserver import main'))
+
+  33           CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       88 (to L1)
+               NOT_TAKEN
+
+  35           LOAD_GLOBAL              7 (set + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               6 (-2)
+               BINARY_SLICE
+               CALL                     1
+               LOAD_GLOBAL              7 (set + NULL)
+               LOAD_DEREF               4 (_args_from_interpreter_flags)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       45 (to L1)
+               NOT_TAKEN
+
+  37           LOAD_GLOBAL              9 (exec + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               7 (-1)
+               BINARY_OP               26 ([])
+               CALL                     1
+               POP_TOP
+
+  38           LOAD_DEREF               6 (sys)
+               LOAD_ATTR               11 (exit + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  40   L1:     LOAD_DEREF               5 (multiprocessing)
+               LOAD_ATTR               12 (spawn)
+               LOAD_ATTR               15 (is_forking + NULL|self)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE      120 (to L5)
+               NOT_TAKEN
+
+  41           BUILD_MAP                0
+               STORE_FAST               0 (kwds)
+
+  42           LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               2 (slice(2, None, None))
+               BINARY_OP               26 ([])
+               GET_ITER
+       L2:     FOR_ITER                48 (to L4)
+               STORE_FAST               1 (arg)
+
+  43           LOAD_FAST_BORROW         1 (arg)
+               LOAD_ATTR               17 (split + NULL|self)
+               LOAD_CONST               3 ('=')
+               CALL                     1
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (name, value)
+
+  44           LOAD_FAST_BORROW         3 (value)
+               LOAD_CONST               4 ('None')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        7 (to L3)
+               NOT_TAKEN
+
+  45           LOAD_CONST               5 (None)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (kwds, name)
+               STORE_SUBSCR
+               JUMP_BACKWARD           35 (to L2)
+
+  47   L3:     LOAD_GLOBAL             19 (int + NULL)
+               LOAD_FAST_BORROW         3 (value)
+               CALL                     1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (kwds, name)
+               STORE_SUBSCR
+               JUMP_BACKWARD           50 (to L2)
+
+  42   L4:     END_FOR
+               POP_ITER
+
+  48           LOAD_DEREF               5 (multiprocessing)
+               LOAD_ATTR               12 (spawn)
+               LOAD_ATTR               20 (spawn_main)
+               PUSH_NULL
+               LOAD_CONST               9 (())
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         0 (kwds)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+
+  49           LOAD_DEREF               6 (sys)
+               LOAD_ATTR               11 (exit + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+  40   L5:     LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[0] = _pyi_rthook (file: pyi_rth_multiprocessing.py) ---
+
+  --           MAKE_CELL                1 (_args_from_interpreter_flags)
+               MAKE_CELL                2 (multiprocessing)
+               MAKE_CELL                3 (sys)
+
+  13           RESUME                   0
+
+  14           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_DEREF              3 (sys)
+
+  16           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (multiprocessing)
+               STORE_DEREF              2 (multiprocessing)
+
+  17           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (multiprocessing.spawn)
+               STORE_DEREF              2 (multiprocessing)
+
+  19           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('_args_from_interpreter_flags',))
+               IMPORT_NAME              3 (subprocess)
+               IMPORT_FROM              4 (_args_from_interpreter_flags)
+               STORE_DEREF              1 (_args_from_interpreter_flags)
+               POP_TOP
+
+  22           LOAD_CONST               1 (None)
+               LOAD_DEREF               2 (multiprocessing)
+               LOAD_ATTR               10 (process)
+               STORE_ATTR               6 (ORIGINAL_DIR)
+
+  24           LOAD_FAST_BORROW         1 (_args_from_interpreter_flags)
+               LOAD_FAST_BORROW         2 (multiprocessing)
+               LOAD_FAST_BORROW         3 (sys)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object _freeze_support at 0x128e47b0, file "pyi_rth_multiprocessing.py", line 24>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               0 (_freeze_support)
+
+  51           LOAD_FAST_BORROW         0 (_freeze_support)
+               COPY                     1
+               LOAD_DEREF               2 (multiprocessing)
+               STORE_ATTR               7 (freeze_support)
+               LOAD_DEREF               2 (multiprocessing)
+               LOAD_ATTR               16 (spawn)
+               STORE_ATTR               7 (freeze_support)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _freeze_support at 0x128e47b0, file "pyi_rth_multiprocessing.py", line 24>:
+  --           COPY_FREE_VARS           3
+
+  24           RESUME                   0
+
+  33           LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE      152 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               6 (-2)
+               BINARY_OP               26 ([])
+               LOAD_CONST               1 ('-c')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      128 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               7 (-1)
+               BINARY_OP               26 ([])
+               LOAD_ATTR                5 (startswith + NULL|self)
+
+  34           LOAD_CONST               8 (('from multiprocessing.resource_tracker import main', 'from multiprocessing.forkserver import main'))
+
+  33           CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       88 (to L1)
+               NOT_TAKEN
+
+  35           LOAD_GLOBAL              7 (set + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               6 (-2)
+               BINARY_SLICE
+               CALL                     1
+               LOAD_GLOBAL              7 (set + NULL)
+               LOAD_DEREF               4 (_args_from_interpreter_flags)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       45 (to L1)
+               NOT_TAKEN
+
+  37           LOAD_GLOBAL              9 (exec + NULL)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               7 (-1)
+               BINARY_OP               26 ([])
+               CALL                     1
+               POP_TOP
+
+  38           LOAD_DEREF               6 (sys)
+               LOAD_ATTR               11 (exit + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  40   L1:     LOAD_DEREF               5 (multiprocessing)
+               LOAD_ATTR               12 (spawn)
+               LOAD_ATTR               15 (is_forking + NULL|self)
+               LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE      120 (to L5)
+               NOT_TAKEN
+
+  41           BUILD_MAP                0
+               STORE_FAST               0 (kwds)
+
+  42           LOAD_DEREF               6 (sys)
+               LOAD_ATTR                2 (argv)
+               LOAD_CONST               2 (slice(2, None, None))
+               BINARY_OP               26 ([])
+               GET_ITER
+       L2:     FOR_ITER                48 (to L4)
+               STORE_FAST               1 (arg)
+
+  43           LOAD_FAST_BORROW         1 (arg)
+               LOAD_ATTR               17 (split + NULL|self)
+               LOAD_CONST               3 ('=')
+               CALL                     1
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (name, value)
+
+  44           LOAD_FAST_BORROW         3 (value)
+               LOAD_CONST               4 ('None')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        7 (to L3)
+               NOT_TAKEN
+
+  45           LOAD_CONST               5 (None)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (kwds, name)
+               STORE_SUBSCR
+               JUMP_BACKWARD           35 (to L2)
+
+  47   L3:     LOAD_GLOBAL             19 (int + NULL)
+               LOAD_FAST_BORROW         3 (value)
+               CALL                     1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (kwds, name)
+               STORE_SUBSCR
+               JUMP_BACKWARD           50 (to L2)
+
+  42   L4:     END_FOR
+               POP_ITER
+
+  48           LOAD_DEREF               5 (multiprocessing)
+               LOAD_ATTR               12 (spawn)
+               LOAD_ATTR               20 (spawn_main)
+               PUSH_NULL
+               LOAD_CONST               9 (())
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         0 (kwds)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+
+  49           LOAD_DEREF               6 (sys)
+               LOAD_ATTR               11 (exit + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+  40   L5:     LOAD_CONST               5 (None)
+               RETURN_VALUE

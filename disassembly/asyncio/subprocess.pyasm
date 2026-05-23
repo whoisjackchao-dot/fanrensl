@@ -1,0 +1,2690 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/subprocess.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\subprocess.py
+
+# Constants:
+#   0: 'create_subprocess_exec'
+#   1: None
+#   2: ('events',)
+#   3: ('protocols',)
+#   4: ('streams',)
+#   5: ('tasks',)
+#   6: ('logger',)
+#   7: <code object SubprocessStreamProtocol at 0x7987c997bcc0, file "asyncio\subprocess.py", line 17>
+#   8: 'SubprocessStreamProtocol'
+#   9: <code object Process at 0x7987c95816b0, file "asyncio\subprocess.py", line 118>
+#   10: 'Process'
+#   11: <code object create_subprocess_shell at 0x7987c9942730, file "asyncio\subprocess.py", line 206>
+#   12: 'stdin'
+#   13: 'stdout'
+#   14: 'stderr'
+#   15: 'limit'
+#   16: <code object create_subprocess_exec at 0x7987c99428b0, file "asyncio\subprocess.py", line 218>
+#   17: ('create_subprocess_exec', 'create_subprocess_shell')
+
+# Names:
+#   0: __all__
+#   1: subprocess
+#   2: 
+#   3: events
+#   4: protocols
+#   5: streams
+#   6: tasks
+#   7: log
+#   8: logger
+#   9: PIPE
+#   10: STDOUT
+#   11: DEVNULL
+#   12: FlowControlMixin
+#   13: SubprocessProtocol
+#   14: SubprocessStreamProtocol
+#   15: Process
+#   16: _DEFAULT_LIMIT
+#   17: create_subprocess_shell
+#   18: create_subprocess_exec
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST              17 (('create_subprocess_exec', 'create_subprocess_shell'))
+              STORE_NAME               0 (__all__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (subprocess)
+              STORE_NAME               1 (subprocess)
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('events',))
+              IMPORT_NAME              2
+              IMPORT_FROM              3 (events)
+              STORE_NAME               3 (events)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('protocols',))
+              IMPORT_NAME              2
+              IMPORT_FROM              4 (protocols)
+              STORE_NAME               4 (protocols)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('streams',))
+              IMPORT_NAME              2
+              IMPORT_FROM              5 (streams)
+              STORE_NAME               5 (streams)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('tasks',))
+              IMPORT_NAME              2
+              IMPORT_FROM              6 (tasks)
+              STORE_NAME               6 (tasks)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('logger',))
+              IMPORT_NAME              7 (log)
+              IMPORT_FROM              8 (logger)
+              STORE_NAME               8 (logger)
+              POP_TOP
+
+ 12           LOAD_NAME                1 (subprocess)
+              LOAD_ATTR               18 (PIPE)
+              STORE_NAME               9 (PIPE)
+
+ 13           LOAD_NAME                1 (subprocess)
+              LOAD_ATTR               20 (STDOUT)
+              STORE_NAME              10 (STDOUT)
+
+ 14           LOAD_NAME                1 (subprocess)
+              LOAD_ATTR               22 (DEVNULL)
+              STORE_NAME              11 (DEVNULL)
+
+ 17           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object SubprocessStreamProtocol at 0x7987c997bcc0, file "asyncio\subprocess.py", line 17>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('SubprocessStreamProtocol')
+              LOAD_NAME                5 (streams)
+              LOAD_ATTR               24 (FlowControlMixin)
+
+ 18           LOAD_NAME                4 (protocols)
+              LOAD_ATTR               26 (SubprocessProtocol)
+
+ 17           CALL                     4
+              STORE_NAME              14 (SubprocessStreamProtocol)
+
+118           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object Process at 0x7987c95816b0, file "asyncio\subprocess.py", line 118>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('Process')
+              CALL                     2
+              STORE_NAME              15 (Process)
+
+206           LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+
+207           LOAD_NAME                5 (streams)
+              LOAD_ATTR               32 (_DEFAULT_LIMIT)
+
+206           BUILD_TUPLE              4
+              LOAD_CONST              11 (<code object create_subprocess_shell at 0x7987c9942730, file "asyncio\subprocess.py", line 206>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (create_subprocess_shell)
+
+218           LOAD_CONST              12 ('stdin')
+              LOAD_CONST               1 (None)
+              LOAD_CONST              13 ('stdout')
+              LOAD_CONST               1 (None)
+              LOAD_CONST              14 ('stderr')
+
+219           LOAD_CONST               1 (None)
+
+218           LOAD_CONST              15 ('limit')
+
+219           LOAD_NAME                5 (streams)
+              LOAD_ATTR               32 (_DEFAULT_LIMIT)
+
+218           BUILD_MAP                4
+              LOAD_CONST              16 (<code object create_subprocess_exec at 0x7987c99428b0, file "asyncio\subprocess.py", line 218>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              18 (create_subprocess_exec)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object SubprocessStreamProtocol at 0x7987c997bcc0, file "asyncio\subprocess.py", line 17>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  17           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessStreamProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          17
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  19           LOAD_CONST               1 ('Like StreamReaderProtocol, but for a subprocess.')
+               STORE_NAME               4 (__doc__)
+
+  21           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c98fb910, file "asyncio\subprocess.py", line 21>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  30           LOAD_CONST               3 (<code object __repr__ at 0x12898d80, file "asyncio\subprocess.py", line 30>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__repr__)
+
+  40           LOAD_CONST               4 (<code object connection_made at 0x128de700, file "asyncio\subprocess.py", line 40>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (connection_made)
+
+  64           LOAD_CONST               5 (<code object pipe_data_received at 0x7987c98ff470, file "asyncio\subprocess.py", line 64>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (pipe_data_received)
+
+  74           LOAD_CONST               6 (<code object pipe_connection_lost at 0x128bac50, file "asyncio\subprocess.py", line 74>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (pipe_connection_lost)
+
+ 104           LOAD_CONST               7 (<code object process_exited at 0x7987c942d8a0, file "asyncio\subprocess.py", line 104>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (process_exited)
+
+ 108           LOAD_CONST               8 (<code object _maybe_close_transport at 0x7987c99437b0, file "asyncio\subprocess.py", line 108>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_maybe_close_transport)
+
+ 113           LOAD_CONST               9 (<code object _get_close_waiter at 0x7987c95cf220, file "asyncio\subprocess.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_get_close_waiter)
+               LOAD_CONST              10 (('_limit', '_pipe_fds', '_process_exited', '_stdin_closed', '_transport', 'stderr', 'stdin', 'stdout'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              15 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98fb910, file "asyncio\subprocess.py", line 21>:
+  --           COPY_FREE_VARS           1
+
+  21           RESUME                   0
+
+  22           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         2 (loop)
+               LOAD_CONST               0 (('loop',))
+               CALL_KW                  1
+               POP_TOP
+
+  23           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (limit, self)
+               STORE_ATTR               2 (_limit)
+
+  24           LOAD_CONST               1 (None)
+               COPY                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (stdin)
+               COPY                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (stdout)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               5 (stderr)
+
+  25           LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (_transport)
+
+  26           LOAD_CONST               2 (False)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (_process_exited)
+
+  27           BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_pipe_fds)
+
+  28           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               18 (_loop)
+               LOAD_ATTR               21 (create_future + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              11 (_stdin_closed)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x12898d80, file "asyncio\subprocess.py", line 30>:
+ 30           RESUME                   0
+
+ 31           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 32           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (stdin)
+              POP_JUMP_IF_NONE        32 (to L1)
+              NOT_TAKEN
+
+ 33           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               1 ('stdin=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (stdin)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 34   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (stdout)
+              POP_JUMP_IF_NONE        32 (to L2)
+              NOT_TAKEN
+
+ 35           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               2 ('stdout=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (stdout)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 36   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (stderr)
+              POP_JUMP_IF_NONE        32 (to L3)
+              NOT_TAKEN
+
+ 37           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               3 ('stderr=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (stderr)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 38   L3:     LOAD_CONST               4 ('<{}>')
+              LOAD_ATTR               13 (format + NULL|self)
+              LOAD_CONST               5 (' ')
+              LOAD_ATTR               15 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (info)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object connection_made at 0x128de700, file "asyncio\subprocess.py", line 40>:
+ 40           RESUME                   0
+
+ 41           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (transport, self)
+              STORE_ATTR               0 (_transport)
+
+ 43           LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              STORE_FAST               2 (stdout_transport)
+
+ 44           LOAD_FAST_BORROW         2 (stdout_transport)
+              POP_JUMP_IF_NONE       104 (to L1)
+              NOT_TAKEN
+
+ 45           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR                6 (StreamReader)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_limit)
+
+ 46           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 45           LOAD_CONST               2 (('limit', 'loop'))
+              CALL_KW                  2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (stdout)
+
+ 47           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (stdout)
+              LOAD_ATTR               15 (set_transport + NULL|self)
+              LOAD_FAST_BORROW         2 (stdout_transport)
+              CALL                     1
+              POP_TOP
+
+ 48           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_pipe_fds)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              POP_TOP
+
+ 50   L1:     LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           2
+              CALL                     1
+              STORE_FAST               3 (stderr_transport)
+
+ 51           LOAD_FAST_BORROW         3 (stderr_transport)
+              POP_JUMP_IF_NONE       104 (to L2)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR                6 (StreamReader)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_limit)
+
+ 53           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 52           LOAD_CONST               2 (('limit', 'loop'))
+              CALL_KW                  2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (stderr)
+
+ 54           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (stderr)
+              LOAD_ATTR               15 (set_transport + NULL|self)
+              LOAD_FAST_BORROW         3 (stderr_transport)
+              CALL                     1
+              POP_TOP
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_pipe_fds)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_SMALL_INT           2
+              CALL                     1
+              POP_TOP
+
+ 57   L2:     LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              STORE_FAST               4 (stdin_transport)
+
+ 58           LOAD_FAST_BORROW         4 (stdin_transport)
+              POP_JUMP_IF_NONE        44 (to L3)
+              NOT_TAKEN
+
+ 59           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR               22 (StreamWriter)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (stdin_transport)
+
+ 60           LOAD_FAST_BORROW         0 (self)
+
+ 61           LOAD_CONST               1 (None)
+
+ 62           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 59           LOAD_CONST               3 (('protocol', 'reader', 'loop'))
+              CALL_KW                  4
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (stdin)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 58   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_data_received at 0x7987c98ff470, file "asyncio\subprocess.py", line 64>:
+ 64           RESUME                   0
+
+ 65           LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              STORE_FAST               3 (reader)
+              JUMP_FORWARD            22 (to L3)
+
+ 67   L1:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (stderr)
+              STORE_FAST               3 (reader)
+              JUMP_FORWARD             2 (to L3)
+
+ 70   L2:     LOAD_CONST               1 (None)
+              STORE_FAST               3 (reader)
+
+ 71   L3:     LOAD_FAST_BORROW         3 (reader)
+              POP_JUMP_IF_NONE        20 (to L4)
+              NOT_TAKEN
+
+ 72           LOAD_FAST_BORROW         3 (reader)
+              LOAD_ATTR                5 (feed_data + NULL|self)
+              LOAD_FAST_BORROW         2 (data)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 71   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_connection_lost at 0x128bac50, file "asyncio\subprocess.py", line 74>:
+ 74           RESUME                   0
+
+ 75           LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      129 (to L3)
+              NOT_TAKEN
+
+ 76           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdin)
+              STORE_FAST               3 (pipe)
+
+ 77           LOAD_FAST_BORROW         3 (pipe)
+              POP_JUMP_IF_NONE        17 (to L1)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         3 (pipe)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 79   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (connection_lost + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+ 80           LOAD_FAST_BORROW         2 (exc)
+              POP_JUMP_IF_NOT_NONE    30 (to L2)
+              NOT_TAKEN
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              LOAD_ATTR                9 (set_result + NULL|self)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              POP_TOP
+
+ 87           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 83   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              LOAD_ATTR               11 (set_exception + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+ 86           LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              STORE_ATTR               6 (_log_traceback)
+
+ 87           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 88   L3:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L4)
+              NOT_TAKEN
+
+ 89           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (stdout)
+              STORE_FAST               4 (reader)
+              JUMP_FORWARD            22 (to L6)
+
+ 90   L4:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L5)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (stderr)
+              STORE_FAST               4 (reader)
+              JUMP_FORWARD             2 (to L6)
+
+ 93   L5:     LOAD_CONST               1 (None)
+              STORE_FAST               4 (reader)
+
+ 94   L6:     LOAD_FAST_BORROW         4 (reader)
+              POP_JUMP_IF_NONE        39 (to L8)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (exc)
+              POP_JUMP_IF_NOT_NONE    18 (to L7)
+              NOT_TAKEN
+
+ 96           LOAD_FAST_BORROW         4 (reader)
+              LOAD_ATTR               19 (feed_eof + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_FORWARD            17 (to L8)
+
+ 98   L7:     LOAD_FAST_BORROW         4 (reader)
+              LOAD_ATTR               11 (set_exception + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+100   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fd, self)
+              LOAD_ATTR               20 (_pipe_fds)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       28 (to L9)
+              NOT_TAKEN
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_pipe_fds)
+              LOAD_ATTR               23 (remove + NULL|self)
+              LOAD_FAST_BORROW         1 (fd)
+              CALL                     1
+              POP_TOP
+
+102   L9:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               25 (_maybe_close_transport + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object process_exited at 0x7987c942d8a0, file "asyncio\subprocess.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_CONST               0 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_process_exited)
+
+106           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_maybe_close_transport + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _maybe_close_transport at 0x7987c99437b0, file "asyncio\subprocess.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_pipe_fds)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       56 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_process_exited)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L1)
+              NOT_TAKEN
+
+110           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_transport)
+              LOAD_ATTR                9 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+111           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_transport)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+109   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get_close_waiter at 0x7987c95cf220, file "asyncio\subprocess.py", line 113>:
+113           RESUME                   0
+
+114           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (stream, self)
+              LOAD_ATTR                0 (stdin)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       13 (to L1)
+              NOT_TAKEN
+
+115           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stdin_closed)
+              RETURN_VALUE
+
+114   L1:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Process at 0x7987c95816b0, file "asyncio\subprocess.py", line 118>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 118           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Process')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         118
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 119           LOAD_CONST               1 (<code object __init__ at 0x7987c95ffb90, file "asyncio\subprocess.py", line 119>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+ 128           LOAD_CONST               2 (<code object __repr__ at 0x7987c94cb3f0, file "asyncio\subprocess.py", line 128>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__repr__)
+
+ 131           LOAD_NAME                6 (property)
+
+ 132           LOAD_CONST               3 (<code object returncode at 0x7987c95cfaa0, file "asyncio\subprocess.py", line 131>)
+               MAKE_FUNCTION
+
+ 131           CALL                     0
+
+ 132           STORE_NAME               7 (returncode)
+
+ 135           LOAD_CONST               4 (<code object wait at 0x7987c95d9f10, file "asyncio\subprocess.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (wait)
+
+ 139           LOAD_CONST               5 (<code object send_signal at 0x7987c95cf330, file "asyncio\subprocess.py", line 139>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (send_signal)
+
+ 142           LOAD_CONST               6 (<code object terminate at 0x7987c95cc030, file "asyncio\subprocess.py", line 142>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (terminate)
+
+ 145           LOAD_CONST               7 (<code object kill at 0x7987c95cc580, file "asyncio\subprocess.py", line 145>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (kill)
+
+ 148           LOAD_CONST               8 (<code object _feed_stdin at 0x1280e260, file "asyncio\subprocess.py", line 148>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_feed_stdin)
+
+ 168           LOAD_CONST               9 (<code object _noop at 0x7987c941cff0, file "asyncio\subprocess.py", line 168>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (_noop)
+
+ 171           LOAD_CONST              10 (<code object _read_stream at 0x12899690, file "asyncio\subprocess.py", line 171>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (_read_stream)
+
+ 188           LOAD_CONST              14 ((None,))
+               LOAD_CONST              12 (<code object communicate at 0x1284f030, file "asyncio\subprocess.py", line 188>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              15 (communicate)
+               LOAD_CONST              13 (('_loop', '_protocol', '_transport', 'pid', 'stderr', 'stdin', 'stdout'))
+               STORE_NAME              16 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              17 (__classdictcell__)
+               LOAD_CONST              11 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95ffb90, file "asyncio\subprocess.py", line 119>:
+119           RESUME                   0
+
+120           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (transport, self)
+              STORE_ATTR               0 (_transport)
+
+121           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (protocol, self)
+              STORE_ATTR               1 (_protocol)
+
+122           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (loop, self)
+              STORE_ATTR               2 (_loop)
+
+123           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR                6 (stdin)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (stdin)
+
+124           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR                8 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (stdout)
+
+125           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR               10 (stderr)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (stderr)
+
+126           LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR               13 (get_pid + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (pid)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c94cb3f0, file "asyncio\subprocess.py", line 128>:
+128           RESUME                   0
+
+129           LOAD_CONST               0 ('<')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (pid)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object returncode at 0x7987c95cfaa0, file "asyncio\subprocess.py", line 131>:
+131           RESUME                   0
+
+133           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (get_returncode + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object wait at 0x7987c95d9f10, file "asyncio\subprocess.py", line 135>:
+ 135           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 137           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_transport)
+               LOAD_ATTR                3 (_wait + NULL|self)
+               CALL                     0
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object send_signal at 0x7987c95cf330, file "asyncio\subprocess.py", line 139>:
+139           RESUME                   0
+
+140           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (send_signal + NULL|self)
+              LOAD_FAST_BORROW         1 (signal)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object terminate at 0x7987c95cc030, file "asyncio\subprocess.py", line 142>:
+142           RESUME                   0
+
+143           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (terminate + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object kill at 0x7987c95cc580, file "asyncio\subprocess.py", line 145>:
+145           RESUME                   0
+
+146           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (kill + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _feed_stdin at 0x1280e260, file "asyncio\subprocess.py", line 148>:
+ 148            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 149            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_loop)
+                LOAD_ATTR                3 (get_debug + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (debug)
+
+ 150    L2:     NOP
+
+ 151    L3:     LOAD_FAST_BORROW         1 (input)
+                POP_JUMP_IF_NONE        69 (to L6)
+                NOT_TAKEN
+
+ 152            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR                7 (write + NULL|self)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+                POP_TOP
+
+ 153            LOAD_FAST_BORROW         2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       34 (to L6)
+        L4:     NOT_TAKEN
+
+ 154    L5:     LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+
+ 155            LOAD_CONST               1 ('%r communicate: feed stdin (%s bytes)')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+
+ 154            CALL                     3
+                POP_TOP
+
+ 157    L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR               15 (drain + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L7:     SEND                     3 (to L10)
+        L8:     YIELD_VALUE              1
+        L9:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L7)
+       L10:     END_SEND
+                POP_TOP
+
+ 164   L11:     LOAD_FAST_BORROW         2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L14)
+       L12:     NOT_TAKEN
+
+ 165   L13:     LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+                LOAD_CONST               3 ('%r communicate: close stdin')
+                LOAD_FAST_BORROW         0 (self)
+                CALL                     2
+                POP_TOP
+
+ 166   L14:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR               21 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 157   L15:     CLEANUP_THROW
+       L16:     JUMP_BACKWARD_NO_INTERRUPT 63 (to L10)
+
+  --   L17:     PUSH_EXC_INFO
+
+ 158            LOAD_GLOBAL             16 (BrokenPipeError)
+                LOAD_GLOBAL             18 (ConnectionResetError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       42 (to L21)
+                NOT_TAKEN
+                STORE_FAST               3 (exc)
+
+ 161   L18:     LOAD_FAST                2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L19)
+                NOT_TAKEN
+
+ 162            LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+                LOAD_CONST               2 ('%r communicate: stdin got %r')
+                LOAD_FAST_LOAD_FAST      3 (self, exc)
+                CALL                     3
+                POP_TOP
+
+  --   L19:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (exc)
+                DELETE_FAST              3 (exc)
+                JUMP_BACKWARD_NO_INTERRUPT 114 (to L11)
+       L20:     LOAD_CONST               0 (None)
+                STORE_FAST               3 (exc)
+                DELETE_FAST              3 (exc)
+                RERAISE                  1
+
+ 158   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L23:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L23 [0] lasti
+  L3 to L4 -> L17 [0]
+  L5 to L8 -> L17 [0]
+  L8 to L9 -> L15 [2]
+  L9 to L11 -> L17 [0]
+  L11 to L12 -> L23 [0] lasti
+  L13 to L15 -> L23 [0] lasti
+  L15 to L16 -> L17 [0]
+  L17 to L18 -> L22 [1] lasti
+  L18 to L19 -> L20 [1] lasti
+  L19 to L20 -> L23 [0] lasti
+  L20 to L22 -> L22 [1] lasti
+  L22 to L23 -> L23 [0] lasti
+
+Disassembly of <code object _noop at 0x7987c941cff0, file "asyncio\subprocess.py", line 168>:
+ 168           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 169           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L2:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L2 [0] lasti
+
+Disassembly of <code object _read_stream at 0x12899690, file "asyncio\subprocess.py", line 171>:
+ 171            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 172            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_transport)
+                LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+                LOAD_FAST_BORROW         1 (fd)
+                CALL                     1
+                STORE_FAST               2 (transport)
+
+ 173            LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           2
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L2)
+                NOT_TAKEN
+
+ 174            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stderr)
+                STORE_FAST               3 (stream)
+                JUMP_FORWARD            21 (to L4)
+
+ 176    L2:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 177    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (stdout)
+                STORE_FAST               3 (stream)
+
+ 178    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_loop)
+                LOAD_ATTR               11 (get_debug + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L9)
+        L5:     NOT_TAKEN
+
+ 179    L6:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L7)
+                NOT_TAKEN
+                LOAD_CONST               1 ('stdout')
+                JUMP_FORWARD             1 (to L8)
+        L7:     LOAD_CONST               2 ('stderr')
+        L8:     STORE_FAST               4 (name)
+
+ 180            LOAD_GLOBAL             12 (logger)
+                LOAD_ATTR               14 (debug)
+                PUSH_NULL
+                LOAD_CONST               3 ('%r communicate: read %s')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (self, name)
+                CALL                     3
+                POP_TOP
+
+ 181    L9:     LOAD_FAST_BORROW         3 (stream)
+                LOAD_ATTR               17 (read + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               4 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                STORE_FAST               5 (output)
+
+ 182            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_loop)
+                LOAD_ATTR               11 (get_debug + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L18)
+       L14:     NOT_TAKEN
+
+ 183   L15:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L16)
+                NOT_TAKEN
+                LOAD_CONST               1 ('stdout')
+                JUMP_FORWARD             1 (to L17)
+       L16:     LOAD_CONST               2 ('stderr')
+       L17:     STORE_FAST               4 (name)
+
+ 184            LOAD_GLOBAL             12 (logger)
+                LOAD_ATTR               14 (debug)
+                PUSH_NULL
+                LOAD_CONST               5 ('%r communicate: close %s')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (self, name)
+                CALL                     3
+                POP_TOP
+
+ 185   L18:     LOAD_FAST_BORROW         2 (transport)
+                LOAD_ATTR               19 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 186            LOAD_FAST_BORROW         5 (output)
+                RETURN_VALUE
+
+ 181   L19:     CLEANUP_THROW
+       L20:     JUMP_BACKWARD_NO_INTERRUPT 88 (to L13)
+
+  --   L21:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L21 [0] lasti
+  L6 to L11 -> L21 [0] lasti
+  L11 to L12 -> L19 [2]
+  L12 to L14 -> L21 [0] lasti
+  L15 to L20 -> L21 [0] lasti
+
+Disassembly of <code object communicate at 0x1284f030, file "asyncio\subprocess.py", line 188>:
+ 188            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 189            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdin)
+                POP_JUMP_IF_NONE        19 (to L2)
+                NOT_TAKEN
+
+ 190            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                3 (_feed_stdin + NULL|self)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+                STORE_FAST               2 (stdin)
+                JUMP_FORWARD            16 (to L3)
+
+ 192    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (stdin)
+
+ 193    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (stdout)
+                POP_JUMP_IF_NONE        19 (to L4)
+                NOT_TAKEN
+
+ 194            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                9 (_read_stream + NULL|self)
+                LOAD_SMALL_INT           1
+                CALL                     1
+                STORE_FAST               3 (stdout)
+                JUMP_FORWARD            16 (to L5)
+
+ 196    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (stdout)
+
+ 197    L5:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (stderr)
+                POP_JUMP_IF_NONE        19 (to L6)
+                NOT_TAKEN
+
+ 198            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                9 (_read_stream + NULL|self)
+                LOAD_SMALL_INT           2
+                CALL                     1
+                STORE_FAST               4 (stderr)
+                JUMP_FORWARD            16 (to L7)
+
+ 200    L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (stderr)
+
+ 201    L7:     LOAD_GLOBAL             12 (tasks)
+                LOAD_ATTR               14 (gather)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (stdin, stdout)
+                LOAD_FAST_BORROW         4 (stderr)
+                CALL                     3
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L8:     SEND                     3 (to L11)
+        L9:     YIELD_VALUE              1
+       L10:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L8)
+       L11:     END_SEND
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   35 (stdin, stdout)
+                STORE_FAST               4 (stderr)
+
+ 202            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               17 (wait + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+       L12:     SEND                     3 (to L15)
+       L13:     YIELD_VALUE              1
+       L14:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L12)
+       L15:     END_SEND
+                POP_TOP
+
+ 203            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (stdout, stderr)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 201   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 34 (to L11)
+
+ 202   L18:     CLEANUP_THROW
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 9 (to L15)
+
+  --   L20:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L9 -> L20 [0] lasti
+  L9 to L10 -> L16 [2]
+  L10 to L13 -> L20 [0] lasti
+  L13 to L14 -> L18 [2]
+  L14 to L17 -> L20 [0] lasti
+  L18 to L19 -> L20 [0] lasti
+
+Disassembly of <code object create_subprocess_shell at 0x7987c9942730, file "asyncio\subprocess.py", line 206>:
+  --           MAKE_CELL                4 (limit)
+               MAKE_CELL                9 (loop)
+
+ 206           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 208           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              9 (loop)
+
+ 209           LOAD_FAST_BORROW         4 (limit)
+               LOAD_FAST_BORROW         9 (loop)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <lambda> at 0x7987c9485f20, file "asyncio\subprocess.py", line 209>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               6 (protocol_factory)
+
+ 211           LOAD_DEREF               9 (loop)
+               LOAD_ATTR                4 (subprocess_shell)
+               PUSH_NULL
+
+ 212           LOAD_FAST_BORROW         6 (protocol_factory)
+
+ 213           LOAD_FAST_BORROW         0 (cmd)
+
+ 211           BUILD_TUPLE              2
+               LOAD_CONST               1 ('stdin')
+
+ 213           LOAD_FAST_BORROW         1 (stdin)
+
+ 211           LOAD_CONST               2 ('stdout')
+
+ 213           LOAD_FAST_BORROW         2 (stdout)
+
+ 211           LOAD_CONST               3 ('stderr')
+
+ 214           LOAD_FAST_BORROW         3 (stderr)
+
+ 211           BUILD_MAP                3
+
+ 214           LOAD_FAST_BORROW         5 (kwds)
+
+ 211           DICT_MERGE               1
+               CALL_FUNCTION_EX
+               GET_AWAITABLE            0
+               LOAD_CONST               4 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  120 (transport, protocol)
+
+ 215           LOAD_GLOBAL              7 (Process + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (transport, protocol)
+               LOAD_DEREF               9 (loop)
+               CALL                     3
+               RETURN_VALUE
+
+ 211   L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 18 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c9485f20, file "asyncio\subprocess.py", line 209>:
+  --           COPY_FREE_VARS           2
+
+ 209           RESUME                   0
+               LOAD_GLOBAL              1 (SubprocessStreamProtocol + NULL)
+               LOAD_DEREF               0 (limit)
+
+ 210           LOAD_DEREF               1 (loop)
+
+ 209           LOAD_CONST               0 (('limit', 'loop'))
+               CALL_KW                  2
+               RETURN_VALUE
+
+Disassembly of <code object create_subprocess_exec at 0x7987c99428b0, file "asyncio\subprocess.py", line 218>:
+  --           MAKE_CELL                4 (limit)
+               MAKE_CELL               10 (loop)
+
+ 218           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 221           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF             10 (loop)
+
+ 222           LOAD_FAST_BORROW         4 (limit)
+               LOAD_FAST_BORROW        10 (loop)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <lambda> at 0x7987c94863d0, file "asyncio\subprocess.py", line 222>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               7 (protocol_factory)
+
+ 224           LOAD_DEREF              10 (loop)
+               LOAD_ATTR                4 (subprocess_exec)
+               PUSH_NULL
+
+ 225           LOAD_FAST_BORROW         7 (protocol_factory)
+
+ 226           LOAD_FAST_BORROW         0 (program)
+
+ 224           BUILD_LIST               2
+
+ 226           LOAD_FAST_BORROW         5 (args)
+
+ 224           LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               LOAD_CONST               1 ('stdin')
+
+ 227           LOAD_FAST_BORROW         1 (stdin)
+
+ 224           LOAD_CONST               2 ('stdout')
+
+ 227           LOAD_FAST_BORROW         2 (stdout)
+
+ 224           LOAD_CONST               3 ('stderr')
+
+ 228           LOAD_FAST_BORROW         3 (stderr)
+
+ 224           BUILD_MAP                3
+
+ 228           LOAD_FAST_BORROW         6 (kwds)
+
+ 224           DICT_MERGE               1
+               CALL_FUNCTION_EX
+               GET_AWAITABLE            0
+               LOAD_CONST               4 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (transport, protocol)
+
+ 229           LOAD_GLOBAL              7 (Process + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (transport, protocol)
+               LOAD_DEREF              10 (loop)
+               CALL                     3
+               RETURN_VALUE
+
+ 224   L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 18 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c94863d0, file "asyncio\subprocess.py", line 222>:
+  --           COPY_FREE_VARS           2
+
+ 222           RESUME                   0
+               LOAD_GLOBAL              1 (SubprocessStreamProtocol + NULL)
+               LOAD_DEREF               0 (limit)
+
+ 223           LOAD_DEREF               1 (loop)
+
+ 222           LOAD_CONST               0 (('limit', 'loop'))
+               CALL_KW                  2
+               RETURN_VALUE
+
+
+# --- Nested code: const[7] = SubprocessStreamProtocol (file: asyncio\subprocess.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  17           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessStreamProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          17
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  19           LOAD_CONST               1 ('Like StreamReaderProtocol, but for a subprocess.')
+               STORE_NAME               4 (__doc__)
+
+  21           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c98fb910, file "asyncio\subprocess.py", line 21>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  30           LOAD_CONST               3 (<code object __repr__ at 0x12898d80, file "asyncio\subprocess.py", line 30>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__repr__)
+
+  40           LOAD_CONST               4 (<code object connection_made at 0x128de700, file "asyncio\subprocess.py", line 40>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (connection_made)
+
+  64           LOAD_CONST               5 (<code object pipe_data_received at 0x7987c98ff470, file "asyncio\subprocess.py", line 64>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (pipe_data_received)
+
+  74           LOAD_CONST               6 (<code object pipe_connection_lost at 0x128bac50, file "asyncio\subprocess.py", line 74>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (pipe_connection_lost)
+
+ 104           LOAD_CONST               7 (<code object process_exited at 0x7987c942d8a0, file "asyncio\subprocess.py", line 104>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (process_exited)
+
+ 108           LOAD_CONST               8 (<code object _maybe_close_transport at 0x7987c99437b0, file "asyncio\subprocess.py", line 108>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_maybe_close_transport)
+
+ 113           LOAD_CONST               9 (<code object _get_close_waiter at 0x7987c95cf220, file "asyncio\subprocess.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_get_close_waiter)
+               LOAD_CONST              10 (('_limit', '_pipe_fds', '_process_exited', '_stdin_closed', '_transport', 'stderr', 'stdin', 'stdout'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              15 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98fb910, file "asyncio\subprocess.py", line 21>:
+  --           COPY_FREE_VARS           1
+
+  21           RESUME                   0
+
+  22           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         2 (loop)
+               LOAD_CONST               0 (('loop',))
+               CALL_KW                  1
+               POP_TOP
+
+  23           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (limit, self)
+               STORE_ATTR               2 (_limit)
+
+  24           LOAD_CONST               1 (None)
+               COPY                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (stdin)
+               COPY                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (stdout)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               5 (stderr)
+
+  25           LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (_transport)
+
+  26           LOAD_CONST               2 (False)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (_process_exited)
+
+  27           BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_pipe_fds)
+
+  28           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               18 (_loop)
+               LOAD_ATTR               21 (create_future + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              11 (_stdin_closed)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x12898d80, file "asyncio\subprocess.py", line 30>:
+ 30           RESUME                   0
+
+ 31           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 32           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (stdin)
+              POP_JUMP_IF_NONE        32 (to L1)
+              NOT_TAKEN
+
+ 33           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               1 ('stdin=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (stdin)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 34   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (stdout)
+              POP_JUMP_IF_NONE        32 (to L2)
+              NOT_TAKEN
+
+ 35           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               2 ('stdout=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (stdout)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 36   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (stderr)
+              POP_JUMP_IF_NONE        32 (to L3)
+              NOT_TAKEN
+
+ 37           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               3 ('stderr=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (stderr)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 38   L3:     LOAD_CONST               4 ('<{}>')
+              LOAD_ATTR               13 (format + NULL|self)
+              LOAD_CONST               5 (' ')
+              LOAD_ATTR               15 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (info)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object connection_made at 0x128de700, file "asyncio\subprocess.py", line 40>:
+ 40           RESUME                   0
+
+ 41           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (transport, self)
+              STORE_ATTR               0 (_transport)
+
+ 43           LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              STORE_FAST               2 (stdout_transport)
+
+ 44           LOAD_FAST_BORROW         2 (stdout_transport)
+              POP_JUMP_IF_NONE       104 (to L1)
+              NOT_TAKEN
+
+ 45           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR                6 (StreamReader)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_limit)
+
+ 46           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 45           LOAD_CONST               2 (('limit', 'loop'))
+              CALL_KW                  2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (stdout)
+
+ 47           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (stdout)
+              LOAD_ATTR               15 (set_transport + NULL|self)
+              LOAD_FAST_BORROW         2 (stdout_transport)
+              CALL                     1
+              POP_TOP
+
+ 48           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_pipe_fds)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              POP_TOP
+
+ 50   L1:     LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           2
+              CALL                     1
+              STORE_FAST               3 (stderr_transport)
+
+ 51           LOAD_FAST_BORROW         3 (stderr_transport)
+              POP_JUMP_IF_NONE       104 (to L2)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR                6 (StreamReader)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_limit)
+
+ 53           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 52           LOAD_CONST               2 (('limit', 'loop'))
+              CALL_KW                  2
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (stderr)
+
+ 54           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (stderr)
+              LOAD_ATTR               15 (set_transport + NULL|self)
+              LOAD_FAST_BORROW         3 (stderr_transport)
+              CALL                     1
+              POP_TOP
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_pipe_fds)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_SMALL_INT           2
+              CALL                     1
+              POP_TOP
+
+ 57   L2:     LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              STORE_FAST               4 (stdin_transport)
+
+ 58           LOAD_FAST_BORROW         4 (stdin_transport)
+              POP_JUMP_IF_NONE        44 (to L3)
+              NOT_TAKEN
+
+ 59           LOAD_GLOBAL              4 (streams)
+              LOAD_ATTR               22 (StreamWriter)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (stdin_transport)
+
+ 60           LOAD_FAST_BORROW         0 (self)
+
+ 61           LOAD_CONST               1 (None)
+
+ 62           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+
+ 59           LOAD_CONST               3 (('protocol', 'reader', 'loop'))
+              CALL_KW                  4
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (stdin)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 58   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_data_received at 0x7987c98ff470, file "asyncio\subprocess.py", line 64>:
+ 64           RESUME                   0
+
+ 65           LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              STORE_FAST               3 (reader)
+              JUMP_FORWARD            22 (to L3)
+
+ 67   L1:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (stderr)
+              STORE_FAST               3 (reader)
+              JUMP_FORWARD             2 (to L3)
+
+ 70   L2:     LOAD_CONST               1 (None)
+              STORE_FAST               3 (reader)
+
+ 71   L3:     LOAD_FAST_BORROW         3 (reader)
+              POP_JUMP_IF_NONE        20 (to L4)
+              NOT_TAKEN
+
+ 72           LOAD_FAST_BORROW         3 (reader)
+              LOAD_ATTR                5 (feed_data + NULL|self)
+              LOAD_FAST_BORROW         2 (data)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 71   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_connection_lost at 0x128bac50, file "asyncio\subprocess.py", line 74>:
+ 74           RESUME                   0
+
+ 75           LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      129 (to L3)
+              NOT_TAKEN
+
+ 76           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdin)
+              STORE_FAST               3 (pipe)
+
+ 77           LOAD_FAST_BORROW         3 (pipe)
+              POP_JUMP_IF_NONE        17 (to L1)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         3 (pipe)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 79   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (connection_lost + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+ 80           LOAD_FAST_BORROW         2 (exc)
+              POP_JUMP_IF_NOT_NONE    30 (to L2)
+              NOT_TAKEN
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              LOAD_ATTR                9 (set_result + NULL|self)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              POP_TOP
+
+ 87           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 83   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              LOAD_ATTR               11 (set_exception + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+ 86           LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_stdin_closed)
+              STORE_ATTR               6 (_log_traceback)
+
+ 87           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 88   L3:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L4)
+              NOT_TAKEN
+
+ 89           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (stdout)
+              STORE_FAST               4 (reader)
+              JUMP_FORWARD            22 (to L6)
+
+ 90   L4:     LOAD_FAST_BORROW         1 (fd)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L5)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (stderr)
+              STORE_FAST               4 (reader)
+              JUMP_FORWARD             2 (to L6)
+
+ 93   L5:     LOAD_CONST               1 (None)
+              STORE_FAST               4 (reader)
+
+ 94   L6:     LOAD_FAST_BORROW         4 (reader)
+              POP_JUMP_IF_NONE        39 (to L8)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (exc)
+              POP_JUMP_IF_NOT_NONE    18 (to L7)
+              NOT_TAKEN
+
+ 96           LOAD_FAST_BORROW         4 (reader)
+              LOAD_ATTR               19 (feed_eof + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_FORWARD            17 (to L8)
+
+ 98   L7:     LOAD_FAST_BORROW         4 (reader)
+              LOAD_ATTR               11 (set_exception + NULL|self)
+              LOAD_FAST_BORROW         2 (exc)
+              CALL                     1
+              POP_TOP
+
+100   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fd, self)
+              LOAD_ATTR               20 (_pipe_fds)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       28 (to L9)
+              NOT_TAKEN
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_pipe_fds)
+              LOAD_ATTR               23 (remove + NULL|self)
+              LOAD_FAST_BORROW         1 (fd)
+              CALL                     1
+              POP_TOP
+
+102   L9:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               25 (_maybe_close_transport + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object process_exited at 0x7987c942d8a0, file "asyncio\subprocess.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_CONST               0 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_process_exited)
+
+106           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_maybe_close_transport + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _maybe_close_transport at 0x7987c99437b0, file "asyncio\subprocess.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_pipe_fds)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       56 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_process_exited)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L1)
+              NOT_TAKEN
+
+110           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_transport)
+              LOAD_ATTR                9 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+111           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_transport)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+109   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get_close_waiter at 0x7987c95cf220, file "asyncio\subprocess.py", line 113>:
+113           RESUME                   0
+
+114           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (stream, self)
+              LOAD_ATTR                0 (stdin)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       13 (to L1)
+              NOT_TAKEN
+
+115           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_stdin_closed)
+              RETURN_VALUE
+
+114   L1:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = Process (file: asyncio\subprocess.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 118           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Process')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         118
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 119           LOAD_CONST               1 (<code object __init__ at 0x7987c95ffb90, file "asyncio\subprocess.py", line 119>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+ 128           LOAD_CONST               2 (<code object __repr__ at 0x7987c94cb3f0, file "asyncio\subprocess.py", line 128>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__repr__)
+
+ 131           LOAD_NAME                6 (property)
+
+ 132           LOAD_CONST               3 (<code object returncode at 0x7987c95cfaa0, file "asyncio\subprocess.py", line 131>)
+               MAKE_FUNCTION
+
+ 131           CALL                     0
+
+ 132           STORE_NAME               7 (returncode)
+
+ 135           LOAD_CONST               4 (<code object wait at 0x7987c95d9f10, file "asyncio\subprocess.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (wait)
+
+ 139           LOAD_CONST               5 (<code object send_signal at 0x7987c95cf330, file "asyncio\subprocess.py", line 139>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (send_signal)
+
+ 142           LOAD_CONST               6 (<code object terminate at 0x7987c95cc030, file "asyncio\subprocess.py", line 142>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (terminate)
+
+ 145           LOAD_CONST               7 (<code object kill at 0x7987c95cc580, file "asyncio\subprocess.py", line 145>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (kill)
+
+ 148           LOAD_CONST               8 (<code object _feed_stdin at 0x1280e260, file "asyncio\subprocess.py", line 148>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_feed_stdin)
+
+ 168           LOAD_CONST               9 (<code object _noop at 0x7987c941cff0, file "asyncio\subprocess.py", line 168>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (_noop)
+
+ 171           LOAD_CONST              10 (<code object _read_stream at 0x12899690, file "asyncio\subprocess.py", line 171>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (_read_stream)
+
+ 188           LOAD_CONST              14 ((None,))
+               LOAD_CONST              12 (<code object communicate at 0x1284f030, file "asyncio\subprocess.py", line 188>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              15 (communicate)
+               LOAD_CONST              13 (('_loop', '_protocol', '_transport', 'pid', 'stderr', 'stdin', 'stdout'))
+               STORE_NAME              16 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              17 (__classdictcell__)
+               LOAD_CONST              11 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95ffb90, file "asyncio\subprocess.py", line 119>:
+119           RESUME                   0
+
+120           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (transport, self)
+              STORE_ATTR               0 (_transport)
+
+121           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (protocol, self)
+              STORE_ATTR               1 (_protocol)
+
+122           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (loop, self)
+              STORE_ATTR               2 (_loop)
+
+123           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR                6 (stdin)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (stdin)
+
+124           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR                8 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (stdout)
+
+125           LOAD_FAST_BORROW         2 (protocol)
+              LOAD_ATTR               10 (stderr)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (stderr)
+
+126           LOAD_FAST_BORROW         1 (transport)
+              LOAD_ATTR               13 (get_pid + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (pid)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c94cb3f0, file "asyncio\subprocess.py", line 128>:
+128           RESUME                   0
+
+129           LOAD_CONST               0 ('<')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (pid)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object returncode at 0x7987c95cfaa0, file "asyncio\subprocess.py", line 131>:
+131           RESUME                   0
+
+133           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (get_returncode + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object wait at 0x7987c95d9f10, file "asyncio\subprocess.py", line 135>:
+ 135           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 137           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_transport)
+               LOAD_ATTR                3 (_wait + NULL|self)
+               CALL                     0
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object send_signal at 0x7987c95cf330, file "asyncio\subprocess.py", line 139>:
+139           RESUME                   0
+
+140           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (send_signal + NULL|self)
+              LOAD_FAST_BORROW         1 (signal)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object terminate at 0x7987c95cc030, file "asyncio\subprocess.py", line 142>:
+142           RESUME                   0
+
+143           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (terminate + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object kill at 0x7987c95cc580, file "asyncio\subprocess.py", line 145>:
+145           RESUME                   0
+
+146           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_transport)
+              LOAD_ATTR                3 (kill + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _feed_stdin at 0x1280e260, file "asyncio\subprocess.py", line 148>:
+ 148            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 149            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_loop)
+                LOAD_ATTR                3 (get_debug + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (debug)
+
+ 150    L2:     NOP
+
+ 151    L3:     LOAD_FAST_BORROW         1 (input)
+                POP_JUMP_IF_NONE        69 (to L6)
+                NOT_TAKEN
+
+ 152            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR                7 (write + NULL|self)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+                POP_TOP
+
+ 153            LOAD_FAST_BORROW         2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       34 (to L6)
+        L4:     NOT_TAKEN
+
+ 154    L5:     LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+
+ 155            LOAD_CONST               1 ('%r communicate: feed stdin (%s bytes)')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+
+ 154            CALL                     3
+                POP_TOP
+
+ 157    L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR               15 (drain + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L7:     SEND                     3 (to L10)
+        L8:     YIELD_VALUE              1
+        L9:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L7)
+       L10:     END_SEND
+                POP_TOP
+
+ 164   L11:     LOAD_FAST_BORROW         2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L14)
+       L12:     NOT_TAKEN
+
+ 165   L13:     LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+                LOAD_CONST               3 ('%r communicate: close stdin')
+                LOAD_FAST_BORROW         0 (self)
+                CALL                     2
+                POP_TOP
+
+ 166   L14:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR               21 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 157   L15:     CLEANUP_THROW
+       L16:     JUMP_BACKWARD_NO_INTERRUPT 63 (to L10)
+
+  --   L17:     PUSH_EXC_INFO
+
+ 158            LOAD_GLOBAL             16 (BrokenPipeError)
+                LOAD_GLOBAL             18 (ConnectionResetError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       42 (to L21)
+                NOT_TAKEN
+                STORE_FAST               3 (exc)
+
+ 161   L18:     LOAD_FAST                2 (debug)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L19)
+                NOT_TAKEN
+
+ 162            LOAD_GLOBAL              8 (logger)
+                LOAD_ATTR               10 (debug)
+                PUSH_NULL
+                LOAD_CONST               2 ('%r communicate: stdin got %r')
+                LOAD_FAST_LOAD_FAST      3 (self, exc)
+                CALL                     3
+                POP_TOP
+
+  --   L19:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (exc)
+                DELETE_FAST              3 (exc)
+                JUMP_BACKWARD_NO_INTERRUPT 114 (to L11)
+       L20:     LOAD_CONST               0 (None)
+                STORE_FAST               3 (exc)
+                DELETE_FAST              3 (exc)
+                RERAISE                  1
+
+ 158   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L23:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L23 [0] lasti
+  L3 to L4 -> L17 [0]
+  L5 to L8 -> L17 [0]
+  L8 to L9 -> L15 [2]
+  L9 to L11 -> L17 [0]
+  L11 to L12 -> L23 [0] lasti
+  L13 to L15 -> L23 [0] lasti
+  L15 to L16 -> L17 [0]
+  L17 to L18 -> L22 [1] lasti
+  L18 to L19 -> L20 [1] lasti
+  L19 to L20 -> L23 [0] lasti
+  L20 to L22 -> L22 [1] lasti
+  L22 to L23 -> L23 [0] lasti
+
+Disassembly of <code object _noop at 0x7987c941cff0, file "asyncio\subprocess.py", line 168>:
+ 168           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 169           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L2:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L2 [0] lasti
+
+Disassembly of <code object _read_stream at 0x12899690, file "asyncio\subprocess.py", line 171>:
+ 171            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 172            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (_transport)
+                LOAD_ATTR                3 (get_pipe_transport + NULL|self)
+                LOAD_FAST_BORROW         1 (fd)
+                CALL                     1
+                STORE_FAST               2 (transport)
+
+ 173            LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           2
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L2)
+                NOT_TAKEN
+
+ 174            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stderr)
+                STORE_FAST               3 (stream)
+                JUMP_FORWARD            21 (to L4)
+
+ 176    L2:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L3)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 177    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (stdout)
+                STORE_FAST               3 (stream)
+
+ 178    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_loop)
+                LOAD_ATTR               11 (get_debug + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L9)
+        L5:     NOT_TAKEN
+
+ 179    L6:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L7)
+                NOT_TAKEN
+                LOAD_CONST               1 ('stdout')
+                JUMP_FORWARD             1 (to L8)
+        L7:     LOAD_CONST               2 ('stderr')
+        L8:     STORE_FAST               4 (name)
+
+ 180            LOAD_GLOBAL             12 (logger)
+                LOAD_ATTR               14 (debug)
+                PUSH_NULL
+                LOAD_CONST               3 ('%r communicate: read %s')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (self, name)
+                CALL                     3
+                POP_TOP
+
+ 181    L9:     LOAD_FAST_BORROW         3 (stream)
+                LOAD_ATTR               17 (read + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               4 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                STORE_FAST               5 (output)
+
+ 182            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (_loop)
+                LOAD_ATTR               11 (get_debug + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L18)
+       L14:     NOT_TAKEN
+
+ 183   L15:     LOAD_FAST_BORROW         1 (fd)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L16)
+                NOT_TAKEN
+                LOAD_CONST               1 ('stdout')
+                JUMP_FORWARD             1 (to L17)
+       L16:     LOAD_CONST               2 ('stderr')
+       L17:     STORE_FAST               4 (name)
+
+ 184            LOAD_GLOBAL             12 (logger)
+                LOAD_ATTR               14 (debug)
+                PUSH_NULL
+                LOAD_CONST               5 ('%r communicate: close %s')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (self, name)
+                CALL                     3
+                POP_TOP
+
+ 185   L18:     LOAD_FAST_BORROW         2 (transport)
+                LOAD_ATTR               19 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 186            LOAD_FAST_BORROW         5 (output)
+                RETURN_VALUE
+
+ 181   L19:     CLEANUP_THROW
+       L20:     JUMP_BACKWARD_NO_INTERRUPT 88 (to L13)
+
+  --   L21:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L21 [0] lasti
+  L6 to L11 -> L21 [0] lasti
+  L11 to L12 -> L19 [2]
+  L12 to L14 -> L21 [0] lasti
+  L15 to L20 -> L21 [0] lasti
+
+Disassembly of <code object communicate at 0x1284f030, file "asyncio\subprocess.py", line 188>:
+ 188            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 189            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdin)
+                POP_JUMP_IF_NONE        19 (to L2)
+                NOT_TAKEN
+
+ 190            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                3 (_feed_stdin + NULL|self)
+                LOAD_FAST_BORROW         1 (input)
+                CALL                     1
+                STORE_FAST               2 (stdin)
+                JUMP_FORWARD            16 (to L3)
+
+ 192    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (stdin)
+
+ 193    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (stdout)
+                POP_JUMP_IF_NONE        19 (to L4)
+                NOT_TAKEN
+
+ 194            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                9 (_read_stream + NULL|self)
+                LOAD_SMALL_INT           1
+                CALL                     1
+                STORE_FAST               3 (stdout)
+                JUMP_FORWARD            16 (to L5)
+
+ 196    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (stdout)
+
+ 197    L5:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (stderr)
+                POP_JUMP_IF_NONE        19 (to L6)
+                NOT_TAKEN
+
+ 198            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                9 (_read_stream + NULL|self)
+                LOAD_SMALL_INT           2
+                CALL                     1
+                STORE_FAST               4 (stderr)
+                JUMP_FORWARD            16 (to L7)
+
+ 200    L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                5 (_noop + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (stderr)
+
+ 201    L7:     LOAD_GLOBAL             12 (tasks)
+                LOAD_ATTR               14 (gather)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (stdin, stdout)
+                LOAD_FAST_BORROW         4 (stderr)
+                CALL                     3
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L8:     SEND                     3 (to L11)
+        L9:     YIELD_VALUE              1
+       L10:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L8)
+       L11:     END_SEND
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   35 (stdin, stdout)
+                STORE_FAST               4 (stderr)
+
+ 202            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               17 (wait + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+       L12:     SEND                     3 (to L15)
+       L13:     YIELD_VALUE              1
+       L14:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L12)
+       L15:     END_SEND
+                POP_TOP
+
+ 203            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (stdout, stderr)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 201   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 34 (to L11)
+
+ 202   L18:     CLEANUP_THROW
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 9 (to L15)
+
+  --   L20:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L9 -> L20 [0] lasti
+  L9 to L10 -> L16 [2]
+  L10 to L13 -> L20 [0] lasti
+  L13 to L14 -> L18 [2]
+  L14 to L17 -> L20 [0] lasti
+  L18 to L19 -> L20 [0] lasti
+
+
+# --- Nested code: const[11] = create_subprocess_shell (file: asyncio\subprocess.py) ---
+
+  --           MAKE_CELL                4 (limit)
+               MAKE_CELL                9 (loop)
+
+ 206           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 208           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              9 (loop)
+
+ 209           LOAD_FAST_BORROW         4 (limit)
+               LOAD_FAST_BORROW         9 (loop)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <lambda> at 0x7987c9485f20, file "asyncio\subprocess.py", line 209>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               6 (protocol_factory)
+
+ 211           LOAD_DEREF               9 (loop)
+               LOAD_ATTR                4 (subprocess_shell)
+               PUSH_NULL
+
+ 212           LOAD_FAST_BORROW         6 (protocol_factory)
+
+ 213           LOAD_FAST_BORROW         0 (cmd)
+
+ 211           BUILD_TUPLE              2
+               LOAD_CONST               1 ('stdin')
+
+ 213           LOAD_FAST_BORROW         1 (stdin)
+
+ 211           LOAD_CONST               2 ('stdout')
+
+ 213           LOAD_FAST_BORROW         2 (stdout)
+
+ 211           LOAD_CONST               3 ('stderr')
+
+ 214           LOAD_FAST_BORROW         3 (stderr)
+
+ 211           BUILD_MAP                3
+
+ 214           LOAD_FAST_BORROW         5 (kwds)
+
+ 211           DICT_MERGE               1
+               CALL_FUNCTION_EX
+               GET_AWAITABLE            0
+               LOAD_CONST               4 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  120 (transport, protocol)
+
+ 215           LOAD_GLOBAL              7 (Process + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (transport, protocol)
+               LOAD_DEREF               9 (loop)
+               CALL                     3
+               RETURN_VALUE
+
+ 211   L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 18 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c9485f20, file "asyncio\subprocess.py", line 209>:
+  --           COPY_FREE_VARS           2
+
+ 209           RESUME                   0
+               LOAD_GLOBAL              1 (SubprocessStreamProtocol + NULL)
+               LOAD_DEREF               0 (limit)
+
+ 210           LOAD_DEREF               1 (loop)
+
+ 209           LOAD_CONST               0 (('limit', 'loop'))
+               CALL_KW                  2
+               RETURN_VALUE
+
+
+# --- Nested code: const[16] = create_subprocess_exec (file: asyncio\subprocess.py) ---
+
+  --           MAKE_CELL                4 (limit)
+               MAKE_CELL               10 (loop)
+
+ 218           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 221           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF             10 (loop)
+
+ 222           LOAD_FAST_BORROW         4 (limit)
+               LOAD_FAST_BORROW        10 (loop)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <lambda> at 0x7987c94863d0, file "asyncio\subprocess.py", line 222>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               7 (protocol_factory)
+
+ 224           LOAD_DEREF              10 (loop)
+               LOAD_ATTR                4 (subprocess_exec)
+               PUSH_NULL
+
+ 225           LOAD_FAST_BORROW         7 (protocol_factory)
+
+ 226           LOAD_FAST_BORROW         0 (program)
+
+ 224           BUILD_LIST               2
+
+ 226           LOAD_FAST_BORROW         5 (args)
+
+ 224           LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               LOAD_CONST               1 ('stdin')
+
+ 227           LOAD_FAST_BORROW         1 (stdin)
+
+ 224           LOAD_CONST               2 ('stdout')
+
+ 227           LOAD_FAST_BORROW         2 (stdout)
+
+ 224           LOAD_CONST               3 ('stderr')
+
+ 228           LOAD_FAST_BORROW         3 (stderr)
+
+ 224           BUILD_MAP                3
+
+ 228           LOAD_FAST_BORROW         6 (kwds)
+
+ 224           DICT_MERGE               1
+               CALL_FUNCTION_EX
+               GET_AWAITABLE            0
+               LOAD_CONST               4 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (transport, protocol)
+
+ 229           LOAD_GLOBAL              7 (Process + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (transport, protocol)
+               LOAD_DEREF              10 (loop)
+               CALL                     3
+               RETURN_VALUE
+
+ 224   L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 18 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object <lambda> at 0x7987c94863d0, file "asyncio\subprocess.py", line 222>:
+  --           COPY_FREE_VARS           2
+
+ 222           RESUME                   0
+               LOAD_GLOBAL              1 (SubprocessStreamProtocol + NULL)
+               LOAD_DEREF               0 (limit)
+
+ 223           LOAD_DEREF               1 (loop)
+
+ 222           LOAD_CONST               0 (('limit', 'loop'))
+               CALL_KW                  2
+               RETURN_VALUE

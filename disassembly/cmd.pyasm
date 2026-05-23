@@ -1,0 +1,3556 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/cmd.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:48 2026
+# Code object: <module>
+# File: cmd.py
+
+# Constants:
+#   0: 'A generic class to build line-oriented command interpreters.\n\nInterpreters constructed with this cla...'
+#   1: None
+#   2: 'Cmd'
+#   3: '(Cmd) '
+#   4: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_'
+#   5: <code object Cmd at 0x7987c98fa250, file "cmd.py", line 55>
+
+# Names:
+#   0: __doc__
+#   1: sys
+#   2: __all__
+#   3: PROMPT
+#   4: IDENTCHARS
+#   5: Cmd
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A generic class to build line-oriented command interpreters.\n\nInterpreters constructed with this class obey the following conventions:\n\n1. End of file on input is processed as the command \'EOF\'.\n2. A command is parsed out of each line by collecting the prefix composed\n   of characters in the identchars member.\n3. A command \'foo\' is dispatched to a method \'do_foo()\'; the do_ method\n   is passed a single argument consisting of the remainder of the line.\n4. Typing an empty line repeats the last command.  (Actually, it calls the\n   method \'emptyline\', which may be overridden in a subclass.)\n5. There is a predefined \'help\' method.  Given an argument \'topic\', it\n   calls the command \'help_topic\'.  With no arguments, it lists all topics\n   with defined help_ functions, broken into up to three topics; documented\n   commands, miscellaneous help topics, and undocumented commands.\n6. The command \'?\' is a synonym for \'help\'.  The command \'!\' is a synonym\n   for \'shell\', if a do_shell method exists.\n7. If completion is enabled, completing commands will be done automatically,\n   and completing of commands args is done by calling complete_foo() with\n   arguments text, line, begidx, endidx.  text is string we are matching\n   against, all returned matches must begin with it.  line is the current\n   input line (lstripped), begidx and endidx are the beginning and end\n   indexes of the text being matched, which could be used to provide\n   different completion depending upon which position the argument is in.\n\nThe \'default\' method may be overridden to intercept commands for which there\nis no do_ method.\n\nThe \'completedefault\' method may be overridden to intercept completions for\ncommands that have no complete_ method.\n\nThe data member \'self.ruler\' sets the character used to draw separator lines\nin the help messages.  If empty, no ruler line is drawn.  It defaults to "=".\n\nIf the value of \'self.intro\' is nonempty when the cmdloop method is called,\nit is printed out on interpreter startup.  This value may be overridden\nvia an optional argument to the cmdloop() method.\n\nThe data members \'self.doc_header\', \'self.misc_header\', and\n\'self.undoc_header\' set the headers used for the help function\'s\nlistings of documented functions, miscellaneous topics, and undocumented\nfunctions respectively.\n')
+              STORE_NAME               0 (__doc__)
+
+ 45           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+ 47           LOAD_CONST               2 ('Cmd')
+              BUILD_LIST               1
+              STORE_NAME               2 (__all__)
+
+ 49           LOAD_CONST               3 ('(Cmd) ')
+              STORE_NAME               3 (PROMPT)
+
+ 50           LOAD_CONST               4 ('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_')
+              STORE_NAME               4 (IDENTCHARS)
+
+ 55           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object Cmd at 0x7987c98fa250, file "cmd.py", line 55>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('Cmd')
+              CALL                     2
+              STORE_NAME               5 (Cmd)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Cmd at 0x7987c98fa250, file "cmd.py", line 55>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  55           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Cmd')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          55
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  56           LOAD_CONST               1 ("A simple framework for writing line-oriented command interpreters.\n\nThese are often useful for test harnesses, administrative tools, and\nprototypes that will later be wrapped in a more sophisticated interface.\n\nA Cmd instance or subclass instance is a line-oriented interpreter\nframework.  There is no good reason to instantiate Cmd itself; rather,\nit's useful as a superclass of an interpreter class you define yourself\nin order to inherit Cmd's methods and encapsulate action methods.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  67           LOAD_NAME                5 (PROMPT)
+               STORE_NAME               6 (prompt)
+
+  68           LOAD_NAME                7 (IDENTCHARS)
+               STORE_NAME               8 (identchars)
+
+  69           LOAD_CONST               2 ('=')
+               STORE_NAME               9 (ruler)
+
+  70           LOAD_CONST               3 ('')
+               STORE_NAME              10 (lastcmd)
+
+  71           LOAD_CONST               4 (None)
+               STORE_NAME              11 (intro)
+
+  72           LOAD_CONST               3 ('')
+               STORE_NAME              12 (doc_leader)
+
+  73           LOAD_CONST               5 ('Documented commands (type help <topic>):')
+               STORE_NAME              13 (doc_header)
+
+  74           LOAD_CONST               6 ('Miscellaneous help topics:')
+               STORE_NAME              14 (misc_header)
+
+  75           LOAD_CONST               7 ('Undocumented commands:')
+               STORE_NAME              15 (undoc_header)
+
+  76           LOAD_CONST               8 ('*** No help on %s')
+               STORE_NAME              16 (nohelp)
+
+  77           LOAD_SMALL_INT           1
+               STORE_NAME              17 (use_rawinput)
+
+  79           LOAD_CONST              28 (('tab', None, None))
+               LOAD_CONST               9 (<code object __init__ at 0x7987c997f3f0, file "cmd.py", line 79>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              18 (__init__)
+
+ 101           LOAD_CONST              29 ((None,))
+               LOAD_CONST              10 (<code object cmdloop at 0x129204a0, file "cmd.py", line 101>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              19 (cmdloop)
+
+ 161           LOAD_CONST              11 (<code object precmd at 0x7987c941d0d0, file "cmd.py", line 161>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (precmd)
+
+ 168           LOAD_CONST              12 (<code object postcmd at 0x7987c941d1b0, file "cmd.py", line 168>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (postcmd)
+
+ 172           LOAD_CONST              13 (<code object preloop at 0x7987c941cff0, file "cmd.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (preloop)
+
+ 176           LOAD_CONST              14 (<code object postloop at 0x7987c94d0b90, file "cmd.py", line 176>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (postloop)
+
+ 183           LOAD_CONST              15 (<code object parseline at 0x128dc890, file "cmd.py", line 183>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (parseline)
+
+ 203           LOAD_CONST              16 (<code object onecmd at 0x128ece50, file "cmd.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (onecmd)
+
+ 229           LOAD_CONST              17 (<code object emptyline at 0x7987c95da630, file "cmd.py", line 229>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (emptyline)
+
+ 239           LOAD_CONST              18 (<code object default at 0x7987c9920930, file "cmd.py", line 239>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (default)
+
+ 248           LOAD_CONST              19 (<code object completedefault at 0x7987c94d3590, file "cmd.py", line 248>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (completedefault)
+
+ 257           LOAD_CONST              20 (<code object completenames at 0x7987c95e33f0, file "cmd.py", line 257>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (completenames)
+
+ 261           LOAD_CONST              21 (<code object complete at 0x128c3d00, file "cmd.py", line 261>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (complete)
+
+ 291           LOAD_CONST              22 (<code object get_names at 0x7987c9553330, file "cmd.py", line 291>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (get_names)
+
+ 296           LOAD_CONST              23 (<code object complete_help at 0x7987c95e2fa0, file "cmd.py", line 296>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (complete_help)
+
+ 302           LOAD_CONST              24 (<code object do_help at 0x128dea60, file "cmd.py", line 302>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (do_help)
+
+ 351           LOAD_CONST              25 (<code object print_topics at 0x128e4bf0, file "cmd.py", line 351>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (print_topics)
+
+ 359           LOAD_CONST              30 ((80,))
+               LOAD_CONST              26 (<code object columnize at 0x128e2360, file "cmd.py", line 359>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              35 (columnize)
+               LOAD_CONST              27 (('cmdqueue', 'completekey', 'completion_matches', 'intro', 'lastcmd', 'old_completer', 'stdin', 'stdout'))
+               STORE_NAME              36 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              37 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997f3f0, file "cmd.py", line 79>:
+ 79           RESUME                   0
+
+ 90           LOAD_FAST_BORROW         2 (stdin)
+              POP_JUMP_IF_NONE         8 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (stdin, self)
+              STORE_ATTR               0 (stdin)
+              JUMP_FORWARD            21 (to L2)
+
+ 93   L1:     LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                0 (stdin)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (stdin)
+
+ 94   L2:     LOAD_FAST_BORROW         3 (stdout)
+              POP_JUMP_IF_NONE         8 (to L3)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (stdout, self)
+              STORE_ATTR               2 (stdout)
+              JUMP_FORWARD            21 (to L4)
+
+ 97   L3:     LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (stdout)
+
+ 98   L4:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (cmdqueue)
+
+ 99           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (completekey, self)
+              STORE_ATTR               4 (completekey)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cmdloop at 0x129204a0, file "cmd.py", line 101>:
+ 101            RESUME                   0
+
+ 108            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (preloop + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 109            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      158 (to L5)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      140 (to L5)
+                NOT_TAKEN
+
+ 110            NOP
+
+ 111    L1:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 112            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR                9 (get_completer + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (old_completer)
+
+ 113            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (complete)
+                CALL                     1
+                POP_TOP
+
+ 114            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               16 (backend)
+                LOAD_CONST               2 ('editline')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       38 (to L3)
+                NOT_TAKEN
+
+ 115            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                LOAD_CONST               3 ('tab')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L2)
+                NOT_TAKEN
+
+ 117            LOAD_CONST               4 ('bind ^I rl_complete')
+                STORE_FAST               3 (command_string)
+                JUMP_FORWARD            32 (to L4)
+
+ 119    L2:     LOAD_CONST               5 ('bind ')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (' rl_complete')
+                BUILD_STRING             3
+                STORE_FAST               3 (command_string)
+                JUMP_FORWARD            15 (to L4)
+
+ 121    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (': complete')
+                BUILD_STRING             2
+                STORE_FAST               3 (command_string)
+
+ 122    L4:     LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               19 (parse_and_bind + NULL|self)
+                LOAD_FAST_BORROW         3 (command_string)
+                CALL                     1
+                POP_TOP
+
+ 125    L5:     NOP
+
+ 126    L6:     LOAD_FAST_BORROW         1 (intro)
+                POP_JUMP_IF_NONE         7 (to L7)
+                NOT_TAKEN
+
+ 127            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (intro, self)
+                STORE_ATTR              11 (intro)
+
+ 128    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (intro)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       54 (to L10)
+        L8:     NOT_TAKEN
+
+ 129    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               27 (write + NULL|self)
+                LOAD_GLOBAL             29 (str + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (intro)
+                CALL                     1
+                LOAD_CONST               8 ('\n')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+ 130   L10:     LOAD_CONST               1 (None)
+                STORE_FAST               4 (stop)
+
+ 131   L11:     LOAD_FAST_BORROW         4 (stop)
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_TRUE       268 (to L23)
+       L12:     NOT_TAKEN
+
+ 132   L13:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (cmdqueue)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L16)
+       L14:     NOT_TAKEN
+
+ 133   L15:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (cmdqueue)
+                LOAD_ATTR               33 (pop + NULL|self)
+                LOAD_SMALL_INT           0
+                CALL                     1
+                STORE_FAST               5 (line)
+                JUMP_FORWARD           167 (to L22)
+
+ 135   L16:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L20)
+       L17:     NOT_TAKEN
+
+ 136            NOP
+
+ 137   L18:     LOAD_GLOBAL             35 (input + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (prompt)
+                CALL                     1
+                STORE_FAST               5 (line)
+       L19:     JUMP_FORWARD           126 (to L22)
+
+ 141   L20:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               27 (write + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (prompt)
+                CALL                     1
+                POP_TOP
+
+ 142            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               41 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 143            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (stdin)
+                LOAD_ATTR                7 (readline + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (line)
+
+ 144            LOAD_GLOBAL             45 (len + NULL)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         4 (to L21)
+                NOT_TAKEN
+
+ 145            LOAD_CONST               9 ('EOF')
+                STORE_FAST               5 (line)
+                JUMP_FORWARD            17 (to L22)
+
+ 147   L21:     LOAD_FAST_BORROW         5 (line)
+                LOAD_ATTR               47 (rstrip + NULL|self)
+                LOAD_CONST              10 ('\r\n')
+                CALL                     1
+                STORE_FAST               5 (line)
+
+ 148   L22:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               49 (precmd + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                STORE_FAST               5 (line)
+
+ 149            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               51 (onecmd + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                STORE_FAST               4 (stop)
+
+ 150            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               53 (postcmd + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (stop, line)
+                CALL                     2
+                STORE_FAST               4 (stop)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          276 (to L11)
+
+ 151   L23:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               55 (postloop + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 153   L24:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       55 (to L28)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L27)
+                NOT_TAKEN
+
+ 154            NOP
+
+ 155   L25:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 156            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (old_completer)
+                CALL                     1
+                POP_TOP
+       L26:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 153   L27:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+       L28:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L29:     PUSH_EXC_INFO
+
+ 123            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L31)
+                NOT_TAKEN
+                POP_TOP
+
+ 124   L30:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 464 (to L5)
+
+ 123   L31:     RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     PUSH_EXC_INFO
+
+ 138            LOAD_GLOBAL             38 (EOFError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L35)
+                NOT_TAKEN
+                POP_TOP
+
+ 139            LOAD_CONST               9 ('EOF')
+                STORE_FAST               5 (line)
+       L34:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 177 (to L22)
+
+ 138   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L37:     PUSH_EXC_INFO
+
+ 157            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L39)
+                NOT_TAKEN
+                POP_TOP
+
+ 158   L38:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 157   L39:     RERAISE                  0
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L41:     PUSH_EXC_INFO
+
+ 153            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L50)
+                NOT_TAKEN
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       51 (to L49)
+       L42:     NOT_TAKEN
+
+ 154            NOP
+
+ 155   L43:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 156            LOAD_FAST                2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (old_completer)
+                CALL                     1
+                POP_TOP
+       L44:     RERAISE                  0
+
+  --   L45:     PUSH_EXC_INFO
+
+ 157            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L47)
+                NOT_TAKEN
+                POP_TOP
+
+ 158   L46:     POP_EXCEPT
+                RERAISE                  0
+
+ 157   L47:     RERAISE                  0
+
+  --   L48:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 153   L49:     RERAISE                  0
+       L50:     RERAISE                  0
+
+  --   L51:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L29 [0]
+  L6 to L8 -> L41 [0]
+  L9 to L12 -> L41 [0]
+  L13 to L14 -> L41 [0]
+  L15 to L17 -> L41 [0]
+  L18 to L19 -> L33 [0]
+  L19 to L24 -> L41 [0]
+  L25 to L26 -> L37 [0]
+  L29 to L30 -> L32 [1] lasti
+  L31 to L32 -> L32 [1] lasti
+  L33 to L34 -> L36 [1] lasti
+  L34 to L35 -> L41 [0]
+  L35 to L36 -> L36 [1] lasti
+  L36 to L37 -> L41 [0]
+  L37 to L38 -> L40 [1] lasti
+  L39 to L40 -> L40 [1] lasti
+  L41 to L42 -> L51 [1] lasti
+  L43 to L44 -> L45 [2]
+  L44 to L45 -> L51 [1] lasti
+  L45 to L46 -> L48 [3] lasti
+  L46 to L47 -> L51 [1] lasti
+  L47 to L48 -> L48 [3] lasti
+  L48 to L51 -> L51 [1] lasti
+
+Disassembly of <code object precmd at 0x7987c941d0d0, file "cmd.py", line 161>:
+161           RESUME                   0
+
+166           LOAD_FAST_BORROW         1 (line)
+              RETURN_VALUE
+
+Disassembly of <code object postcmd at 0x7987c941d1b0, file "cmd.py", line 168>:
+168           RESUME                   0
+
+170           LOAD_FAST_BORROW         1 (stop)
+              RETURN_VALUE
+
+Disassembly of <code object preloop at 0x7987c941cff0, file "cmd.py", line 172>:
+172           RESUME                   0
+
+174           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object postloop at 0x7987c94d0b90, file "cmd.py", line 176>:
+176           RESUME                   0
+
+181           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object parseline at 0x128dc890, file "cmd.py", line 183>:
+183           RESUME                   0
+
+188           LOAD_FAST_BORROW         1 (line)
+              LOAD_ATTR                1 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (line)
+
+189           LOAD_FAST_BORROW         1 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+              NOT_TAKEN
+
+190           LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+191   L1:     LOAD_FAST_BORROW         1 (line)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_CONST               2 ('?')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+192           LOAD_CONST               3 ('help ')
+              LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               4 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (line)
+              JUMP_FORWARD            54 (to L4)
+
+193   L2:     LOAD_FAST_BORROW         1 (line)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_CONST               5 ('!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       41 (to L4)
+              NOT_TAKEN
+
+194           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               6 ('do_shell')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L3)
+              NOT_TAKEN
+
+195           LOAD_CONST               7 ('shell ')
+              LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               4 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (line)
+              JUMP_FORWARD             5 (to L4)
+
+197   L3:     LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+198   L4:     LOAD_SMALL_INT           0
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              STORE_FAST_STORE_FAST   50 (n, i)
+
+199   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (i, n)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       35 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (line, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (identchars)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (i)
+              JUMP_BACKWARD           40 (to L5)
+
+200   L6:     LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (i)
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (line, i)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              LOAD_ATTR                1 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST_STORE_FAST   84 (arg, cmd)
+
+201           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (cmd, arg)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object onecmd at 0x128ece50, file "cmd.py", line 203>:
+203           RESUME                   0
+
+213           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (parseline + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   35 (cmd, arg)
+              STORE_FAST               1 (line)
+
+214           LOAD_FAST_BORROW         1 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L1)
+              NOT_TAKEN
+
+215           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (emptyline + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+216   L1:     LOAD_FAST_BORROW         2 (cmd)
+              POP_JUMP_IF_NOT_NONE    18 (to L2)
+              NOT_TAKEN
+
+217           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+218   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (line, self)
+              STORE_ATTR               3 (lastcmd)
+
+219           LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               2 ('EOF')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L3)
+              NOT_TAKEN
+
+220           LOAD_CONST               3 ('')
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (lastcmd)
+
+221   L3:     LOAD_FAST_BORROW         2 (cmd)
+              LOAD_CONST               3 ('')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L4)
+              NOT_TAKEN
+
+222           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+224   L4:     LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               4 ('do_')
+              LOAD_FAST_BORROW         2 (cmd)
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (None)
+              CALL                     3
+              STORE_FAST               4 (func)
+
+225           LOAD_FAST_BORROW         4 (func)
+              POP_JUMP_IF_NOT_NONE    18 (to L5)
+              NOT_TAKEN
+
+226           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+227   L5:     LOAD_FAST_BORROW         4 (func)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (arg)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object emptyline at 0x7987c95da630, file "cmd.py", line 229>:
+229           RESUME                   0
+
+236           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (lastcmd)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+              NOT_TAKEN
+
+237           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (onecmd + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (lastcmd)
+              CALL                     1
+              RETURN_VALUE
+
+236   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object default at 0x7987c9920930, file "cmd.py", line 239>:
+239           RESUME                   0
+
+246           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               1 ('*** Unknown syntax: %s\n')
+              LOAD_FAST_BORROW         1 (line)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object completedefault at 0x7987c94d3590, file "cmd.py", line 248>:
+248           RESUME                   0
+
+255           BUILD_LIST               0
+              RETURN_VALUE
+
+Disassembly of <code object completenames at 0x7987c95e33f0, file "cmd.py", line 257>:
+ 257           RESUME                   0
+
+ 258           LOAD_CONST               0 ('do_')
+               LOAD_FAST_BORROW         1 (text)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dotext)
+
+ 259           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (get_names + NULL|self)
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (a)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                36 (to L5)
+               STORE_FAST_LOAD_FAST    68 (a, a)
+               LOAD_ATTR                3 (startswith + NULL|self)
+               LOAD_FAST_BORROW         3 (dotext)
+               CALL                     1
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST_BORROW         4 (a)
+               LOAD_CONST               1 (slice(3, None, None))
+               BINARY_OP               26 ([])
+               LIST_APPEND              2
+               JUMP_BACKWARD           38 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     SWAP                     2
+               STORE_FAST               4 (a)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+ 259           SWAP                     2
+               STORE_FAST               4 (a)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+Disassembly of <code object complete at 0x128c3d00, file "cmd.py", line 261>:
+ 261            RESUME                   0
+
+ 267            LOAD_FAST_BORROW         2 (state)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      205 (to L6)
+                NOT_TAKEN
+
+ 268            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (readline)
+                STORE_FAST               3 (readline)
+
+ 269            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR                3 (get_line_buffer + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (origline)
+
+ 270            LOAD_FAST_BORROW         4 (origline)
+                LOAD_ATTR                5 (lstrip + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (line)
+
+ 271            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         4 (origline)
+                CALL                     1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST               6 (stripped)
+
+ 272            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR                9 (get_begidx + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         6 (stripped)
+                BINARY_OP               10 (-)
+                STORE_FAST               7 (begidx)
+
+ 273            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR               11 (get_endidx + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         6 (stripped)
+                BINARY_OP               10 (-)
+                STORE_FAST               8 (endidx)
+
+ 274            LOAD_FAST_BORROW         7 (begidx)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       63 (to L4)
+                NOT_TAKEN
+
+ 275            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               13 (parseline + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  154 (cmd, args)
+                STORE_FAST              11 (foo)
+
+ 276            LOAD_FAST_BORROW         9 (cmd)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        14 (to L1)
+                NOT_TAKEN
+
+ 277            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (completedefault)
+                STORE_FAST              12 (compfunc)
+                JUMP_FORWARD            33 (to L5)
+
+ 279    L1:     NOP
+
+ 280    L2:     LOAD_GLOBAL             17 (getattr + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_CONST               2 ('complete_')
+                LOAD_FAST_BORROW         9 (cmd)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST              12 (compfunc)
+        L3:     JUMP_FORWARD            12 (to L5)
+
+ 284    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (completenames)
+                STORE_FAST              12 (compfunc)
+
+ 285    L5:     LOAD_FAST_BORROW        12 (compfunc)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 21 (text, line)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (begidx, endidx)
+                CALL                     4
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              11 (completion_matches)
+
+ 286    L6:     NOP
+
+ 287    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (completion_matches)
+                LOAD_FAST_BORROW         2 (state)
+                BINARY_OP               26 ([])
+        L8:     RETURN_VALUE
+
+  --    L9:     PUSH_EXC_INFO
+
+ 281            LOAD_GLOBAL             18 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L11)
+                NOT_TAKEN
+                POP_TOP
+
+ 282            LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (completedefault)
+                STORE_FAST              12 (compfunc)
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 59 (to L5)
+
+ 281   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L13:     PUSH_EXC_INFO
+
+ 288            LOAD_GLOBAL             24 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L15)
+                NOT_TAKEN
+                POP_TOP
+
+ 289   L14:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 288   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L9 [0]
+  L7 to L8 -> L13 [0]
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+
+Disassembly of <code object get_names at 0x7987c9553330, file "cmd.py", line 291>:
+291           RESUME                   0
+
+294           LOAD_GLOBAL              1 (dir + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (__class__)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object complete_help at 0x7987c95e2fa0, file "cmd.py", line 296>:
+  --           MAKE_CELL                1 (args)
+
+ 296           RESUME                   0
+
+ 297           LOAD_GLOBAL              1 (set + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (completenames)
+               PUSH_NULL
+               LOAD_DEREF               1 (args)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               CALL                     1
+               STORE_FAST               2 (commands)
+
+ 298           LOAD_GLOBAL              1 (set + NULL)
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c98fdbb0, file "cmd.py", line 298>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                5 (get_names + NULL|self)
+               CALL                     0
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST               3 (topics)
+
+ 300           LOAD_GLOBAL              7 (list + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (commands, topics)
+               BINARY_OP                7 (|)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c98fdbb0, file "cmd.py", line 298>:
+  --           COPY_FREE_VARS           1
+
+ 298           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                53 (to L5)
+               STORE_FAST               1 (a)
+
+ 299           LOAD_FAST_BORROW         1 (a)
+               LOAD_ATTR                1 (startswith + NULL|self)
+               LOAD_CONST               0 ('help_')
+               LOAD_DEREF               2 (args)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               CALL                     1
+               TO_BOOL
+
+ 298   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           42 (to L2)
+       L4:     LOAD_FAST_BORROW         1 (a)
+               LOAD_CONST               1 (slice(5, None, None))
+               BINARY_OP               26 ([])
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           55 (to L2)
+       L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object do_help at 0x128dea60, file "cmd.py", line 302>:
+ 302            RESUME                   0
+
+ 304            LOAD_FAST_BORROW         1 (arg)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L3)
+                NOT_TAKEN
+
+ 306            NOP
+
+ 307    L1:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_CONST               1 ('help_')
+                LOAD_FAST_BORROW         1 (arg)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               2 (func)
+
+ 321    L2:     LOAD_FAST                2 (func)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 323    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               19 (get_names + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (names)
+
+ 324            BUILD_LIST               0
+                STORE_FAST               6 (cmds_doc)
+
+ 325            BUILD_LIST               0
+                STORE_FAST               7 (cmds_undoc)
+
+ 326            LOAD_GLOBAL             21 (set + NULL)
+                CALL                     0
+                STORE_FAST               8 (topics)
+
+ 327            LOAD_FAST_BORROW         5 (names)
+                GET_ITER
+        L4:     FOR_ITER                43 (to L6)
+                STORE_FAST               9 (name)
+
+ 328            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               6 (slice(None, 5, None))
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 ('help_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L4)
+
+ 329    L5:     LOAD_FAST_BORROW         8 (topics)
+                LOAD_ATTR               23 (add + NULL|self)
+                LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               7 (slice(5, None, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           45 (to L4)
+
+ 327    L6:     END_FOR
+                POP_ITER
+
+ 330            LOAD_FAST_BORROW         5 (names)
+                LOAD_ATTR               25 (sort + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 332            LOAD_CONST               8 ('')
+                STORE_FAST              10 (prevname)
+
+ 333            LOAD_FAST_BORROW         5 (names)
+                GET_ITER
+        L7:     FOR_ITER               143 (to L12)
+                STORE_FAST               9 (name)
+
+ 334            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               9 (slice(None, 3, None))
+                BINARY_OP               26 ([])
+                LOAD_CONST               3 ('do_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L8)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L7)
+
+ 335    L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (name, prevname)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L9)
+                NOT_TAKEN
+
+ 336            JUMP_BACKWARD           27 (to L7)
+
+ 337    L9:     LOAD_FAST                9 (name)
+                STORE_FAST              10 (prevname)
+
+ 338            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST              10 (slice(3, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST              11 (cmd)
+
+ 339            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (cmd, topics)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       37 (to L10)
+                NOT_TAKEN
+
+ 340            LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+
+ 341            LOAD_FAST_BORROW         8 (topics)
+                LOAD_ATTR               29 (remove + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           80 (to L7)
+
+ 342   L10:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (self, name)
+                CALL                     2
+                LOAD_ATTR                8 (__doc__)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+
+ 343            LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          126 (to L7)
+
+ 345   L11:     LOAD_FAST_BORROW         7 (cmds_undoc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          145 (to L7)
+
+ 333   L12:     END_FOR
+                POP_ITER
+
+ 346            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (doc_leader)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 347            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               34 (doc_header)
+                LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+
+ 348            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (misc_header)
+                LOAD_GLOBAL             39 (sorted + NULL)
+                LOAD_FAST_BORROW         8 (topics)
+                CALL                     1
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+
+ 349            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               40 (undoc_header)
+                LOAD_FAST_BORROW         7 (cmds_undoc)
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 308            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      182 (to L24)
+                NOT_TAKEN
+                POP_TOP
+
+ 309            LOAD_SMALL_INT           0
+                LOAD_CONST               2 (('cleandoc',))
+                IMPORT_NAME              2 (inspect)
+                IMPORT_FROM              3 (cleandoc)
+                STORE_FAST               3 (cleandoc)
+                POP_TOP
+
+ 311   L14:     NOP
+
+ 312   L15:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_CONST               3 ('do_')
+                LOAD_FAST                1 (arg)
+                BINARY_OP                0 (+)
+                CALL                     2
+                LOAD_ATTR                8 (__doc__)
+                STORE_FAST               4 (doc)
+
+ 313            LOAD_FAST                3 (cleandoc)
+                PUSH_NULL
+                LOAD_FAST                4 (doc)
+                CALL                     1
+                STORE_FAST               4 (doc)
+
+ 314            LOAD_FAST                4 (doc)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L17)
+                NOT_TAKEN
+
+ 315            LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST                4 (doc)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 316   L16:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 314   L17:     JUMP_FORWARD            17 (to L22)
+
+  --   L18:     PUSH_EXC_INFO
+
+ 317            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L20)
+                NOT_TAKEN
+                POP_TOP
+
+ 318   L19:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L22)
+
+ 317   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 319   L22:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (nohelp)
+                LOAD_FAST                1 (arg)
+                BUILD_TUPLE              1
+                BINARY_OP                6 (%)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 320   L23:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 308   L24:     RERAISE                  0
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [0]
+  L13 to L14 -> L25 [1] lasti
+  L15 to L16 -> L18 [1]
+  L17 to L18 -> L25 [1] lasti
+  L18 to L19 -> L21 [2] lasti
+  L19 to L20 -> L25 [1] lasti
+  L20 to L21 -> L21 [2] lasti
+  L21 to L23 -> L25 [1] lasti
+  L24 to L25 -> L25 [1] lasti
+
+Disassembly of <code object print_topics at 0x128e4bf0, file "cmd.py", line 351>:
+351           RESUME                   0
+
+352           LOAD_FAST_BORROW         2 (cmds)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      184 (to L2)
+              NOT_TAKEN
+
+353           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               0 ('%s\n')
+              LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         1 (header)
+              CALL                     1
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+354           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ruler)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L1)
+              NOT_TAKEN
+
+355           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               0 ('%s\n')
+              LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ruler)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         1 (header)
+              CALL                     1
+              BINARY_OP                5 (*)
+              CALL                     1
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+356   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (columnize + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (cmds, maxcol)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              CALL                     2
+              POP_TOP
+
+357           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               1 ('\n')
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+352   L2:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object columnize at 0x128e2360, file "cmd.py", line 359>:
+ 359            RESUME                   0
+
+ 365            LOAD_FAST_BORROW         1 (list)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        30 (to L1)
+                NOT_TAKEN
+
+ 366            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               1 ('<empty>\n')
+                CALL                     1
+                POP_TOP
+
+ 367            LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+ 369    L1:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (i)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                35 (to L6)
+                STORE_FAST               3 (i)
+
+ 370            LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             10 (str)
+                CALL                     2
+                TO_BOOL
+
+ 369    L4:     POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           33 (to L3)
+        L5:     LOAD_FAST_BORROW         3 (i)
+                LIST_APPEND              2
+                JUMP_BACKWARD           37 (to L3)
+        L6:     END_FOR
+                POP_ITER
+        L7:     STORE_FAST               4 (nonstrings)
+                STORE_FAST               3 (i)
+
+ 371            LOAD_FAST_BORROW         4 (nonstrings)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       48 (to L8)
+                NOT_TAKEN
+
+ 372            LOAD_GLOBAL             13 (TypeError + NULL)
+                LOAD_CONST               3 ('list[i] not a string for i in %s')
+
+ 373            LOAD_CONST               4 (', ')
+                LOAD_ATTR               15 (join + NULL|self)
+                LOAD_GLOBAL             17 (map + NULL)
+                LOAD_GLOBAL             10 (str)
+                LOAD_FAST_BORROW         4 (nonstrings)
+                CALL                     2
+                CALL                     1
+
+ 372            BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 374    L8:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                STORE_FAST               5 (size)
+
+ 375            LOAD_FAST_BORROW         5 (size)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       53 (to L9)
+                NOT_TAKEN
+
+ 376            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               5 ('%s\n')
+                LOAD_GLOBAL             11 (str + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 377            LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+ 379    L9:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_SMALL_INT           1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                CALL                     2
+                GET_ITER
+       L10:     FOR_ITER               167 (to L20)
+                STORE_FAST               6 (nrows)
+
+ 380            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (size, nrows)
+                BINARY_OP                0 (+)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW         6 (nrows)
+                BINARY_OP                2 (//)
+                STORE_FAST               7 (ncols)
+
+ 381            BUILD_LIST               0
+                STORE_FAST               8 (colwidths)
+
+ 382            LOAD_CONST               8 (-2)
+                STORE_FAST               9 (totwidth)
+
+ 383            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         7 (ncols)
+                CALL                     1
+                GET_ITER
+       L11:     FOR_ITER               115 (to L17)
+                STORE_FAST              10 (col)
+
+ 384            LOAD_SMALL_INT           0
+                STORE_FAST              11 (colwidth)
+
+ 385            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         6 (nrows)
+                CALL                     1
+                GET_ITER
+       L12:     FOR_ITER                55 (to L14)
+                STORE_FAST              12 (row)
+
+ 386            LOAD_FAST_BORROW_LOAD_FAST_BORROW 198 (row, nrows)
+                LOAD_FAST_BORROW        10 (col)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (i)
+
+ 387            LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (i, size)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        3 (to L13)
+                NOT_TAKEN
+
+ 388            POP_TOP
+                JUMP_FORWARD            33 (to L15)
+
+ 389   L13:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (x)
+
+ 390            LOAD_GLOBAL             19 (max + NULL)
+                LOAD_FAST_BORROW        11 (colwidth)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW        13 (x)
+                CALL                     1
+                CALL                     2
+                STORE_FAST              11 (colwidth)
+                JUMP_BACKWARD           57 (to L12)
+
+ 385   L14:     END_FOR
+                POP_ITER
+
+ 391   L15:     LOAD_FAST_BORROW         8 (colwidths)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (colwidth)
+                CALL                     1
+                POP_TOP
+
+ 392            LOAD_FAST_BORROW_LOAD_FAST_BORROW 155 (totwidth, colwidth)
+                LOAD_SMALL_INT           2
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST               9 (totwidth)
+
+ 393            LOAD_FAST_BORROW_LOAD_FAST_BORROW 146 (totwidth, displaywidth)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+                JUMP_BACKWARD          115 (to L11)
+
+ 394   L16:     POP_TOP
+                JUMP_FORWARD             2 (to L18)
+
+ 383   L17:     END_FOR
+                POP_ITER
+
+ 395   L18:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 146 (totwidth, displaywidth)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_TRUE         3 (to L19)
+                NOT_TAKEN
+                JUMP_BACKWARD          167 (to L10)
+
+ 396   L19:     POP_TOP
+                JUMP_FORWARD            18 (to L21)
+
+ 379   L20:     END_FOR
+                POP_ITER
+
+ 398            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                STORE_FAST               6 (nrows)
+
+ 399            LOAD_SMALL_INT           1
+                STORE_FAST               7 (ncols)
+
+ 400            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+                STORE_FAST               8 (colwidths)
+
+ 401   L21:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         6 (nrows)
+                CALL                     1
+                GET_ITER
+       L22:     FOR_ITER               216 (to L31)
+                STORE_FAST              12 (row)
+
+ 402            BUILD_LIST               0
+                STORE_FAST              14 (texts)
+
+ 403            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         7 (ncols)
+                CALL                     1
+                GET_ITER
+       L23:     FOR_ITER                52 (to L26)
+                STORE_FAST              10 (col)
+
+ 404            LOAD_FAST_BORROW_LOAD_FAST_BORROW 198 (row, nrows)
+                LOAD_FAST_BORROW        10 (col)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (i)
+
+ 405            LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (i, size)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+
+ 406            LOAD_CONST               6 ('')
+                STORE_FAST              13 (x)
+                JUMP_FORWARD             8 (to L25)
+
+ 408   L24:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (x)
+
+ 409   L25:     LOAD_FAST_BORROW        14 (texts)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST_BORROW        13 (x)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           54 (to L23)
+
+ 403   L26:     END_FOR
+                POP_ITER
+
+ 410   L27:     LOAD_FAST_BORROW        14 (texts)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L28)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        14 (texts)
+                LOAD_CONST               9 (-1)
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L28)
+                NOT_TAKEN
+
+ 411            LOAD_FAST_BORROW        14 (texts)
+                LOAD_CONST               9 (-1)
+                DELETE_SUBSCR
+                JUMP_BACKWARD           28 (to L27)
+
+ 412   L28:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW        14 (texts)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+       L29:     FOR_ITER                34 (to L30)
+                STORE_FAST              10 (col)
+
+ 413            LOAD_FAST_BORROW_LOAD_FAST_BORROW 234 (texts, col)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               23 (ljust + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (colwidths, col)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 234 (texts, col)
+                STORE_SUBSCR
+                JUMP_BACKWARD           36 (to L29)
+
+ 412   L30:     END_FOR
+                POP_ITER
+
+ 414            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               5 ('%s\n')
+                LOAD_GLOBAL             11 (str + NULL)
+                LOAD_CONST               7 ('  ')
+                LOAD_ATTR               15 (join + NULL|self)
+                LOAD_FAST_BORROW        14 (texts)
+                CALL                     1
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          218 (to L22)
+
+ 401   L31:     END_FOR
+                POP_ITER
+                LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 369            SWAP                     2
+                STORE_FAST               3 (i)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L4 -> L32 [2]
+  L5 to L7 -> L32 [2]
+
+
+# --- Nested code: const[5] = Cmd (file: cmd.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  55           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Cmd')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          55
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  56           LOAD_CONST               1 ("A simple framework for writing line-oriented command interpreters.\n\nThese are often useful for test harnesses, administrative tools, and\nprototypes that will later be wrapped in a more sophisticated interface.\n\nA Cmd instance or subclass instance is a line-oriented interpreter\nframework.  There is no good reason to instantiate Cmd itself; rather,\nit's useful as a superclass of an interpreter class you define yourself\nin order to inherit Cmd's methods and encapsulate action methods.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  67           LOAD_NAME                5 (PROMPT)
+               STORE_NAME               6 (prompt)
+
+  68           LOAD_NAME                7 (IDENTCHARS)
+               STORE_NAME               8 (identchars)
+
+  69           LOAD_CONST               2 ('=')
+               STORE_NAME               9 (ruler)
+
+  70           LOAD_CONST               3 ('')
+               STORE_NAME              10 (lastcmd)
+
+  71           LOAD_CONST               4 (None)
+               STORE_NAME              11 (intro)
+
+  72           LOAD_CONST               3 ('')
+               STORE_NAME              12 (doc_leader)
+
+  73           LOAD_CONST               5 ('Documented commands (type help <topic>):')
+               STORE_NAME              13 (doc_header)
+
+  74           LOAD_CONST               6 ('Miscellaneous help topics:')
+               STORE_NAME              14 (misc_header)
+
+  75           LOAD_CONST               7 ('Undocumented commands:')
+               STORE_NAME              15 (undoc_header)
+
+  76           LOAD_CONST               8 ('*** No help on %s')
+               STORE_NAME              16 (nohelp)
+
+  77           LOAD_SMALL_INT           1
+               STORE_NAME              17 (use_rawinput)
+
+  79           LOAD_CONST              28 (('tab', None, None))
+               LOAD_CONST               9 (<code object __init__ at 0x7987c997f3f0, file "cmd.py", line 79>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              18 (__init__)
+
+ 101           LOAD_CONST              29 ((None,))
+               LOAD_CONST              10 (<code object cmdloop at 0x129204a0, file "cmd.py", line 101>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              19 (cmdloop)
+
+ 161           LOAD_CONST              11 (<code object precmd at 0x7987c941d0d0, file "cmd.py", line 161>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (precmd)
+
+ 168           LOAD_CONST              12 (<code object postcmd at 0x7987c941d1b0, file "cmd.py", line 168>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (postcmd)
+
+ 172           LOAD_CONST              13 (<code object preloop at 0x7987c941cff0, file "cmd.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (preloop)
+
+ 176           LOAD_CONST              14 (<code object postloop at 0x7987c94d0b90, file "cmd.py", line 176>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (postloop)
+
+ 183           LOAD_CONST              15 (<code object parseline at 0x128dc890, file "cmd.py", line 183>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (parseline)
+
+ 203           LOAD_CONST              16 (<code object onecmd at 0x128ece50, file "cmd.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (onecmd)
+
+ 229           LOAD_CONST              17 (<code object emptyline at 0x7987c95da630, file "cmd.py", line 229>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (emptyline)
+
+ 239           LOAD_CONST              18 (<code object default at 0x7987c9920930, file "cmd.py", line 239>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (default)
+
+ 248           LOAD_CONST              19 (<code object completedefault at 0x7987c94d3590, file "cmd.py", line 248>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (completedefault)
+
+ 257           LOAD_CONST              20 (<code object completenames at 0x7987c95e33f0, file "cmd.py", line 257>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (completenames)
+
+ 261           LOAD_CONST              21 (<code object complete at 0x128c3d00, file "cmd.py", line 261>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (complete)
+
+ 291           LOAD_CONST              22 (<code object get_names at 0x7987c9553330, file "cmd.py", line 291>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (get_names)
+
+ 296           LOAD_CONST              23 (<code object complete_help at 0x7987c95e2fa0, file "cmd.py", line 296>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (complete_help)
+
+ 302           LOAD_CONST              24 (<code object do_help at 0x128dea60, file "cmd.py", line 302>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (do_help)
+
+ 351           LOAD_CONST              25 (<code object print_topics at 0x128e4bf0, file "cmd.py", line 351>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (print_topics)
+
+ 359           LOAD_CONST              30 ((80,))
+               LOAD_CONST              26 (<code object columnize at 0x128e2360, file "cmd.py", line 359>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              35 (columnize)
+               LOAD_CONST              27 (('cmdqueue', 'completekey', 'completion_matches', 'intro', 'lastcmd', 'old_completer', 'stdin', 'stdout'))
+               STORE_NAME              36 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              37 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997f3f0, file "cmd.py", line 79>:
+ 79           RESUME                   0
+
+ 90           LOAD_FAST_BORROW         2 (stdin)
+              POP_JUMP_IF_NONE         8 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (stdin, self)
+              STORE_ATTR               0 (stdin)
+              JUMP_FORWARD            21 (to L2)
+
+ 93   L1:     LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                0 (stdin)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (stdin)
+
+ 94   L2:     LOAD_FAST_BORROW         3 (stdout)
+              POP_JUMP_IF_NONE         8 (to L3)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (stdout, self)
+              STORE_ATTR               2 (stdout)
+              JUMP_FORWARD            21 (to L4)
+
+ 97   L3:     LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stdout)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (stdout)
+
+ 98   L4:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (cmdqueue)
+
+ 99           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (completekey, self)
+              STORE_ATTR               4 (completekey)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cmdloop at 0x129204a0, file "cmd.py", line 101>:
+ 101            RESUME                   0
+
+ 108            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (preloop + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 109            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      158 (to L5)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      140 (to L5)
+                NOT_TAKEN
+
+ 110            NOP
+
+ 111    L1:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 112            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR                9 (get_completer + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (old_completer)
+
+ 113            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (complete)
+                CALL                     1
+                POP_TOP
+
+ 114            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               16 (backend)
+                LOAD_CONST               2 ('editline')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       38 (to L3)
+                NOT_TAKEN
+
+ 115            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                LOAD_CONST               3 ('tab')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L2)
+                NOT_TAKEN
+
+ 117            LOAD_CONST               4 ('bind ^I rl_complete')
+                STORE_FAST               3 (command_string)
+                JUMP_FORWARD            32 (to L4)
+
+ 119    L2:     LOAD_CONST               5 ('bind ')
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (' rl_complete')
+                BUILD_STRING             3
+                STORE_FAST               3 (command_string)
+                JUMP_FORWARD            15 (to L4)
+
+ 121    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (': complete')
+                BUILD_STRING             2
+                STORE_FAST               3 (command_string)
+
+ 122    L4:     LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               19 (parse_and_bind + NULL|self)
+                LOAD_FAST_BORROW         3 (command_string)
+                CALL                     1
+                POP_TOP
+
+ 125    L5:     NOP
+
+ 126    L6:     LOAD_FAST_BORROW         1 (intro)
+                POP_JUMP_IF_NONE         7 (to L7)
+                NOT_TAKEN
+
+ 127            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (intro, self)
+                STORE_ATTR              11 (intro)
+
+ 128    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (intro)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       54 (to L10)
+        L8:     NOT_TAKEN
+
+ 129    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               27 (write + NULL|self)
+                LOAD_GLOBAL             29 (str + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (intro)
+                CALL                     1
+                LOAD_CONST               8 ('\n')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+ 130   L10:     LOAD_CONST               1 (None)
+                STORE_FAST               4 (stop)
+
+ 131   L11:     LOAD_FAST_BORROW         4 (stop)
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_TRUE       268 (to L23)
+       L12:     NOT_TAKEN
+
+ 132   L13:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (cmdqueue)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L16)
+       L14:     NOT_TAKEN
+
+ 133   L15:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (cmdqueue)
+                LOAD_ATTR               33 (pop + NULL|self)
+                LOAD_SMALL_INT           0
+                CALL                     1
+                STORE_FAST               5 (line)
+                JUMP_FORWARD           167 (to L22)
+
+ 135   L16:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L20)
+       L17:     NOT_TAKEN
+
+ 136            NOP
+
+ 137   L18:     LOAD_GLOBAL             35 (input + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (prompt)
+                CALL                     1
+                STORE_FAST               5 (line)
+       L19:     JUMP_FORWARD           126 (to L22)
+
+ 141   L20:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               27 (write + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (prompt)
+                CALL                     1
+                POP_TOP
+
+ 142            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               24 (stdout)
+                LOAD_ATTR               41 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 143            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (stdin)
+                LOAD_ATTR                7 (readline + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (line)
+
+ 144            LOAD_GLOBAL             45 (len + NULL)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         4 (to L21)
+                NOT_TAKEN
+
+ 145            LOAD_CONST               9 ('EOF')
+                STORE_FAST               5 (line)
+                JUMP_FORWARD            17 (to L22)
+
+ 147   L21:     LOAD_FAST_BORROW         5 (line)
+                LOAD_ATTR               47 (rstrip + NULL|self)
+                LOAD_CONST              10 ('\r\n')
+                CALL                     1
+                STORE_FAST               5 (line)
+
+ 148   L22:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               49 (precmd + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                STORE_FAST               5 (line)
+
+ 149            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               51 (onecmd + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                STORE_FAST               4 (stop)
+
+ 150            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               53 (postcmd + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (stop, line)
+                CALL                     2
+                STORE_FAST               4 (stop)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          276 (to L11)
+
+ 151   L23:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               55 (postloop + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 153   L24:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       55 (to L28)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L27)
+                NOT_TAKEN
+
+ 154            NOP
+
+ 155   L25:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 156            LOAD_FAST_BORROW         2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (old_completer)
+                CALL                     1
+                POP_TOP
+       L26:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 153   L27:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+       L28:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L29:     PUSH_EXC_INFO
+
+ 123            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L31)
+                NOT_TAKEN
+                POP_TOP
+
+ 124   L30:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 464 (to L5)
+
+ 123   L31:     RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     PUSH_EXC_INFO
+
+ 138            LOAD_GLOBAL             38 (EOFError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L35)
+                NOT_TAKEN
+                POP_TOP
+
+ 139            LOAD_CONST               9 ('EOF')
+                STORE_FAST               5 (line)
+       L34:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 177 (to L22)
+
+ 138   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L37:     PUSH_EXC_INFO
+
+ 157            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L39)
+                NOT_TAKEN
+                POP_TOP
+
+ 158   L38:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 157   L39:     RERAISE                  0
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L41:     PUSH_EXC_INFO
+
+ 153            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (use_rawinput)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L50)
+                NOT_TAKEN
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (completekey)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       51 (to L49)
+       L42:     NOT_TAKEN
+
+ 154            NOP
+
+ 155   L43:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (readline)
+                STORE_FAST               2 (readline)
+
+ 156            LOAD_FAST                2 (readline)
+                LOAD_ATTR               13 (set_completer + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (old_completer)
+                CALL                     1
+                POP_TOP
+       L44:     RERAISE                  0
+
+  --   L45:     PUSH_EXC_INFO
+
+ 157            LOAD_GLOBAL             20 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L47)
+                NOT_TAKEN
+                POP_TOP
+
+ 158   L46:     POP_EXCEPT
+                RERAISE                  0
+
+ 157   L47:     RERAISE                  0
+
+  --   L48:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 153   L49:     RERAISE                  0
+       L50:     RERAISE                  0
+
+  --   L51:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L29 [0]
+  L6 to L8 -> L41 [0]
+  L9 to L12 -> L41 [0]
+  L13 to L14 -> L41 [0]
+  L15 to L17 -> L41 [0]
+  L18 to L19 -> L33 [0]
+  L19 to L24 -> L41 [0]
+  L25 to L26 -> L37 [0]
+  L29 to L30 -> L32 [1] lasti
+  L31 to L32 -> L32 [1] lasti
+  L33 to L34 -> L36 [1] lasti
+  L34 to L35 -> L41 [0]
+  L35 to L36 -> L36 [1] lasti
+  L36 to L37 -> L41 [0]
+  L37 to L38 -> L40 [1] lasti
+  L39 to L40 -> L40 [1] lasti
+  L41 to L42 -> L51 [1] lasti
+  L43 to L44 -> L45 [2]
+  L44 to L45 -> L51 [1] lasti
+  L45 to L46 -> L48 [3] lasti
+  L46 to L47 -> L51 [1] lasti
+  L47 to L48 -> L48 [3] lasti
+  L48 to L51 -> L51 [1] lasti
+
+Disassembly of <code object precmd at 0x7987c941d0d0, file "cmd.py", line 161>:
+161           RESUME                   0
+
+166           LOAD_FAST_BORROW         1 (line)
+              RETURN_VALUE
+
+Disassembly of <code object postcmd at 0x7987c941d1b0, file "cmd.py", line 168>:
+168           RESUME                   0
+
+170           LOAD_FAST_BORROW         1 (stop)
+              RETURN_VALUE
+
+Disassembly of <code object preloop at 0x7987c941cff0, file "cmd.py", line 172>:
+172           RESUME                   0
+
+174           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object postloop at 0x7987c94d0b90, file "cmd.py", line 176>:
+176           RESUME                   0
+
+181           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object parseline at 0x128dc890, file "cmd.py", line 183>:
+183           RESUME                   0
+
+188           LOAD_FAST_BORROW         1 (line)
+              LOAD_ATTR                1 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (line)
+
+189           LOAD_FAST_BORROW         1 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+              NOT_TAKEN
+
+190           LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+191   L1:     LOAD_FAST_BORROW         1 (line)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_CONST               2 ('?')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+192           LOAD_CONST               3 ('help ')
+              LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               4 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (line)
+              JUMP_FORWARD            54 (to L4)
+
+193   L2:     LOAD_FAST_BORROW         1 (line)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_CONST               5 ('!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       41 (to L4)
+              NOT_TAKEN
+
+194           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               6 ('do_shell')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L3)
+              NOT_TAKEN
+
+195           LOAD_CONST               7 ('shell ')
+              LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               4 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (line)
+              JUMP_FORWARD             5 (to L4)
+
+197   L3:     LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+198   L4:     LOAD_SMALL_INT           0
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              STORE_FAST_STORE_FAST   50 (n, i)
+
+199   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (i, n)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       35 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (line, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (identchars)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (i)
+              JUMP_BACKWARD           40 (to L5)
+
+200   L6:     LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (i)
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (line, i)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              LOAD_ATTR                1 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST_STORE_FAST   84 (arg, cmd)
+
+201           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (cmd, arg)
+              LOAD_FAST_BORROW         1 (line)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object onecmd at 0x128ece50, file "cmd.py", line 203>:
+203           RESUME                   0
+
+213           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (parseline + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   35 (cmd, arg)
+              STORE_FAST               1 (line)
+
+214           LOAD_FAST_BORROW         1 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L1)
+              NOT_TAKEN
+
+215           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (emptyline + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+216   L1:     LOAD_FAST_BORROW         2 (cmd)
+              POP_JUMP_IF_NOT_NONE    18 (to L2)
+              NOT_TAKEN
+
+217           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+218   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (line, self)
+              STORE_ATTR               3 (lastcmd)
+
+219           LOAD_FAST_BORROW         1 (line)
+              LOAD_CONST               2 ('EOF')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L3)
+              NOT_TAKEN
+
+220           LOAD_CONST               3 ('')
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (lastcmd)
+
+221   L3:     LOAD_FAST_BORROW         2 (cmd)
+              LOAD_CONST               3 ('')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L4)
+              NOT_TAKEN
+
+222           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+224   L4:     LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               4 ('do_')
+              LOAD_FAST_BORROW         2 (cmd)
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (None)
+              CALL                     3
+              STORE_FAST               4 (func)
+
+225           LOAD_FAST_BORROW         4 (func)
+              POP_JUMP_IF_NOT_NONE    18 (to L5)
+              NOT_TAKEN
+
+226           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (default + NULL|self)
+              LOAD_FAST_BORROW         1 (line)
+              CALL                     1
+              RETURN_VALUE
+
+227   L5:     LOAD_FAST_BORROW         4 (func)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (arg)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object emptyline at 0x7987c95da630, file "cmd.py", line 229>:
+229           RESUME                   0
+
+236           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (lastcmd)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+              NOT_TAKEN
+
+237           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (onecmd + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (lastcmd)
+              CALL                     1
+              RETURN_VALUE
+
+236   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object default at 0x7987c9920930, file "cmd.py", line 239>:
+239           RESUME                   0
+
+246           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               1 ('*** Unknown syntax: %s\n')
+              LOAD_FAST_BORROW         1 (line)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object completedefault at 0x7987c94d3590, file "cmd.py", line 248>:
+248           RESUME                   0
+
+255           BUILD_LIST               0
+              RETURN_VALUE
+
+Disassembly of <code object completenames at 0x7987c95e33f0, file "cmd.py", line 257>:
+ 257           RESUME                   0
+
+ 258           LOAD_CONST               0 ('do_')
+               LOAD_FAST_BORROW         1 (text)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dotext)
+
+ 259           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (get_names + NULL|self)
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (a)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+       L2:     FOR_ITER                36 (to L5)
+               STORE_FAST_LOAD_FAST    68 (a, a)
+               LOAD_ATTR                3 (startswith + NULL|self)
+               LOAD_FAST_BORROW         3 (dotext)
+               CALL                     1
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST_BORROW         4 (a)
+               LOAD_CONST               1 (slice(3, None, None))
+               BINARY_OP               26 ([])
+               LIST_APPEND              2
+               JUMP_BACKWARD           38 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     SWAP                     2
+               STORE_FAST               4 (a)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+ 259           SWAP                     2
+               STORE_FAST               4 (a)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+Disassembly of <code object complete at 0x128c3d00, file "cmd.py", line 261>:
+ 261            RESUME                   0
+
+ 267            LOAD_FAST_BORROW         2 (state)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      205 (to L6)
+                NOT_TAKEN
+
+ 268            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (readline)
+                STORE_FAST               3 (readline)
+
+ 269            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR                3 (get_line_buffer + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (origline)
+
+ 270            LOAD_FAST_BORROW         4 (origline)
+                LOAD_ATTR                5 (lstrip + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (line)
+
+ 271            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         4 (origline)
+                CALL                     1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST               6 (stripped)
+
+ 272            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR                9 (get_begidx + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         6 (stripped)
+                BINARY_OP               10 (-)
+                STORE_FAST               7 (begidx)
+
+ 273            LOAD_FAST_BORROW         3 (readline)
+                LOAD_ATTR               11 (get_endidx + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         6 (stripped)
+                BINARY_OP               10 (-)
+                STORE_FAST               8 (endidx)
+
+ 274            LOAD_FAST_BORROW         7 (begidx)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       63 (to L4)
+                NOT_TAKEN
+
+ 275            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               13 (parseline + NULL|self)
+                LOAD_FAST_BORROW         5 (line)
+                CALL                     1
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  154 (cmd, args)
+                STORE_FAST              11 (foo)
+
+ 276            LOAD_FAST_BORROW         9 (cmd)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        14 (to L1)
+                NOT_TAKEN
+
+ 277            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               14 (completedefault)
+                STORE_FAST              12 (compfunc)
+                JUMP_FORWARD            33 (to L5)
+
+ 279    L1:     NOP
+
+ 280    L2:     LOAD_GLOBAL             17 (getattr + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_CONST               2 ('complete_')
+                LOAD_FAST_BORROW         9 (cmd)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST              12 (compfunc)
+        L3:     JUMP_FORWARD            12 (to L5)
+
+ 284    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (completenames)
+                STORE_FAST              12 (compfunc)
+
+ 285    L5:     LOAD_FAST_BORROW        12 (compfunc)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 21 (text, line)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (begidx, endidx)
+                CALL                     4
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              11 (completion_matches)
+
+ 286    L6:     NOP
+
+ 287    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               22 (completion_matches)
+                LOAD_FAST_BORROW         2 (state)
+                BINARY_OP               26 ([])
+        L8:     RETURN_VALUE
+
+  --    L9:     PUSH_EXC_INFO
+
+ 281            LOAD_GLOBAL             18 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L11)
+                NOT_TAKEN
+                POP_TOP
+
+ 282            LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (completedefault)
+                STORE_FAST              12 (compfunc)
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 59 (to L5)
+
+ 281   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L13:     PUSH_EXC_INFO
+
+ 288            LOAD_GLOBAL             24 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L15)
+                NOT_TAKEN
+                POP_TOP
+
+ 289   L14:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 288   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L9 [0]
+  L7 to L8 -> L13 [0]
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+
+Disassembly of <code object get_names at 0x7987c9553330, file "cmd.py", line 291>:
+291           RESUME                   0
+
+294           LOAD_GLOBAL              1 (dir + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (__class__)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object complete_help at 0x7987c95e2fa0, file "cmd.py", line 296>:
+  --           MAKE_CELL                1 (args)
+
+ 296           RESUME                   0
+
+ 297           LOAD_GLOBAL              1 (set + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (completenames)
+               PUSH_NULL
+               LOAD_DEREF               1 (args)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               CALL                     1
+               STORE_FAST               2 (commands)
+
+ 298           LOAD_GLOBAL              1 (set + NULL)
+               LOAD_FAST_BORROW         1 (args)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c98fdbb0, file "cmd.py", line 298>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                5 (get_names + NULL|self)
+               CALL                     0
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST               3 (topics)
+
+ 300           LOAD_GLOBAL              7 (list + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (commands, topics)
+               BINARY_OP                7 (|)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c98fdbb0, file "cmd.py", line 298>:
+  --           COPY_FREE_VARS           1
+
+ 298           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                53 (to L5)
+               STORE_FAST               1 (a)
+
+ 299           LOAD_FAST_BORROW         1 (a)
+               LOAD_ATTR                1 (startswith + NULL|self)
+               LOAD_CONST               0 ('help_')
+               LOAD_DEREF               2 (args)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               CALL                     1
+               TO_BOOL
+
+ 298   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           42 (to L2)
+       L4:     LOAD_FAST_BORROW         1 (a)
+               LOAD_CONST               1 (slice(5, None, None))
+               BINARY_OP               26 ([])
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           55 (to L2)
+       L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object do_help at 0x128dea60, file "cmd.py", line 302>:
+ 302            RESUME                   0
+
+ 304            LOAD_FAST_BORROW         1 (arg)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L3)
+                NOT_TAKEN
+
+ 306            NOP
+
+ 307    L1:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_CONST               1 ('help_')
+                LOAD_FAST_BORROW         1 (arg)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               2 (func)
+
+ 321    L2:     LOAD_FAST                2 (func)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 323    L3:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               19 (get_names + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (names)
+
+ 324            BUILD_LIST               0
+                STORE_FAST               6 (cmds_doc)
+
+ 325            BUILD_LIST               0
+                STORE_FAST               7 (cmds_undoc)
+
+ 326            LOAD_GLOBAL             21 (set + NULL)
+                CALL                     0
+                STORE_FAST               8 (topics)
+
+ 327            LOAD_FAST_BORROW         5 (names)
+                GET_ITER
+        L4:     FOR_ITER                43 (to L6)
+                STORE_FAST               9 (name)
+
+ 328            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               6 (slice(None, 5, None))
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 ('help_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L4)
+
+ 329    L5:     LOAD_FAST_BORROW         8 (topics)
+                LOAD_ATTR               23 (add + NULL|self)
+                LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               7 (slice(5, None, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           45 (to L4)
+
+ 327    L6:     END_FOR
+                POP_ITER
+
+ 330            LOAD_FAST_BORROW         5 (names)
+                LOAD_ATTR               25 (sort + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 332            LOAD_CONST               8 ('')
+                STORE_FAST              10 (prevname)
+
+ 333            LOAD_FAST_BORROW         5 (names)
+                GET_ITER
+        L7:     FOR_ITER               143 (to L12)
+                STORE_FAST               9 (name)
+
+ 334            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST               9 (slice(None, 3, None))
+                BINARY_OP               26 ([])
+                LOAD_CONST               3 ('do_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L8)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L7)
+
+ 335    L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (name, prevname)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L9)
+                NOT_TAKEN
+
+ 336            JUMP_BACKWARD           27 (to L7)
+
+ 337    L9:     LOAD_FAST                9 (name)
+                STORE_FAST              10 (prevname)
+
+ 338            LOAD_FAST_BORROW         9 (name)
+                LOAD_CONST              10 (slice(3, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST              11 (cmd)
+
+ 339            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (cmd, topics)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       37 (to L10)
+                NOT_TAKEN
+
+ 340            LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+
+ 341            LOAD_FAST_BORROW         8 (topics)
+                LOAD_ATTR               29 (remove + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           80 (to L7)
+
+ 342   L10:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (self, name)
+                CALL                     2
+                LOAD_ATTR                8 (__doc__)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+
+ 343            LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          126 (to L7)
+
+ 345   L11:     LOAD_FAST_BORROW         7 (cmds_undoc)
+                LOAD_ATTR               27 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (cmd)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          145 (to L7)
+
+ 333   L12:     END_FOR
+                POP_ITER
+
+ 346            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               30 (doc_leader)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 347            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               34 (doc_header)
+                LOAD_FAST_BORROW         6 (cmds_doc)
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+
+ 348            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               36 (misc_header)
+                LOAD_GLOBAL             39 (sorted + NULL)
+                LOAD_FAST_BORROW         8 (topics)
+                CALL                     1
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+
+ 349            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               33 (print_topics + NULL|self)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               40 (undoc_header)
+                LOAD_FAST_BORROW         7 (cmds_undoc)
+                LOAD_SMALL_INT          15
+                LOAD_SMALL_INT          80
+                CALL                     4
+                POP_TOP
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 308            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      182 (to L24)
+                NOT_TAKEN
+                POP_TOP
+
+ 309            LOAD_SMALL_INT           0
+                LOAD_CONST               2 (('cleandoc',))
+                IMPORT_NAME              2 (inspect)
+                IMPORT_FROM              3 (cleandoc)
+                STORE_FAST               3 (cleandoc)
+                POP_TOP
+
+ 311   L14:     NOP
+
+ 312   L15:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_CONST               3 ('do_')
+                LOAD_FAST                1 (arg)
+                BINARY_OP                0 (+)
+                CALL                     2
+                LOAD_ATTR                8 (__doc__)
+                STORE_FAST               4 (doc)
+
+ 313            LOAD_FAST                3 (cleandoc)
+                PUSH_NULL
+                LOAD_FAST                4 (doc)
+                CALL                     1
+                STORE_FAST               4 (doc)
+
+ 314            LOAD_FAST                4 (doc)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       47 (to L17)
+                NOT_TAKEN
+
+ 315            LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST                4 (doc)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 316   L16:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 314   L17:     JUMP_FORWARD            17 (to L22)
+
+  --   L18:     PUSH_EXC_INFO
+
+ 317            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L20)
+                NOT_TAKEN
+                POP_TOP
+
+ 318   L19:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L22)
+
+ 317   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 319   L22:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stdout)
+                LOAD_ATTR               13 (write + NULL|self)
+                LOAD_CONST               4 ('%s\n')
+                LOAD_GLOBAL             15 (str + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (nohelp)
+                LOAD_FAST                1 (arg)
+                BUILD_TUPLE              1
+                BINARY_OP                6 (%)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 320   L23:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+ 308   L24:     RERAISE                  0
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [0]
+  L13 to L14 -> L25 [1] lasti
+  L15 to L16 -> L18 [1]
+  L17 to L18 -> L25 [1] lasti
+  L18 to L19 -> L21 [2] lasti
+  L19 to L20 -> L25 [1] lasti
+  L20 to L21 -> L21 [2] lasti
+  L21 to L23 -> L25 [1] lasti
+  L24 to L25 -> L25 [1] lasti
+
+Disassembly of <code object print_topics at 0x128e4bf0, file "cmd.py", line 351>:
+351           RESUME                   0
+
+352           LOAD_FAST_BORROW         2 (cmds)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      184 (to L2)
+              NOT_TAKEN
+
+353           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               0 ('%s\n')
+              LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         1 (header)
+              CALL                     1
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+354           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ruler)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L1)
+              NOT_TAKEN
+
+355           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               0 ('%s\n')
+              LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ruler)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         1 (header)
+              CALL                     1
+              BINARY_OP                5 (*)
+              CALL                     1
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+356   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (columnize + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (cmds, maxcol)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              CALL                     2
+              POP_TOP
+
+357           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (stdout)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               1 ('\n')
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+352   L2:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object columnize at 0x128e2360, file "cmd.py", line 359>:
+ 359            RESUME                   0
+
+ 365            LOAD_FAST_BORROW         1 (list)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        30 (to L1)
+                NOT_TAKEN
+
+ 366            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               1 ('<empty>\n')
+                CALL                     1
+                POP_TOP
+
+ 367            LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+ 369    L1:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (i)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                35 (to L6)
+                STORE_FAST               3 (i)
+
+ 370            LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             10 (str)
+                CALL                     2
+                TO_BOOL
+
+ 369    L4:     POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           33 (to L3)
+        L5:     LOAD_FAST_BORROW         3 (i)
+                LIST_APPEND              2
+                JUMP_BACKWARD           37 (to L3)
+        L6:     END_FOR
+                POP_ITER
+        L7:     STORE_FAST               4 (nonstrings)
+                STORE_FAST               3 (i)
+
+ 371            LOAD_FAST_BORROW         4 (nonstrings)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       48 (to L8)
+                NOT_TAKEN
+
+ 372            LOAD_GLOBAL             13 (TypeError + NULL)
+                LOAD_CONST               3 ('list[i] not a string for i in %s')
+
+ 373            LOAD_CONST               4 (', ')
+                LOAD_ATTR               15 (join + NULL|self)
+                LOAD_GLOBAL             17 (map + NULL)
+                LOAD_GLOBAL             10 (str)
+                LOAD_FAST_BORROW         4 (nonstrings)
+                CALL                     2
+                CALL                     1
+
+ 372            BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 374    L8:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                STORE_FAST               5 (size)
+
+ 375            LOAD_FAST_BORROW         5 (size)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       53 (to L9)
+                NOT_TAKEN
+
+ 376            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               5 ('%s\n')
+                LOAD_GLOBAL             11 (str + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 377            LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+ 379    L9:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_SMALL_INT           1
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                CALL                     2
+                GET_ITER
+       L10:     FOR_ITER               167 (to L20)
+                STORE_FAST               6 (nrows)
+
+ 380            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (size, nrows)
+                BINARY_OP                0 (+)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW         6 (nrows)
+                BINARY_OP                2 (//)
+                STORE_FAST               7 (ncols)
+
+ 381            BUILD_LIST               0
+                STORE_FAST               8 (colwidths)
+
+ 382            LOAD_CONST               8 (-2)
+                STORE_FAST               9 (totwidth)
+
+ 383            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         7 (ncols)
+                CALL                     1
+                GET_ITER
+       L11:     FOR_ITER               115 (to L17)
+                STORE_FAST              10 (col)
+
+ 384            LOAD_SMALL_INT           0
+                STORE_FAST              11 (colwidth)
+
+ 385            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         6 (nrows)
+                CALL                     1
+                GET_ITER
+       L12:     FOR_ITER                55 (to L14)
+                STORE_FAST              12 (row)
+
+ 386            LOAD_FAST_BORROW_LOAD_FAST_BORROW 198 (row, nrows)
+                LOAD_FAST_BORROW        10 (col)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (i)
+
+ 387            LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (i, size)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        3 (to L13)
+                NOT_TAKEN
+
+ 388            POP_TOP
+                JUMP_FORWARD            33 (to L15)
+
+ 389   L13:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (x)
+
+ 390            LOAD_GLOBAL             19 (max + NULL)
+                LOAD_FAST_BORROW        11 (colwidth)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW        13 (x)
+                CALL                     1
+                CALL                     2
+                STORE_FAST              11 (colwidth)
+                JUMP_BACKWARD           57 (to L12)
+
+ 385   L14:     END_FOR
+                POP_ITER
+
+ 391   L15:     LOAD_FAST_BORROW         8 (colwidths)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST_BORROW        11 (colwidth)
+                CALL                     1
+                POP_TOP
+
+ 392            LOAD_FAST_BORROW_LOAD_FAST_BORROW 155 (totwidth, colwidth)
+                LOAD_SMALL_INT           2
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST               9 (totwidth)
+
+ 393            LOAD_FAST_BORROW_LOAD_FAST_BORROW 146 (totwidth, displaywidth)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+                JUMP_BACKWARD          115 (to L11)
+
+ 394   L16:     POP_TOP
+                JUMP_FORWARD             2 (to L18)
+
+ 383   L17:     END_FOR
+                POP_ITER
+
+ 395   L18:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 146 (totwidth, displaywidth)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_TRUE         3 (to L19)
+                NOT_TAKEN
+                JUMP_BACKWARD          167 (to L10)
+
+ 396   L19:     POP_TOP
+                JUMP_FORWARD            18 (to L21)
+
+ 379   L20:     END_FOR
+                POP_ITER
+
+ 398            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         1 (list)
+                CALL                     1
+                STORE_FAST               6 (nrows)
+
+ 399            LOAD_SMALL_INT           1
+                STORE_FAST               7 (ncols)
+
+ 400            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+                STORE_FAST               8 (colwidths)
+
+ 401   L21:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         6 (nrows)
+                CALL                     1
+                GET_ITER
+       L22:     FOR_ITER               216 (to L31)
+                STORE_FAST              12 (row)
+
+ 402            BUILD_LIST               0
+                STORE_FAST              14 (texts)
+
+ 403            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_FAST_BORROW         7 (ncols)
+                CALL                     1
+                GET_ITER
+       L23:     FOR_ITER                52 (to L26)
+                STORE_FAST              10 (col)
+
+ 404            LOAD_FAST_BORROW_LOAD_FAST_BORROW 198 (row, nrows)
+                LOAD_FAST_BORROW        10 (col)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (i)
+
+ 405            LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (i, size)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+
+ 406            LOAD_CONST               6 ('')
+                STORE_FAST              13 (x)
+                JUMP_FORWARD             8 (to L25)
+
+ 408   L24:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (list, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (x)
+
+ 409   L25:     LOAD_FAST_BORROW        14 (texts)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST_BORROW        13 (x)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           54 (to L23)
+
+ 403   L26:     END_FOR
+                POP_ITER
+
+ 410   L27:     LOAD_FAST_BORROW        14 (texts)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L28)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        14 (texts)
+                LOAD_CONST               9 (-1)
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L28)
+                NOT_TAKEN
+
+ 411            LOAD_FAST_BORROW        14 (texts)
+                LOAD_CONST               9 (-1)
+                DELETE_SUBSCR
+                JUMP_BACKWARD           28 (to L27)
+
+ 412   L28:     LOAD_GLOBAL              5 (range + NULL)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW        14 (texts)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+       L29:     FOR_ITER                34 (to L30)
+                STORE_FAST              10 (col)
+
+ 413            LOAD_FAST_BORROW_LOAD_FAST_BORROW 234 (texts, col)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               23 (ljust + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (colwidths, col)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 234 (texts, col)
+                STORE_SUBSCR
+                JUMP_BACKWARD           36 (to L29)
+
+ 412   L30:     END_FOR
+                POP_ITER
+
+ 414            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (stdout)
+                LOAD_ATTR                3 (write + NULL|self)
+                LOAD_CONST               5 ('%s\n')
+                LOAD_GLOBAL             11 (str + NULL)
+                LOAD_CONST               7 ('  ')
+                LOAD_ATTR               15 (join + NULL|self)
+                LOAD_FAST_BORROW        14 (texts)
+                CALL                     1
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          218 (to L22)
+
+ 401   L31:     END_FOR
+                POP_ITER
+                LOAD_CONST               2 (None)
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 369            SWAP                     2
+                STORE_FAST               3 (i)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L4 -> L32 [2]
+  L5 to L7 -> L32 [2]

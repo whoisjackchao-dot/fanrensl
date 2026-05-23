@@ -1,0 +1,3243 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/futures.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\futures.py
+
+# Constants:
+#   0: 'A Future class similar to the one in PEP 3148.'
+#   1: 'Future'
+#   2: None
+#   3: ('GenericAlias',)
+#   4: ('base_futures',)
+#   5: ('events',)
+#   6: ('exceptions',)
+#   7: ('format_helpers',)
+#   8: <code object Future at 0x7987c9490bd0, file "asyncio\futures.py", line 31>
+#   9: <code object _get_loop at 0x7987c95812f0, file "asyncio\futures.py", line 307>
+#   10: <code object _set_result_unless_cancelled at 0x7987c95da630, file "asyncio\futures.py", line 319>
+#   11: <code object _convert_future_exc at 0x128e74c0, file "asyncio\futures.py", line 326>
+#   12: <code object _set_concurrent_future_state at 0x128c1a50, file "asyncio\futures.py", line 336>
+#   13: <code object _copy_future_state at 0x128dc890, file "asyncio\futures.py", line 351>
+#   14: <code object _chain_future at 0x12910fd0, file "asyncio\futures.py", line 371>
+#   15: 'loop'
+#   16: <code object wrap_future at 0x7987c98dbc00, file "asyncio\futures.py", line 415>
+#   17: <code object future_add_to_awaited_by at 0x7987c94952c0, file "asyncio\futures.py", line 428>
+#   18: <code object future_discard_from_awaited_by at 0x7987c95ffa00, file "asyncio\futures.py", line 456>
+#   19: ('Future', 'wrap_future', 'isfuture', 'future_add_to_awaited_by', 'future_discard_from_awaited_by')
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: concurrent.futures
+#   3: concurrent
+#   4: contextvars
+#   5: logging
+#   6: sys
+#   7: types
+#   8: GenericAlias
+#   9: 
+#   10: base_futures
+#   11: events
+#   12: exceptions
+#   13: format_helpers
+#   14: isfuture
+#   15: _PENDING
+#   16: _CANCELLED
+#   17: _FINISHED
+#   18: DEBUG
+#   19: STACK_DEBUG
+#   20: Future
+#   21: _PyFuture
+#   22: _get_loop
+#   23: _set_result_unless_cancelled
+#   24: _convert_future_exc
+#   25: _set_concurrent_future_state
+#   26: _copy_future_state
+#   27: _chain_future
+#   28: wrap_future
+#   29: future_add_to_awaited_by
+#   30: future_discard_from_awaited_by
+#   31: _py_future_add_to_awaited_by
+#   32: _py_future_discard_from_awaited_by
+#   33: _asyncio
+#   34: _CFuture
+#   35: _c_future_add_to_awaited_by
+#   36: _c_future_discard_from_awaited_by
+#   37: ImportError
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('A Future class similar to the one in PEP 3148.')
+               STORE_NAME               0 (__doc__)
+
+   3           LOAD_CONST              19 (('Future', 'wrap_future', 'isfuture', 'future_add_to_awaited_by', 'future_discard_from_awaited_by'))
+               STORE_NAME               1 (__all__)
+
+   8           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (concurrent.futures)
+               STORE_NAME               3 (concurrent)
+
+   9           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              4 (contextvars)
+               STORE_NAME               4 (contextvars)
+
+  10           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              5 (logging)
+               STORE_NAME               5 (logging)
+
+  11           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              6 (sys)
+               STORE_NAME               6 (sys)
+
+  12           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('GenericAlias',))
+               IMPORT_NAME              7 (types)
+               IMPORT_FROM              8 (GenericAlias)
+               STORE_NAME               8 (GenericAlias)
+               POP_TOP
+
+  14           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('base_futures',))
+               IMPORT_NAME              9
+               IMPORT_FROM             10 (base_futures)
+               STORE_NAME              10 (base_futures)
+               POP_TOP
+
+  15           LOAD_SMALL_INT           1
+               LOAD_CONST               5 (('events',))
+               IMPORT_NAME              9
+               IMPORT_FROM             11 (events)
+               STORE_NAME              11 (events)
+               POP_TOP
+
+  16           LOAD_SMALL_INT           1
+               LOAD_CONST               6 (('exceptions',))
+               IMPORT_NAME              9
+               IMPORT_FROM             12 (exceptions)
+               STORE_NAME              12 (exceptions)
+               POP_TOP
+
+  17           LOAD_SMALL_INT           1
+               LOAD_CONST               7 (('format_helpers',))
+               IMPORT_NAME              9
+               IMPORT_FROM             13 (format_helpers)
+               STORE_NAME              13 (format_helpers)
+               POP_TOP
+
+  20           LOAD_NAME               10 (base_futures)
+               LOAD_ATTR               28 (isfuture)
+               STORE_NAME              14 (isfuture)
+
+  23           LOAD_NAME               10 (base_futures)
+               LOAD_ATTR               30 (_PENDING)
+               STORE_NAME              15 (_PENDING)
+
+  24           LOAD_NAME               10 (base_futures)
+               LOAD_ATTR               32 (_CANCELLED)
+               STORE_NAME              16 (_CANCELLED)
+
+  25           LOAD_NAME               10 (base_futures)
+               LOAD_ATTR               34 (_FINISHED)
+               STORE_NAME              17 (_FINISHED)
+
+  28           LOAD_NAME                5 (logging)
+               LOAD_ATTR               36 (DEBUG)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_NAME              19 (STACK_DEBUG)
+
+  31           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST               8 (<code object Future at 0x7987c9490bd0, file "asyncio\futures.py", line 31>)
+               MAKE_FUNCTION
+               LOAD_CONST               1 ('Future')
+               CALL                     2
+               STORE_NAME              20 (Future)
+
+ 304           LOAD_NAME               20 (Future)
+               STORE_NAME              21 (_PyFuture)
+
+ 307           LOAD_CONST               9 (<code object _get_loop at 0x7987c95812f0, file "asyncio\futures.py", line 307>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (_get_loop)
+
+ 319           LOAD_CONST              10 (<code object _set_result_unless_cancelled at 0x7987c95da630, file "asyncio\futures.py", line 319>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (_set_result_unless_cancelled)
+
+ 326           LOAD_CONST              11 (<code object _convert_future_exc at 0x128e74c0, file "asyncio\futures.py", line 326>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (_convert_future_exc)
+
+ 336           LOAD_CONST              12 (<code object _set_concurrent_future_state at 0x128c1a50, file "asyncio\futures.py", line 336>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (_set_concurrent_future_state)
+
+ 351           LOAD_CONST              13 (<code object _copy_future_state at 0x128dc890, file "asyncio\futures.py", line 351>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (_copy_future_state)
+
+ 371           LOAD_CONST              14 (<code object _chain_future at 0x12910fd0, file "asyncio\futures.py", line 371>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_chain_future)
+
+ 415           LOAD_CONST              15 ('loop')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               LOAD_CONST              16 (<code object wrap_future at 0x7987c98dbc00, file "asyncio\futures.py", line 415>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              28 (wrap_future)
+
+ 428           LOAD_CONST              17 (<code object future_add_to_awaited_by at 0x7987c94952c0, file "asyncio\futures.py", line 428>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (future_add_to_awaited_by)
+
+ 456           LOAD_CONST              18 (<code object future_discard_from_awaited_by at 0x7987c95ffa00, file "asyncio\futures.py", line 456>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (future_discard_from_awaited_by)
+
+ 468           LOAD_NAME               29 (future_add_to_awaited_by)
+               STORE_NAME              31 (_py_future_add_to_awaited_by)
+
+ 469           LOAD_NAME               30 (future_discard_from_awaited_by)
+               STORE_NAME              32 (_py_future_discard_from_awaited_by)
+
+ 471           NOP
+
+ 472   L1:     LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME             33 (_asyncio)
+               STORE_NAME              33 (_asyncio)
+
+ 477   L2:     LOAD_NAME               33 (_asyncio)
+               LOAD_ATTR               40 (Future)
+               COPY                     1
+               STORE_NAME              20 (Future)
+               STORE_NAME              34 (_CFuture)
+
+ 478           LOAD_NAME               33 (_asyncio)
+               LOAD_ATTR               58 (future_add_to_awaited_by)
+               STORE_NAME              29 (future_add_to_awaited_by)
+
+ 479           LOAD_NAME               33 (_asyncio)
+               LOAD_ATTR               60 (future_discard_from_awaited_by)
+               STORE_NAME              30 (future_discard_from_awaited_by)
+
+ 480           LOAD_NAME               29 (future_add_to_awaited_by)
+               STORE_NAME              35 (_c_future_add_to_awaited_by)
+
+ 481           LOAD_NAME               30 (future_discard_from_awaited_by)
+               STORE_NAME              36 (_c_future_discard_from_awaited_by)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 473           LOAD_NAME               37 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 474   L4:     POP_EXCEPT
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+ 473   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object Future at 0x7987c9490bd0, file "asyncio\futures.py", line 31>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Future')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  32           LOAD_CONST               1 ("This class is *almost* compatible with concurrent.futures.Future.\n\nDifferences:\n\n- This class is not thread-safe.\n\n- result() and exception() do not take a timeout argument and\n  raise an exception when the future isn't done yet.\n\n- Callbacks registered with add_done_callback() are always called\n  via the event loop's call_soon().\n\n- This class is not compatible with the wait() and as_completed()\n  methods in the concurrent.futures package.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  50           LOAD_NAME                5 (_PENDING)
+               STORE_NAME               6 (_state)
+
+  51           LOAD_CONST               2 (None)
+               STORE_NAME               7 (_result)
+
+  52           LOAD_CONST               2 (None)
+               STORE_NAME               8 (_exception)
+
+  53           LOAD_CONST               2 (None)
+               STORE_NAME               9 (_loop)
+
+  54           LOAD_CONST               2 (None)
+               STORE_NAME              10 (_source_traceback)
+
+  55           LOAD_CONST               2 (None)
+               STORE_NAME              11 (_cancel_message)
+
+  57           LOAD_CONST               2 (None)
+               STORE_NAME              12 (_cancelled_exc)
+
+  68           LOAD_CONST               3 (False)
+               STORE_NAME              13 (_asyncio_future_blocking)
+
+  71           LOAD_CONST               2 (None)
+               STORE_NAME              14 (_Future__asyncio_awaited_by)
+
+  73           LOAD_CONST               3 (False)
+               STORE_NAME              15 (_Future__log_traceback)
+
+  75           LOAD_CONST               4 ('loop')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               LOAD_CONST               5 (<code object __init__ at 0x7987c98db2f0, file "asyncio\futures.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              16 (__init__)
+
+  91           LOAD_CONST               6 (<code object __repr__ at 0x7987c9553530, file "asyncio\futures.py", line 91>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (__repr__)
+
+  94           LOAD_CONST               7 (<code object __del__ at 0x7987c98db690, file "asyncio\futures.py", line 94>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (__del__)
+
+ 110           LOAD_NAME               19 (classmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (GenericAlias)
+               CALL                     1
+               STORE_NAME              21 (__class_getitem__)
+
+ 112           LOAD_NAME               22 (property)
+
+ 113           LOAD_CONST               8 (<code object _log_traceback at 0x7987c9485f20, file "asyncio\futures.py", line 112>)
+               MAKE_FUNCTION
+
+ 112           CALL                     0
+
+ 113           STORE_NAME              23 (_log_traceback)
+
+ 116           LOAD_NAME               23 (_log_traceback)
+               LOAD_ATTR               48 (setter)
+
+ 117           LOAD_CONST               9 (<code object _log_traceback at 0x7987c942d8a0, file "asyncio\futures.py", line 116>)
+               MAKE_FUNCTION
+
+ 116           CALL                     0
+
+ 117           STORE_NAME              23 (_log_traceback)
+
+ 122           LOAD_NAME               22 (property)
+
+ 123           LOAD_CONST              10 (<code object _asyncio_awaited_by at 0x7987c94cbbd0, file "asyncio\futures.py", line 122>)
+               MAKE_FUNCTION
+
+ 122           CALL                     0
+
+ 123           STORE_NAME              25 (_asyncio_awaited_by)
+
+ 128           LOAD_CONST              11 (<code object get_loop at 0x7987c95cf220, file "asyncio\futures.py", line 128>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (get_loop)
+
+ 135           LOAD_CONST              12 (<code object _make_cancelled_error at 0x7987c99837e0, file "asyncio\futures.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_make_cancelled_error)
+
+ 152           LOAD_CONST              26 ((None,))
+               LOAD_CONST              13 (<code object cancel at 0x7987c98ff470, file "asyncio\futures.py", line 152>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              28 (cancel)
+
+ 167           LOAD_CONST              14 (<code object __schedule_callbacks at 0x7987c99437b0, file "asyncio\futures.py", line 167>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (_Future__schedule_callbacks)
+
+ 181           LOAD_CONST              15 (<code object cancelled at 0x7987c9551b30, file "asyncio\futures.py", line 181>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (cancelled)
+
+ 187           LOAD_CONST              16 (<code object done at 0x7987c9553430, file "asyncio\futures.py", line 187>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (done)
+
+ 195           LOAD_CONST              17 (<code object result at 0x7987c98e7030, file "asyncio\futures.py", line 195>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (result)
+
+ 211           LOAD_CONST              18 (<code object exception at 0x7987c98fb910, file "asyncio\futures.py", line 211>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (exception)
+
+ 226           LOAD_CONST              19 ('context')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               LOAD_CONST              20 (<code object add_done_callback at 0x7987c99828b0, file "asyncio\futures.py", line 226>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              34 (add_done_callback)
+
+ 242           LOAD_CONST              21 (<code object remove_done_callback at 0x7987c9495620, file "asyncio\futures.py", line 242>)
+               MAKE_FUNCTION
+               STORE_NAME              35 (remove_done_callback)
+
+ 257           LOAD_CONST              22 (<code object set_result at 0x7987c95ffb90, file "asyncio\futures.py", line 257>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (set_result)
+
+ 269           LOAD_CONST              23 (<code object set_exception at 0x12898d80, file "asyncio\futures.py", line 269>)
+               MAKE_FUNCTION
+               STORE_NAME              37 (set_exception)
+
+ 292           LOAD_CONST              24 (<code object __await__ at 0x7987c99428b0, file "asyncio\futures.py", line 292>)
+               MAKE_FUNCTION
+               STORE_NAME              38 (__await__)
+
+ 300           LOAD_NAME               38 (__await__)
+               STORE_NAME              39 (__iter__)
+               LOAD_CONST              25 (('__log_traceback', '_asyncio_future_blocking', '_callbacks', '_cancel_message', '_cancelled_exc', '_exception', '_exception_tb', '_loop', '_result', '_source_traceback', '_state'))
+               STORE_NAME              40 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              41 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98db2f0, file "asyncio\futures.py", line 75>:
+ 75           RESUME                   0
+
+ 82           LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    28 (to L1)
+              NOT_TAKEN
+
+ 83           LOAD_GLOBAL              0 (events)
+              LOAD_ATTR                2 (get_event_loop)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_loop)
+              JUMP_FORWARD             6 (to L2)
+
+ 85   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+              STORE_ATTR               2 (_loop)
+
+ 86   L2:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_callbacks)
+
+ 87           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_loop)
+              LOAD_ATTR                9 (get_debug + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L3)
+              NOT_TAKEN
+
+ 88           LOAD_GLOBAL             10 (format_helpers)
+              LOAD_ATTR               12 (extract_stack)
+              PUSH_NULL
+
+ 89           LOAD_GLOBAL             14 (sys)
+              LOAD_ATTR               16 (_getframe)
+              PUSH_NULL
+              LOAD_SMALL_INT           1
+              CALL                     1
+
+ 88           CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (_source_traceback)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 87   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c9553530, file "asyncio\futures.py", line 91>:
+ 91           RESUME                   0
+
+ 92           LOAD_GLOBAL              0 (base_futures)
+              LOAD_ATTR                2 (_future_repr)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __del__ at 0x7987c98db690, file "asyncio\futures.py", line 94>:
+ 94           RESUME                   0
+
+ 95           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__log_traceback)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 98           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 99   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_exception)
+              STORE_FAST               1 (exc)
+
+101           LOAD_CONST               1 ('message')
+
+102           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' exception was never retrieved')
+              BUILD_STRING             2
+
+103           LOAD_CONST               3 ('exception')
+              LOAD_FAST_BORROW         1 (exc)
+
+104           LOAD_CONST               4 ('future')
+              LOAD_FAST_BORROW         0 (self)
+
+100           BUILD_MAP                3
+              STORE_FAST               2 (context)
+
+106           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_source_traceback)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L2)
+              NOT_TAKEN
+
+107           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_source_traceback)
+              LOAD_FAST_BORROW         2 (context)
+              LOAD_CONST               5 ('source_traceback')
+              STORE_SUBSCR
+
+108   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+              LOAD_ATTR               13 (call_exception_handler + NULL|self)
+              LOAD_FAST_BORROW         2 (context)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _log_traceback at 0x7987c9485f20, file "asyncio\futures.py", line 112>:
+112           RESUME                   0
+
+114           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__log_traceback)
+              RETURN_VALUE
+
+Disassembly of <code object _log_traceback at 0x7987c942d8a0, file "asyncio\futures.py", line 116>:
+116           RESUME                   0
+
+118           LOAD_FAST_BORROW         1 (val)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+119           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               0 ('_log_traceback can only be set to False')
+              CALL                     1
+              RAISE_VARARGS            1
+
+120   L1:     LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_Future__log_traceback)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _asyncio_awaited_by at 0x7987c94cbbd0, file "asyncio\futures.py", line 122>:
+122           RESUME                   0
+
+124           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+125           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+126   L1:     LOAD_GLOBAL              3 (frozenset + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__asyncio_awaited_by)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object get_loop at 0x7987c95cf220, file "asyncio\futures.py", line 128>:
+128           RESUME                   0
+
+130           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_loop)
+              STORE_FAST               1 (loop)
+
+131           LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    12 (to L1)
+              NOT_TAKEN
+
+132           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('Future object is not initialized.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+133   L1:     LOAD_FAST_BORROW         1 (loop)
+              RETURN_VALUE
+
+Disassembly of <code object _make_cancelled_error at 0x7987c99837e0, file "asyncio\futures.py", line 135>:
+135           RESUME                   0
+
+141           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_cancelled_exc)
+              POP_JUMP_IF_NONE        22 (to L1)
+              NOT_TAKEN
+
+142           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_cancelled_exc)
+              STORE_FAST               1 (exc)
+
+143           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_cancelled_exc)
+
+144           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+146   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_cancel_message)
+              POP_JUMP_IF_NOT_NONE    24 (to L2)
+              NOT_TAKEN
+
+147           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (exc)
+
+150           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+149   L2:     LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_cancel_message)
+              CALL                     1
+              STORE_FAST               1 (exc)
+
+150           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+Disassembly of <code object cancel at 0x7987c98ff470, file "asyncio\futures.py", line 152>:
+152           RESUME                   0
+
+159           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_Future__log_traceback)
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_state)
+              LOAD_GLOBAL              4 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+161           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+162   L1:     LOAD_GLOBAL              6 (_CANCELLED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_state)
+
+163           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (msg, self)
+              STORE_ATTR               4 (_cancel_message)
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+
+165           LOAD_CONST               2 (True)
+              RETURN_VALUE
+
+Disassembly of <code object __schedule_callbacks at 0x7987c99437b0, file "asyncio\futures.py", line 167>:
+167           RESUME                   0
+
+173           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_callbacks)
+              LOAD_CONST               1 (slice(None, None, None))
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (callbacks)
+
+174           LOAD_FAST_BORROW         1 (callbacks)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+175           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+177   L1:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_callbacks)
+              LOAD_CONST               1 (slice(None, None, None))
+              STORE_SUBSCR
+
+178           LOAD_FAST_BORROW         1 (callbacks)
+              GET_ITER
+      L2:     FOR_ITER                34 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (callback, ctx)
+
+179           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_loop)
+              LOAD_ATTR                5 (call_soon + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (callback, self)
+              LOAD_FAST_BORROW         3 (ctx)
+              LOAD_CONST               3 (('context',))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD           36 (to L2)
+
+178   L3:     END_FOR
+              POP_ITER
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cancelled at 0x7987c9551b30, file "asyncio\futures.py", line 181>:
+181           RESUME                   0
+
+183           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object done at 0x7987c9553430, file "asyncio\futures.py", line 187>:
+187           RESUME                   0
+
+193           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+Disassembly of <code object result at 0x7987c98e7030, file "asyncio\futures.py", line 195>:
+195           RESUME                   0
+
+202           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+203           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_make_cancelled_error + NULL|self)
+              CALL                     0
+              RAISE_VARARGS            1
+
+204   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              6 (_FINISHED)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+205           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               10 (InvalidStateError)
+              PUSH_NULL
+              LOAD_CONST               1 ('Result is not ready.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+206   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_Future__log_traceback)
+
+207           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              POP_JUMP_IF_NONE        38 (to L3)
+              NOT_TAKEN
+
+208           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              LOAD_ATTR               17 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (_exception_tb)
+              CALL                     1
+              RAISE_VARARGS            1
+
+209   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_result)
+              RETURN_VALUE
+
+Disassembly of <code object exception at 0x7987c98fb910, file "asyncio\futures.py", line 211>:
+211           RESUME                   0
+
+219           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+220           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_make_cancelled_error + NULL|self)
+              CALL                     0
+              RAISE_VARARGS            1
+
+221   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              6 (_FINISHED)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+222           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               10 (InvalidStateError)
+              PUSH_NULL
+              LOAD_CONST               1 ('Exception is not set.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+223   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_Future__log_traceback)
+
+224           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              RETURN_VALUE
+
+Disassembly of <code object add_done_callback at 0x7987c99828b0, file "asyncio\futures.py", line 226>:
+226           RESUME                   0
+
+233           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+234           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_loop)
+              LOAD_ATTR                7 (call_soon + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fn, self)
+              LOAD_FAST_BORROW         2 (context)
+              LOAD_CONST               1 (('context',))
+              CALL_KW                  3
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+236   L1:     LOAD_FAST_BORROW         2 (context)
+              POP_JUMP_IF_NOT_NONE    22 (to L2)
+              NOT_TAKEN
+
+237           LOAD_GLOBAL              8 (contextvars)
+              LOAD_ATTR               10 (copy_context)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               2 (context)
+
+238   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_callbacks)
+              LOAD_ATTR               15 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (fn, context)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object remove_done_callback at 0x7987c9495620, file "asyncio\futures.py", line 242>:
+ 242           RESUME                   0
+
+ 248           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_callbacks)
+               GET_ITER
+
+ 247           LOAD_FAST_AND_CLEAR      2 (f)
+               LOAD_FAST_AND_CLEAR      3 (ctx)
+               SWAP                     3
+       L1:     BUILD_LIST               0
+               SWAP                     2
+
+ 248   L2:     FOR_ITER                16 (to L5)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (f, ctx)
+
+ 249           LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (f, fn)
+               COMPARE_OP             119 (bool(!=))
+
+ 247   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L2)
+       L4:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (f, ctx)
+               BUILD_TUPLE              2
+               LIST_APPEND              2
+               JUMP_BACKWARD           18 (to L2)
+
+ 248   L5:     END_FOR
+               POP_ITER
+
+ 247   L6:     STORE_FAST               4 (filtered_callbacks)
+               STORE_FAST               2 (f)
+               STORE_FAST               3 (ctx)
+
+ 250           LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_callbacks)
+               CALL                     1
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         4 (filtered_callbacks)
+               CALL                     1
+               BINARY_OP               10 (-)
+               STORE_FAST               5 (removed_count)
+
+ 251           LOAD_FAST_BORROW         5 (removed_count)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L7)
+               NOT_TAKEN
+
+ 252           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (filtered_callbacks, self)
+               LOAD_ATTR                0 (_callbacks)
+               LOAD_CONST               1 (slice(None, None, None))
+               STORE_SUBSCR
+
+ 253   L7:     LOAD_FAST_BORROW         5 (removed_count)
+               RETURN_VALUE
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+ 247           SWAP                     3
+               STORE_FAST               3 (ctx)
+               STORE_FAST               2 (f)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L8 [3]
+  L4 to L6 -> L8 [3]
+
+Disassembly of <code object set_result at 0x7987c95ffb90, file "asyncio\futures.py", line 257>:
+257           RESUME                   0
+
+263           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       39 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (': ')
+              LOAD_FAST_BORROW         0 (self)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+265   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (result, self)
+              STORE_ATTR               4 (_result)
+
+266           LOAD_GLOBAL             10 (_FINISHED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+267           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object set_exception at 0x12898d80, file "asyncio\futures.py", line 269>:
+269           RESUME                   0
+
+275           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       39 (to L1)
+              NOT_TAKEN
+
+276           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (': ')
+              LOAD_FAST_BORROW         0 (self)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+277   L1:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (exception)
+              LOAD_GLOBAL             10 (type)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L2)
+              NOT_TAKEN
+
+278           LOAD_FAST_BORROW         1 (exception)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (exception)
+
+279   L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (exception)
+              LOAD_GLOBAL             12 (StopIteration)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L3)
+              NOT_TAKEN
+
+280           LOAD_GLOBAL             15 (RuntimeError + NULL)
+              LOAD_CONST               2 ('StopIteration interacts badly with generators and cannot be raised into a Future')
+              CALL                     1
+              STORE_FAST               2 (new_exc)
+
+283           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exception, new_exc)
+              STORE_ATTR               8 (__cause__)
+
+284           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exception, new_exc)
+              STORE_ATTR               9 (__context__)
+
+285           LOAD_FAST                2 (new_exc)
+              STORE_FAST               1 (exception)
+
+286   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (exception, self)
+              STORE_ATTR              10 (_exception)
+
+287           LOAD_FAST_BORROW         1 (exception)
+              LOAD_ATTR               22 (__traceback__)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (_exception_tb)
+
+288           LOAD_GLOBAL             26 (_FINISHED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+289           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               29 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+
+290           LOAD_CONST               3 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (_Future__log_traceback)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __await__ at 0x7987c99428b0, file "asyncio\futures.py", line 292>:
+ 292           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 293           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 294           LOAD_CONST               0 (True)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               1 (_asyncio_future_blocking)
+
+ 295           LOAD_FAST_BORROW         0 (self)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 296   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+       L3:     NOT_TAKEN
+
+ 297   L4:     LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_CONST               1 ("await wasn't used with future")
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 298   L5:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                7 (result + NULL|self)
+               CALL                     0
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object _get_loop at 0x7987c95812f0, file "asyncio\futures.py", line 307>:
+ 307           RESUME                   0
+
+ 310           NOP
+
+ 311   L1:     LOAD_FAST_BORROW         0 (fut)
+               LOAD_ATTR                0 (get_loop)
+               STORE_FAST               1 (get_loop)
+
+ 315   L2:     LOAD_FAST_BORROW         1 (get_loop)
+               PUSH_NULL
+               CALL                     0
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 312           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       15 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 313   L4:     POP_EXCEPT
+
+ 316           LOAD_FAST                0 (fut)
+               LOAD_ATTR                4 (_loop)
+               RETURN_VALUE
+
+ 312   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _set_result_unless_cancelled at 0x7987c95da630, file "asyncio\futures.py", line 319>:
+319           RESUME                   0
+
+321           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                1 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+322           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+323   L1:     LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                3 (set_result + NULL|self)
+              LOAD_FAST_BORROW         1 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _convert_future_exc at 0x128e74c0, file "asyncio\futures.py", line 326>:
+326           RESUME                   0
+
+327           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (exc)
+              CALL                     1
+              STORE_FAST               1 (exc_class)
+
+328           LOAD_FAST_BORROW         1 (exc_class)
+              LOAD_GLOBAL              2 (concurrent)
+              LOAD_ATTR                4 (futures)
+              LOAD_ATTR                6 (CancelledError)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       56 (to L1)
+              NOT_TAKEN
+
+329           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               10 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              LOAD_ATTR               13 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               14 (__traceback__)
+              CALL                     1
+              RETURN_VALUE
+
+330   L1:     LOAD_FAST_BORROW         1 (exc_class)
+              LOAD_GLOBAL              2 (concurrent)
+              LOAD_ATTR                4 (futures)
+              LOAD_ATTR               16 (InvalidStateError)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       56 (to L2)
+              NOT_TAKEN
+
+331           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               16 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               10 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              LOAD_ATTR               13 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               14 (__traceback__)
+              CALL                     1
+              RETURN_VALUE
+
+333   L2:     LOAD_FAST_BORROW         0 (exc)
+              RETURN_VALUE
+
+Disassembly of <code object _set_concurrent_future_state at 0x128c1a50, file "asyncio\futures.py", line 336>:
+336           RESUME                   0
+
+338           LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+339   L1:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+340           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR                4 (cancel)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+
+341   L2:     LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR                6 (set_running_or_notify_cancel)
+              PUSH_NULL
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+
+342           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+343   L3:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                9 (exception + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (exception)
+
+344           LOAD_FAST_BORROW         2 (exception)
+              POP_JUMP_IF_NONE        30 (to L4)
+              NOT_TAKEN
+
+345           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR               10 (set_exception)
+              PUSH_NULL
+              LOAD_GLOBAL             13 (_convert_future_exc + NULL)
+              LOAD_FAST_BORROW         2 (exception)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+347   L4:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR               15 (result + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (result)
+
+348           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR               16 (set_result)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _copy_future_state at 0x128dc890, file "asyncio\futures.py", line 351>:
+351           RESUME                   0
+
+356           LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+357   L1:     LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+358           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+359   L2:     LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+360   L3:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L4)
+              NOT_TAKEN
+
+361           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+363   L4:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                7 (exception + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (exception)
+
+364           LOAD_FAST_BORROW         2 (exception)
+              POP_JUMP_IF_NONE        29 (to L5)
+              NOT_TAKEN
+
+365           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                9 (set_exception + NULL|self)
+              LOAD_GLOBAL             11 (_convert_future_exc + NULL)
+              LOAD_FAST_BORROW         2 (exception)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+367   L5:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR               13 (result + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (result)
+
+368           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR               15 (set_result + NULL|self)
+              LOAD_FAST_BORROW         3 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _chain_future at 0x12910fd0, file "asyncio\futures.py", line 371>:
+  --           MAKE_CELL                0 (source)
+               MAKE_CELL                1 (destination)
+               MAKE_CELL                4 (_set_state)
+               MAKE_CELL                5 (dest_loop)
+               MAKE_CELL                6 (source_loop)
+
+ 371           RESUME                   0
+
+ 378           LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        54 (to L1)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               0 (source)
+
+ 379           LOAD_GLOBAL              4 (concurrent)
+               LOAD_ATTR                6 (futures)
+               LOAD_ATTR                8 (Future)
+
+ 378           CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L1)
+               NOT_TAKEN
+
+ 380           LOAD_GLOBAL             11 (TypeError + NULL)
+               LOAD_CONST               1 ('A future is required for source argument')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 381   L1:     LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        54 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               1 (destination)
+
+ 382           LOAD_GLOBAL              4 (concurrent)
+               LOAD_ATTR                6 (futures)
+               LOAD_ATTR                8 (Future)
+
+ 381           CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 383           LOAD_GLOBAL             11 (TypeError + NULL)
+               LOAD_CONST               2 ('A future is required for destination argument')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 384   L2:     LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL             13 (_get_loop + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               JUMP_FORWARD             1 (to L4)
+       L3:     LOAD_CONST               3 (None)
+       L4:     STORE_DEREF              6 (source_loop)
+
+ 385           LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL             13 (_get_loop + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               JUMP_FORWARD             1 (to L6)
+       L5:     LOAD_CONST               3 (None)
+       L6:     STORE_DEREF              5 (dest_loop)
+
+ 387           LOAD_CONST               4 (<code object _set_state at 0x7987c95d9de0, file "asyncio\futures.py", line 387>)
+               MAKE_FUNCTION
+               STORE_DEREF              4 (_set_state)
+
+ 393           LOAD_FAST_BORROW         5 (dest_loop)
+               LOAD_FAST_BORROW         0 (source)
+               LOAD_FAST_BORROW         6 (source_loop)
+               BUILD_TUPLE              3
+               LOAD_CONST               5 (<code object _call_check_cancel at 0x7987c9445cb0, file "asyncio\futures.py", line 393>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (_call_check_cancel)
+
+ 400           LOAD_FAST_BORROW         4 (_set_state)
+               LOAD_FAST_BORROW         5 (dest_loop)
+               LOAD_FAST_BORROW         1 (destination)
+               LOAD_FAST_BORROW         6 (source_loop)
+               BUILD_TUPLE              4
+               LOAD_CONST               6 (<code object _call_set_state at 0x7987c992a4f0, file "asyncio\futures.py", line 400>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (_call_set_state)
+
+ 411           LOAD_DEREF               1 (destination)
+               LOAD_ATTR               15 (add_done_callback + NULL|self)
+               LOAD_FAST_BORROW         2 (_call_check_cancel)
+               CALL                     1
+               POP_TOP
+
+ 412           LOAD_DEREF               0 (source)
+               LOAD_ATTR               15 (add_done_callback + NULL|self)
+               LOAD_FAST_BORROW         3 (_call_set_state)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _set_state at 0x7987c95d9de0, file "asyncio\futures.py", line 387>:
+387           RESUME                   0
+
+388           LOAD_GLOBAL              1 (isfuture + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+389           LOAD_GLOBAL              3 (_copy_future_state + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (other, future)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+391   L1:     LOAD_GLOBAL              5 (_set_concurrent_future_state + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (future, other)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _call_check_cancel at 0x7987c9445cb0, file "asyncio\futures.py", line 393>:
+  --           COPY_FREE_VARS           3
+
+ 393           RESUME                   0
+
+ 394           LOAD_FAST_BORROW         0 (destination)
+               LOAD_ATTR                1 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       58 (to L3)
+               NOT_TAKEN
+
+ 395           LOAD_DEREF               3 (source_loop)
+               POP_JUMP_IF_NONE         7 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               3 (source_loop)
+               LOAD_DEREF               1 (dest_loop)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       19 (to L2)
+               NOT_TAKEN
+
+ 396   L1:     LOAD_DEREF               2 (source)
+               LOAD_ATTR                3 (cancel + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 398   L2:     LOAD_DEREF               3 (source_loop)
+               LOAD_ATTR                5 (call_soon_threadsafe + NULL|self)
+               LOAD_DEREF               2 (source)
+               LOAD_ATTR                2 (cancel)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 394   L3:     LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _call_set_state at 0x7987c992a4f0, file "asyncio\futures.py", line 400>:
+  --           COPY_FREE_VARS           4
+
+ 400           RESUME                   0
+
+ 401           LOAD_DEREF               3 (destination)
+               LOAD_ATTR                1 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L1)
+               NOT_TAKEN
+
+ 402           LOAD_DEREF               2 (dest_loop)
+               POP_JUMP_IF_NONE        25 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                3 (is_closed + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+ 403           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 404   L1:     LOAD_DEREF               2 (dest_loop)
+               POP_JUMP_IF_NONE         7 (to L2)
+               NOT_TAKEN
+               LOAD_DEREF               2 (dest_loop)
+               LOAD_DEREF               4 (source_loop)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+ 405   L2:     LOAD_DEREF               1 (_set_state)
+               PUSH_NULL
+               LOAD_DEREF               3 (destination)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     2
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 407   L3:     LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                3 (is_closed + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+ 408           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 409   L4:     LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                5 (call_soon_threadsafe + NULL|self)
+               LOAD_DEREF               1 (_set_state)
+               LOAD_DEREF               3 (destination)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object wrap_future at 0x7987c98dbc00, file "asyncio\futures.py", line 415>:
+415           RESUME                   0
+
+417           LOAD_GLOBAL              1 (isfuture + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+418           LOAD_FAST_BORROW         0 (future)
+              RETURN_VALUE
+
+419   L1:     LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_GLOBAL              4 (concurrent)
+              LOAD_ATTR                6 (futures)
+              LOAD_ATTR                8 (Future)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L2)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+
+420           LOAD_CONST               1 ('concurrent.futures.Future is expected, got ')
+              LOAD_FAST_BORROW         0 (future)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+419           CALL                     0
+              RAISE_VARARGS            1
+
+421   L2:     LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    22 (to L3)
+              NOT_TAKEN
+
+422           LOAD_GLOBAL             10 (events)
+              LOAD_ATTR               12 (get_event_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (loop)
+
+423   L3:     LOAD_FAST_BORROW         1 (loop)
+              LOAD_ATTR               15 (create_future + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (new_future)
+
+424           LOAD_GLOBAL             17 (_chain_future + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, new_future)
+              CALL                     2
+              POP_TOP
+
+425           LOAD_FAST_BORROW         2 (new_future)
+              RETURN_VALUE
+
+Disassembly of <code object future_add_to_awaited_by at 0x7987c94952c0, file "asyncio\futures.py", line 428>:
+428           RESUME                   0
+
+450           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fut)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       83 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (waiter)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L2)
+              NOT_TAKEN
+
+451           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+              NOT_TAKEN
+
+452           LOAD_GLOBAL              7 (set + NULL)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (fut)
+              STORE_ATTR               2 (_Future__asyncio_awaited_by)
+
+453   L1:     LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              LOAD_ATTR                9 (add + NULL|self)
+              LOAD_FAST_BORROW         1 (waiter)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+450   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object future_discard_from_awaited_by at 0x7987c95ffa00, file "asyncio\futures.py", line 456>:
+456           RESUME                   0
+
+463           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fut)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (waiter)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       46 (to L2)
+              NOT_TAKEN
+
+464           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NONE        30 (to L1)
+              NOT_TAKEN
+
+465           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              LOAD_ATTR                7 (discard + NULL|self)
+              LOAD_FAST_BORROW         1 (waiter)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+464   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+463   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = Future (file: asyncio\futures.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Future')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  32           LOAD_CONST               1 ("This class is *almost* compatible with concurrent.futures.Future.\n\nDifferences:\n\n- This class is not thread-safe.\n\n- result() and exception() do not take a timeout argument and\n  raise an exception when the future isn't done yet.\n\n- Callbacks registered with add_done_callback() are always called\n  via the event loop's call_soon().\n\n- This class is not compatible with the wait() and as_completed()\n  methods in the concurrent.futures package.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  50           LOAD_NAME                5 (_PENDING)
+               STORE_NAME               6 (_state)
+
+  51           LOAD_CONST               2 (None)
+               STORE_NAME               7 (_result)
+
+  52           LOAD_CONST               2 (None)
+               STORE_NAME               8 (_exception)
+
+  53           LOAD_CONST               2 (None)
+               STORE_NAME               9 (_loop)
+
+  54           LOAD_CONST               2 (None)
+               STORE_NAME              10 (_source_traceback)
+
+  55           LOAD_CONST               2 (None)
+               STORE_NAME              11 (_cancel_message)
+
+  57           LOAD_CONST               2 (None)
+               STORE_NAME              12 (_cancelled_exc)
+
+  68           LOAD_CONST               3 (False)
+               STORE_NAME              13 (_asyncio_future_blocking)
+
+  71           LOAD_CONST               2 (None)
+               STORE_NAME              14 (_Future__asyncio_awaited_by)
+
+  73           LOAD_CONST               3 (False)
+               STORE_NAME              15 (_Future__log_traceback)
+
+  75           LOAD_CONST               4 ('loop')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               LOAD_CONST               5 (<code object __init__ at 0x7987c98db2f0, file "asyncio\futures.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              16 (__init__)
+
+  91           LOAD_CONST               6 (<code object __repr__ at 0x7987c9553530, file "asyncio\futures.py", line 91>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (__repr__)
+
+  94           LOAD_CONST               7 (<code object __del__ at 0x7987c98db690, file "asyncio\futures.py", line 94>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (__del__)
+
+ 110           LOAD_NAME               19 (classmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (GenericAlias)
+               CALL                     1
+               STORE_NAME              21 (__class_getitem__)
+
+ 112           LOAD_NAME               22 (property)
+
+ 113           LOAD_CONST               8 (<code object _log_traceback at 0x7987c9485f20, file "asyncio\futures.py", line 112>)
+               MAKE_FUNCTION
+
+ 112           CALL                     0
+
+ 113           STORE_NAME              23 (_log_traceback)
+
+ 116           LOAD_NAME               23 (_log_traceback)
+               LOAD_ATTR               48 (setter)
+
+ 117           LOAD_CONST               9 (<code object _log_traceback at 0x7987c942d8a0, file "asyncio\futures.py", line 116>)
+               MAKE_FUNCTION
+
+ 116           CALL                     0
+
+ 117           STORE_NAME              23 (_log_traceback)
+
+ 122           LOAD_NAME               22 (property)
+
+ 123           LOAD_CONST              10 (<code object _asyncio_awaited_by at 0x7987c94cbbd0, file "asyncio\futures.py", line 122>)
+               MAKE_FUNCTION
+
+ 122           CALL                     0
+
+ 123           STORE_NAME              25 (_asyncio_awaited_by)
+
+ 128           LOAD_CONST              11 (<code object get_loop at 0x7987c95cf220, file "asyncio\futures.py", line 128>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (get_loop)
+
+ 135           LOAD_CONST              12 (<code object _make_cancelled_error at 0x7987c99837e0, file "asyncio\futures.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_make_cancelled_error)
+
+ 152           LOAD_CONST              26 ((None,))
+               LOAD_CONST              13 (<code object cancel at 0x7987c98ff470, file "asyncio\futures.py", line 152>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              28 (cancel)
+
+ 167           LOAD_CONST              14 (<code object __schedule_callbacks at 0x7987c99437b0, file "asyncio\futures.py", line 167>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (_Future__schedule_callbacks)
+
+ 181           LOAD_CONST              15 (<code object cancelled at 0x7987c9551b30, file "asyncio\futures.py", line 181>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (cancelled)
+
+ 187           LOAD_CONST              16 (<code object done at 0x7987c9553430, file "asyncio\futures.py", line 187>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (done)
+
+ 195           LOAD_CONST              17 (<code object result at 0x7987c98e7030, file "asyncio\futures.py", line 195>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (result)
+
+ 211           LOAD_CONST              18 (<code object exception at 0x7987c98fb910, file "asyncio\futures.py", line 211>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (exception)
+
+ 226           LOAD_CONST              19 ('context')
+               LOAD_CONST               2 (None)
+               BUILD_MAP                1
+               LOAD_CONST              20 (<code object add_done_callback at 0x7987c99828b0, file "asyncio\futures.py", line 226>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              34 (add_done_callback)
+
+ 242           LOAD_CONST              21 (<code object remove_done_callback at 0x7987c9495620, file "asyncio\futures.py", line 242>)
+               MAKE_FUNCTION
+               STORE_NAME              35 (remove_done_callback)
+
+ 257           LOAD_CONST              22 (<code object set_result at 0x7987c95ffb90, file "asyncio\futures.py", line 257>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (set_result)
+
+ 269           LOAD_CONST              23 (<code object set_exception at 0x12898d80, file "asyncio\futures.py", line 269>)
+               MAKE_FUNCTION
+               STORE_NAME              37 (set_exception)
+
+ 292           LOAD_CONST              24 (<code object __await__ at 0x7987c99428b0, file "asyncio\futures.py", line 292>)
+               MAKE_FUNCTION
+               STORE_NAME              38 (__await__)
+
+ 300           LOAD_NAME               38 (__await__)
+               STORE_NAME              39 (__iter__)
+               LOAD_CONST              25 (('__log_traceback', '_asyncio_future_blocking', '_callbacks', '_cancel_message', '_cancelled_exc', '_exception', '_exception_tb', '_loop', '_result', '_source_traceback', '_state'))
+               STORE_NAME              40 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              41 (__classdictcell__)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98db2f0, file "asyncio\futures.py", line 75>:
+ 75           RESUME                   0
+
+ 82           LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    28 (to L1)
+              NOT_TAKEN
+
+ 83           LOAD_GLOBAL              0 (events)
+              LOAD_ATTR                2 (get_event_loop)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_loop)
+              JUMP_FORWARD             6 (to L2)
+
+ 85   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+              STORE_ATTR               2 (_loop)
+
+ 86   L2:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_callbacks)
+
+ 87           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_loop)
+              LOAD_ATTR                9 (get_debug + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       50 (to L3)
+              NOT_TAKEN
+
+ 88           LOAD_GLOBAL             10 (format_helpers)
+              LOAD_ATTR               12 (extract_stack)
+              PUSH_NULL
+
+ 89           LOAD_GLOBAL             14 (sys)
+              LOAD_ATTR               16 (_getframe)
+              PUSH_NULL
+              LOAD_SMALL_INT           1
+              CALL                     1
+
+ 88           CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (_source_traceback)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 87   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c9553530, file "asyncio\futures.py", line 91>:
+ 91           RESUME                   0
+
+ 92           LOAD_GLOBAL              0 (base_futures)
+              LOAD_ATTR                2 (_future_repr)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __del__ at 0x7987c98db690, file "asyncio\futures.py", line 94>:
+ 94           RESUME                   0
+
+ 95           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__log_traceback)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 98           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 99   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_exception)
+              STORE_FAST               1 (exc)
+
+101           LOAD_CONST               1 ('message')
+
+102           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' exception was never retrieved')
+              BUILD_STRING             2
+
+103           LOAD_CONST               3 ('exception')
+              LOAD_FAST_BORROW         1 (exc)
+
+104           LOAD_CONST               4 ('future')
+              LOAD_FAST_BORROW         0 (self)
+
+100           BUILD_MAP                3
+              STORE_FAST               2 (context)
+
+106           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_source_traceback)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L2)
+              NOT_TAKEN
+
+107           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_source_traceback)
+              LOAD_FAST_BORROW         2 (context)
+              LOAD_CONST               5 ('source_traceback')
+              STORE_SUBSCR
+
+108   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (_loop)
+              LOAD_ATTR               13 (call_exception_handler + NULL|self)
+              LOAD_FAST_BORROW         2 (context)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _log_traceback at 0x7987c9485f20, file "asyncio\futures.py", line 112>:
+112           RESUME                   0
+
+114           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__log_traceback)
+              RETURN_VALUE
+
+Disassembly of <code object _log_traceback at 0x7987c942d8a0, file "asyncio\futures.py", line 116>:
+116           RESUME                   0
+
+118           LOAD_FAST_BORROW         1 (val)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+119           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               0 ('_log_traceback can only be set to False')
+              CALL                     1
+              RAISE_VARARGS            1
+
+120   L1:     LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_Future__log_traceback)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _asyncio_awaited_by at 0x7987c94cbbd0, file "asyncio\futures.py", line 122>:
+122           RESUME                   0
+
+124           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+125           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+126   L1:     LOAD_GLOBAL              3 (frozenset + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_Future__asyncio_awaited_by)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object get_loop at 0x7987c95cf220, file "asyncio\futures.py", line 128>:
+128           RESUME                   0
+
+130           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_loop)
+              STORE_FAST               1 (loop)
+
+131           LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    12 (to L1)
+              NOT_TAKEN
+
+132           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('Future object is not initialized.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+133   L1:     LOAD_FAST_BORROW         1 (loop)
+              RETURN_VALUE
+
+Disassembly of <code object _make_cancelled_error at 0x7987c99837e0, file "asyncio\futures.py", line 135>:
+135           RESUME                   0
+
+141           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_cancelled_exc)
+              POP_JUMP_IF_NONE        22 (to L1)
+              NOT_TAKEN
+
+142           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_cancelled_exc)
+              STORE_FAST               1 (exc)
+
+143           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_cancelled_exc)
+
+144           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+146   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_cancel_message)
+              POP_JUMP_IF_NOT_NONE    24 (to L2)
+              NOT_TAKEN
+
+147           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (exc)
+
+150           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+149   L2:     LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_cancel_message)
+              CALL                     1
+              STORE_FAST               1 (exc)
+
+150           LOAD_FAST_BORROW         1 (exc)
+              RETURN_VALUE
+
+Disassembly of <code object cancel at 0x7987c98ff470, file "asyncio\futures.py", line 152>:
+152           RESUME                   0
+
+159           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_Future__log_traceback)
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_state)
+              LOAD_GLOBAL              4 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+161           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+162   L1:     LOAD_GLOBAL              6 (_CANCELLED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (_state)
+
+163           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (msg, self)
+              STORE_ATTR               4 (_cancel_message)
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+
+165           LOAD_CONST               2 (True)
+              RETURN_VALUE
+
+Disassembly of <code object __schedule_callbacks at 0x7987c99437b0, file "asyncio\futures.py", line 167>:
+167           RESUME                   0
+
+173           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_callbacks)
+              LOAD_CONST               1 (slice(None, None, None))
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (callbacks)
+
+174           LOAD_FAST_BORROW         1 (callbacks)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+175           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+177   L1:     BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_callbacks)
+              LOAD_CONST               1 (slice(None, None, None))
+              STORE_SUBSCR
+
+178           LOAD_FAST_BORROW         1 (callbacks)
+              GET_ITER
+      L2:     FOR_ITER                34 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (callback, ctx)
+
+179           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_loop)
+              LOAD_ATTR                5 (call_soon + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (callback, self)
+              LOAD_FAST_BORROW         3 (ctx)
+              LOAD_CONST               3 (('context',))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD           36 (to L2)
+
+178   L3:     END_FOR
+              POP_ITER
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cancelled at 0x7987c9551b30, file "asyncio\futures.py", line 181>:
+181           RESUME                   0
+
+183           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object done at 0x7987c9553430, file "asyncio\futures.py", line 187>:
+187           RESUME                   0
+
+193           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+Disassembly of <code object result at 0x7987c98e7030, file "asyncio\futures.py", line 195>:
+195           RESUME                   0
+
+202           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+203           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_make_cancelled_error + NULL|self)
+              CALL                     0
+              RAISE_VARARGS            1
+
+204   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              6 (_FINISHED)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+205           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               10 (InvalidStateError)
+              PUSH_NULL
+              LOAD_CONST               1 ('Result is not ready.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+206   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_Future__log_traceback)
+
+207           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              POP_JUMP_IF_NONE        38 (to L3)
+              NOT_TAKEN
+
+208           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              LOAD_ATTR               17 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (_exception_tb)
+              CALL                     1
+              RAISE_VARARGS            1
+
+209   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_result)
+              RETURN_VALUE
+
+Disassembly of <code object exception at 0x7987c98fb910, file "asyncio\futures.py", line 211>:
+211           RESUME                   0
+
+219           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_CANCELLED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+
+220           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_make_cancelled_error + NULL|self)
+              CALL                     0
+              RAISE_VARARGS            1
+
+221   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              6 (_FINISHED)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+222           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               10 (InvalidStateError)
+              PUSH_NULL
+              LOAD_CONST               1 ('Exception is not set.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+223   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_Future__log_traceback)
+
+224           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_exception)
+              RETURN_VALUE
+
+Disassembly of <code object add_done_callback at 0x7987c99828b0, file "asyncio\futures.py", line 226>:
+226           RESUME                   0
+
+233           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+234           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_loop)
+              LOAD_ATTR                7 (call_soon + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fn, self)
+              LOAD_FAST_BORROW         2 (context)
+              LOAD_CONST               1 (('context',))
+              CALL_KW                  3
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+236   L1:     LOAD_FAST_BORROW         2 (context)
+              POP_JUMP_IF_NOT_NONE    22 (to L2)
+              NOT_TAKEN
+
+237           LOAD_GLOBAL              8 (contextvars)
+              LOAD_ATTR               10 (copy_context)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               2 (context)
+
+238   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_callbacks)
+              LOAD_ATTR               15 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (fn, context)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object remove_done_callback at 0x7987c9495620, file "asyncio\futures.py", line 242>:
+ 242           RESUME                   0
+
+ 248           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_callbacks)
+               GET_ITER
+
+ 247           LOAD_FAST_AND_CLEAR      2 (f)
+               LOAD_FAST_AND_CLEAR      3 (ctx)
+               SWAP                     3
+       L1:     BUILD_LIST               0
+               SWAP                     2
+
+ 248   L2:     FOR_ITER                16 (to L5)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (f, ctx)
+
+ 249           LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (f, fn)
+               COMPARE_OP             119 (bool(!=))
+
+ 247   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L2)
+       L4:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (f, ctx)
+               BUILD_TUPLE              2
+               LIST_APPEND              2
+               JUMP_BACKWARD           18 (to L2)
+
+ 248   L5:     END_FOR
+               POP_ITER
+
+ 247   L6:     STORE_FAST               4 (filtered_callbacks)
+               STORE_FAST               2 (f)
+               STORE_FAST               3 (ctx)
+
+ 250           LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_callbacks)
+               CALL                     1
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         4 (filtered_callbacks)
+               CALL                     1
+               BINARY_OP               10 (-)
+               STORE_FAST               5 (removed_count)
+
+ 251           LOAD_FAST_BORROW         5 (removed_count)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L7)
+               NOT_TAKEN
+
+ 252           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (filtered_callbacks, self)
+               LOAD_ATTR                0 (_callbacks)
+               LOAD_CONST               1 (slice(None, None, None))
+               STORE_SUBSCR
+
+ 253   L7:     LOAD_FAST_BORROW         5 (removed_count)
+               RETURN_VALUE
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+ 247           SWAP                     3
+               STORE_FAST               3 (ctx)
+               STORE_FAST               2 (f)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L8 [3]
+  L4 to L6 -> L8 [3]
+
+Disassembly of <code object set_result at 0x7987c95ffb90, file "asyncio\futures.py", line 257>:
+257           RESUME                   0
+
+263           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       39 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (': ')
+              LOAD_FAST_BORROW         0 (self)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+265   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (result, self)
+              STORE_ATTR               4 (_result)
+
+266           LOAD_GLOBAL             10 (_FINISHED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+267           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object set_exception at 0x12898d80, file "asyncio\futures.py", line 269>:
+269           RESUME                   0
+
+275           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              2 (_PENDING)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       39 (to L1)
+              NOT_TAKEN
+
+276           LOAD_GLOBAL              4 (exceptions)
+              LOAD_ATTR                6 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_state)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (': ')
+              LOAD_FAST_BORROW         0 (self)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+277   L1:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (exception)
+              LOAD_GLOBAL             10 (type)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L2)
+              NOT_TAKEN
+
+278           LOAD_FAST_BORROW         1 (exception)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (exception)
+
+279   L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (exception)
+              LOAD_GLOBAL             12 (StopIteration)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L3)
+              NOT_TAKEN
+
+280           LOAD_GLOBAL             15 (RuntimeError + NULL)
+              LOAD_CONST               2 ('StopIteration interacts badly with generators and cannot be raised into a Future')
+              CALL                     1
+              STORE_FAST               2 (new_exc)
+
+283           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exception, new_exc)
+              STORE_ATTR               8 (__cause__)
+
+284           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (exception, new_exc)
+              STORE_ATTR               9 (__context__)
+
+285           LOAD_FAST                2 (new_exc)
+              STORE_FAST               1 (exception)
+
+286   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (exception, self)
+              STORE_ATTR              10 (_exception)
+
+287           LOAD_FAST_BORROW         1 (exception)
+              LOAD_ATTR               22 (__traceback__)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (_exception_tb)
+
+288           LOAD_GLOBAL             26 (_FINISHED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_state)
+
+289           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               29 (_Future__schedule_callbacks + NULL|self)
+              CALL                     0
+              POP_TOP
+
+290           LOAD_CONST               3 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (_Future__log_traceback)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __await__ at 0x7987c99428b0, file "asyncio\futures.py", line 292>:
+ 292           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 293           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 294           LOAD_CONST               0 (True)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               1 (_asyncio_future_blocking)
+
+ 295           LOAD_FAST_BORROW         0 (self)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 296   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                1 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+       L3:     NOT_TAKEN
+
+ 297   L4:     LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_CONST               1 ("await wasn't used with future")
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 298   L5:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                7 (result + NULL|self)
+               CALL                     0
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+
+# --- Nested code: const[9] = _get_loop (file: asyncio\futures.py) ---
+
+ 307           RESUME                   0
+
+ 310           NOP
+
+ 311   L1:     LOAD_FAST_BORROW         0 (fut)
+               LOAD_ATTR                0 (get_loop)
+               STORE_FAST               1 (get_loop)
+
+ 315   L2:     LOAD_FAST_BORROW         1 (get_loop)
+               PUSH_NULL
+               CALL                     0
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 312           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       15 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 313   L4:     POP_EXCEPT
+
+ 316           LOAD_FAST                0 (fut)
+               LOAD_ATTR                4 (_loop)
+               RETURN_VALUE
+
+ 312   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[10] = _set_result_unless_cancelled (file: asyncio\futures.py) ---
+
+319           RESUME                   0
+
+321           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                1 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+322           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+323   L1:     LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                3 (set_result + NULL|self)
+              LOAD_FAST_BORROW         1 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _convert_future_exc (file: asyncio\futures.py) ---
+
+326           RESUME                   0
+
+327           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (exc)
+              CALL                     1
+              STORE_FAST               1 (exc_class)
+
+328           LOAD_FAST_BORROW         1 (exc_class)
+              LOAD_GLOBAL              2 (concurrent)
+              LOAD_ATTR                4 (futures)
+              LOAD_ATTR                6 (CancelledError)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       56 (to L1)
+              NOT_TAKEN
+
+329           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR                6 (CancelledError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               10 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              LOAD_ATTR               13 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               14 (__traceback__)
+              CALL                     1
+              RETURN_VALUE
+
+330   L1:     LOAD_FAST_BORROW         1 (exc_class)
+              LOAD_GLOBAL              2 (concurrent)
+              LOAD_ATTR                4 (futures)
+              LOAD_ATTR               16 (InvalidStateError)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       56 (to L2)
+              NOT_TAKEN
+
+331           LOAD_GLOBAL              8 (exceptions)
+              LOAD_ATTR               16 (InvalidStateError)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               10 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              LOAD_ATTR               13 (with_traceback + NULL|self)
+              LOAD_FAST_BORROW         0 (exc)
+              LOAD_ATTR               14 (__traceback__)
+              CALL                     1
+              RETURN_VALUE
+
+333   L2:     LOAD_FAST_BORROW         0 (exc)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = _set_concurrent_future_state (file: asyncio\futures.py) ---
+
+336           RESUME                   0
+
+338           LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+339   L1:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+340           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR                4 (cancel)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+
+341   L2:     LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR                6 (set_running_or_notify_cancel)
+              PUSH_NULL
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+
+342           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+343   L3:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR                9 (exception + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (exception)
+
+344           LOAD_FAST_BORROW         2 (exception)
+              POP_JUMP_IF_NONE        30 (to L4)
+              NOT_TAKEN
+
+345           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR               10 (set_exception)
+              PUSH_NULL
+              LOAD_GLOBAL             13 (_convert_future_exc + NULL)
+              LOAD_FAST_BORROW         2 (exception)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+347   L4:     LOAD_FAST_BORROW         1 (source)
+              LOAD_ATTR               15 (result + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (result)
+
+348           LOAD_FAST_BORROW         0 (concurrent)
+              LOAD_ATTR               16 (set_result)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _copy_future_state (file: asyncio\futures.py) ---
+
+351           RESUME                   0
+
+356           LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+357   L1:     LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+358           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+359   L2:     LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                1 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+360   L3:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                3 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L4)
+              NOT_TAKEN
+
+361           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+363   L4:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR                7 (exception + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (exception)
+
+364           LOAD_FAST_BORROW         2 (exception)
+              POP_JUMP_IF_NONE        29 (to L5)
+              NOT_TAKEN
+
+365           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR                9 (set_exception + NULL|self)
+              LOAD_GLOBAL             11 (_convert_future_exc + NULL)
+              LOAD_FAST_BORROW         2 (exception)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+367   L5:     LOAD_FAST_BORROW         0 (source)
+              LOAD_ATTR               13 (result + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (result)
+
+368           LOAD_FAST_BORROW         1 (dest)
+              LOAD_ATTR               15 (set_result + NULL|self)
+              LOAD_FAST_BORROW         3 (result)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = _chain_future (file: asyncio\futures.py) ---
+
+  --           MAKE_CELL                0 (source)
+               MAKE_CELL                1 (destination)
+               MAKE_CELL                4 (_set_state)
+               MAKE_CELL                5 (dest_loop)
+               MAKE_CELL                6 (source_loop)
+
+ 371           RESUME                   0
+
+ 378           LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        54 (to L1)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               0 (source)
+
+ 379           LOAD_GLOBAL              4 (concurrent)
+               LOAD_ATTR                6 (futures)
+               LOAD_ATTR                8 (Future)
+
+ 378           CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L1)
+               NOT_TAKEN
+
+ 380           LOAD_GLOBAL             11 (TypeError + NULL)
+               LOAD_CONST               1 ('A future is required for source argument')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 381   L1:     LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        54 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               1 (destination)
+
+ 382           LOAD_GLOBAL              4 (concurrent)
+               LOAD_ATTR                6 (futures)
+               LOAD_ATTR                8 (Future)
+
+ 381           CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 383           LOAD_GLOBAL             11 (TypeError + NULL)
+               LOAD_CONST               2 ('A future is required for destination argument')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 384   L2:     LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL             13 (_get_loop + NULL)
+               LOAD_DEREF               0 (source)
+               CALL                     1
+               JUMP_FORWARD             1 (to L4)
+       L3:     LOAD_CONST               3 (None)
+       L4:     STORE_DEREF              6 (source_loop)
+
+ 385           LOAD_GLOBAL              1 (isfuture + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL             13 (_get_loop + NULL)
+               LOAD_DEREF               1 (destination)
+               CALL                     1
+               JUMP_FORWARD             1 (to L6)
+       L5:     LOAD_CONST               3 (None)
+       L6:     STORE_DEREF              5 (dest_loop)
+
+ 387           LOAD_CONST               4 (<code object _set_state at 0x7987c95d9de0, file "asyncio\futures.py", line 387>)
+               MAKE_FUNCTION
+               STORE_DEREF              4 (_set_state)
+
+ 393           LOAD_FAST_BORROW         5 (dest_loop)
+               LOAD_FAST_BORROW         0 (source)
+               LOAD_FAST_BORROW         6 (source_loop)
+               BUILD_TUPLE              3
+               LOAD_CONST               5 (<code object _call_check_cancel at 0x7987c9445cb0, file "asyncio\futures.py", line 393>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (_call_check_cancel)
+
+ 400           LOAD_FAST_BORROW         4 (_set_state)
+               LOAD_FAST_BORROW         5 (dest_loop)
+               LOAD_FAST_BORROW         1 (destination)
+               LOAD_FAST_BORROW         6 (source_loop)
+               BUILD_TUPLE              4
+               LOAD_CONST               6 (<code object _call_set_state at 0x7987c992a4f0, file "asyncio\futures.py", line 400>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (_call_set_state)
+
+ 411           LOAD_DEREF               1 (destination)
+               LOAD_ATTR               15 (add_done_callback + NULL|self)
+               LOAD_FAST_BORROW         2 (_call_check_cancel)
+               CALL                     1
+               POP_TOP
+
+ 412           LOAD_DEREF               0 (source)
+               LOAD_ATTR               15 (add_done_callback + NULL|self)
+               LOAD_FAST_BORROW         3 (_call_set_state)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _set_state at 0x7987c95d9de0, file "asyncio\futures.py", line 387>:
+387           RESUME                   0
+
+388           LOAD_GLOBAL              1 (isfuture + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+389           LOAD_GLOBAL              3 (_copy_future_state + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (other, future)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+391   L1:     LOAD_GLOBAL              5 (_set_concurrent_future_state + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (future, other)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _call_check_cancel at 0x7987c9445cb0, file "asyncio\futures.py", line 393>:
+  --           COPY_FREE_VARS           3
+
+ 393           RESUME                   0
+
+ 394           LOAD_FAST_BORROW         0 (destination)
+               LOAD_ATTR                1 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       58 (to L3)
+               NOT_TAKEN
+
+ 395           LOAD_DEREF               3 (source_loop)
+               POP_JUMP_IF_NONE         7 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               3 (source_loop)
+               LOAD_DEREF               1 (dest_loop)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       19 (to L2)
+               NOT_TAKEN
+
+ 396   L1:     LOAD_DEREF               2 (source)
+               LOAD_ATTR                3 (cancel + NULL|self)
+               CALL                     0
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 398   L2:     LOAD_DEREF               3 (source_loop)
+               LOAD_ATTR                5 (call_soon_threadsafe + NULL|self)
+               LOAD_DEREF               2 (source)
+               LOAD_ATTR                2 (cancel)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 394   L3:     LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _call_set_state at 0x7987c992a4f0, file "asyncio\futures.py", line 400>:
+  --           COPY_FREE_VARS           4
+
+ 400           RESUME                   0
+
+ 401           LOAD_DEREF               3 (destination)
+               LOAD_ATTR                1 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L1)
+               NOT_TAKEN
+
+ 402           LOAD_DEREF               2 (dest_loop)
+               POP_JUMP_IF_NONE        25 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                3 (is_closed + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+ 403           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 404   L1:     LOAD_DEREF               2 (dest_loop)
+               POP_JUMP_IF_NONE         7 (to L2)
+               NOT_TAKEN
+               LOAD_DEREF               2 (dest_loop)
+               LOAD_DEREF               4 (source_loop)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+ 405   L2:     LOAD_DEREF               1 (_set_state)
+               PUSH_NULL
+               LOAD_DEREF               3 (destination)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     2
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 407   L3:     LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                3 (is_closed + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+ 408           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+ 409   L4:     LOAD_DEREF               2 (dest_loop)
+               LOAD_ATTR                5 (call_soon_threadsafe + NULL|self)
+               LOAD_DEREF               1 (_set_state)
+               LOAD_DEREF               3 (destination)
+               LOAD_FAST_BORROW         0 (source)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[16] = wrap_future (file: asyncio\futures.py) ---
+
+415           RESUME                   0
+
+417           LOAD_GLOBAL              1 (isfuture + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+418           LOAD_FAST_BORROW         0 (future)
+              RETURN_VALUE
+
+419   L1:     LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_GLOBAL              4 (concurrent)
+              LOAD_ATTR                6 (futures)
+              LOAD_ATTR                8 (Future)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L2)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+
+420           LOAD_CONST               1 ('concurrent.futures.Future is expected, got ')
+              LOAD_FAST_BORROW         0 (future)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+419           CALL                     0
+              RAISE_VARARGS            1
+
+421   L2:     LOAD_FAST_BORROW         1 (loop)
+              POP_JUMP_IF_NOT_NONE    22 (to L3)
+              NOT_TAKEN
+
+422           LOAD_GLOBAL             10 (events)
+              LOAD_ATTR               12 (get_event_loop)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (loop)
+
+423   L3:     LOAD_FAST_BORROW         1 (loop)
+              LOAD_ATTR               15 (create_future + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (new_future)
+
+424           LOAD_GLOBAL             17 (_chain_future + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (future, new_future)
+              CALL                     2
+              POP_TOP
+
+425           LOAD_FAST_BORROW         2 (new_future)
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = future_add_to_awaited_by (file: asyncio\futures.py) ---
+
+428           RESUME                   0
+
+450           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fut)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       83 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (waiter)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L2)
+              NOT_TAKEN
+
+451           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+              NOT_TAKEN
+
+452           LOAD_GLOBAL              7 (set + NULL)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (fut)
+              STORE_ATTR               2 (_Future__asyncio_awaited_by)
+
+453   L1:     LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              LOAD_ATTR                9 (add + NULL|self)
+              LOAD_FAST_BORROW         1 (waiter)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+450   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = future_discard_from_awaited_by (file: asyncio\futures.py) ---
+
+456           RESUME                   0
+
+463           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fut)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (waiter)
+              LOAD_GLOBAL              2 (_PyFuture)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       46 (to L2)
+              NOT_TAKEN
+
+464           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              POP_JUMP_IF_NONE        30 (to L1)
+              NOT_TAKEN
+
+465           LOAD_FAST_BORROW         0 (fut)
+              LOAD_ATTR                4 (_Future__asyncio_awaited_by)
+              LOAD_ATTR                7 (discard + NULL|self)
+              LOAD_FAST_BORROW         1 (waiter)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+464   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+463   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE

@@ -1,0 +1,478 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_typing/_char_codes.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\_typing\_char_codes.py
+
+# Constants:
+#   0: 0
+#   1: ('Literal',)
+#   2: None
+#   3: ('bool', 'bool_', '?', '|?', '=?', '<?', '>?', 'b1', '|b1', '=b1', '<b1', '>b1')
+#   4: ('uint8', 'u1', '|u1', '=u1', '<u1', '>u1')
+#   5: ('uint16', 'u2', '|u2', '=u2', '<u2', '>u2')
+#   6: ('uint32', 'u4', '|u4', '=u4', '<u4', '>u4')
+#   7: ('uint64', 'u8', '|u8', '=u8', '<u8', '>u8')
+#   8: ('int8', 'i1', '|i1', '=i1', '<i1', '>i1')
+#   9: ('int16', 'i2', '|i2', '=i2', '<i2', '>i2')
+#   10: ('int32', 'i4', '|i4', '=i4', '<i4', '>i4')
+#   11: ('int64', 'i8', '|i8', '=i8', '<i8', '>i8')
+#   12: ('float16', 'f2', '|f2', '=f2', '<f2', '>f2')
+#   13: ('float32', 'f4', '|f4', '=f4', '<f4', '>f4')
+#   14: ('float64', 'f8', '|f8', '=f8', '<f8', '>f8')
+#   15: ('complex64', 'c8', '|c8', '=c8', '<c8', '>c8')
+#   16: ('complex128', 'c16', '|c16', '=c16', '<c16', '>c16')
+#   17: ('byte', 'b', '|b', '=b', '<b', '>b')
+#   18: ('short', 'h', '|h', '=h', '<h', '>h')
+#   19: ('intc', 'i', '|i', '=i', '<i', '>i')
+#   20: ('intp', 'int', 'int_', 'n', '|n', '=n', '<n', '>n')
+#   21: ('long', 'l', '|l', '=l', '<l', '>l')
+#   22: ('longlong', 'q', '|q', '=q', '<q', '>q')
+#   23: ('ubyte', 'B', '|B', '=B', '<B', '>B')
+#   24: ('ushort', 'H', '|H', '=H', '<H', '>H')
+#   25: ('uintc', 'I', '|I', '=I', '<I', '>I')
+#   26: ('uintp', 'uint', 'N', '|N', '=N', '<N', '>N')
+#   27: ('ulong', 'L', '|L', '=L', '<L', '>L')
+#   28: ('ulonglong', 'Q', '|Q', '=Q', '<Q', '>Q')
+#   29: ('half', 'e', '|e', '=e', '<e', '>e')
+#   30: ('single', 'f', '|f', '=f', '<f', '>f')
+#   31: ('double', 'float', 'd', '|d', '=d', '<d', '>d')
+#   32: ('longdouble', 'g', '|g', '=g', '<g', '>g')
+#   33: ('csingle', 'F', '|F', '=F', '<F', '>F')
+#   34: ('cdouble', 'complex', 'D', '|D', '=D', '<D', '>D')
+#   35: ('clongdouble', 'G', '|G', '=G', '<G', '>G')
+#   36: ('str', 'str_', 'unicode', 'U', '|U', '=U', '<U', '>U')
+#   37: ('bytes', 'bytes_', 'S', '|S', '=S', '<S', '>S')
+#   38: ('void', 'V', '|V', '=V', '<V', '>V')
+#   39: ('object', 'object_', 'O', '|O', '=O', '<O', '>O')
+#   40: ('datetime64', '|datetime64', '=datetime64', '<datetime64', '>datetime64', 'datetime64[Y]', '|datetime64[Y]', '=datetime64[Y]', '<datetime64[Y]', '>datetime64[Y]', 'datetime64[M]', '|datetime64[M]', '=datetime64[M]', '<datetime64[M]', '>datetime64[M]', 'datetime64[W]', '|datetime64[W]', '=datetime64[W]', '<datetime64[W]', '>datetime64[W]', 'datetime64[D]', '|datetime64[D]', '=datetime64[D]', '<datetime64[D]', '>datetime64[D]', 'datetime64[h]', '|datetime64[h]', '=datetime64[h]', '<datetime64[h]', '>datetime64[h]', 'datetime64[m]', '|datetime64[m]', '=datetime64[m]', '<datetime64[m]', '>datetime64[m]', 'datetime64[s]', '|datetime64[s]', '=datetime64[s]', '<datetime64[s]', '>datetime64[s]', 'datetime64[ms]', '|datetime64[ms]', '=datetime64[ms]', '<datetime64[ms]', '>datetime64[ms]', 'datetime64[us]', '|datetime64[us]', '=datetime64[us]', '<datetime64[us]', '>datetime64[us]', 'datetime64[ns]', '|datetime64[ns]', '=datetime64[ns]', '<datetime64[ns]', '>datetime64[ns]', 'datetime64[ps]', '|datetime64[ps]', '=datetime64[ps]', '<datetime64[ps]', '>datetime64[ps]', 'datetime64[fs]', '|datetime64[fs]', '=datetime64[fs]', '<datetime64[fs]', '>datetime64[fs]', 'datetime64[as]', '|datetime64[as]', '=datetime64[as]', '<datetime64[as]', '>datetime64[as]', 'M', '|M', '=M', '<M', '>M', 'M8', '|M8', '=M8', '<M8', '>M8', 'M8[Y]', '|M8[Y]', '=M8[Y]', '<M8[Y]', '>M8[Y]', 'M8[M]', '|M8[M]', '=M8[M]', '<M8[M]', '>M8[M]', 'M8[W]', '|M8[W]', '=M8[W]', '<M8[W]', '>M8[W]', 'M8[D]', '|M8[D]', '=M8[D]', '<M8[D]', '>M8[D]', 'M8[h]', '|M8[h]', '=M8[h]', '<M8[h]', '>M8[h]', 'M8[m]', '|M8[m]', '=M8[m]', '<M8[m]', '>M8[m]', 'M8[s]', '|M8[s]', '=M8[s]', '<M8[s]', '>M8[s]', 'M8[ms]', '|M8[ms]', '=M8[ms]', '<M8[ms]', '>M8[ms]', 'M8[us]', '|M8[us]', '=M8[us]', '<M8[us]', '>M8[us]', 'M8[ns]', '|M8[ns]', '=M8[ns]', '<M8[ns]', '>M8[ns]', 'M8[ps]', '|M8[ps]', '=M8[ps]', '<M8[ps]', '>M8[ps]', 'M8[fs]', '|M8[fs]', '=M8[fs]', '<M8[fs]', '>M8[fs]', 'M8[as]', '|M8[as]', '=M8[as]', '<M8[as]', '>M8[as]')
+#   41: ('timedelta64', '|timedelta64', '=timedelta64', '<timedelta64', '>timedelta64', 'timedelta64[Y]', '|timedelta64[Y]', '=timedelta64[Y]', '<timedelta64[Y]', '>timedelta64[Y]', 'timedelta64[M]', '|timedelta64[M]', '=timedelta64[M]', '<timedelta64[M]', '>timedelta64[M]', 'timedelta64[W]', '|timedelta64[W]', '=timedelta64[W]', '<timedelta64[W]', '>timedelta64[W]', 'timedelta64[D]', '|timedelta64[D]', '=timedelta64[D]', '<timedelta64[D]', '>timedelta64[D]', 'timedelta64[h]', '|timedelta64[h]', '=timedelta64[h]', '<timedelta64[h]', '>timedelta64[h]', 'timedelta64[m]', '|timedelta64[m]', '=timedelta64[m]', '<timedelta64[m]', '>timedelta64[m]', 'timedelta64[s]', '|timedelta64[s]', '=timedelta64[s]', '<timedelta64[s]', '>timedelta64[s]', 'timedelta64[ms]', '|timedelta64[ms]', '=timedelta64[ms]', '<timedelta64[ms]', '>timedelta64[ms]', 'timedelta64[us]', '|timedelta64[us]', '=timedelta64[us]', '<timedelta64[us]', '>timedelta64[us]', 'timedelta64[ns]', '|timedelta64[ns]', '=timedelta64[ns]', '<timedelta64[ns]', '>timedelta64[ns]', 'timedelta64[ps]', '|timedelta64[ps]', '=timedelta64[ps]', '<timedelta64[ps]', '>timedelta64[ps]', 'timedelta64[fs]', '|timedelta64[fs]', '=timedelta64[fs]', '<timedelta64[fs]', '>timedelta64[fs]', 'timedelta64[as]', '|timedelta64[as]', '=timedelta64[as]', '<timedelta64[as]', '>timedelta64[as]', 'm', '|m', '=m', '<m', '>m', 'm8', '|m8', '=m8', '<m8', '>m8', 'm8[Y]', '|m8[Y]', '=m8[Y]', '<m8[Y]', '>m8[Y]', 'm8[M]', '|m8[M]', '=m8[M]', '<m8[M]', '>m8[M]', 'm8[W]', '|m8[W]', '=m8[W]', '<m8[W]', '>m8[W]', 'm8[D]', '|m8[D]', '=m8[D]', '<m8[D]', '>m8[D]', 'm8[h]', '|m8[h]', '=m8[h]', '<m8[h]', '>m8[h]', 'm8[m]', '|m8[m]', '=m8[m]', '<m8[m]', '>m8[m]', 'm8[s]', '|m8[s]', '=m8[s]', '<m8[s]', '>m8[s]', 'm8[ms]', '|m8[ms]', '=m8[ms]', '<m8[ms]', '>m8[ms]', 'm8[us]', '|m8[us]', '=m8[us]', '<m8[us]', '>m8[us]', 'm8[ns]', '|m8[ns]', '=m8[ns]', '<m8[ns]', '>m8[ns]', 'm8[ps]', '|m8[ps]', '=m8[ps]', '<m8[ps]', '>m8[ps]', 'm8[fs]', '|m8[fs]', '=m8[fs]', '<m8[fs]', '>m8[fs]', 'm8[as]', '|m8[as]', '=m8[as]', '<m8[as]', '>m8[as]')
+#   42: ('T', '|T', '=T', '<T', '>T')
+
+# Names:
+#   0: typing
+#   1: Literal
+#   2: _BoolCodes
+#   3: _UInt8Codes
+#   4: _UInt16Codes
+#   5: _UInt32Codes
+#   6: _UInt64Codes
+#   7: _Int8Codes
+#   8: _Int16Codes
+#   9: _Int32Codes
+#   10: _Int64Codes
+#   11: _Float16Codes
+#   12: _Float32Codes
+#   13: _Float64Codes
+#   14: _Complex64Codes
+#   15: _Complex128Codes
+#   16: _ByteCodes
+#   17: _ShortCodes
+#   18: _IntCCodes
+#   19: _IntPCodes
+#   20: _LongCodes
+#   21: _IntCodes
+#   22: _LongLongCodes
+#   23: _UByteCodes
+#   24: _UShortCodes
+#   25: _UIntCCodes
+#   26: _UIntPCodes
+#   27: _ULongCodes
+#   28: _UIntCodes
+#   29: _ULongLongCodes
+#   30: _HalfCodes
+#   31: _SingleCodes
+#   32: _DoubleCodes
+#   33: _LongDoubleCodes
+#   34: _CSingleCodes
+#   35: _CDoubleCodes
+#   36: _CLongDoubleCodes
+#   37: _StrCodes
+#   38: _BytesCodes
+#   39: _VoidCodes
+#   40: _ObjectCodes
+#   41: _DT64Codes
+#   42: _TD64Codes
+#   43: _StringCodes
+#   44: _UnsignedIntegerCodes
+#   45: _SignedIntegerCodes
+#   46: _FloatingCodes
+#   47: _ComplexFloatingCodes
+#   48: _IntegerCodes
+#   49: _InexactCodes
+#   50: _NumberCodes
+#   51: _CharacterCodes
+#   52: _FlexibleCodes
+#   53: _GenericCodes
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('Literal',))
+              IMPORT_NAME              0 (typing)
+              IMPORT_FROM              1 (Literal)
+              STORE_NAME               1 (Literal)
+              POP_TOP
+
+  3           LOAD_NAME                1 (Literal)
+
+  4           LOAD_CONST               3 (('bool', 'bool_', '?', '|?', '=?', '<?', '>?', 'b1', '|b1', '=b1', '<b1', '>b1'))
+
+  3           BINARY_OP               26 ([])
+              STORE_NAME               2 (_BoolCodes)
+
+  9           LOAD_NAME                1 (Literal)
+              LOAD_CONST               4 (('uint8', 'u1', '|u1', '=u1', '<u1', '>u1'))
+              BINARY_OP               26 ([])
+              STORE_NAME               3 (_UInt8Codes)
+
+ 10           LOAD_NAME                1 (Literal)
+              LOAD_CONST               5 (('uint16', 'u2', '|u2', '=u2', '<u2', '>u2'))
+              BINARY_OP               26 ([])
+              STORE_NAME               4 (_UInt16Codes)
+
+ 11           LOAD_NAME                1 (Literal)
+              LOAD_CONST               6 (('uint32', 'u4', '|u4', '=u4', '<u4', '>u4'))
+              BINARY_OP               26 ([])
+              STORE_NAME               5 (_UInt32Codes)
+
+ 12           LOAD_NAME                1 (Literal)
+              LOAD_CONST               7 (('uint64', 'u8', '|u8', '=u8', '<u8', '>u8'))
+              BINARY_OP               26 ([])
+              STORE_NAME               6 (_UInt64Codes)
+
+ 14           LOAD_NAME                1 (Literal)
+              LOAD_CONST               8 (('int8', 'i1', '|i1', '=i1', '<i1', '>i1'))
+              BINARY_OP               26 ([])
+              STORE_NAME               7 (_Int8Codes)
+
+ 15           LOAD_NAME                1 (Literal)
+              LOAD_CONST               9 (('int16', 'i2', '|i2', '=i2', '<i2', '>i2'))
+              BINARY_OP               26 ([])
+              STORE_NAME               8 (_Int16Codes)
+
+ 16           LOAD_NAME                1 (Literal)
+              LOAD_CONST              10 (('int32', 'i4', '|i4', '=i4', '<i4', '>i4'))
+              BINARY_OP               26 ([])
+              STORE_NAME               9 (_Int32Codes)
+
+ 17           LOAD_NAME                1 (Literal)
+              LOAD_CONST              11 (('int64', 'i8', '|i8', '=i8', '<i8', '>i8'))
+              BINARY_OP               26 ([])
+              STORE_NAME              10 (_Int64Codes)
+
+ 19           LOAD_NAME                1 (Literal)
+              LOAD_CONST              12 (('float16', 'f2', '|f2', '=f2', '<f2', '>f2'))
+              BINARY_OP               26 ([])
+              STORE_NAME              11 (_Float16Codes)
+
+ 20           LOAD_NAME                1 (Literal)
+              LOAD_CONST              13 (('float32', 'f4', '|f4', '=f4', '<f4', '>f4'))
+              BINARY_OP               26 ([])
+              STORE_NAME              12 (_Float32Codes)
+
+ 21           LOAD_NAME                1 (Literal)
+              LOAD_CONST              14 (('float64', 'f8', '|f8', '=f8', '<f8', '>f8'))
+              BINARY_OP               26 ([])
+              STORE_NAME              13 (_Float64Codes)
+
+ 23           LOAD_NAME                1 (Literal)
+              LOAD_CONST              15 (('complex64', 'c8', '|c8', '=c8', '<c8', '>c8'))
+              BINARY_OP               26 ([])
+              STORE_NAME              14 (_Complex64Codes)
+
+ 24           LOAD_NAME                1 (Literal)
+              LOAD_CONST              16 (('complex128', 'c16', '|c16', '=c16', '<c16', '>c16'))
+              BINARY_OP               26 ([])
+              STORE_NAME              15 (_Complex128Codes)
+
+ 26           LOAD_NAME                1 (Literal)
+              LOAD_CONST              17 (('byte', 'b', '|b', '=b', '<b', '>b'))
+              BINARY_OP               26 ([])
+              STORE_NAME              16 (_ByteCodes)
+
+ 27           LOAD_NAME                1 (Literal)
+              LOAD_CONST              18 (('short', 'h', '|h', '=h', '<h', '>h'))
+              BINARY_OP               26 ([])
+              STORE_NAME              17 (_ShortCodes)
+
+ 28           LOAD_NAME                1 (Literal)
+              LOAD_CONST              19 (('intc', 'i', '|i', '=i', '<i', '>i'))
+              BINARY_OP               26 ([])
+              STORE_NAME              18 (_IntCCodes)
+
+ 29           LOAD_NAME                1 (Literal)
+              LOAD_CONST              20 (('intp', 'int', 'int_', 'n', '|n', '=n', '<n', '>n'))
+              BINARY_OP               26 ([])
+              STORE_NAME              19 (_IntPCodes)
+
+ 30           LOAD_NAME                1 (Literal)
+              LOAD_CONST              21 (('long', 'l', '|l', '=l', '<l', '>l'))
+              BINARY_OP               26 ([])
+              STORE_NAME              20 (_LongCodes)
+
+ 31           LOAD_NAME               19 (_IntPCodes)
+              STORE_NAME              21 (_IntCodes)
+
+ 32           LOAD_NAME                1 (Literal)
+              LOAD_CONST              22 (('longlong', 'q', '|q', '=q', '<q', '>q'))
+              BINARY_OP               26 ([])
+              STORE_NAME              22 (_LongLongCodes)
+
+ 34           LOAD_NAME                1 (Literal)
+              LOAD_CONST              23 (('ubyte', 'B', '|B', '=B', '<B', '>B'))
+              BINARY_OP               26 ([])
+              STORE_NAME              23 (_UByteCodes)
+
+ 35           LOAD_NAME                1 (Literal)
+              LOAD_CONST              24 (('ushort', 'H', '|H', '=H', '<H', '>H'))
+              BINARY_OP               26 ([])
+              STORE_NAME              24 (_UShortCodes)
+
+ 36           LOAD_NAME                1 (Literal)
+              LOAD_CONST              25 (('uintc', 'I', '|I', '=I', '<I', '>I'))
+              BINARY_OP               26 ([])
+              STORE_NAME              25 (_UIntCCodes)
+
+ 37           LOAD_NAME                1 (Literal)
+              LOAD_CONST              26 (('uintp', 'uint', 'N', '|N', '=N', '<N', '>N'))
+              BINARY_OP               26 ([])
+              STORE_NAME              26 (_UIntPCodes)
+
+ 38           LOAD_NAME                1 (Literal)
+              LOAD_CONST              27 (('ulong', 'L', '|L', '=L', '<L', '>L'))
+              BINARY_OP               26 ([])
+              STORE_NAME              27 (_ULongCodes)
+
+ 39           LOAD_NAME               26 (_UIntPCodes)
+              STORE_NAME              28 (_UIntCodes)
+
+ 40           LOAD_NAME                1 (Literal)
+              LOAD_CONST              28 (('ulonglong', 'Q', '|Q', '=Q', '<Q', '>Q'))
+              BINARY_OP               26 ([])
+              STORE_NAME              29 (_ULongLongCodes)
+
+ 42           LOAD_NAME                1 (Literal)
+              LOAD_CONST              29 (('half', 'e', '|e', '=e', '<e', '>e'))
+              BINARY_OP               26 ([])
+              STORE_NAME              30 (_HalfCodes)
+
+ 43           LOAD_NAME                1 (Literal)
+              LOAD_CONST              30 (('single', 'f', '|f', '=f', '<f', '>f'))
+              BINARY_OP               26 ([])
+              STORE_NAME              31 (_SingleCodes)
+
+ 44           LOAD_NAME                1 (Literal)
+              LOAD_CONST              31 (('double', 'float', 'd', '|d', '=d', '<d', '>d'))
+              BINARY_OP               26 ([])
+              STORE_NAME              32 (_DoubleCodes)
+
+ 45           LOAD_NAME                1 (Literal)
+              LOAD_CONST              32 (('longdouble', 'g', '|g', '=g', '<g', '>g'))
+              BINARY_OP               26 ([])
+              STORE_NAME              33 (_LongDoubleCodes)
+
+ 47           LOAD_NAME                1 (Literal)
+              LOAD_CONST              33 (('csingle', 'F', '|F', '=F', '<F', '>F'))
+              BINARY_OP               26 ([])
+              STORE_NAME              34 (_CSingleCodes)
+
+ 48           LOAD_NAME                1 (Literal)
+              LOAD_CONST              34 (('cdouble', 'complex', 'D', '|D', '=D', '<D', '>D'))
+              BINARY_OP               26 ([])
+              STORE_NAME              35 (_CDoubleCodes)
+
+ 49           LOAD_NAME                1 (Literal)
+              LOAD_CONST              35 (('clongdouble', 'G', '|G', '=G', '<G', '>G'))
+              BINARY_OP               26 ([])
+              STORE_NAME              36 (_CLongDoubleCodes)
+
+ 51           LOAD_NAME                1 (Literal)
+              LOAD_CONST              36 (('str', 'str_', 'unicode', 'U', '|U', '=U', '<U', '>U'))
+              BINARY_OP               26 ([])
+              STORE_NAME              37 (_StrCodes)
+
+ 52           LOAD_NAME                1 (Literal)
+              LOAD_CONST              37 (('bytes', 'bytes_', 'S', '|S', '=S', '<S', '>S'))
+              BINARY_OP               26 ([])
+              STORE_NAME              38 (_BytesCodes)
+
+ 53           LOAD_NAME                1 (Literal)
+              LOAD_CONST              38 (('void', 'V', '|V', '=V', '<V', '>V'))
+              BINARY_OP               26 ([])
+              STORE_NAME              39 (_VoidCodes)
+
+ 54           LOAD_NAME                1 (Literal)
+              LOAD_CONST              39 (('object', 'object_', 'O', '|O', '=O', '<O', '>O'))
+              BINARY_OP               26 ([])
+              STORE_NAME              40 (_ObjectCodes)
+
+ 56           LOAD_NAME                1 (Literal)
+
+ 57           LOAD_CONST              40 (('datetime64', '|datetime64', '=datetime64', '<datetime64', '>datetime64', 'datetime64[Y]', '|datetime64[Y]', '=datetime64[Y]', '<datetime64[Y]', '>datetime64[Y]', 'datetime64[M]', '|datetime64[M]', '=datetime64[M]', '<datetime64[M]', '>datetime64[M]', 'datetime64[W]', '|datetime64[W]', '=datetime64[W]', '<datetime64[W]', '>datetime64[W]', 'datetime64[D]', '|datetime64[D]', '=datetime64[D]', '<datetime64[D]', '>datetime64[D]', 'datetime64[h]', '|datetime64[h]', '=datetime64[h]', '<datetime64[h]', '>datetime64[h]', 'datetime64[m]', '|datetime64[m]', '=datetime64[m]', '<datetime64[m]', '>datetime64[m]', 'datetime64[s]', '|datetime64[s]', '=datetime64[s]', '<datetime64[s]', '>datetime64[s]', 'datetime64[ms]', '|datetime64[ms]', '=datetime64[ms]', '<datetime64[ms]', '>datetime64[ms]', 'datetime64[us]', '|datetime64[us]', '=datetime64[us]', '<datetime64[us]', '>datetime64[us]', 'datetime64[ns]', '|datetime64[ns]', '=datetime64[ns]', '<datetime64[ns]', '>datetime64[ns]', 'datetime64[ps]', '|datetime64[ps]', '=datetime64[ps]', '<datetime64[ps]', '>datetime64[ps]', 'datetime64[fs]', '|datetime64[fs]', '=datetime64[fs]', '<datetime64[fs]', '>datetime64[fs]', 'datetime64[as]', '|datetime64[as]', '=datetime64[as]', '<datetime64[as]', '>datetime64[as]', 'M', '|M', '=M', '<M', '>M', 'M8', '|M8', '=M8', '<M8', '>M8', 'M8[Y]', '|M8[Y]', '=M8[Y]', '<M8[Y]', '>M8[Y]', 'M8[M]', '|M8[M]', '=M8[M]', '<M8[M]', '>M8[M]', 'M8[W]', '|M8[W]', '=M8[W]', '<M8[W]', '>M8[W]', 'M8[D]', '|M8[D]', '=M8[D]', '<M8[D]', '>M8[D]', 'M8[h]', '|M8[h]', '=M8[h]', '<M8[h]', '>M8[h]', 'M8[m]', '|M8[m]', '=M8[m]', '<M8[m]', '>M8[m]', 'M8[s]', '|M8[s]', '=M8[s]', '<M8[s]', '>M8[s]', 'M8[ms]', '|M8[ms]', '=M8[ms]', '<M8[ms]', '>M8[ms]', 'M8[us]', '|M8[us]', '=M8[us]', '<M8[us]', '>M8[us]', 'M8[ns]', '|M8[ns]', '=M8[ns]', '<M8[ns]', '>M8[ns]', 'M8[ps]', '|M8[ps]', '=M8[ps]', '<M8[ps]', '>M8[ps]', 'M8[fs]', '|M8[fs]', '=M8[fs]', '<M8[fs]', '>M8[fs]', 'M8[as]', '|M8[as]', '=M8[as]', '<M8[as]', '>M8[as]'))
+
+ 56           BINARY_OP               26 ([])
+              STORE_NAME              41 (_DT64Codes)
+
+101           LOAD_NAME                1 (Literal)
+
+102           LOAD_CONST              41 (('timedelta64', '|timedelta64', '=timedelta64', '<timedelta64', '>timedelta64', 'timedelta64[Y]', '|timedelta64[Y]', '=timedelta64[Y]', '<timedelta64[Y]', '>timedelta64[Y]', 'timedelta64[M]', '|timedelta64[M]', '=timedelta64[M]', '<timedelta64[M]', '>timedelta64[M]', 'timedelta64[W]', '|timedelta64[W]', '=timedelta64[W]', '<timedelta64[W]', '>timedelta64[W]', 'timedelta64[D]', '|timedelta64[D]', '=timedelta64[D]', '<timedelta64[D]', '>timedelta64[D]', 'timedelta64[h]', '|timedelta64[h]', '=timedelta64[h]', '<timedelta64[h]', '>timedelta64[h]', 'timedelta64[m]', '|timedelta64[m]', '=timedelta64[m]', '<timedelta64[m]', '>timedelta64[m]', 'timedelta64[s]', '|timedelta64[s]', '=timedelta64[s]', '<timedelta64[s]', '>timedelta64[s]', 'timedelta64[ms]', '|timedelta64[ms]', '=timedelta64[ms]', '<timedelta64[ms]', '>timedelta64[ms]', 'timedelta64[us]', '|timedelta64[us]', '=timedelta64[us]', '<timedelta64[us]', '>timedelta64[us]', 'timedelta64[ns]', '|timedelta64[ns]', '=timedelta64[ns]', '<timedelta64[ns]', '>timedelta64[ns]', 'timedelta64[ps]', '|timedelta64[ps]', '=timedelta64[ps]', '<timedelta64[ps]', '>timedelta64[ps]', 'timedelta64[fs]', '|timedelta64[fs]', '=timedelta64[fs]', '<timedelta64[fs]', '>timedelta64[fs]', 'timedelta64[as]', '|timedelta64[as]', '=timedelta64[as]', '<timedelta64[as]', '>timedelta64[as]', 'm', '|m', '=m', '<m', '>m', 'm8', '|m8', '=m8', '<m8', '>m8', 'm8[Y]', '|m8[Y]', '=m8[Y]', '<m8[Y]', '>m8[Y]', 'm8[M]', '|m8[M]', '=m8[M]', '<m8[M]', '>m8[M]', 'm8[W]', '|m8[W]', '=m8[W]', '<m8[W]', '>m8[W]', 'm8[D]', '|m8[D]', '=m8[D]', '<m8[D]', '>m8[D]', 'm8[h]', '|m8[h]', '=m8[h]', '<m8[h]', '>m8[h]', 'm8[m]', '|m8[m]', '=m8[m]', '<m8[m]', '>m8[m]', 'm8[s]', '|m8[s]', '=m8[s]', '<m8[s]', '>m8[s]', 'm8[ms]', '|m8[ms]', '=m8[ms]', '<m8[ms]', '>m8[ms]', 'm8[us]', '|m8[us]', '=m8[us]', '<m8[us]', '>m8[us]', 'm8[ns]', '|m8[ns]', '=m8[ns]', '<m8[ns]', '>m8[ns]', 'm8[ps]', '|m8[ps]', '=m8[ps]', '<m8[ps]', '>m8[ps]', 'm8[fs]', '|m8[fs]', '=m8[fs]', '<m8[fs]', '>m8[fs]', 'm8[as]', '|m8[as]', '=m8[as]', '<m8[as]', '>m8[as]'))
+
+101           BINARY_OP               26 ([])
+              STORE_NAME              42 (_TD64Codes)
+
+149           LOAD_NAME                1 (Literal)
+              LOAD_CONST              42 (('T', '|T', '=T', '<T', '>T'))
+              BINARY_OP               26 ([])
+              STORE_NAME              43 (_StringCodes)
+
+157           LOAD_NAME                1 (Literal)
+
+158           LOAD_NAME                3 (_UInt8Codes)
+
+159           LOAD_NAME                4 (_UInt16Codes)
+
+160           LOAD_NAME                5 (_UInt32Codes)
+
+161           LOAD_NAME                6 (_UInt64Codes)
+
+162           LOAD_NAME               28 (_UIntCodes)
+
+163           LOAD_NAME               23 (_UByteCodes)
+
+164           LOAD_NAME               24 (_UShortCodes)
+
+165           LOAD_NAME               25 (_UIntCCodes)
+
+166           LOAD_NAME               27 (_ULongCodes)
+
+167           LOAD_NAME               29 (_ULongLongCodes)
+
+158           BUILD_TUPLE             10
+
+157           BINARY_OP               26 ([])
+              STORE_NAME              44 (_UnsignedIntegerCodes)
+
+169           LOAD_NAME                1 (Literal)
+
+170           LOAD_NAME                7 (_Int8Codes)
+
+171           LOAD_NAME                8 (_Int16Codes)
+
+172           LOAD_NAME                9 (_Int32Codes)
+
+173           LOAD_NAME               10 (_Int64Codes)
+
+174           LOAD_NAME               21 (_IntCodes)
+
+175           LOAD_NAME               16 (_ByteCodes)
+
+176           LOAD_NAME               17 (_ShortCodes)
+
+177           LOAD_NAME               18 (_IntCCodes)
+
+178           LOAD_NAME               20 (_LongCodes)
+
+179           LOAD_NAME               22 (_LongLongCodes)
+
+170           BUILD_TUPLE             10
+
+169           BINARY_OP               26 ([])
+              STORE_NAME              45 (_SignedIntegerCodes)
+
+181           LOAD_NAME                1 (Literal)
+
+182           LOAD_NAME               11 (_Float16Codes)
+
+183           LOAD_NAME               12 (_Float32Codes)
+
+184           LOAD_NAME               13 (_Float64Codes)
+
+185           LOAD_NAME               30 (_HalfCodes)
+
+186           LOAD_NAME               31 (_SingleCodes)
+
+187           LOAD_NAME               32 (_DoubleCodes)
+
+188           LOAD_NAME               33 (_LongDoubleCodes)
+
+182           BUILD_TUPLE              7
+
+181           BINARY_OP               26 ([])
+              STORE_NAME              46 (_FloatingCodes)
+
+190           LOAD_NAME                1 (Literal)
+
+191           LOAD_NAME               14 (_Complex64Codes)
+
+192           LOAD_NAME               15 (_Complex128Codes)
+
+193           LOAD_NAME               34 (_CSingleCodes)
+
+194           LOAD_NAME               35 (_CDoubleCodes)
+
+195           LOAD_NAME               36 (_CLongDoubleCodes)
+
+191           BUILD_TUPLE              5
+
+190           BINARY_OP               26 ([])
+              STORE_NAME              47 (_ComplexFloatingCodes)
+
+197           LOAD_NAME                1 (Literal)
+              LOAD_NAME               44 (_UnsignedIntegerCodes)
+              LOAD_NAME               45 (_SignedIntegerCodes)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              STORE_NAME              48 (_IntegerCodes)
+
+198           LOAD_NAME                1 (Literal)
+              LOAD_NAME               46 (_FloatingCodes)
+              LOAD_NAME               47 (_ComplexFloatingCodes)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              STORE_NAME              49 (_InexactCodes)
+
+199           LOAD_NAME                1 (Literal)
+              LOAD_NAME               48 (_IntegerCodes)
+              LOAD_NAME               49 (_InexactCodes)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              STORE_NAME              50 (_NumberCodes)
+
+201           LOAD_NAME                1 (Literal)
+              LOAD_NAME               37 (_StrCodes)
+              LOAD_NAME               38 (_BytesCodes)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              STORE_NAME              51 (_CharacterCodes)
+
+202           LOAD_NAME                1 (Literal)
+              LOAD_NAME               39 (_VoidCodes)
+              LOAD_NAME               51 (_CharacterCodes)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              STORE_NAME              52 (_FlexibleCodes)
+
+204           LOAD_NAME                1 (Literal)
+
+205           LOAD_NAME                2 (_BoolCodes)
+
+206           LOAD_NAME               50 (_NumberCodes)
+
+207           LOAD_NAME               52 (_FlexibleCodes)
+
+208           LOAD_NAME               41 (_DT64Codes)
+
+209           LOAD_NAME               42 (_TD64Codes)
+
+210           LOAD_NAME               40 (_ObjectCodes)
+
+205           BUILD_TUPLE              6
+
+204           BINARY_OP               26 ([])
+              STORE_NAME              53 (_GenericCodes)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE

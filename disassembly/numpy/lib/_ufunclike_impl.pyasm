@@ -1,0 +1,528 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_ufunclike_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\lib\_ufunclike_impl.py
+
+# Constants:
+#   0: '\nModule of functions that are like ufuncs in acting on arrays and optionally\nstoring results in an o...'
+#   1: None
+#   2: ('array_function_dispatch',)
+#   3: <code object _dispatcher at 0x7987c958edb0, file "numpy\lib\_ufunclike_impl.py", line 12>
+#   4: False
+#   5: 'numpy'
+#   6: ('verify', 'module')
+#   7: <code object fix at 0x7987c994fc30, file "numpy\lib\_ufunclike_impl.py", line 16>
+#   8: <code object isposinf at 0x7987c9932120, file "numpy\lib\_ufunclike_impl.py", line 70>
+#   9: <code object isneginf at 0x7987c994fe10, file "numpy\lib\_ufunclike_impl.py", line 140>
+#   10: ('fix', 'isneginf', 'isposinf')
+#   11: (None,)
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: numpy._core.numeric
+#   3: _core
+#   4: numeric
+#   5: nx
+#   6: numpy._core.overrides
+#   7: array_function_dispatch
+#   8: _dispatcher
+#   9: fix
+#   10: isposinf
+#   11: isneginf
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nModule of functions that are like ufuncs in acting on arrays and optionally\nstoring results in an output array.\n\n')
+              STORE_NAME               0 (__doc__)
+
+  6           BUILD_LIST               0
+              LOAD_CONST              10 (('fix', 'isneginf', 'isposinf'))
+              LIST_EXTEND              1
+              STORE_NAME               1 (__all__)
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (numpy._core.numeric)
+              IMPORT_FROM              3 (_core)
+              SWAP                     2
+              POP_TOP
+              IMPORT_FROM              4 (numeric)
+              STORE_NAME               5 (nx)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('array_function_dispatch',))
+              IMPORT_NAME              6 (numpy._core.overrides)
+              IMPORT_FROM              7 (array_function_dispatch)
+              STORE_NAME               7 (array_function_dispatch)
+              POP_TOP
+
+ 12           LOAD_CONST              11 ((None,))
+              LOAD_CONST               3 (<code object _dispatcher at 0x7987c958edb0, file "numpy\lib\_ufunclike_impl.py", line 12>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (_dispatcher)
+
+ 16           LOAD_NAME                7 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME                8 (_dispatcher)
+              LOAD_CONST               4 (False)
+              LOAD_CONST               5 ('numpy')
+              LOAD_CONST               6 (('verify', 'module'))
+              CALL_KW                  3
+
+ 17           LOAD_CONST              11 ((None,))
+              LOAD_CONST               7 (<code object fix at 0x7987c994fc30, file "numpy\lib\_ufunclike_impl.py", line 16>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 16           CALL                     0
+
+ 17           STORE_NAME               9 (fix)
+
+ 70           LOAD_NAME                7 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME                8 (_dispatcher)
+              LOAD_CONST               4 (False)
+              LOAD_CONST               5 ('numpy')
+              LOAD_CONST               6 (('verify', 'module'))
+              CALL_KW                  3
+
+ 71           LOAD_CONST              11 ((None,))
+              LOAD_CONST               8 (<code object isposinf at 0x7987c9932120, file "numpy\lib\_ufunclike_impl.py", line 70>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 70           CALL                     0
+
+ 71           STORE_NAME              10 (isposinf)
+
+140           LOAD_NAME                7 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME                8 (_dispatcher)
+              LOAD_CONST               4 (False)
+              LOAD_CONST               5 ('numpy')
+              LOAD_CONST               6 (('verify', 'module'))
+              CALL_KW                  3
+
+141           LOAD_CONST              11 ((None,))
+              LOAD_CONST               9 (<code object isneginf at 0x7987c994fe10, file "numpy\lib\_ufunclike_impl.py", line 140>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+140           CALL                     0
+
+141           STORE_NAME              11 (isneginf)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _dispatcher at 0x7987c958edb0, file "numpy\lib\_ufunclike_impl.py", line 12>:
+ 12           RESUME                   0
+
+ 13           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object fix at 0x7987c994fc30, file "numpy\lib\_ufunclike_impl.py", line 16>:
+ 16           RESUME                   0
+
+ 60           LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                2 (asanyarray)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                4 (ceil)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, out)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  2
+              CALL                     1
+              STORE_FAST               2 (res)
+
+ 61           LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                6 (floor)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (x, res)
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                8 (greater_equal)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              CALL                     2
+              LOAD_CONST               2 (('out', 'where'))
+              CALL_KW                  3
+              STORE_FAST               2 (res)
+
+ 65           LOAD_FAST_BORROW         1 (out)
+              POP_JUMP_IF_NOT_NONE    39 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL             11 (type + NULL)
+              LOAD_FAST_BORROW         2 (res)
+              CALL                     1
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR               12 (ndarray)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         2 (res)
+              LOAD_CONST               3 (())
+              BINARY_OP               26 ([])
+              STORE_FAST               2 (res)
+
+ 67   L1:     LOAD_FAST_BORROW         2 (res)
+              RETURN_VALUE
+
+Disassembly of <code object isposinf at 0x7987c9932120, file "numpy\lib\_ufunclike_impl.py", line 70>:
+  70           RESUME                   0
+
+ 129           LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                2 (isinf)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               2 (is_inf)
+
+ 130           NOP
+
+ 131   L1:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                4 (signbit)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               UNARY_INVERT
+               STORE_FAST               3 (signbit)
+
+ 137   L2:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                6 (logical_and)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (is_inf, signbit)
+               LOAD_FAST_BORROW         1 (out)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 132           LOAD_GLOBAL              8 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       54 (to L6)
+               NOT_TAKEN
+               STORE_FAST               4 (e)
+
+ 133   L4:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR               10 (asanyarray)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               5 (dtype)
+
+ 134           LOAD_GLOBAL              9 (TypeError + NULL)
+               LOAD_CONST               1 ('This operation is not supported for ')
+               LOAD_FAST                5 (dtype)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' values because it would be ambiguous.')
+               BUILD_STRING             3
+               CALL                     1
+
+ 135           LOAD_FAST                4 (e)
+
+ 134           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               3 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 132   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object isneginf at 0x7987c994fe10, file "numpy\lib\_ufunclike_impl.py", line 140>:
+ 140           RESUME                   0
+
+ 199           LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                2 (isinf)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               2 (is_inf)
+
+ 200           NOP
+
+ 201   L1:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                4 (signbit)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               3 (signbit)
+
+ 207   L2:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                6 (logical_and)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (is_inf, signbit)
+               LOAD_FAST_BORROW         1 (out)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 202           LOAD_GLOBAL              8 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       54 (to L6)
+               NOT_TAKEN
+               STORE_FAST               4 (e)
+
+ 203   L4:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR               10 (asanyarray)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               5 (dtype)
+
+ 204           LOAD_GLOBAL              9 (TypeError + NULL)
+               LOAD_CONST               1 ('This operation is not supported for ')
+               LOAD_FAST                5 (dtype)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' values because it would be ambiguous.')
+               BUILD_STRING             3
+               CALL                     1
+
+ 205           LOAD_FAST                4 (e)
+
+ 204           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               3 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 202   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+
+# --- Nested code: const[3] = _dispatcher (file: numpy\lib\_ufunclike_impl.py) ---
+
+ 12           RESUME                   0
+
+ 13           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = fix (file: numpy\lib\_ufunclike_impl.py) ---
+
+ 16           RESUME                   0
+
+ 60           LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                2 (asanyarray)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                4 (ceil)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, out)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  2
+              CALL                     1
+              STORE_FAST               2 (res)
+
+ 61           LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                6 (floor)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (x, res)
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR                8 (greater_equal)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              CALL                     2
+              LOAD_CONST               2 (('out', 'where'))
+              CALL_KW                  3
+              STORE_FAST               2 (res)
+
+ 65           LOAD_FAST_BORROW         1 (out)
+              POP_JUMP_IF_NOT_NONE    39 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL             11 (type + NULL)
+              LOAD_FAST_BORROW         2 (res)
+              CALL                     1
+              LOAD_GLOBAL              0 (nx)
+              LOAD_ATTR               12 (ndarray)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         2 (res)
+              LOAD_CONST               3 (())
+              BINARY_OP               26 ([])
+              STORE_FAST               2 (res)
+
+ 67   L1:     LOAD_FAST_BORROW         2 (res)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = isposinf (file: numpy\lib\_ufunclike_impl.py) ---
+
+  70           RESUME                   0
+
+ 129           LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                2 (isinf)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               2 (is_inf)
+
+ 130           NOP
+
+ 131   L1:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                4 (signbit)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               UNARY_INVERT
+               STORE_FAST               3 (signbit)
+
+ 137   L2:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                6 (logical_and)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (is_inf, signbit)
+               LOAD_FAST_BORROW         1 (out)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 132           LOAD_GLOBAL              8 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       54 (to L6)
+               NOT_TAKEN
+               STORE_FAST               4 (e)
+
+ 133   L4:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR               10 (asanyarray)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               5 (dtype)
+
+ 134           LOAD_GLOBAL              9 (TypeError + NULL)
+               LOAD_CONST               1 ('This operation is not supported for ')
+               LOAD_FAST                5 (dtype)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' values because it would be ambiguous.')
+               BUILD_STRING             3
+               CALL                     1
+
+ 135           LOAD_FAST                4 (e)
+
+ 134           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               3 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 132   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+
+# --- Nested code: const[9] = isneginf (file: numpy\lib\_ufunclike_impl.py) ---
+
+ 140           RESUME                   0
+
+ 199           LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                2 (isinf)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               2 (is_inf)
+
+ 200           NOP
+
+ 201   L1:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                4 (signbit)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               CALL                     1
+               STORE_FAST               3 (signbit)
+
+ 207   L2:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR                6 (logical_and)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (is_inf, signbit)
+               LOAD_FAST_BORROW         1 (out)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 202           LOAD_GLOBAL              8 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       54 (to L6)
+               NOT_TAKEN
+               STORE_FAST               4 (e)
+
+ 203   L4:     LOAD_GLOBAL              0 (nx)
+               LOAD_ATTR               10 (asanyarray)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               5 (dtype)
+
+ 204           LOAD_GLOBAL              9 (TypeError + NULL)
+               LOAD_CONST               1 ('This operation is not supported for ')
+               LOAD_FAST                5 (dtype)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' values because it would be ambiguous.')
+               BUILD_STRING             3
+               CALL                     1
+
+ 205           LOAD_FAST                4 (e)
+
+ 204           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               3 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 202   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti

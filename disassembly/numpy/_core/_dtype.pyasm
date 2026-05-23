@@ -1,0 +1,2838 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_dtype.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_dtype.py
+
+# Constants:
+#   0: '\nA place for code to be called from the implementation of np.dtype\n\nString handling is much easier t...'
+#   1: None
+#   2: 'u'
+#   3: 'uint'
+#   4: 'i'
+#   5: 'int'
+#   6: 'c'
+#   7: 'complex'
+#   8: 'f'
+#   9: 'float'
+#   10: 'b'
+#   11: 'bool'
+#   12: 'V'
+#   13: 'void'
+#   14: 'O'
+#   15: 'object'
+#   16: 'M'
+#   17: 'datetime'
+#   18: 'm'
+#   19: 'timedelta'
+#   20: 'S'
+#   21: 'bytes'
+#   22: 'U'
+#   23: 'str'
+#   24: <code object _kind_name at 0x7987c98fd370, file "numpy\_core\_dtype.py", line 23>
+#   25: <code object __str__ at 0x7987c9932120, file "numpy\_core\_dtype.py", line 32>
+#   26: <code object __repr__ at 0x7987c997bcc0, file "numpy\_core\_dtype.py", line 43>
+#   27: <code object _unpack_field at 0x7987c941d1b0, file "numpy\_core\_dtype.py", line 50>
+#   28: <code object _isunsized at 0x7987c9486010, file "numpy\_core\_dtype.py", line 61>
+#   29: <code object _construction_repr at 0x7987c98ff470, file "numpy\_core\_dtype.py", line 66>
+#   30: <code object _scalar_str at 0x12912af0, file "numpy\_core\_dtype.py", line 101>
+#   31: <code object _byte_order_str at 0x7987c992a4f0, file "numpy\_core\_dtype.py", line 164>
+#   32: <code object _datetime_metadata_str at 0x7987c95834b0, file "numpy\_core\_dtype.py", line 182>
+#   33: <code object _struct_dict_str at 0x128d9f00, file "numpy\_core\_dtype.py", line 193>
+#   34: <code object _aligned_offset at 0x7987c9553430, file "numpy\_core\_dtype.py", line 244>
+#   35: <code object _is_packed at 0x128e5270, file "numpy\_core\_dtype.py", line 249>
+#   36: <code object _struct_list_str at 0x12848320, file "numpy\_core\_dtype.py", line 281>
+#   37: <code object _struct_str at 0x7987c98e7030, file "numpy\_core\_dtype.py", line 304>
+#   38: <code object _subarray_str at 0x7987c9576e50, file "numpy\_core\_dtype.py", line 321>
+#   39: <code object _name_includes_bit_suffix at 0x7987c98e6a30, file "numpy\_core\_dtype.py", line 326>
+#   40: <code object _name_get at 0x1289f700, file "numpy\_core\_dtype.py", line 342>
+#   41: (None,)
+#   42: (False, False)
+
+# Names:
+#   0: __doc__
+#   1: numpy
+#   2: np
+#   3: _kind_to_stem
+#   4: _kind_name
+#   5: __str__
+#   6: __repr__
+#   7: _unpack_field
+#   8: _isunsized
+#   9: _construction_repr
+#   10: _scalar_str
+#   11: _byte_order_str
+#   12: _datetime_metadata_str
+#   13: _struct_dict_str
+#   14: _aligned_offset
+#   15: _is_packed
+#   16: _struct_list_str
+#   17: _struct_str
+#   18: _subarray_str
+#   19: _name_includes_bit_suffix
+#   20: _name_get
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nA place for code to be called from the implementation of np.dtype\n\nString handling is much easier to do correctly in python.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (numpy)
+              STORE_NAME               2 (np)
+
+  9           LOAD_CONST               2 ('u')
+              LOAD_CONST               3 ('uint')
+
+ 10           LOAD_CONST               4 ('i')
+              LOAD_CONST               5 ('int')
+
+ 11           LOAD_CONST               6 ('c')
+              LOAD_CONST               7 ('complex')
+
+ 12           LOAD_CONST               8 ('f')
+              LOAD_CONST               9 ('float')
+
+ 13           LOAD_CONST              10 ('b')
+              LOAD_CONST              11 ('bool')
+
+ 14           LOAD_CONST              12 ('V')
+              LOAD_CONST              13 ('void')
+
+ 15           LOAD_CONST              14 ('O')
+              LOAD_CONST              15 ('object')
+
+ 16           LOAD_CONST              16 ('M')
+              LOAD_CONST              17 ('datetime')
+
+ 17           LOAD_CONST              18 ('m')
+              LOAD_CONST              19 ('timedelta')
+
+ 18           LOAD_CONST              20 ('S')
+              LOAD_CONST              21 ('bytes')
+
+ 19           LOAD_CONST              22 ('U')
+              LOAD_CONST              23 ('str')
+
+  8           BUILD_MAP               11
+              STORE_NAME               3 (_kind_to_stem)
+
+ 23           LOAD_CONST              24 (<code object _kind_name at 0x7987c98fd370, file "numpy\_core\_dtype.py", line 23>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_kind_name)
+
+ 32           LOAD_CONST              25 (<code object __str__ at 0x7987c9932120, file "numpy\_core\_dtype.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__str__)
+
+ 43           LOAD_CONST              26 (<code object __repr__ at 0x7987c997bcc0, file "numpy\_core\_dtype.py", line 43>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__repr__)
+
+ 50           LOAD_CONST              41 ((None,))
+              LOAD_CONST              27 (<code object _unpack_field at 0x7987c941d1b0, file "numpy\_core\_dtype.py", line 50>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (_unpack_field)
+
+ 61           LOAD_CONST              28 (<code object _isunsized at 0x7987c9486010, file "numpy\_core\_dtype.py", line 61>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_isunsized)
+
+ 66           LOAD_CONST              42 ((False, False))
+              LOAD_CONST              29 (<code object _construction_repr at 0x7987c98ff470, file "numpy\_core\_dtype.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (_construction_repr)
+
+101           LOAD_CONST              30 (<code object _scalar_str at 0x12912af0, file "numpy\_core\_dtype.py", line 101>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_scalar_str)
+
+164           LOAD_CONST              31 (<code object _byte_order_str at 0x7987c992a4f0, file "numpy\_core\_dtype.py", line 164>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_byte_order_str)
+
+182           LOAD_CONST              32 (<code object _datetime_metadata_str at 0x7987c95834b0, file "numpy\_core\_dtype.py", line 182>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (_datetime_metadata_str)
+
+193           LOAD_CONST              33 (<code object _struct_dict_str at 0x128d9f00, file "numpy\_core\_dtype.py", line 193>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_struct_dict_str)
+
+244           LOAD_CONST              34 (<code object _aligned_offset at 0x7987c9553430, file "numpy\_core\_dtype.py", line 244>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_aligned_offset)
+
+249           LOAD_CONST              35 (<code object _is_packed at 0x128e5270, file "numpy\_core\_dtype.py", line 249>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_is_packed)
+
+281           LOAD_CONST              36 (<code object _struct_list_str at 0x12848320, file "numpy\_core\_dtype.py", line 281>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_struct_list_str)
+
+304           LOAD_CONST              37 (<code object _struct_str at 0x7987c98e7030, file "numpy\_core\_dtype.py", line 304>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_struct_str)
+
+321           LOAD_CONST              38 (<code object _subarray_str at 0x7987c9576e50, file "numpy\_core\_dtype.py", line 321>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_subarray_str)
+
+326           LOAD_CONST              39 (<code object _name_includes_bit_suffix at 0x7987c98e6a30, file "numpy\_core\_dtype.py", line 326>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_name_includes_bit_suffix)
+
+342           LOAD_CONST              40 (<code object _name_get at 0x1289f700, file "numpy\_core\_dtype.py", line 342>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_name_get)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _kind_name at 0x7987c98fd370, file "numpy\_core\_dtype.py", line 23>:
+  23           RESUME                   0
+
+  24           NOP
+
+  25   L1:     LOAD_GLOBAL              0 (_kind_to_stem)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (kind)
+               BINARY_OP               26 ([])
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  26           LOAD_GLOBAL              4 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       32 (to L6)
+               NOT_TAKEN
+               STORE_FAST               1 (e)
+
+  27   L4:     LOAD_GLOBAL              7 (RuntimeError + NULL)
+
+  28           LOAD_CONST               0 ('internal dtype error, unknown kind ')
+               LOAD_FAST                0 (dtype)
+               LOAD_ATTR                2 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+  27           CALL                     1
+
+  29           LOAD_CONST               1 (None)
+
+  27           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               1 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+  26   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object __str__ at 0x7987c9932120, file "numpy\_core\_dtype.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (fields)
+              POP_JUMP_IF_NONE        14 (to L1)
+              NOT_TAKEN
+
+ 34           LOAD_GLOBAL              3 (_struct_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('include_align',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+ 35   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (subdtype)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 36           LOAD_GLOBAL              7 (_subarray_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              RETURN_VALUE
+
+ 37   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               10 (type)
+              LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               14 (flexible)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               16 (isnative)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        13 (to L4)
+              NOT_TAKEN
+
+ 38   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               18 (str)
+              RETURN_VALUE
+
+ 40   L4:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               20 (name)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c997bcc0, file "numpy\_core\_dtype.py", line 43>:
+ 43           RESUME                   0
+
+ 44           LOAD_GLOBAL              1 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_CONST               0 (False)
+              LOAD_CONST               1 (('include_align',))
+              CALL_KW                  2
+              STORE_FAST               1 (arg_str)
+
+ 45           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (isalignedstruct)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 46           LOAD_FAST_BORROW         1 (arg_str)
+              LOAD_CONST               2 (', align=True')
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (arg_str)
+
+ 47   L1:     LOAD_CONST               3 ('dtype(')
+              LOAD_FAST_BORROW         1 (arg_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object _unpack_field at 0x7987c941d1b0, file "numpy\_core\_dtype.py", line 50>:
+ 50           RESUME                   0
+
+ 58           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, offset)
+              LOAD_FAST_BORROW         2 (title)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object _isunsized at 0x7987c9486010, file "numpy\_core\_dtype.py", line 61>:
+ 61           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (itemsize)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object _construction_repr at 0x7987c98ff470, file "numpy\_core\_dtype.py", line 66>:
+ 66           RESUME                   0
+
+ 93           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (fields)
+              POP_JUMP_IF_NONE        13 (to L1)
+              NOT_TAKEN
+
+ 94           LOAD_GLOBAL              3 (_struct_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, include_align)
+              LOAD_CONST               1 (('include_align',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+ 95   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (subdtype)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 96           LOAD_GLOBAL              7 (_subarray_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              RETURN_VALUE
+
+ 98   L2:     LOAD_GLOBAL              9 (_scalar_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (dtype, short)
+              LOAD_CONST               2 (('short',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _scalar_str at 0x12912af0, file "numpy\_core\_dtype.py", line 101>:
+101            RESUME                   0
+
+102            LOAD_GLOBAL              1 (_byte_order_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               STORE_FAST               2 (byteorder)
+
+104            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (bool)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       13 (to L2)
+               NOT_TAKEN
+
+105            LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+106            LOAD_CONST               0 ("'?'")
+               RETURN_VALUE
+
+108    L1:     LOAD_CONST               1 ("'bool'")
+               RETURN_VALUE
+
+110    L2:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (object_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+113            LOAD_CONST               2 ("'O'")
+               RETURN_VALUE
+
+115    L3:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (bytes_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       39 (to L5)
+               NOT_TAKEN
+
+116            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+117            LOAD_CONST               3 ("'S'")
+               RETURN_VALUE
+
+119    L4:     LOAD_CONST               4 ("'S%d'")
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+121    L5:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (str_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       51 (to L7)
+               NOT_TAKEN
+
+122            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L6)
+               NOT_TAKEN
+
+123            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ("U'")
+               BUILD_STRING             3
+               RETURN_VALUE
+
+125    L6:     LOAD_CONST               7 ("'%sU%d'")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (byteorder, dtype)
+               LOAD_ATTR               14 (itemsize)
+               LOAD_SMALL_INT           4
+               BINARY_OP               11 (/)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+127    L7:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL             18 (str)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOT_TAKEN
+
+128            LOAD_CONST               8 ("'T'")
+               RETURN_VALUE
+
+130    L8:     LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_ATTR               20 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        47 (to L9)
+               NOT_TAKEN
+
+131            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_ATTR               22 (__name__)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               LOAD_SMALL_INT           8
+               BINARY_OP                5 (*)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+135    L9:     LOAD_GLOBAL             25 (issubclass + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               26 (void)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L11)
+               NOT_TAKEN
+
+136            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L10)
+               NOT_TAKEN
+
+137            LOAD_CONST               9 ("'V'")
+               RETURN_VALUE
+
+139   L10:     LOAD_CONST              10 ("'V%d'")
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+141   L11:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               28 (datetime64)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       19 (to L12)
+               NOT_TAKEN
+
+142            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST              11 ('M8')
+               LOAD_GLOBAL             31 (_datetime_metadata_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+144   L12:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               32 (timedelta64)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       19 (to L13)
+               NOT_TAKEN
+
+145            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST              12 ('m8')
+               LOAD_GLOBAL             31 (_datetime_metadata_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+147   L13:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               34 (isbuiltin)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L14)
+               NOT_TAKEN
+
+148            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_ATTR               22 (__name__)
+               RETURN_VALUE
+
+150   L14:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               36 (issubdtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               38 (number)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       94 (to L17)
+               NOT_TAKEN
+
+152            LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L15)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               40 (byteorder)
+               LOAD_CONST              16 (('=', '|'))
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       32 (to L16)
+               NOT_TAKEN
+
+153   L15:     LOAD_CONST              13 ("'%s%c%d'")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (byteorder, dtype)
+               LOAD_ATTR               42 (kind)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BUILD_TUPLE              3
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+157   L16:     LOAD_CONST              14 ("'%s%d'")
+               LOAD_GLOBAL             45 (_kind_name + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_SMALL_INT           8
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                5 (*)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+160   L17:     LOAD_GLOBAL             47 (RuntimeError + NULL)
+
+161            LOAD_CONST              15 ('Internal error: NumPy dtype unrecognized type number')
+
+160            CALL                     1
+               RAISE_VARARGS            1
+
+Disassembly of <code object _byte_order_str at 0x7987c992a4f0, file "numpy\_core\_dtype.py", line 164>:
+164           RESUME                   0
+
+167           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (dtype)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (int)
+              CALL                     1
+              LOAD_ATTR                7 (newbyteorder + NULL|self)
+              LOAD_CONST               1 ('S')
+              CALL                     1
+              STORE_FAST               1 (swapped)
+
+168           LOAD_FAST_BORROW         1 (swapped)
+              LOAD_ATTR                7 (newbyteorder + NULL|self)
+              LOAD_CONST               1 ('S')
+              CALL                     1
+              STORE_FAST               2 (native)
+
+170           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (byteorder)
+              STORE_FAST               3 (byteorder)
+
+171           LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               2 ('=')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L1)
+              NOT_TAKEN
+
+172           LOAD_FAST_BORROW         2 (native)
+              LOAD_ATTR                8 (byteorder)
+              RETURN_VALUE
+
+173   L1:     LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               1 ('S')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+175           LOAD_FAST_BORROW         1 (swapped)
+              LOAD_ATTR                8 (byteorder)
+              RETURN_VALUE
+
+176   L2:     LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               3 ('|')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+177           LOAD_CONST               4 ('')
+              RETURN_VALUE
+
+179   L3:     LOAD_FAST_BORROW         3 (byteorder)
+              RETURN_VALUE
+
+Disassembly of <code object _datetime_metadata_str at 0x7987c95834b0, file "numpy\_core\_dtype.py", line 182>:
+182           RESUME                   0
+
+184           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (datetime_data)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (unit, count)
+
+185           LOAD_FAST_BORROW         1 (unit)
+              LOAD_CONST               0 ('generic')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+186           LOAD_CONST               1 ('')
+              RETURN_VALUE
+
+187   L1:     LOAD_FAST_BORROW         2 (count)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+188           LOAD_CONST               2 ('[')
+              LOAD_FAST_BORROW         1 (unit)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (']')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+190   L2:     LOAD_CONST               2 ('[')
+              LOAD_FAST_BORROW         2 (count)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         1 (unit)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (']')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+Disassembly of <code object _struct_dict_str at 0x128d9f00, file "numpy\_core\_dtype.py", line 193>:
+193            RESUME                   0
+
+195            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                0 (names)
+               STORE_FAST               2 (names)
+
+196            BUILD_LIST               0
+               STORE_FAST               3 (fld_dtypes)
+
+197            BUILD_LIST               0
+               STORE_FAST               4 (offsets)
+
+198            BUILD_LIST               0
+               STORE_FAST               5 (titles)
+
+199            LOAD_FAST_BORROW         2 (names)
+               GET_ITER
+       L1:     FOR_ITER                83 (to L2)
+               STORE_FAST               6 (name)
+
+200            LOAD_GLOBAL              3 (_unpack_field + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                4 (fields)
+               LOAD_FAST_BORROW         6 (name)
+               BINARY_OP               26 ([])
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  120 (fld_dtype, offset)
+               STORE_FAST               9 (title)
+
+201            LOAD_FAST_BORROW         3 (fld_dtypes)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         7 (fld_dtype)
+               CALL                     1
+               POP_TOP
+
+202            LOAD_FAST_BORROW         4 (offsets)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         8 (offset)
+               CALL                     1
+               POP_TOP
+
+203            LOAD_FAST_BORROW         5 (titles)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         9 (title)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           85 (to L1)
+
+199    L2:     END_FOR
+               POP_ITER
+
+207            LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (_core)
+               LOAD_ATTR               12 (arrayprint)
+               LOAD_ATTR               15 (_get_legacy_print_mode + NULL|self)
+               CALL                     0
+               LOAD_SMALL_INT         121
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        6 (to L3)
+               NOT_TAKEN
+
+208            LOAD_CONST               1 (':')
+               STORE_FAST              10 (colon)
+
+209            LOAD_CONST               2 (',')
+               STORE_FAST              11 (fieldsep)
+               JUMP_FORWARD             4 (to L4)
+
+211    L3:     LOAD_CONST               3 (': ')
+               STORE_FAST              10 (colon)
+
+212            LOAD_CONST               4 (', ')
+               STORE_FAST              11 (fieldsep)
+
+215    L4:     LOAD_CONST               5 ("{'names'%s[")
+               LOAD_FAST_BORROW        10 (colon)
+               BINARY_OP                6 (%)
+               STORE_FAST              12 (ret)
+
+216            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST               6 (<code object <genexpr> at 0x7987c942d8a0, file "numpy\_core\_dtype.py", line 216>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         2 (names)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+219            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST               7 ("], 'formats'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+220            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST               9 (<code object <genexpr> at 0x7987c942cad0, file "numpy\_core\_dtype.py", line 220>)
+               MAKE_FUNCTION
+
+221            LOAD_FAST_BORROW         3 (fld_dtypes)
+               GET_ITER
+
+220            CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+224            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              10 ("], 'offsets'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+225            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST              11 (<code object <genexpr> at 0x7987c95cfaa0, file "numpy\_core\_dtype.py", line 225>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         4 (offsets)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+228            LOAD_GLOBAL             18 (any)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       28 (to L8)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_CONST              12 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+       L5:     FOR_ITER                12 (to L7)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L5)
+       L6:     POP_ITER
+               LOAD_CONST              13 (True)
+               JUMP_FORWARD            17 (to L9)
+       L7:     END_FOR
+               POP_ITER
+               LOAD_CONST              14 (False)
+               JUMP_FORWARD            13 (to L9)
+       L8:     PUSH_NULL
+               LOAD_CONST              12 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+       L9:     TO_BOOL
+               POP_JUMP_IF_FALSE       44 (to L10)
+               NOT_TAKEN
+
+229            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              15 ("], 'titles'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+230            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST              16 (<code object <genexpr> at 0x7987c95cf330, file "numpy\_core\_dtype.py", line 230>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+233   L10:     LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              17 ("], 'itemsize'%s%d")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (colon, dtype)
+               LOAD_ATTR               20 (itemsize)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+235            LOAD_FAST_BORROW         1 (includealignedflag)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               22 (isalignedstruct)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L11)
+               NOT_TAKEN
+
+237            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              18 (", 'aligned'%sTrue}")
+               LOAD_FAST_BORROW        10 (colon)
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+241            LOAD_FAST_BORROW        12 (ret)
+               RETURN_VALUE
+
+239   L11:     LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              19 ('}')
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+241            LOAD_FAST_BORROW        12 (ret)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "numpy\_core\_dtype.py", line 216>:
+ 216           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (name)
+               LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         1 (name)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\_core\_dtype.py", line 220>:
+ 220           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 221   L2:     FOR_ITER                18 (to L3)
+               STORE_FAST               1 (fld_dtype)
+               LOAD_GLOBAL              1 (_construction_repr + NULL)
+               LOAD_FAST_BORROW         1 (fld_dtype)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               1 (('short',))
+               CALL_KW                  2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cfaa0, file "numpy\_core\_dtype.py", line 225>:
+ 225           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (offset)
+               LOAD_CONST               0 ('%d')
+               LOAD_FAST_BORROW         1 (offset)
+               BINARY_OP                6 (%)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>:
+ 228           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 8 (to L3)
+               STORE_FAST_LOAD_FAST    17 (title, title)
+               LOAD_CONST               0 (None)
+               IS_OP                    1 (is not)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           10 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cf330, file "numpy\_core\_dtype.py", line 230>:
+ 230           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (title)
+               LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         1 (title)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _aligned_offset at 0x7987c9553430, file "numpy\_core\_dtype.py", line 244>:
+244           RESUME                   0
+
+246           LOAD_FAST_BORROW         0 (offset)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         1 (alignment)
+              BINARY_OP                2 (//)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         1 (alignment)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object _is_packed at 0x128e5270, file "numpy\_core\_dtype.py", line 249>:
+249           RESUME                   0
+
+261           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isalignedstruct)
+              STORE_FAST               1 (align)
+
+262           LOAD_SMALL_INT           1
+              STORE_FAST               2 (max_alignment)
+
+263           LOAD_SMALL_INT           0
+              STORE_FAST               3 (total_offset)
+
+264           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (names)
+              GET_ITER
+      L1:     FOR_ITER               109 (to L4)
+              STORE_FAST               4 (name)
+
+265           LOAD_GLOBAL              5 (_unpack_field + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                6 (fields)
+              LOAD_FAST_BORROW         4 (name)
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   86 (fld_dtype, fld_offset)
+              STORE_FAST               7 (title)
+
+267           LOAD_FAST_BORROW         1 (align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       43 (to L2)
+              NOT_TAKEN
+
+268           LOAD_GLOBAL              9 (_aligned_offset + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (total_offset, fld_dtype)
+              LOAD_ATTR               10 (alignment)
+              CALL                     2
+              STORE_FAST               3 (total_offset)
+
+269           LOAD_GLOBAL             13 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (max_alignment, fld_dtype)
+              LOAD_ATTR               10 (alignment)
+              CALL                     2
+              STORE_FAST               2 (max_alignment)
+
+271   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (fld_offset, total_offset)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        4 (to L3)
+              NOT_TAKEN
+
+272           POP_TOP
+              LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+273   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (total_offset, fld_dtype)
+              LOAD_ATTR               14 (itemsize)
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (total_offset)
+              JUMP_BACKWARD          111 (to L1)
+
+264   L4:     END_FOR
+              POP_ITER
+
+275           LOAD_FAST_BORROW         1 (align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L5)
+              NOT_TAKEN
+
+276           LOAD_GLOBAL              9 (_aligned_offset + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (total_offset, max_alignment)
+              CALL                     2
+              STORE_FAST               3 (total_offset)
+
+278   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (total_offset, dtype)
+              LOAD_ATTR               14 (itemsize)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object _struct_list_str at 0x12848320, file "numpy\_core\_dtype.py", line 281>:
+281           RESUME                   0
+
+282           BUILD_LIST               0
+              STORE_FAST               1 (items)
+
+283           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (names)
+              GET_ITER
+      L1:     FOR_ITER               169 (to L6)
+              STORE_FAST               2 (name)
+
+284           LOAD_GLOBAL              3 (_unpack_field + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (fields)
+              LOAD_FAST_BORROW         2 (name)
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (fld_dtype, fld_offset)
+              STORE_FAST               5 (title)
+
+286           LOAD_CONST               0 ('(')
+              STORE_FAST               6 (item)
+
+287           LOAD_FAST_BORROW         5 (title)
+              POP_JUMP_IF_NONE        20 (to L2)
+              NOT_TAKEN
+
+288           LOAD_FAST_BORROW         6 (item)
+              LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         5 (title)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              LOAD_FAST_BORROW         2 (name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('), ')
+              BUILD_STRING             5
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+              JUMP_FORWARD            12 (to L3)
+
+290   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (item, name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+292   L3:     LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_ATTR                6 (subdtype)
+              POP_JUMP_IF_NONE        41 (to L4)
+              NOT_TAKEN
+
+293           LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_ATTR                6 (subdtype)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (base, shape)
+
+294           LOAD_FAST_BORROW         6 (item)
+              LOAD_GLOBAL              9 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         7 (base)
+              LOAD_CONST               3 (True)
+              LOAD_CONST               4 (('short',))
+              CALL_KW                  2
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              LOAD_FAST_BORROW         8 (shape)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+              JUMP_FORWARD            20 (to L5)
+
+296   L4:     LOAD_FAST_BORROW         6 (item)
+              LOAD_GLOBAL              9 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_CONST               3 (True)
+              LOAD_CONST               4 (('short',))
+              CALL_KW                  2
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+298   L5:     LOAD_FAST_BORROW         6 (item)
+              LOAD_CONST               5 (')')
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+299           LOAD_FAST_BORROW         1 (items)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         6 (item)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          171 (to L1)
+
+283   L6:     END_FOR
+              POP_ITER
+
+301           LOAD_CONST               6 ('[')
+              LOAD_CONST               1 (', ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (items)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (']')
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object _struct_str at 0x7987c98e7030, file "numpy\_core\_dtype.py", line 304>:
+304           RESUME                   0
+
+308           LOAD_FAST_BORROW         1 (include_align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isalignedstruct)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        30 (to L2)
+              NOT_TAKEN
+      L1:     LOAD_GLOBAL              3 (_is_packed + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+309           LOAD_GLOBAL              5 (_struct_list_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               2 (sub)
+              JUMP_FORWARD            11 (to L3)
+
+312   L2:     LOAD_GLOBAL              7 (_struct_dict_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, include_align)
+              CALL                     2
+              STORE_FAST               2 (sub)
+
+315   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               12 (void)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       53 (to L4)
+              NOT_TAKEN
+
+316           LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_ATTR               14 (__module__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('.')
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_ATTR               16 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', ')
+              LOAD_FAST_BORROW         2 (sub)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+              BUILD_STRING             7
+              RETURN_VALUE
+
+318   L4:     LOAD_FAST_BORROW         2 (sub)
+              RETURN_VALUE
+
+Disassembly of <code object _subarray_str at 0x7987c9576e50, file "numpy\_core\_dtype.py", line 321>:
+321           RESUME                   0
+
+322           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (subdtype)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (base, shape)
+
+323           LOAD_CONST               0 ('(')
+              LOAD_GLOBAL              3 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         1 (base)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('short',))
+              CALL_KW                  2
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         2 (shape)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object _name_includes_bit_suffix at 0x7987c98e6a30, file "numpy\_core\_dtype.py", line 326>:
+326           RESUME                   0
+
+327           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (object_)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+329           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+330   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (bool)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+332           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+333   L2:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              POP_JUMP_IF_NOT_NONE     3 (to L3)
+              NOT_TAKEN
+
+334           LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+335   L3:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               10 (flexible)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L4)
+              NOT_TAKEN
+              LOAD_GLOBAL             13 (_isunsized + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+337           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+339   L4:     LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+Disassembly of <code object _name_get at 0x1289f700, file "numpy\_core\_dtype.py", line 342>:
+342           RESUME                   0
+
+345           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isbuiltin)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       23 (to L1)
+              NOT_TAKEN
+
+347           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_ATTR                4 (__name__)
+              RETURN_VALUE
+
+349   L1:     LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR                6 (_legacy)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+              NOT_TAKEN
+
+350           LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (name)
+              JUMP_FORWARD            76 (to L4)
+
+352   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               12 (void)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       24 (to L3)
+              NOT_TAKEN
+
+354           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (name)
+              JUMP_FORWARD            11 (to L4)
+
+356   L3:     LOAD_GLOBAL             15 (_kind_name + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               1 (name)
+
+359   L4:     LOAD_GLOBAL             17 (_name_includes_bit_suffix + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L5)
+              NOT_TAKEN
+
+360           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (name, dtype)
+              LOAD_ATTR               18 (itemsize)
+              LOAD_SMALL_INT           8
+              BINARY_OP                5 (*)
+              FORMAT_SIMPLE
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (name)
+
+363   L5:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               20 (datetime64)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               22 (timedelta64)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       19 (to L6)
+              NOT_TAKEN
+
+364           LOAD_FAST_BORROW         1 (name)
+              LOAD_GLOBAL             25 (_datetime_metadata_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (name)
+
+366   L6:     LOAD_FAST_BORROW         1 (name)
+              RETURN_VALUE
+
+
+# --- Nested code: const[24] = _kind_name (file: numpy\_core\_dtype.py) ---
+
+  23           RESUME                   0
+
+  24           NOP
+
+  25   L1:     LOAD_GLOBAL              0 (_kind_to_stem)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (kind)
+               BINARY_OP               26 ([])
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  26           LOAD_GLOBAL              4 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       32 (to L6)
+               NOT_TAKEN
+               STORE_FAST               1 (e)
+
+  27   L4:     LOAD_GLOBAL              7 (RuntimeError + NULL)
+
+  28           LOAD_CONST               0 ('internal dtype error, unknown kind ')
+               LOAD_FAST                0 (dtype)
+               LOAD_ATTR                2 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+  27           CALL                     1
+
+  29           LOAD_CONST               1 (None)
+
+  27           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               1 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+  26   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+
+# --- Nested code: const[25] = __str__ (file: numpy\_core\_dtype.py) ---
+
+ 32           RESUME                   0
+
+ 33           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (fields)
+              POP_JUMP_IF_NONE        14 (to L1)
+              NOT_TAKEN
+
+ 34           LOAD_GLOBAL              3 (_struct_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('include_align',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+ 35   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (subdtype)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 36           LOAD_GLOBAL              7 (_subarray_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              RETURN_VALUE
+
+ 37   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               10 (type)
+              LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               14 (flexible)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               16 (isnative)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        13 (to L4)
+              NOT_TAKEN
+
+ 38   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               18 (str)
+              RETURN_VALUE
+
+ 40   L4:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               20 (name)
+              RETURN_VALUE
+
+
+# --- Nested code: const[26] = __repr__ (file: numpy\_core\_dtype.py) ---
+
+ 43           RESUME                   0
+
+ 44           LOAD_GLOBAL              1 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_CONST               0 (False)
+              LOAD_CONST               1 (('include_align',))
+              CALL_KW                  2
+              STORE_FAST               1 (arg_str)
+
+ 45           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (isalignedstruct)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 46           LOAD_FAST_BORROW         1 (arg_str)
+              LOAD_CONST               2 (', align=True')
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (arg_str)
+
+ 47   L1:     LOAD_CONST               3 ('dtype(')
+              LOAD_FAST_BORROW         1 (arg_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+
+# --- Nested code: const[27] = _unpack_field (file: numpy\_core\_dtype.py) ---
+
+ 50           RESUME                   0
+
+ 58           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, offset)
+              LOAD_FAST_BORROW         2 (title)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+
+# --- Nested code: const[28] = _isunsized (file: numpy\_core\_dtype.py) ---
+
+ 61           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (itemsize)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+
+# --- Nested code: const[29] = _construction_repr (file: numpy\_core\_dtype.py) ---
+
+ 66           RESUME                   0
+
+ 93           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (fields)
+              POP_JUMP_IF_NONE        13 (to L1)
+              NOT_TAKEN
+
+ 94           LOAD_GLOBAL              3 (_struct_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, include_align)
+              LOAD_CONST               1 (('include_align',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+ 95   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (subdtype)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 96           LOAD_GLOBAL              7 (_subarray_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              RETURN_VALUE
+
+ 98   L2:     LOAD_GLOBAL              9 (_scalar_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (dtype, short)
+              LOAD_CONST               2 (('short',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+
+# --- Nested code: const[30] = _scalar_str (file: numpy\_core\_dtype.py) ---
+
+101            RESUME                   0
+
+102            LOAD_GLOBAL              1 (_byte_order_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               STORE_FAST               2 (byteorder)
+
+104            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (bool)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       13 (to L2)
+               NOT_TAKEN
+
+105            LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+106            LOAD_CONST               0 ("'?'")
+               RETURN_VALUE
+
+108    L1:     LOAD_CONST               1 ("'bool'")
+               RETURN_VALUE
+
+110    L2:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (object_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+113            LOAD_CONST               2 ("'O'")
+               RETURN_VALUE
+
+115    L3:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (bytes_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       39 (to L5)
+               NOT_TAKEN
+
+116            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+117            LOAD_CONST               3 ("'S'")
+               RETURN_VALUE
+
+119    L4:     LOAD_CONST               4 ("'S%d'")
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+121    L5:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (str_)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       51 (to L7)
+               NOT_TAKEN
+
+122            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L6)
+               NOT_TAKEN
+
+123            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ("U'")
+               BUILD_STRING             3
+               RETURN_VALUE
+
+125    L6:     LOAD_CONST               7 ("'%sU%d'")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (byteorder, dtype)
+               LOAD_ATTR               14 (itemsize)
+               LOAD_SMALL_INT           4
+               BINARY_OP               11 (/)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+127    L7:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL             18 (str)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOT_TAKEN
+
+128            LOAD_CONST               8 ("'T'")
+               RETURN_VALUE
+
+130    L8:     LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_ATTR               20 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        47 (to L9)
+               NOT_TAKEN
+
+131            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_ATTR               22 (__name__)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               LOAD_SMALL_INT           8
+               BINARY_OP                5 (*)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+135    L9:     LOAD_GLOBAL             25 (issubclass + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               26 (void)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L11)
+               NOT_TAKEN
+
+136            LOAD_GLOBAL             13 (_isunsized + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L10)
+               NOT_TAKEN
+
+137            LOAD_CONST               9 ("'V'")
+               RETURN_VALUE
+
+139   L10:     LOAD_CONST              10 ("'V%d'")
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+141   L11:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               28 (datetime64)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       19 (to L12)
+               NOT_TAKEN
+
+142            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST              11 ('M8')
+               LOAD_GLOBAL             31 (_datetime_metadata_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+144   L12:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               32 (timedelta64)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       19 (to L13)
+               NOT_TAKEN
+
+145            LOAD_CONST               5 ("'")
+               LOAD_FAST_BORROW         2 (byteorder)
+               FORMAT_SIMPLE
+               LOAD_CONST              12 ('m8')
+               LOAD_GLOBAL             31 (_datetime_metadata_str + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ("'")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+147   L13:     LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               34 (isbuiltin)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L14)
+               NOT_TAKEN
+
+148            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                2 (type)
+               LOAD_ATTR               22 (__name__)
+               RETURN_VALUE
+
+150   L14:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               36 (issubdtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               38 (number)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       94 (to L17)
+               NOT_TAKEN
+
+152            LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L15)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               40 (byteorder)
+               LOAD_CONST              16 (('=', '|'))
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       32 (to L16)
+               NOT_TAKEN
+
+153   L15:     LOAD_CONST              13 ("'%s%c%d'")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (byteorder, dtype)
+               LOAD_ATTR               42 (kind)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BUILD_TUPLE              3
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+157   L16:     LOAD_CONST              14 ("'%s%d'")
+               LOAD_GLOBAL             45 (_kind_name + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               CALL                     1
+               LOAD_SMALL_INT           8
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               14 (itemsize)
+               BINARY_OP                5 (*)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+160   L17:     LOAD_GLOBAL             47 (RuntimeError + NULL)
+
+161            LOAD_CONST              15 ('Internal error: NumPy dtype unrecognized type number')
+
+160            CALL                     1
+               RAISE_VARARGS            1
+
+
+# --- Nested code: const[31] = _byte_order_str (file: numpy\_core\_dtype.py) ---
+
+164           RESUME                   0
+
+167           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (dtype)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (int)
+              CALL                     1
+              LOAD_ATTR                7 (newbyteorder + NULL|self)
+              LOAD_CONST               1 ('S')
+              CALL                     1
+              STORE_FAST               1 (swapped)
+
+168           LOAD_FAST_BORROW         1 (swapped)
+              LOAD_ATTR                7 (newbyteorder + NULL|self)
+              LOAD_CONST               1 ('S')
+              CALL                     1
+              STORE_FAST               2 (native)
+
+170           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (byteorder)
+              STORE_FAST               3 (byteorder)
+
+171           LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               2 ('=')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L1)
+              NOT_TAKEN
+
+172           LOAD_FAST_BORROW         2 (native)
+              LOAD_ATTR                8 (byteorder)
+              RETURN_VALUE
+
+173   L1:     LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               1 ('S')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+175           LOAD_FAST_BORROW         1 (swapped)
+              LOAD_ATTR                8 (byteorder)
+              RETURN_VALUE
+
+176   L2:     LOAD_FAST_BORROW         3 (byteorder)
+              LOAD_CONST               3 ('|')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+177           LOAD_CONST               4 ('')
+              RETURN_VALUE
+
+179   L3:     LOAD_FAST_BORROW         3 (byteorder)
+              RETURN_VALUE
+
+
+# --- Nested code: const[32] = _datetime_metadata_str (file: numpy\_core\_dtype.py) ---
+
+182           RESUME                   0
+
+184           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (datetime_data)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (unit, count)
+
+185           LOAD_FAST_BORROW         1 (unit)
+              LOAD_CONST               0 ('generic')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+186           LOAD_CONST               1 ('')
+              RETURN_VALUE
+
+187   L1:     LOAD_FAST_BORROW         2 (count)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+188           LOAD_CONST               2 ('[')
+              LOAD_FAST_BORROW         1 (unit)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (']')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+190   L2:     LOAD_CONST               2 ('[')
+              LOAD_FAST_BORROW         2 (count)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         1 (unit)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (']')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+
+# --- Nested code: const[33] = _struct_dict_str (file: numpy\_core\_dtype.py) ---
+
+193            RESUME                   0
+
+195            LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                0 (names)
+               STORE_FAST               2 (names)
+
+196            BUILD_LIST               0
+               STORE_FAST               3 (fld_dtypes)
+
+197            BUILD_LIST               0
+               STORE_FAST               4 (offsets)
+
+198            BUILD_LIST               0
+               STORE_FAST               5 (titles)
+
+199            LOAD_FAST_BORROW         2 (names)
+               GET_ITER
+       L1:     FOR_ITER                83 (to L2)
+               STORE_FAST               6 (name)
+
+200            LOAD_GLOBAL              3 (_unpack_field + NULL)
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR                4 (fields)
+               LOAD_FAST_BORROW         6 (name)
+               BINARY_OP               26 ([])
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  120 (fld_dtype, offset)
+               STORE_FAST               9 (title)
+
+201            LOAD_FAST_BORROW         3 (fld_dtypes)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         7 (fld_dtype)
+               CALL                     1
+               POP_TOP
+
+202            LOAD_FAST_BORROW         4 (offsets)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         8 (offset)
+               CALL                     1
+               POP_TOP
+
+203            LOAD_FAST_BORROW         5 (titles)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST_BORROW         9 (title)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           85 (to L1)
+
+199    L2:     END_FOR
+               POP_ITER
+
+207            LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (_core)
+               LOAD_ATTR               12 (arrayprint)
+               LOAD_ATTR               15 (_get_legacy_print_mode + NULL|self)
+               CALL                     0
+               LOAD_SMALL_INT         121
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        6 (to L3)
+               NOT_TAKEN
+
+208            LOAD_CONST               1 (':')
+               STORE_FAST              10 (colon)
+
+209            LOAD_CONST               2 (',')
+               STORE_FAST              11 (fieldsep)
+               JUMP_FORWARD             4 (to L4)
+
+211    L3:     LOAD_CONST               3 (': ')
+               STORE_FAST              10 (colon)
+
+212            LOAD_CONST               4 (', ')
+               STORE_FAST              11 (fieldsep)
+
+215    L4:     LOAD_CONST               5 ("{'names'%s[")
+               LOAD_FAST_BORROW        10 (colon)
+               BINARY_OP                6 (%)
+               STORE_FAST              12 (ret)
+
+216            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST               6 (<code object <genexpr> at 0x7987c942d8a0, file "numpy\_core\_dtype.py", line 216>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         2 (names)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+219            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST               7 ("], 'formats'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+220            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST               9 (<code object <genexpr> at 0x7987c942cad0, file "numpy\_core\_dtype.py", line 220>)
+               MAKE_FUNCTION
+
+221            LOAD_FAST_BORROW         3 (fld_dtypes)
+               GET_ITER
+
+220            CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+224            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              10 ("], 'offsets'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+225            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST              11 (<code object <genexpr> at 0x7987c95cfaa0, file "numpy\_core\_dtype.py", line 225>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         4 (offsets)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+228            LOAD_GLOBAL             18 (any)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     4 (<built-in function any>)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       28 (to L8)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_CONST              12 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+       L5:     FOR_ITER                12 (to L7)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L5)
+       L6:     POP_ITER
+               LOAD_CONST              13 (True)
+               JUMP_FORWARD            17 (to L9)
+       L7:     END_FOR
+               POP_ITER
+               LOAD_CONST              14 (False)
+               JUMP_FORWARD            13 (to L9)
+       L8:     PUSH_NULL
+               LOAD_CONST              12 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+       L9:     TO_BOOL
+               POP_JUMP_IF_FALSE       44 (to L10)
+               NOT_TAKEN
+
+229            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              15 ("], 'titles'")
+               LOAD_FAST_BORROW        10 (colon)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('[')
+               BUILD_STRING             3
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+230            LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (ret, fieldsep)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_CONST              16 (<code object <genexpr> at 0x7987c95cf330, file "numpy\_core\_dtype.py", line 230>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         5 (titles)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+233   L10:     LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              17 ("], 'itemsize'%s%d")
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (colon, dtype)
+               LOAD_ATTR               20 (itemsize)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+235            LOAD_FAST_BORROW         1 (includealignedflag)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         0 (dtype)
+               LOAD_ATTR               22 (isalignedstruct)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L11)
+               NOT_TAKEN
+
+237            LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              18 (", 'aligned'%sTrue}")
+               LOAD_FAST_BORROW        10 (colon)
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+241            LOAD_FAST_BORROW        12 (ret)
+               RETURN_VALUE
+
+239   L11:     LOAD_FAST_BORROW        12 (ret)
+               LOAD_CONST              19 ('}')
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (ret)
+
+241            LOAD_FAST_BORROW        12 (ret)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "numpy\_core\_dtype.py", line 216>:
+ 216           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (name)
+               LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         1 (name)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\_core\_dtype.py", line 220>:
+ 220           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 221   L2:     FOR_ITER                18 (to L3)
+               STORE_FAST               1 (fld_dtype)
+               LOAD_GLOBAL              1 (_construction_repr + NULL)
+               LOAD_FAST_BORROW         1 (fld_dtype)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               1 (('short',))
+               CALL_KW                  2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cfaa0, file "numpy\_core\_dtype.py", line 225>:
+ 225           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (offset)
+               LOAD_CONST               0 ('%d')
+               LOAD_FAST_BORROW         1 (offset)
+               BINARY_OP                6 (%)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9553630, file "numpy\_core\_dtype.py", line 228>:
+ 228           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 8 (to L3)
+               STORE_FAST_LOAD_FAST    17 (title, title)
+               LOAD_CONST               0 (None)
+               IS_OP                    1 (is not)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           10 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cf330, file "numpy\_core\_dtype.py", line 230>:
+ 230           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (title)
+               LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         1 (title)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[34] = _aligned_offset (file: numpy\_core\_dtype.py) ---
+
+244           RESUME                   0
+
+246           LOAD_FAST_BORROW         0 (offset)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         1 (alignment)
+              BINARY_OP                2 (//)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         1 (alignment)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+
+# --- Nested code: const[35] = _is_packed (file: numpy\_core\_dtype.py) ---
+
+249           RESUME                   0
+
+261           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isalignedstruct)
+              STORE_FAST               1 (align)
+
+262           LOAD_SMALL_INT           1
+              STORE_FAST               2 (max_alignment)
+
+263           LOAD_SMALL_INT           0
+              STORE_FAST               3 (total_offset)
+
+264           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (names)
+              GET_ITER
+      L1:     FOR_ITER               109 (to L4)
+              STORE_FAST               4 (name)
+
+265           LOAD_GLOBAL              5 (_unpack_field + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                6 (fields)
+              LOAD_FAST_BORROW         4 (name)
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   86 (fld_dtype, fld_offset)
+              STORE_FAST               7 (title)
+
+267           LOAD_FAST_BORROW         1 (align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       43 (to L2)
+              NOT_TAKEN
+
+268           LOAD_GLOBAL              9 (_aligned_offset + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (total_offset, fld_dtype)
+              LOAD_ATTR               10 (alignment)
+              CALL                     2
+              STORE_FAST               3 (total_offset)
+
+269           LOAD_GLOBAL             13 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (max_alignment, fld_dtype)
+              LOAD_ATTR               10 (alignment)
+              CALL                     2
+              STORE_FAST               2 (max_alignment)
+
+271   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (fld_offset, total_offset)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        4 (to L3)
+              NOT_TAKEN
+
+272           POP_TOP
+              LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+273   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (total_offset, fld_dtype)
+              LOAD_ATTR               14 (itemsize)
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (total_offset)
+              JUMP_BACKWARD          111 (to L1)
+
+264   L4:     END_FOR
+              POP_ITER
+
+275           LOAD_FAST_BORROW         1 (align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L5)
+              NOT_TAKEN
+
+276           LOAD_GLOBAL              9 (_aligned_offset + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (total_offset, max_alignment)
+              CALL                     2
+              STORE_FAST               3 (total_offset)
+
+278   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (total_offset, dtype)
+              LOAD_ATTR               14 (itemsize)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+
+# --- Nested code: const[36] = _struct_list_str (file: numpy\_core\_dtype.py) ---
+
+281           RESUME                   0
+
+282           BUILD_LIST               0
+              STORE_FAST               1 (items)
+
+283           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (names)
+              GET_ITER
+      L1:     FOR_ITER               169 (to L6)
+              STORE_FAST               2 (name)
+
+284           LOAD_GLOBAL              3 (_unpack_field + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                4 (fields)
+              LOAD_FAST_BORROW         2 (name)
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (fld_dtype, fld_offset)
+              STORE_FAST               5 (title)
+
+286           LOAD_CONST               0 ('(')
+              STORE_FAST               6 (item)
+
+287           LOAD_FAST_BORROW         5 (title)
+              POP_JUMP_IF_NONE        20 (to L2)
+              NOT_TAKEN
+
+288           LOAD_FAST_BORROW         6 (item)
+              LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         5 (title)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              LOAD_FAST_BORROW         2 (name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('), ')
+              BUILD_STRING             5
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+              JUMP_FORWARD            12 (to L3)
+
+290   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (item, name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+292   L3:     LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_ATTR                6 (subdtype)
+              POP_JUMP_IF_NONE        41 (to L4)
+              NOT_TAKEN
+
+293           LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_ATTR                6 (subdtype)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (base, shape)
+
+294           LOAD_FAST_BORROW         6 (item)
+              LOAD_GLOBAL              9 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         7 (base)
+              LOAD_CONST               3 (True)
+              LOAD_CONST               4 (('short',))
+              CALL_KW                  2
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', ')
+              LOAD_FAST_BORROW         8 (shape)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+              JUMP_FORWARD            20 (to L5)
+
+296   L4:     LOAD_FAST_BORROW         6 (item)
+              LOAD_GLOBAL              9 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         3 (fld_dtype)
+              LOAD_CONST               3 (True)
+              LOAD_CONST               4 (('short',))
+              CALL_KW                  2
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+298   L5:     LOAD_FAST_BORROW         6 (item)
+              LOAD_CONST               5 (')')
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (item)
+
+299           LOAD_FAST_BORROW         1 (items)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         6 (item)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          171 (to L1)
+
+283   L6:     END_FOR
+              POP_ITER
+
+301           LOAD_CONST               6 ('[')
+              LOAD_CONST               1 (', ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST_BORROW         1 (items)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (']')
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[37] = _struct_str (file: numpy\_core\_dtype.py) ---
+
+304           RESUME                   0
+
+308           LOAD_FAST_BORROW         1 (include_align)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isalignedstruct)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        30 (to L2)
+              NOT_TAKEN
+      L1:     LOAD_GLOBAL              3 (_is_packed + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+309           LOAD_GLOBAL              5 (_struct_list_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               2 (sub)
+              JUMP_FORWARD            11 (to L3)
+
+312   L2:     LOAD_GLOBAL              7 (_struct_dict_str + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (dtype, include_align)
+              CALL                     2
+              STORE_FAST               2 (sub)
+
+315   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               12 (void)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       53 (to L4)
+              NOT_TAKEN
+
+316           LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_ATTR               14 (__module__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('.')
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (type)
+              LOAD_ATTR               16 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', ')
+              LOAD_FAST_BORROW         2 (sub)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+              BUILD_STRING             7
+              RETURN_VALUE
+
+318   L4:     LOAD_FAST_BORROW         2 (sub)
+              RETURN_VALUE
+
+
+# --- Nested code: const[38] = _subarray_str (file: numpy\_core\_dtype.py) ---
+
+321           RESUME                   0
+
+322           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (subdtype)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (base, shape)
+
+323           LOAD_CONST               0 ('(')
+              LOAD_GLOBAL              3 (_construction_repr + NULL)
+              LOAD_FAST_BORROW         1 (base)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('short',))
+              CALL_KW                  2
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         2 (shape)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+
+# --- Nested code: const[39] = _name_includes_bit_suffix (file: numpy\_core\_dtype.py) ---
+
+326           RESUME                   0
+
+327           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (object_)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+329           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+330   L1:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (bool)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+332           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+333   L2:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (type)
+              POP_JUMP_IF_NOT_NONE     3 (to L3)
+              NOT_TAKEN
+
+334           LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+335   L3:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               10 (flexible)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L4)
+              NOT_TAKEN
+              LOAD_GLOBAL             13 (_isunsized + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+337           LOAD_CONST               0 (False)
+              RETURN_VALUE
+
+339   L4:     LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+
+# --- Nested code: const[40] = _name_get (file: numpy\_core\_dtype.py) ---
+
+342           RESUME                   0
+
+345           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                0 (isbuiltin)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       23 (to L1)
+              NOT_TAKEN
+
+347           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_ATTR                4 (__name__)
+              RETURN_VALUE
+
+349   L1:     LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR                6 (_legacy)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+              NOT_TAKEN
+
+350           LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (name)
+              JUMP_FORWARD            76 (to L4)
+
+352   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               12 (void)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       24 (to L3)
+              NOT_TAKEN
+
+354           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (name)
+              JUMP_FORWARD            11 (to L4)
+
+356   L3:     LOAD_GLOBAL             15 (_kind_name + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               1 (name)
+
+359   L4:     LOAD_GLOBAL             17 (_name_includes_bit_suffix + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L5)
+              NOT_TAKEN
+
+360           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (name, dtype)
+              LOAD_ATTR               18 (itemsize)
+              LOAD_SMALL_INT           8
+              BINARY_OP                5 (*)
+              FORMAT_SIMPLE
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (name)
+
+363   L5:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                2 (type)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               20 (datetime64)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               22 (timedelta64)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       19 (to L6)
+              NOT_TAKEN
+
+364           LOAD_FAST_BORROW         1 (name)
+              LOAD_GLOBAL             25 (_datetime_metadata_str + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (name)
+
+366   L6:     LOAD_FAST_BORROW         1 (name)
+              RETURN_VALUE

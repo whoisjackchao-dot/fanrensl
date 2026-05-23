@@ -1,0 +1,1061 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_array_api_info.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_array_api_info.py
+
+# Constants:
+#   0: '\nArray API Inspection namespace\n\nThis is the namespace for inspection functions as defined by the ar...'
+#   1: ('bool', 'complex64', 'complex128', 'dtype', 'float32', 'float64', 'int8', 'int16', 'int32', 'int64', 'intp', 'uint8', 'uint16', 'uint32', 'uint64')
+#   2: <code object __array_namespace_info__ at 0x7987c997bcc0, file "numpy\_array_api_info.py", line 29>
+#   3: '__array_namespace_info__'
+#   4: None
+
+# Names:
+#   0: __doc__
+#   1: numpy._core
+#   2: bool
+#   3: complex64
+#   4: complex128
+#   5: dtype
+#   6: float32
+#   7: float64
+#   8: int8
+#   9: int16
+#   10: int32
+#   11: int64
+#   12: intp
+#   13: uint8
+#   14: uint16
+#   15: uint32
+#   16: uint64
+#   17: __array_namespace_info__
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nArray API Inspection namespace\n\nThis is the namespace for inspection functions as defined by the array API\nstandard. See\nhttps://data-apis.org/array-api/latest/API_specification/inspection.html for\nmore details.\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('bool', 'complex64', 'complex128', 'dtype', 'float32', 'float64', 'int8', 'int16', 'int32', 'int64', 'intp', 'uint8', 'uint16', 'uint32', 'uint64'))
+              IMPORT_NAME              1 (numpy._core)
+              IMPORT_FROM              2 (bool)
+              STORE_NAME               2 (bool)
+              IMPORT_FROM              3 (complex64)
+              STORE_NAME               3 (complex64)
+              IMPORT_FROM              4 (complex128)
+              STORE_NAME               4 (complex128)
+              IMPORT_FROM              5 (dtype)
+              STORE_NAME               5 (dtype)
+              IMPORT_FROM              6 (float32)
+              STORE_NAME               6 (float32)
+              IMPORT_FROM              7 (float64)
+              STORE_NAME               7 (float64)
+              IMPORT_FROM              8 (int8)
+              STORE_NAME               8 (int8)
+              IMPORT_FROM              9 (int16)
+              STORE_NAME               9 (int16)
+              IMPORT_FROM             10 (int32)
+              STORE_NAME              10 (int32)
+              IMPORT_FROM             11 (int64)
+              STORE_NAME              11 (int64)
+              IMPORT_FROM             12 (intp)
+              STORE_NAME              12 (intp)
+              IMPORT_FROM             13 (uint8)
+              STORE_NAME              13 (uint8)
+              IMPORT_FROM             14 (uint16)
+              STORE_NAME              14 (uint16)
+              IMPORT_FROM             15 (uint32)
+              STORE_NAME              15 (uint32)
+              IMPORT_FROM             16 (uint64)
+              STORE_NAME              16 (uint64)
+              POP_TOP
+
+ 29           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               2 (<code object __array_namespace_info__ at 0x7987c997bcc0, file "numpy\_array_api_info.py", line 29>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('__array_namespace_info__')
+              CALL                     2
+              STORE_NAME              17 (__array_namespace_info__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __array_namespace_info__ at 0x7987c997bcc0, file "numpy\_array_api_info.py", line 29>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  29           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('__array_namespace_info__')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          29
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  30           LOAD_CONST               1 ("\nGet the array API inspection namespace for NumPy.\n\nThe array API inspection namespace defines the following functions:\n\n- capabilities()\n- default_device()\n- default_dtypes()\n- dtypes()\n- devices()\n\nSee\nhttps://data-apis.org/array-api/latest/API_specification/inspection.html\nfor more details.\n\nReturns\n-------\ninfo : ModuleType\n    The array API inspection namespace for NumPy.\n\nExamples\n--------\n>>> info = np.__array_namespace_info__()\n>>> info.default_dtypes()\n{'real floating': numpy.float64,\n 'complex floating': numpy.complex128,\n 'integral': numpy.int64,\n 'indexing': numpy.int64}\n\n")
+               STORE_NAME               4 (__doc__)
+
+  61           LOAD_CONST               2 ('numpy')
+               STORE_NAME               1 (__module__)
+
+  63           LOAD_CONST               3 (<code object capabilities at 0x7987c9486010, file "numpy\_array_api_info.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (capabilities)
+
+ 107           LOAD_CONST               4 (<code object default_device at 0x7987c958edb0, file "numpy\_array_api_info.py", line 107>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (default_device)
+
+ 134           LOAD_CONST               5 ('device')
+               LOAD_CONST               6 (None)
+               BUILD_MAP                1
+               LOAD_CONST               7 (<code object default_dtypes at 0x7987c99437b0, file "numpy\_array_api_info.py", line 134>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               7 (default_dtypes)
+
+ 186           LOAD_CONST               5 ('device')
+               LOAD_CONST               6 (None)
+               LOAD_CONST               8 ('kind')
+               LOAD_CONST               6 (None)
+               BUILD_MAP                2
+               LOAD_CONST               9 (<code object dtypes at 0x128eb2b0, file "numpy\_array_api_info.py", line 186>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               8 (dtypes)
+
+ 321           LOAD_CONST              10 (<code object devices at 0x7987c941d0d0, file "numpy\_array_api_info.py", line 321>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (devices)
+               LOAD_CONST              11 (())
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object capabilities at 0x7987c9486010, file "numpy\_array_api_info.py", line 63>:
+ 63           RESUME                   0
+
+102           LOAD_CONST               1 ('boolean indexing')
+              LOAD_CONST               2 (True)
+
+103           LOAD_CONST               3 ('data-dependent shapes')
+              LOAD_CONST               2 (True)
+
+104           LOAD_CONST               4 ('max dimensions')
+              LOAD_SMALL_INT          64
+
+101           BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object default_device at 0x7987c958edb0, file "numpy\_array_api_info.py", line 107>:
+107           RESUME                   0
+
+132           LOAD_CONST               1 ('cpu')
+              RETURN_VALUE
+
+Disassembly of <code object default_dtypes at 0x7987c99437b0, file "numpy\_array_api_info.py", line 134>:
+134           RESUME                   0
+
+174           LOAD_FAST_BORROW         1 (device)
+              LOAD_CONST               6 (('cpu', None))
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+
+175           LOAD_GLOBAL              1 (ValueError + NULL)
+
+176           LOAD_CONST               1 ('Device not understood. Only "cpu" is allowed, but received: ')
+
+177           LOAD_FAST_BORROW         1 (device)
+              FORMAT_SIMPLE
+
+176           BUILD_STRING             2
+
+175           CALL                     1
+              RAISE_VARARGS            1
+
+180   L1:     LOAD_CONST               2 ('real floating')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              4 (float64)
+              CALL                     1
+
+181           LOAD_CONST               3 ('complex floating')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              6 (complex128)
+              CALL                     1
+
+182           LOAD_CONST               4 ('integral')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              8 (intp)
+              CALL                     1
+
+183           LOAD_CONST               5 ('indexing')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              8 (intp)
+              CALL                     1
+
+179           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object dtypes at 0x128eb2b0, file "numpy\_array_api_info.py", line 186>:
+186            RESUME                   0
+
+241            LOAD_FAST_BORROW         1 (device)
+               LOAD_CONST              23 (('cpu', None))
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       15 (to L1)
+               NOT_TAKEN
+
+242            LOAD_GLOBAL              1 (ValueError + NULL)
+
+243            LOAD_CONST               1 ('Device not understood. Only "cpu" is allowed, but received: ')
+
+244            LOAD_FAST_BORROW         1 (device)
+               FORMAT_SIMPLE
+
+243            BUILD_STRING             2
+
+242            CALL                     1
+               RAISE_VARARGS            1
+
+246    L1:     LOAD_FAST_BORROW         2 (kind)
+               POP_JUMP_IF_NOT_NONE   198 (to L2)
+               NOT_TAKEN
+
+248            LOAD_CONST               2 ('bool')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              4 (bool)
+               CALL                     1
+
+249            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+250            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+251            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+252            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+253            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+254            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+255            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+256            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+257            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+258            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+259            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+260            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+247            BUILD_MAP               13
+               RETURN_VALUE
+
+262    L2:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST               2 ('bool')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L3)
+               NOT_TAKEN
+
+263            LOAD_CONST               2 ('bool')
+               LOAD_GLOBAL              4 (bool)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+264    L3:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              15 ('signed integer')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       63 (to L4)
+               NOT_TAKEN
+
+266            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+267            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+268            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+269            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+265            BUILD_MAP                4
+               RETURN_VALUE
+
+271    L4:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              16 ('unsigned integer')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       63 (to L5)
+               NOT_TAKEN
+
+273            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+274            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+275            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+276            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+272            BUILD_MAP                4
+               RETURN_VALUE
+
+278    L5:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              17 ('integral')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      123 (to L6)
+               NOT_TAKEN
+
+280            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+281            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+282            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+283            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+284            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+285            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+286            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+287            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+279            BUILD_MAP                8
+               RETURN_VALUE
+
+289    L6:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              18 ('real floating')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       33 (to L7)
+               NOT_TAKEN
+
+291            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+292            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+290            BUILD_MAP                2
+               RETURN_VALUE
+
+294    L7:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              19 ('complex floating')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       33 (to L8)
+               NOT_TAKEN
+
+296            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+297            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+295            BUILD_MAP                2
+               RETURN_VALUE
+
+299    L8:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              20 ('numeric')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      183 (to L9)
+               NOT_TAKEN
+
+301            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+302            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+303            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+304            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+305            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+306            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+307            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+308            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+309            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+310            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+311            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+312            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+300            BUILD_MAP               12
+               RETURN_VALUE
+
+314    L9:     LOAD_GLOBAL             31 (isinstance + NULL)
+               LOAD_FAST_BORROW         2 (kind)
+               LOAD_GLOBAL             32 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       47 (to L12)
+               NOT_TAKEN
+
+315            BUILD_MAP                0
+               STORE_FAST               3 (res)
+
+316            LOAD_FAST_BORROW         2 (kind)
+               GET_ITER
+      L10:     FOR_ITER                36 (to L11)
+               STORE_FAST               4 (k)
+
+317            LOAD_FAST_BORROW         3 (res)
+               LOAD_ATTR               35 (update + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               37 (dtypes + NULL|self)
+               LOAD_FAST_BORROW         4 (k)
+               LOAD_CONST              21 (('kind',))
+               CALL_KW                  1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           38 (to L10)
+
+316   L11:     END_FOR
+               POP_ITER
+
+318            LOAD_FAST_BORROW         3 (res)
+               RETURN_VALUE
+
+319   L12:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST              22 ('unsupported kind: ')
+               LOAD_FAST_BORROW         2 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+Disassembly of <code object devices at 0x7987c941d0d0, file "numpy\_array_api_info.py", line 321>:
+321           RESUME                   0
+
+346           LOAD_CONST               1 ('cpu')
+              BUILD_LIST               1
+              RETURN_VALUE
+
+
+# --- Nested code: const[2] = __array_namespace_info__ (file: numpy\_array_api_info.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  29           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('__array_namespace_info__')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          29
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  30           LOAD_CONST               1 ("\nGet the array API inspection namespace for NumPy.\n\nThe array API inspection namespace defines the following functions:\n\n- capabilities()\n- default_device()\n- default_dtypes()\n- dtypes()\n- devices()\n\nSee\nhttps://data-apis.org/array-api/latest/API_specification/inspection.html\nfor more details.\n\nReturns\n-------\ninfo : ModuleType\n    The array API inspection namespace for NumPy.\n\nExamples\n--------\n>>> info = np.__array_namespace_info__()\n>>> info.default_dtypes()\n{'real floating': numpy.float64,\n 'complex floating': numpy.complex128,\n 'integral': numpy.int64,\n 'indexing': numpy.int64}\n\n")
+               STORE_NAME               4 (__doc__)
+
+  61           LOAD_CONST               2 ('numpy')
+               STORE_NAME               1 (__module__)
+
+  63           LOAD_CONST               3 (<code object capabilities at 0x7987c9486010, file "numpy\_array_api_info.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (capabilities)
+
+ 107           LOAD_CONST               4 (<code object default_device at 0x7987c958edb0, file "numpy\_array_api_info.py", line 107>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (default_device)
+
+ 134           LOAD_CONST               5 ('device')
+               LOAD_CONST               6 (None)
+               BUILD_MAP                1
+               LOAD_CONST               7 (<code object default_dtypes at 0x7987c99437b0, file "numpy\_array_api_info.py", line 134>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               7 (default_dtypes)
+
+ 186           LOAD_CONST               5 ('device')
+               LOAD_CONST               6 (None)
+               LOAD_CONST               8 ('kind')
+               LOAD_CONST               6 (None)
+               BUILD_MAP                2
+               LOAD_CONST               9 (<code object dtypes at 0x128eb2b0, file "numpy\_array_api_info.py", line 186>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               8 (dtypes)
+
+ 321           LOAD_CONST              10 (<code object devices at 0x7987c941d0d0, file "numpy\_array_api_info.py", line 321>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (devices)
+               LOAD_CONST              11 (())
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object capabilities at 0x7987c9486010, file "numpy\_array_api_info.py", line 63>:
+ 63           RESUME                   0
+
+102           LOAD_CONST               1 ('boolean indexing')
+              LOAD_CONST               2 (True)
+
+103           LOAD_CONST               3 ('data-dependent shapes')
+              LOAD_CONST               2 (True)
+
+104           LOAD_CONST               4 ('max dimensions')
+              LOAD_SMALL_INT          64
+
+101           BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object default_device at 0x7987c958edb0, file "numpy\_array_api_info.py", line 107>:
+107           RESUME                   0
+
+132           LOAD_CONST               1 ('cpu')
+              RETURN_VALUE
+
+Disassembly of <code object default_dtypes at 0x7987c99437b0, file "numpy\_array_api_info.py", line 134>:
+134           RESUME                   0
+
+174           LOAD_FAST_BORROW         1 (device)
+              LOAD_CONST               6 (('cpu', None))
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+
+175           LOAD_GLOBAL              1 (ValueError + NULL)
+
+176           LOAD_CONST               1 ('Device not understood. Only "cpu" is allowed, but received: ')
+
+177           LOAD_FAST_BORROW         1 (device)
+              FORMAT_SIMPLE
+
+176           BUILD_STRING             2
+
+175           CALL                     1
+              RAISE_VARARGS            1
+
+180   L1:     LOAD_CONST               2 ('real floating')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              4 (float64)
+              CALL                     1
+
+181           LOAD_CONST               3 ('complex floating')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              6 (complex128)
+              CALL                     1
+
+182           LOAD_CONST               4 ('integral')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              8 (intp)
+              CALL                     1
+
+183           LOAD_CONST               5 ('indexing')
+              LOAD_GLOBAL              3 (dtype + NULL)
+              LOAD_GLOBAL              8 (intp)
+              CALL                     1
+
+179           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object dtypes at 0x128eb2b0, file "numpy\_array_api_info.py", line 186>:
+186            RESUME                   0
+
+241            LOAD_FAST_BORROW         1 (device)
+               LOAD_CONST              23 (('cpu', None))
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       15 (to L1)
+               NOT_TAKEN
+
+242            LOAD_GLOBAL              1 (ValueError + NULL)
+
+243            LOAD_CONST               1 ('Device not understood. Only "cpu" is allowed, but received: ')
+
+244            LOAD_FAST_BORROW         1 (device)
+               FORMAT_SIMPLE
+
+243            BUILD_STRING             2
+
+242            CALL                     1
+               RAISE_VARARGS            1
+
+246    L1:     LOAD_FAST_BORROW         2 (kind)
+               POP_JUMP_IF_NOT_NONE   198 (to L2)
+               NOT_TAKEN
+
+248            LOAD_CONST               2 ('bool')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              4 (bool)
+               CALL                     1
+
+249            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+250            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+251            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+252            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+253            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+254            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+255            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+256            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+257            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+258            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+259            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+260            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+247            BUILD_MAP               13
+               RETURN_VALUE
+
+262    L2:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST               2 ('bool')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L3)
+               NOT_TAKEN
+
+263            LOAD_CONST               2 ('bool')
+               LOAD_GLOBAL              4 (bool)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+264    L3:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              15 ('signed integer')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       63 (to L4)
+               NOT_TAKEN
+
+266            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+267            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+268            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+269            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+265            BUILD_MAP                4
+               RETURN_VALUE
+
+271    L4:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              16 ('unsigned integer')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       63 (to L5)
+               NOT_TAKEN
+
+273            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+274            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+275            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+276            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+272            BUILD_MAP                4
+               RETURN_VALUE
+
+278    L5:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              17 ('integral')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      123 (to L6)
+               NOT_TAKEN
+
+280            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+281            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+282            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+283            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+284            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+285            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+286            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+287            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+279            BUILD_MAP                8
+               RETURN_VALUE
+
+289    L6:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              18 ('real floating')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       33 (to L7)
+               NOT_TAKEN
+
+291            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+292            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+290            BUILD_MAP                2
+               RETURN_VALUE
+
+294    L7:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              19 ('complex floating')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       33 (to L8)
+               NOT_TAKEN
+
+296            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+297            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+295            BUILD_MAP                2
+               RETURN_VALUE
+
+299    L8:     LOAD_FAST_BORROW         2 (kind)
+               LOAD_CONST              20 ('numeric')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      183 (to L9)
+               NOT_TAKEN
+
+301            LOAD_CONST               3 ('int8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              6 (int8)
+               CALL                     1
+
+302            LOAD_CONST               4 ('int16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL              8 (int16)
+               CALL                     1
+
+303            LOAD_CONST               5 ('int32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             10 (int32)
+               CALL                     1
+
+304            LOAD_CONST               6 ('int64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             12 (int64)
+               CALL                     1
+
+305            LOAD_CONST               7 ('uint8')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             14 (uint8)
+               CALL                     1
+
+306            LOAD_CONST               8 ('uint16')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             16 (uint16)
+               CALL                     1
+
+307            LOAD_CONST               9 ('uint32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             18 (uint32)
+               CALL                     1
+
+308            LOAD_CONST              10 ('uint64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             20 (uint64)
+               CALL                     1
+
+309            LOAD_CONST              11 ('float32')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             22 (float32)
+               CALL                     1
+
+310            LOAD_CONST              12 ('float64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             24 (float64)
+               CALL                     1
+
+311            LOAD_CONST              13 ('complex64')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             26 (complex64)
+               CALL                     1
+
+312            LOAD_CONST              14 ('complex128')
+               LOAD_GLOBAL              3 (dtype + NULL)
+               LOAD_GLOBAL             28 (complex128)
+               CALL                     1
+
+300            BUILD_MAP               12
+               RETURN_VALUE
+
+314    L9:     LOAD_GLOBAL             31 (isinstance + NULL)
+               LOAD_FAST_BORROW         2 (kind)
+               LOAD_GLOBAL             32 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       47 (to L12)
+               NOT_TAKEN
+
+315            BUILD_MAP                0
+               STORE_FAST               3 (res)
+
+316            LOAD_FAST_BORROW         2 (kind)
+               GET_ITER
+      L10:     FOR_ITER                36 (to L11)
+               STORE_FAST               4 (k)
+
+317            LOAD_FAST_BORROW         3 (res)
+               LOAD_ATTR               35 (update + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               37 (dtypes + NULL|self)
+               LOAD_FAST_BORROW         4 (k)
+               LOAD_CONST              21 (('kind',))
+               CALL_KW                  1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           38 (to L10)
+
+316   L11:     END_FOR
+               POP_ITER
+
+318            LOAD_FAST_BORROW         3 (res)
+               RETURN_VALUE
+
+319   L12:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST              22 ('unsupported kind: ')
+               LOAD_FAST_BORROW         2 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+Disassembly of <code object devices at 0x7987c941d0d0, file "numpy\_array_api_info.py", line 321>:
+321           RESUME                   0
+
+346           LOAD_CONST               1 ('cpu')
+              BUILD_LIST               1
+              RETURN_VALUE

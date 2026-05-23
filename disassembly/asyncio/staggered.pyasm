@@ -1,0 +1,1429 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/staggered.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\staggered.py
+
+# Constants:
+#   0: 'Support for running coroutines in parallel with staggered start times.'
+#   1: None
+#   2: ('events',)
+#   3: ('exceptions',)
+#   4: ('locks',)
+#   5: ('tasks',)
+#   6: ('futures',)
+#   7: 'loop'
+#   8: <code object staggered_race at 0x1291e0f0, file "asyncio\staggered.py", line 14>
+#   9: ('staggered_race',)
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: contextlib
+#   3: 
+#   4: events
+#   5: exceptions
+#   6: exceptions_mod
+#   7: locks
+#   8: tasks
+#   9: futures
+#   10: staggered_race
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Support for running coroutines in parallel with staggered start times.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               9 (('staggered_race',))
+              STORE_NAME               1 (__all__)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (contextlib)
+              STORE_NAME               2 (contextlib)
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('events',))
+              IMPORT_NAME              3
+              IMPORT_FROM              4 (events)
+              STORE_NAME               4 (events)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('exceptions',))
+              IMPORT_NAME              3
+              IMPORT_FROM              5 (exceptions)
+              STORE_NAME               6 (exceptions_mod)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('locks',))
+              IMPORT_NAME              3
+              IMPORT_FROM              7 (locks)
+              STORE_NAME               7 (locks)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('tasks',))
+              IMPORT_NAME              3
+              IMPORT_FROM              8 (tasks)
+              STORE_NAME               8 (tasks)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('futures',))
+              IMPORT_NAME              3
+              IMPORT_FROM              9 (futures)
+              STORE_NAME               9 (futures)
+              POP_TOP
+
+ 14           LOAD_CONST               7 ('loop')
+              LOAD_CONST               1 (None)
+              BUILD_MAP                1
+              LOAD_CONST               8 (<code object staggered_race at 0x1291e0f0, file "asyncio\staggered.py", line 14>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              10 (staggered_race)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object staggered_race at 0x1291e0f0, file "asyncio\staggered.py", line 14>:
+  --            MAKE_CELL                1 (delay)
+                MAKE_CELL                2 (loop)
+                MAKE_CELL                8 (enum_coro_fns)
+                MAKE_CELL                9 (exceptions)
+                MAKE_CELL               10 (on_completed_fut)
+                MAKE_CELL               11 (parent_task)
+                MAKE_CELL               12 (run_one_coro)
+                MAKE_CELL               13 (running_tasks)
+                MAKE_CELL               14 (task_done)
+                MAKE_CELL               15 (unhandled_exceptions)
+                MAKE_CELL               16 (winner_index)
+                MAKE_CELL               17 (winner_result)
+
+  14            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  66            LOAD_DEREF               2 (loop)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L2)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (get_running_loop)
+                PUSH_NULL
+                CALL                     0
+        L2:     STORE_DEREF              2 (loop)
+
+  67            LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_DEREF               2 (loop)
+                CALL                     1
+                STORE_DEREF             11 (parent_task)
+
+  68            LOAD_GLOBAL              9 (enumerate + NULL)
+                LOAD_FAST_BORROW         0 (coro_fns)
+                CALL                     1
+                STORE_DEREF              8 (enum_coro_fns)
+
+  69            LOAD_CONST               1 (None)
+                STORE_DEREF             17 (winner_result)
+
+  70            LOAD_CONST               1 (None)
+                STORE_DEREF             16 (winner_index)
+
+  71            BUILD_LIST               0
+                STORE_DEREF             15 (unhandled_exceptions)
+
+  72            BUILD_LIST               0
+                STORE_DEREF              9 (exceptions)
+
+  73            LOAD_GLOBAL             11 (set + NULL)
+                CALL                     0
+                STORE_DEREF             13 (running_tasks)
+
+  74            LOAD_CONST               1 (None)
+                STORE_DEREF             10 (on_completed_fut)
+
+  76            LOAD_FAST_BORROW        10 (on_completed_fut)
+                LOAD_FAST_BORROW        11 (parent_task)
+                LOAD_FAST_BORROW        13 (running_tasks)
+                LOAD_FAST_BORROW        15 (unhandled_exceptions)
+                BUILD_TUPLE              4
+                LOAD_CONST               2 (<code object task_done at 0x128d0b20, file "asyncio\staggered.py", line 76>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_DEREF             14 (task_done)
+
+  94            LOAD_CONST               3 (<code object __annotate__ at 0x7987c94866a0, file "asyncio\staggered.py", line 94>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         1 (delay)
+                LOAD_FAST_BORROW         8 (enum_coro_fns)
+                LOAD_FAST_BORROW         9 (exceptions)
+                LOAD_FAST_BORROW         2 (loop)
+                LOAD_FAST_BORROW        11 (parent_task)
+                LOAD_FAST_BORROW        12 (run_one_coro)
+                LOAD_FAST_BORROW        13 (running_tasks)
+                LOAD_FAST_BORROW        14 (task_done)
+                LOAD_FAST_BORROW        16 (winner_index)
+                LOAD_FAST_BORROW        17 (winner_result)
+                BUILD_TUPLE             10
+                LOAD_CONST               4 (<code object run_one_coro at 0x128ea2d0, file "asyncio\staggered.py", line 94>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE  16 (annotate)
+                STORE_DEREF             12 (run_one_coro)
+
+ 151            LOAD_CONST               1 (None)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 152    L3:     NOP
+
+ 153    L4:     LOAD_GLOBAL             12 (locks)
+                LOAD_ATTR               14 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (ok_to_start)
+
+ 154            LOAD_DEREF               2 (loop)
+                LOAD_ATTR               17 (create_task + NULL|self)
+                LOAD_DEREF              12 (run_one_coro)
+                PUSH_NULL
+                LOAD_FAST_BORROW         4 (ok_to_start)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                CALL                     1
+                STORE_FAST               5 (first_task)
+
+ 155            LOAD_GLOBAL             18 (futures)
+                LOAD_ATTR               20 (future_add_to_awaited_by)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (first_task)
+                LOAD_DEREF              11 (parent_task)
+                CALL                     2
+                POP_TOP
+
+ 156            LOAD_DEREF              13 (running_tasks)
+                LOAD_ATTR               23 (add + NULL|self)
+                LOAD_FAST_BORROW         5 (first_task)
+                CALL                     1
+                POP_TOP
+
+ 157            LOAD_FAST_BORROW         5 (first_task)
+                LOAD_ATTR               25 (add_done_callback + NULL|self)
+                LOAD_DEREF              14 (task_done)
+                CALL                     1
+                POP_TOP
+
+ 159            LOAD_FAST_BORROW         4 (ok_to_start)
+                LOAD_ATTR               11 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 160            LOAD_CONST               1 (None)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 162    L5:     LOAD_DEREF              13 (running_tasks)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       32 (to L15)
+        L6:     NOT_TAKEN
+
+ 163    L7:     LOAD_DEREF               2 (loop)
+                LOAD_ATTR               27 (create_future + NULL|self)
+                CALL                     0
+                STORE_DEREF             10 (on_completed_fut)
+
+ 164    L8:     NOP
+
+ 165    L9:     LOAD_DEREF              10 (on_completed_fut)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                POP_TOP
+
+ 170   L14:     LOAD_CONST               1 (None)
+                STORE_DEREF             10 (on_completed_fut)
+                JUMP_BACKWARD           39 (to L5)
+
+ 171   L15:     LOAD_DEREF              15 (unhandled_exceptions)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L18)
+       L16:     NOT_TAKEN
+
+ 174   L17:     LOAD_GLOBAL             37 (ExceptionGroup + NULL)
+                LOAD_CONST               5 ('staggered race failed')
+                LOAD_DEREF              15 (unhandled_exceptions)
+                CALL                     2
+                RAISE_VARARGS            1
+
+ 175   L18:     LOAD_FAST                3 (propagate_cancellation_error)
+                POP_JUMP_IF_NONE         3 (to L19)
+                NOT_TAKEN
+
+ 176            LOAD_FAST                3 (propagate_cancellation_error)
+                RAISE_VARARGS            1
+
+ 177   L19:     LOAD_DEREF              17 (winner_result)
+                LOAD_DEREF              16 (winner_index)
+                LOAD_DEREF               9 (exceptions)
+                BUILD_TUPLE              3
+
+ 179   L20:     DELETE_DEREF             9 (exceptions)
+                DELETE_FAST              3 (propagate_cancellation_error)
+                DELETE_DEREF            15 (unhandled_exceptions)
+                DELETE_DEREF            11 (parent_task)
+                RETURN_VALUE
+
+ 165   L21:     CLEANUP_THROW
+       L22:     JUMP_BACKWARD_NO_INTERRUPT 43 (to L13)
+
+  --   L23:     PUSH_EXC_INFO
+
+ 166            LOAD_GLOBAL             28 (exceptions_mod)
+                LOAD_ATTR               30 (CancelledError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       48 (to L29)
+                NOT_TAKEN
+                STORE_FAST               6 (ex)
+
+ 167   L24:     LOAD_FAST                6 (ex)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 168            LOAD_DEREF              13 (running_tasks)
+                GET_ITER
+       L25:     FOR_ITER                29 (to L26)
+                STORE_FAST               7 (task)
+
+ 169            LOAD_FAST                7 (task)
+                LOAD_ATTR               32 (cancel)
+                PUSH_NULL
+                LOAD_FAST                6 (ex)
+                LOAD_ATTR               34 (args)
+                PUSH_NULL
+                CALL_FUNCTION_EX
+                POP_TOP
+                JUMP_BACKWARD           31 (to L25)
+
+ 168   L26:     END_FOR
+                POP_ITER
+       L27:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               6 (ex)
+                DELETE_FAST              6 (ex)
+                JUMP_BACKWARD_NO_INTERRUPT 104 (to L14)
+
+  --   L28:     LOAD_CONST               1 (None)
+                STORE_FAST               6 (ex)
+                DELETE_FAST              6 (ex)
+                RERAISE                  1
+
+ 166   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L31:     PUSH_EXC_INFO
+
+ 179            DELETE_DEREF             9 (exceptions)
+                DELETE_FAST              3 (propagate_cancellation_error)
+                DELETE_DEREF            15 (unhandled_exceptions)
+                DELETE_DEREF            11 (parent_task)
+                RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L33 [0] lasti
+  L4 to L6 -> L31 [0]
+  L7 to L8 -> L31 [0]
+  L9 to L11 -> L23 [0]
+  L11 to L12 -> L21 [2]
+  L12 to L14 -> L23 [0]
+  L14 to L16 -> L31 [0]
+  L17 to L20 -> L31 [0]
+  L20 to L21 -> L33 [0] lasti
+  L21 to L22 -> L23 [0]
+  L23 to L24 -> L30 [1] lasti
+  L24 to L27 -> L28 [1] lasti
+  L27 to L28 -> L31 [0]
+  L28 to L30 -> L30 [1] lasti
+  L30 to L31 -> L31 [0]
+  L31 to L32 -> L32 [1] lasti
+  L32 to L33 -> L33 [0] lasti
+
+Disassembly of <code object task_done at 0x128d0b20, file "asyncio\staggered.py", line 76>:
+  --           COPY_FREE_VARS           4
+
+  76           RESUME                   0
+
+  77           LOAD_DEREF               4 (running_tasks)
+               LOAD_ATTR                1 (discard + NULL|self)
+               LOAD_FAST_BORROW         0 (task)
+               CALL                     1
+               POP_TOP
+
+  78           LOAD_GLOBAL              2 (futures)
+               LOAD_ATTR                4 (future_discard_from_awaited_by)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_DEREF               3 (parent_task)
+               CALL                     2
+               POP_TOP
+
+  80           LOAD_DEREF               2 (on_completed_fut)
+               POP_JUMP_IF_NONE        48 (to L1)
+               NOT_TAKEN
+
+  81           LOAD_DEREF               2 (on_completed_fut)
+               LOAD_ATTR                7 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        26 (to L1)
+               NOT_TAKEN
+
+  82           LOAD_DEREF               4 (running_tasks)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L1)
+               NOT_TAKEN
+
+  84           LOAD_DEREF               2 (on_completed_fut)
+               LOAD_ATTR                9 (set_result + NULL|self)
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+
+  86   L1:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               11 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+  87           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  89   L2:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               13 (exception + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (exc)
+
+  90           LOAD_FAST_BORROW         1 (exc)
+               POP_JUMP_IF_NOT_NONE     3 (to L3)
+               NOT_TAKEN
+
+  91           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  92   L3:     LOAD_DEREF               5 (unhandled_exceptions)
+               LOAD_ATTR               15 (append + NULL|self)
+               LOAD_FAST_BORROW         1 (exc)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "asyncio\staggered.py", line 94>:
+ 94           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_CONST               2 (None)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object run_one_coro at 0x128ea2d0, file "asyncio\staggered.py", line 94>:
+  --            COPY_FREE_VARS          10
+
+  94            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  98            LOAD_FAST_BORROW         0 (ok_to_start)
+                LOAD_ATTR                1 (wait + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L2:     SEND                     3 (to L5)
+        L3:     YIELD_VALUE              1
+        L4:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+        L5:     END_SEND
+                POP_TOP
+
+ 100            LOAD_FAST_BORROW         1 (previous_failed)
+                POP_JUMP_IF_NONE        99 (to L12)
+                NOT_TAKEN
+
+ 101            LOAD_GLOBAL              2 (contextlib)
+                LOAD_ATTR                4 (suppress)
+                PUSH_NULL
+                LOAD_GLOBAL              6 (exceptions_mod)
+                LOAD_ATTR                8 (TimeoutError)
+                CALL                     1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L6:     POP_TOP
+
+ 106            LOAD_GLOBAL             10 (tasks)
+                LOAD_ATTR               12 (wait_for)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (previous_failed)
+                LOAD_ATTR                1 (wait + NULL|self)
+                CALL                     0
+                LOAD_DEREF              11 (delay)
+                CALL                     2
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L7:     SEND                     3 (to L10)
+        L8:     YIELD_VALUE              1
+        L9:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L7)
+       L10:     END_SEND
+                POP_TOP
+
+ 101   L11:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     3
+                POP_TOP
+
+ 108   L12:     NOP
+
+ 109   L13:     LOAD_GLOBAL             15 (next + NULL)
+                LOAD_DEREF              12 (enum_coro_fns)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (this_index, coro_fn)
+
+ 113   L14:     LOAD_GLOBAL             18 (locks)
+                LOAD_ATTR               20 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (this_failed)
+
+ 114            LOAD_GLOBAL             18 (locks)
+                LOAD_ATTR               20 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               5 (next_ok_to_start)
+
+ 115            LOAD_DEREF              14 (loop)
+                LOAD_ATTR               23 (create_task + NULL|self)
+                LOAD_DEREF              16 (run_one_coro)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     84 (next_ok_to_start, this_failed)
+                CALL                     2
+                CALL                     1
+                STORE_FAST               6 (next_task)
+
+ 116            LOAD_GLOBAL             24 (futures)
+                LOAD_ATTR               26 (future_add_to_awaited_by)
+                PUSH_NULL
+                LOAD_FAST                6 (next_task)
+                LOAD_DEREF              15 (parent_task)
+                CALL                     2
+                POP_TOP
+
+ 117            LOAD_DEREF              17 (running_tasks)
+                LOAD_ATTR               29 (add + NULL|self)
+                LOAD_FAST                6 (next_task)
+                CALL                     1
+                POP_TOP
+
+ 118            LOAD_FAST                6 (next_task)
+                LOAD_ATTR               31 (add_done_callback + NULL|self)
+                LOAD_DEREF              18 (task_done)
+                CALL                     1
+                POP_TOP
+
+ 121            LOAD_FAST                5 (next_ok_to_start)
+                LOAD_ATTR               33 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 123            LOAD_DEREF              13 (exceptions)
+                LOAD_ATTR               35 (append + NULL|self)
+                LOAD_CONST               0 (None)
+                CALL                     1
+                POP_TOP
+
+ 124            LOAD_GLOBAL             37 (len + NULL)
+                LOAD_DEREF              13 (exceptions)
+                CALL                     1
+                LOAD_FAST                2 (this_index)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 126   L15:     NOP
+
+ 127   L16:     LOAD_FAST                3 (coro_fn)
+                PUSH_NULL
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+       L17:     SEND                     3 (to L20)
+       L18:     YIELD_VALUE              1
+       L19:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L17)
+       L20:     END_SEND
+                STORE_FAST               7 (result)
+
+ 136   L21:     LOAD_DEREF              19 (winner_index)
+                POP_JUMP_IF_NONE         3 (to L22)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 137   L22:     LOAD_FAST                2 (this_index)
+                STORE_DEREF             19 (winner_index)
+
+ 138            LOAD_FAST                7 (result)
+                STORE_DEREF             20 (winner_result)
+
+ 146            LOAD_GLOBAL             10 (tasks)
+                LOAD_ATTR               38 (current_task)
+                PUSH_NULL
+                LOAD_DEREF              14 (loop)
+                CALL                     1
+                STORE_FAST               8 (current_task)
+
+ 147            LOAD_DEREF              17 (running_tasks)
+                GET_ITER
+       L23:     FOR_ITER                26 (to L26)
+                STORE_FAST               9 (t)
+
+ 148            LOAD_FAST_LOAD_FAST    152 (t, current_task)
+                IS_OP                    1 (is not)
+       L24:     POP_JUMP_IF_TRUE         3 (to L25)
+                NOT_TAKEN
+                JUMP_BACKWARD           10 (to L23)
+
+ 149   L25:     LOAD_FAST                9 (t)
+                LOAD_ATTR               41 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD           28 (to L23)
+
+ 147   L26:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  98   L27:     CLEANUP_THROW
+       L28:     EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 383 (to L5)
+
+ 106   L29:     CLEANUP_THROW
+       L30:     EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 292 (to L10)
+
+ 101   L31:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L32)
+                NOT_TAKEN
+                RERAISE                  2
+       L32:     POP_TOP
+       L33:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 299 (to L12)
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L35:     PUSH_EXC_INFO
+
+ 110            LOAD_GLOBAL             16 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L37)
+                NOT_TAKEN
+                POP_TOP
+
+ 111   L36:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 110   L37:     RERAISE                  0
+
+  --   L38:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 127   L39:     CLEANUP_THROW
+       L40:     JUMP_BACKWARD_NO_INTERRUPT 114 (to L20)
+
+  --   L41:     PUSH_EXC_INFO
+
+ 128            LOAD_GLOBAL             42 (SystemExit)
+                LOAD_GLOBAL             44 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L42)
+                NOT_TAKEN
+                POP_TOP
+
+ 129            RAISE_VARARGS            0
+
+ 130   L42:     LOAD_GLOBAL             46 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       33 (to L48)
+       L43:     NOT_TAKEN
+       L44:     STORE_FAST              10 (e)
+
+ 131   L45:     LOAD_FAST               10 (e)
+                LOAD_DEREF              13 (exceptions)
+                LOAD_FAST                2 (this_index)
+                STORE_SUBSCR
+
+ 132            LOAD_FAST                4 (this_failed)
+                LOAD_ATTR               33 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+       L46:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L47:     LOAD_CONST               0 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                RERAISE                  1
+
+ 130   L48:     RERAISE                  0
+
+  --   L49:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L50:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L50 [0] lasti
+  L3 to L4 -> L27 [2]
+  L4 to L6 -> L50 [0] lasti
+  L6 to L8 -> L31 [2] lasti
+  L8 to L9 -> L29 [4]
+  L9 to L11 -> L31 [2] lasti
+  L11 to L12 -> L50 [0] lasti
+  L13 to L14 -> L35 [0]
+  L14 to L15 -> L50 [0] lasti
+  L16 to L18 -> L41 [0]
+  L18 to L19 -> L39 [2]
+  L19 to L21 -> L41 [0]
+  L21 to L24 -> L50 [0] lasti
+  L25 to L28 -> L50 [0] lasti
+  L29 to L30 -> L31 [2] lasti
+  L31 to L33 -> L34 [4] lasti
+  L33 to L35 -> L50 [0] lasti
+  L35 to L36 -> L38 [1] lasti
+  L36 to L37 -> L50 [0] lasti
+  L37 to L38 -> L38 [1] lasti
+  L38 to L39 -> L50 [0] lasti
+  L39 to L40 -> L41 [0]
+  L41 to L43 -> L49 [1] lasti
+  L44 to L45 -> L49 [1] lasti
+  L45 to L46 -> L47 [1] lasti
+  L46 to L47 -> L50 [0] lasti
+  L47 to L49 -> L49 [1] lasti
+  L49 to L50 -> L50 [0] lasti
+
+
+# --- Nested code: const[8] = staggered_race (file: asyncio\staggered.py) ---
+
+  --            MAKE_CELL                1 (delay)
+                MAKE_CELL                2 (loop)
+                MAKE_CELL                8 (enum_coro_fns)
+                MAKE_CELL                9 (exceptions)
+                MAKE_CELL               10 (on_completed_fut)
+                MAKE_CELL               11 (parent_task)
+                MAKE_CELL               12 (run_one_coro)
+                MAKE_CELL               13 (running_tasks)
+                MAKE_CELL               14 (task_done)
+                MAKE_CELL               15 (unhandled_exceptions)
+                MAKE_CELL               16 (winner_index)
+                MAKE_CELL               17 (winner_result)
+
+  14            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  66            LOAD_DEREF               2 (loop)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L2)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (get_running_loop)
+                PUSH_NULL
+                CALL                     0
+        L2:     STORE_DEREF              2 (loop)
+
+  67            LOAD_GLOBAL              4 (tasks)
+                LOAD_ATTR                6 (current_task)
+                PUSH_NULL
+                LOAD_DEREF               2 (loop)
+                CALL                     1
+                STORE_DEREF             11 (parent_task)
+
+  68            LOAD_GLOBAL              9 (enumerate + NULL)
+                LOAD_FAST_BORROW         0 (coro_fns)
+                CALL                     1
+                STORE_DEREF              8 (enum_coro_fns)
+
+  69            LOAD_CONST               1 (None)
+                STORE_DEREF             17 (winner_result)
+
+  70            LOAD_CONST               1 (None)
+                STORE_DEREF             16 (winner_index)
+
+  71            BUILD_LIST               0
+                STORE_DEREF             15 (unhandled_exceptions)
+
+  72            BUILD_LIST               0
+                STORE_DEREF              9 (exceptions)
+
+  73            LOAD_GLOBAL             11 (set + NULL)
+                CALL                     0
+                STORE_DEREF             13 (running_tasks)
+
+  74            LOAD_CONST               1 (None)
+                STORE_DEREF             10 (on_completed_fut)
+
+  76            LOAD_FAST_BORROW        10 (on_completed_fut)
+                LOAD_FAST_BORROW        11 (parent_task)
+                LOAD_FAST_BORROW        13 (running_tasks)
+                LOAD_FAST_BORROW        15 (unhandled_exceptions)
+                BUILD_TUPLE              4
+                LOAD_CONST               2 (<code object task_done at 0x128d0b20, file "asyncio\staggered.py", line 76>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_DEREF             14 (task_done)
+
+  94            LOAD_CONST               3 (<code object __annotate__ at 0x7987c94866a0, file "asyncio\staggered.py", line 94>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         1 (delay)
+                LOAD_FAST_BORROW         8 (enum_coro_fns)
+                LOAD_FAST_BORROW         9 (exceptions)
+                LOAD_FAST_BORROW         2 (loop)
+                LOAD_FAST_BORROW        11 (parent_task)
+                LOAD_FAST_BORROW        12 (run_one_coro)
+                LOAD_FAST_BORROW        13 (running_tasks)
+                LOAD_FAST_BORROW        14 (task_done)
+                LOAD_FAST_BORROW        16 (winner_index)
+                LOAD_FAST_BORROW        17 (winner_result)
+                BUILD_TUPLE             10
+                LOAD_CONST               4 (<code object run_one_coro at 0x128ea2d0, file "asyncio\staggered.py", line 94>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE  16 (annotate)
+                STORE_DEREF             12 (run_one_coro)
+
+ 151            LOAD_CONST               1 (None)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 152    L3:     NOP
+
+ 153    L4:     LOAD_GLOBAL             12 (locks)
+                LOAD_ATTR               14 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (ok_to_start)
+
+ 154            LOAD_DEREF               2 (loop)
+                LOAD_ATTR               17 (create_task + NULL|self)
+                LOAD_DEREF              12 (run_one_coro)
+                PUSH_NULL
+                LOAD_FAST_BORROW         4 (ok_to_start)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                CALL                     1
+                STORE_FAST               5 (first_task)
+
+ 155            LOAD_GLOBAL             18 (futures)
+                LOAD_ATTR               20 (future_add_to_awaited_by)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (first_task)
+                LOAD_DEREF              11 (parent_task)
+                CALL                     2
+                POP_TOP
+
+ 156            LOAD_DEREF              13 (running_tasks)
+                LOAD_ATTR               23 (add + NULL|self)
+                LOAD_FAST_BORROW         5 (first_task)
+                CALL                     1
+                POP_TOP
+
+ 157            LOAD_FAST_BORROW         5 (first_task)
+                LOAD_ATTR               25 (add_done_callback + NULL|self)
+                LOAD_DEREF              14 (task_done)
+                CALL                     1
+                POP_TOP
+
+ 159            LOAD_FAST_BORROW         4 (ok_to_start)
+                LOAD_ATTR               11 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 160            LOAD_CONST               1 (None)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 162    L5:     LOAD_DEREF              13 (running_tasks)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       32 (to L15)
+        L6:     NOT_TAKEN
+
+ 163    L7:     LOAD_DEREF               2 (loop)
+                LOAD_ATTR               27 (create_future + NULL|self)
+                CALL                     0
+                STORE_DEREF             10 (on_completed_fut)
+
+ 164    L8:     NOP
+
+ 165    L9:     LOAD_DEREF              10 (on_completed_fut)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                POP_TOP
+
+ 170   L14:     LOAD_CONST               1 (None)
+                STORE_DEREF             10 (on_completed_fut)
+                JUMP_BACKWARD           39 (to L5)
+
+ 171   L15:     LOAD_DEREF              15 (unhandled_exceptions)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L18)
+       L16:     NOT_TAKEN
+
+ 174   L17:     LOAD_GLOBAL             37 (ExceptionGroup + NULL)
+                LOAD_CONST               5 ('staggered race failed')
+                LOAD_DEREF              15 (unhandled_exceptions)
+                CALL                     2
+                RAISE_VARARGS            1
+
+ 175   L18:     LOAD_FAST                3 (propagate_cancellation_error)
+                POP_JUMP_IF_NONE         3 (to L19)
+                NOT_TAKEN
+
+ 176            LOAD_FAST                3 (propagate_cancellation_error)
+                RAISE_VARARGS            1
+
+ 177   L19:     LOAD_DEREF              17 (winner_result)
+                LOAD_DEREF              16 (winner_index)
+                LOAD_DEREF               9 (exceptions)
+                BUILD_TUPLE              3
+
+ 179   L20:     DELETE_DEREF             9 (exceptions)
+                DELETE_FAST              3 (propagate_cancellation_error)
+                DELETE_DEREF            15 (unhandled_exceptions)
+                DELETE_DEREF            11 (parent_task)
+                RETURN_VALUE
+
+ 165   L21:     CLEANUP_THROW
+       L22:     JUMP_BACKWARD_NO_INTERRUPT 43 (to L13)
+
+  --   L23:     PUSH_EXC_INFO
+
+ 166            LOAD_GLOBAL             28 (exceptions_mod)
+                LOAD_ATTR               30 (CancelledError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       48 (to L29)
+                NOT_TAKEN
+                STORE_FAST               6 (ex)
+
+ 167   L24:     LOAD_FAST                6 (ex)
+                STORE_FAST               3 (propagate_cancellation_error)
+
+ 168            LOAD_DEREF              13 (running_tasks)
+                GET_ITER
+       L25:     FOR_ITER                29 (to L26)
+                STORE_FAST               7 (task)
+
+ 169            LOAD_FAST                7 (task)
+                LOAD_ATTR               32 (cancel)
+                PUSH_NULL
+                LOAD_FAST                6 (ex)
+                LOAD_ATTR               34 (args)
+                PUSH_NULL
+                CALL_FUNCTION_EX
+                POP_TOP
+                JUMP_BACKWARD           31 (to L25)
+
+ 168   L26:     END_FOR
+                POP_ITER
+       L27:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               6 (ex)
+                DELETE_FAST              6 (ex)
+                JUMP_BACKWARD_NO_INTERRUPT 104 (to L14)
+
+  --   L28:     LOAD_CONST               1 (None)
+                STORE_FAST               6 (ex)
+                DELETE_FAST              6 (ex)
+                RERAISE                  1
+
+ 166   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L31:     PUSH_EXC_INFO
+
+ 179            DELETE_DEREF             9 (exceptions)
+                DELETE_FAST              3 (propagate_cancellation_error)
+                DELETE_DEREF            15 (unhandled_exceptions)
+                DELETE_DEREF            11 (parent_task)
+                RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L33 [0] lasti
+  L4 to L6 -> L31 [0]
+  L7 to L8 -> L31 [0]
+  L9 to L11 -> L23 [0]
+  L11 to L12 -> L21 [2]
+  L12 to L14 -> L23 [0]
+  L14 to L16 -> L31 [0]
+  L17 to L20 -> L31 [0]
+  L20 to L21 -> L33 [0] lasti
+  L21 to L22 -> L23 [0]
+  L23 to L24 -> L30 [1] lasti
+  L24 to L27 -> L28 [1] lasti
+  L27 to L28 -> L31 [0]
+  L28 to L30 -> L30 [1] lasti
+  L30 to L31 -> L31 [0]
+  L31 to L32 -> L32 [1] lasti
+  L32 to L33 -> L33 [0] lasti
+
+Disassembly of <code object task_done at 0x128d0b20, file "asyncio\staggered.py", line 76>:
+  --           COPY_FREE_VARS           4
+
+  76           RESUME                   0
+
+  77           LOAD_DEREF               4 (running_tasks)
+               LOAD_ATTR                1 (discard + NULL|self)
+               LOAD_FAST_BORROW         0 (task)
+               CALL                     1
+               POP_TOP
+
+  78           LOAD_GLOBAL              2 (futures)
+               LOAD_ATTR                4 (future_discard_from_awaited_by)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_DEREF               3 (parent_task)
+               CALL                     2
+               POP_TOP
+
+  80           LOAD_DEREF               2 (on_completed_fut)
+               POP_JUMP_IF_NONE        48 (to L1)
+               NOT_TAKEN
+
+  81           LOAD_DEREF               2 (on_completed_fut)
+               LOAD_ATTR                7 (done + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        26 (to L1)
+               NOT_TAKEN
+
+  82           LOAD_DEREF               4 (running_tasks)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L1)
+               NOT_TAKEN
+
+  84           LOAD_DEREF               2 (on_completed_fut)
+               LOAD_ATTR                9 (set_result + NULL|self)
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+
+  86   L1:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               11 (cancelled + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+  87           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  89   L2:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               13 (exception + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (exc)
+
+  90           LOAD_FAST_BORROW         1 (exc)
+               POP_JUMP_IF_NOT_NONE     3 (to L3)
+               NOT_TAKEN
+
+  91           LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  92   L3:     LOAD_DEREF               5 (unhandled_exceptions)
+               LOAD_ATTR               15 (append + NULL|self)
+               LOAD_FAST_BORROW         1 (exc)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "asyncio\staggered.py", line 94>:
+ 94           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_CONST               2 (None)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object run_one_coro at 0x128ea2d0, file "asyncio\staggered.py", line 94>:
+  --            COPY_FREE_VARS          10
+
+  94            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  98            LOAD_FAST_BORROW         0 (ok_to_start)
+                LOAD_ATTR                1 (wait + NULL|self)
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L2:     SEND                     3 (to L5)
+        L3:     YIELD_VALUE              1
+        L4:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+        L5:     END_SEND
+                POP_TOP
+
+ 100            LOAD_FAST_BORROW         1 (previous_failed)
+                POP_JUMP_IF_NONE        99 (to L12)
+                NOT_TAKEN
+
+ 101            LOAD_GLOBAL              2 (contextlib)
+                LOAD_ATTR                4 (suppress)
+                PUSH_NULL
+                LOAD_GLOBAL              6 (exceptions_mod)
+                LOAD_ATTR                8 (TimeoutError)
+                CALL                     1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L6:     POP_TOP
+
+ 106            LOAD_GLOBAL             10 (tasks)
+                LOAD_ATTR               12 (wait_for)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (previous_failed)
+                LOAD_ATTR                1 (wait + NULL|self)
+                CALL                     0
+                LOAD_DEREF              11 (delay)
+                CALL                     2
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+        L7:     SEND                     3 (to L10)
+        L8:     YIELD_VALUE              1
+        L9:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L7)
+       L10:     END_SEND
+                POP_TOP
+
+ 101   L11:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     3
+                POP_TOP
+
+ 108   L12:     NOP
+
+ 109   L13:     LOAD_GLOBAL             15 (next + NULL)
+                LOAD_DEREF              12 (enum_coro_fns)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (this_index, coro_fn)
+
+ 113   L14:     LOAD_GLOBAL             18 (locks)
+                LOAD_ATTR               20 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (this_failed)
+
+ 114            LOAD_GLOBAL             18 (locks)
+                LOAD_ATTR               20 (Event)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               5 (next_ok_to_start)
+
+ 115            LOAD_DEREF              14 (loop)
+                LOAD_ATTR               23 (create_task + NULL|self)
+                LOAD_DEREF              16 (run_one_coro)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     84 (next_ok_to_start, this_failed)
+                CALL                     2
+                CALL                     1
+                STORE_FAST               6 (next_task)
+
+ 116            LOAD_GLOBAL             24 (futures)
+                LOAD_ATTR               26 (future_add_to_awaited_by)
+                PUSH_NULL
+                LOAD_FAST                6 (next_task)
+                LOAD_DEREF              15 (parent_task)
+                CALL                     2
+                POP_TOP
+
+ 117            LOAD_DEREF              17 (running_tasks)
+                LOAD_ATTR               29 (add + NULL|self)
+                LOAD_FAST                6 (next_task)
+                CALL                     1
+                POP_TOP
+
+ 118            LOAD_FAST                6 (next_task)
+                LOAD_ATTR               31 (add_done_callback + NULL|self)
+                LOAD_DEREF              18 (task_done)
+                CALL                     1
+                POP_TOP
+
+ 121            LOAD_FAST                5 (next_ok_to_start)
+                LOAD_ATTR               33 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 123            LOAD_DEREF              13 (exceptions)
+                LOAD_ATTR               35 (append + NULL|self)
+                LOAD_CONST               0 (None)
+                CALL                     1
+                POP_TOP
+
+ 124            LOAD_GLOBAL             37 (len + NULL)
+                LOAD_DEREF              13 (exceptions)
+                CALL                     1
+                LOAD_FAST                2 (this_index)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 126   L15:     NOP
+
+ 127   L16:     LOAD_FAST                3 (coro_fn)
+                PUSH_NULL
+                CALL                     0
+                GET_AWAITABLE            0
+                LOAD_CONST               0 (None)
+       L17:     SEND                     3 (to L20)
+       L18:     YIELD_VALUE              1
+       L19:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L17)
+       L20:     END_SEND
+                STORE_FAST               7 (result)
+
+ 136   L21:     LOAD_DEREF              19 (winner_index)
+                POP_JUMP_IF_NONE         3 (to L22)
+                NOT_TAKEN
+                LOAD_COMMON_CONSTANT     0 (AssertionError)
+                RAISE_VARARGS            1
+
+ 137   L22:     LOAD_FAST                2 (this_index)
+                STORE_DEREF             19 (winner_index)
+
+ 138            LOAD_FAST                7 (result)
+                STORE_DEREF             20 (winner_result)
+
+ 146            LOAD_GLOBAL             10 (tasks)
+                LOAD_ATTR               38 (current_task)
+                PUSH_NULL
+                LOAD_DEREF              14 (loop)
+                CALL                     1
+                STORE_FAST               8 (current_task)
+
+ 147            LOAD_DEREF              17 (running_tasks)
+                GET_ITER
+       L23:     FOR_ITER                26 (to L26)
+                STORE_FAST               9 (t)
+
+ 148            LOAD_FAST_LOAD_FAST    152 (t, current_task)
+                IS_OP                    1 (is not)
+       L24:     POP_JUMP_IF_TRUE         3 (to L25)
+                NOT_TAKEN
+                JUMP_BACKWARD           10 (to L23)
+
+ 149   L25:     LOAD_FAST                9 (t)
+                LOAD_ATTR               41 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD           28 (to L23)
+
+ 147   L26:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  98   L27:     CLEANUP_THROW
+       L28:     EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 383 (to L5)
+
+ 106   L29:     CLEANUP_THROW
+       L30:     EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 292 (to L10)
+
+ 101   L31:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L32)
+                NOT_TAKEN
+                RERAISE                  2
+       L32:     POP_TOP
+       L33:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 299 (to L12)
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L35:     PUSH_EXC_INFO
+
+ 110            LOAD_GLOBAL             16 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L37)
+                NOT_TAKEN
+                POP_TOP
+
+ 111   L36:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 110   L37:     RERAISE                  0
+
+  --   L38:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 127   L39:     CLEANUP_THROW
+       L40:     JUMP_BACKWARD_NO_INTERRUPT 114 (to L20)
+
+  --   L41:     PUSH_EXC_INFO
+
+ 128            LOAD_GLOBAL             42 (SystemExit)
+                LOAD_GLOBAL             44 (KeyboardInterrupt)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L42)
+                NOT_TAKEN
+                POP_TOP
+
+ 129            RAISE_VARARGS            0
+
+ 130   L42:     LOAD_GLOBAL             46 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       33 (to L48)
+       L43:     NOT_TAKEN
+       L44:     STORE_FAST              10 (e)
+
+ 131   L45:     LOAD_FAST               10 (e)
+                LOAD_DEREF              13 (exceptions)
+                LOAD_FAST                2 (this_index)
+                STORE_SUBSCR
+
+ 132            LOAD_FAST                4 (this_failed)
+                LOAD_ATTR               33 (set + NULL|self)
+                CALL                     0
+                POP_TOP
+       L46:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L47:     LOAD_CONST               0 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                RERAISE                  1
+
+ 130   L48:     RERAISE                  0
+
+  --   L49:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L50:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L50 [0] lasti
+  L3 to L4 -> L27 [2]
+  L4 to L6 -> L50 [0] lasti
+  L6 to L8 -> L31 [2] lasti
+  L8 to L9 -> L29 [4]
+  L9 to L11 -> L31 [2] lasti
+  L11 to L12 -> L50 [0] lasti
+  L13 to L14 -> L35 [0]
+  L14 to L15 -> L50 [0] lasti
+  L16 to L18 -> L41 [0]
+  L18 to L19 -> L39 [2]
+  L19 to L21 -> L41 [0]
+  L21 to L24 -> L50 [0] lasti
+  L25 to L28 -> L50 [0] lasti
+  L29 to L30 -> L31 [2] lasti
+  L31 to L33 -> L34 [4] lasti
+  L33 to L35 -> L50 [0] lasti
+  L35 to L36 -> L38 [1] lasti
+  L36 to L37 -> L50 [0] lasti
+  L37 to L38 -> L38 [1] lasti
+  L38 to L39 -> L50 [0] lasti
+  L39 to L40 -> L41 [0]
+  L41 to L43 -> L49 [1] lasti
+  L44 to L45 -> L49 [1] lasti
+  L45 to L46 -> L47 [1] lasti
+  L46 to L47 -> L50 [0] lasti
+  L47 to L49 -> L49 [1] lasti
+  L49 to L50 -> L50 [0] lasti

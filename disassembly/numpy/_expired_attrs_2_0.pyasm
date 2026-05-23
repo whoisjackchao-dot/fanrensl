@@ -1,0 +1,411 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_expired_attrs_2_0.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_expired_attrs_2_0.py
+
+# Constants:
+#   0: '\nDict of expired attributes that are discontinued since 2.0 release.\nEach item is associated with a ...'
+#   1: 'geterrobj'
+#   2: 'Use the np.errstate context manager instead.'
+#   3: 'seterrobj'
+#   4: 'cast'
+#   5: 'Use `np.asarray(arr, dtype=dtype)` instead.'
+#   6: 'source'
+#   7: 'Use `inspect.getsource` instead.'
+#   8: 'lookfor'
+#   9: "Search NumPy's documentation directly."
+#   10: 'who'
+#   11: 'Use an IDE variable explorer or `locals()` instead.'
+#   12: 'fastCopyAndTranspose'
+#   13: 'Use `arr.T.copy()` instead.'
+#   14: 'set_numeric_ops'
+#   15: 'For the general case, use `PyUFunc_ReplaceLoopBySignature`. For ndarray subclasses, define the ``__a...'
+#   16: 'NINF'
+#   17: 'Use `-np.inf` instead.'
+#   18: 'PINF'
+#   19: 'Use `np.inf` instead.'
+#   20: 'NZERO'
+#   21: 'Use `-0.0` instead.'
+#   22: 'PZERO'
+#   23: 'Use `0.0` instead.'
+#   24: 'add_newdoc'
+#   25: "It's still available as `np.lib.add_newdoc`."
+#   26: 'add_docstring'
+#   27: "It's still available as `np.lib.add_docstring`."
+#   28: 'add_newdoc_ufunc'
+#   29: "It's an internal function and doesn't have a replacement."
+#   30: 'safe_eval'
+#   31: 'Use `ast.literal_eval` instead.'
+#   32: 'float_'
+#   33: 'Use `np.float64` instead.'
+#   34: 'complex_'
+#   35: 'Use `np.complex128` instead.'
+#   36: 'longfloat'
+#   37: 'Use `np.longdouble` instead.'
+#   38: 'singlecomplex'
+#   39: 'Use `np.complex64` instead.'
+#   40: 'cfloat'
+#   41: 'longcomplex'
+#   42: 'Use `np.clongdouble` instead.'
+#   43: 'clongfloat'
+#   44: 'string_'
+#   45: 'Use `np.bytes_` instead.'
+#   46: 'unicode_'
+#   47: 'Use `np.str_` instead.'
+#   48: 'Inf'
+#   49: 'Infinity'
+#   50: 'NaN'
+#   51: 'Use `np.nan` instead.'
+#   52: 'infty'
+#   53: 'issctype'
+#   54: 'Use `issubclass(rep, np.generic)` instead.'
+#   55: 'maximum_sctype'
+#   56: 'Use a specific dtype instead. You should avoid relying on any implicit mechanism and select the larg...'
+#   57: 'obj2sctype'
+#   58: 'Use `np.dtype(obj).type` instead.'
+#   59: 'sctype2char'
+#   60: 'Use `np.dtype(obj).char` instead.'
+#   61: 'sctypes'
+#   62: 'Access dtypes explicitly instead.'
+#   63: 'issubsctype'
+#   64: 'Use `np.issubdtype` instead.'
+#   65: 'set_string_function'
+#   66: 'Use `np.set_printoptions` instead with a formatter for custom printing of NumPy objects.'
+#   67: 'asfarray'
+#   68: 'Use `np.asarray` with a proper dtype instead.'
+#   69: 'issubclass_'
+#   70: 'Use `issubclass` builtin instead.'
+#   71: 'tracemalloc_domain'
+#   72: "It's now available from `np.lib`."
+#   73: 'mat'
+#   74: 'Use `np.asmatrix` instead.'
+#   75: 'recfromcsv'
+#   76: 'Use `np.genfromtxt` with comma delimiter instead.'
+#   77: 'recfromtxt'
+#   78: 'Use `np.genfromtxt` instead.'
+#   79: 'deprecate'
+#   80: 'Emit `DeprecationWarning` with `warnings.warn` directly, or use `typing.deprecated`.'
+#   81: 'deprecate_with_doc'
+#   82: 'disp'
+#   83: 'Use your own printing function instead.'
+#   84: 'find_common_type'
+#   85: 'Use `numpy.promote_types` or `numpy.result_type` instead. To achieve semantics for the `scalar_types...'
+#   86: 'round_'
+#   87: 'Use `np.round` instead.'
+#   88: 'get_array_wrap'
+#   89: ''
+#   90: 'DataSource'
+#   91: "It's still available as `np.lib.npyio.DataSource`."
+#   92: 'nbytes'
+#   93: 'Use `np.dtype(<dtype>).itemsize` instead.'
+#   94: 'byte_bounds'
+#   95: "Now it's available under `np.lib.array_utils.byte_bounds`"
+#   96: 'compare_chararrays'
+#   97: "It's still available as `np.char.compare_chararrays`."
+#   98: 'format_parser'
+#   99: "It's still available as `np.rec.format_parser`."
+#   100: 'alltrue'
+#   101: 'Use `np.all` instead.'
+#   102: 'sometrue'
+#   103: 'Use `np.any` instead.'
+#   104: None
+
+# Names:
+#   0: __doc__
+#   1: __expired_attributes__
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nDict of expired attributes that are discontinued since 2.0 release.\nEach item is associated with a migration note.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           BUILD_MAP                0
+
+  7           LOAD_CONST               1 ('geterrobj')
+              LOAD_CONST               2 ('Use the np.errstate context manager instead.')
+
+  6           MAP_ADD                  1
+
+  8           LOAD_CONST               3 ('seterrobj')
+              LOAD_CONST               2 ('Use the np.errstate context manager instead.')
+
+  6           MAP_ADD                  1
+
+  9           LOAD_CONST               4 ('cast')
+              LOAD_CONST               5 ('Use `np.asarray(arr, dtype=dtype)` instead.')
+
+  6           MAP_ADD                  1
+
+ 10           LOAD_CONST               6 ('source')
+              LOAD_CONST               7 ('Use `inspect.getsource` instead.')
+
+  6           MAP_ADD                  1
+
+ 11           LOAD_CONST               8 ('lookfor')
+              LOAD_CONST               9 ("Search NumPy's documentation directly.")
+
+  6           MAP_ADD                  1
+
+ 12           LOAD_CONST              10 ('who')
+              LOAD_CONST              11 ('Use an IDE variable explorer or `locals()` instead.')
+
+  6           MAP_ADD                  1
+
+ 13           LOAD_CONST              12 ('fastCopyAndTranspose')
+              LOAD_CONST              13 ('Use `arr.T.copy()` instead.')
+
+  6           MAP_ADD                  1
+
+ 14           LOAD_CONST              14 ('set_numeric_ops')
+
+ 15           LOAD_CONST              15 ('For the general case, use `PyUFunc_ReplaceLoopBySignature`. For ndarray subclasses, define the ``__array_ufunc__`` method and override the relevant ufunc.')
+
+  6           MAP_ADD                  1
+
+ 18           LOAD_CONST              16 ('NINF')
+              LOAD_CONST              17 ('Use `-np.inf` instead.')
+
+  6           MAP_ADD                  1
+
+ 19           LOAD_CONST              18 ('PINF')
+              LOAD_CONST              19 ('Use `np.inf` instead.')
+
+  6           MAP_ADD                  1
+
+ 20           LOAD_CONST              20 ('NZERO')
+              LOAD_CONST              21 ('Use `-0.0` instead.')
+
+  6           MAP_ADD                  1
+
+ 21           LOAD_CONST              22 ('PZERO')
+              LOAD_CONST              23 ('Use `0.0` instead.')
+
+  6           MAP_ADD                  1
+
+ 22           LOAD_CONST              24 ('add_newdoc')
+
+ 23           LOAD_CONST              25 ("It's still available as `np.lib.add_newdoc`.")
+
+  6           MAP_ADD                  1
+
+ 24           LOAD_CONST              26 ('add_docstring')
+
+ 25           LOAD_CONST              27 ("It's still available as `np.lib.add_docstring`.")
+
+  6           MAP_ADD                  1
+
+ 26           LOAD_CONST              28 ('add_newdoc_ufunc')
+
+ 27           LOAD_CONST              29 ("It's an internal function and doesn't have a replacement.")
+
+  6           MAP_ADD                  1
+
+ 28           LOAD_CONST              30 ('safe_eval')
+              LOAD_CONST              31 ('Use `ast.literal_eval` instead.')
+
+  6           MAP_ADD                  1
+
+ 29           LOAD_CONST              32 ('float_')
+              LOAD_CONST              33 ('Use `np.float64` instead.')
+
+  6           MAP_ADD                  1
+              BUILD_MAP                0
+
+ 30           LOAD_CONST              34 ('complex_')
+              LOAD_CONST              35 ('Use `np.complex128` instead.')
+
+  6           MAP_ADD                  1
+
+ 31           LOAD_CONST              36 ('longfloat')
+              LOAD_CONST              37 ('Use `np.longdouble` instead.')
+
+  6           MAP_ADD                  1
+
+ 32           LOAD_CONST              38 ('singlecomplex')
+              LOAD_CONST              39 ('Use `np.complex64` instead.')
+
+  6           MAP_ADD                  1
+
+ 33           LOAD_CONST              40 ('cfloat')
+              LOAD_CONST              35 ('Use `np.complex128` instead.')
+
+  6           MAP_ADD                  1
+
+ 34           LOAD_CONST              41 ('longcomplex')
+              LOAD_CONST              42 ('Use `np.clongdouble` instead.')
+
+  6           MAP_ADD                  1
+
+ 35           LOAD_CONST              43 ('clongfloat')
+              LOAD_CONST              42 ('Use `np.clongdouble` instead.')
+
+  6           MAP_ADD                  1
+
+ 36           LOAD_CONST              44 ('string_')
+              LOAD_CONST              45 ('Use `np.bytes_` instead.')
+
+  6           MAP_ADD                  1
+
+ 37           LOAD_CONST              46 ('unicode_')
+              LOAD_CONST              47 ('Use `np.str_` instead.')
+
+  6           MAP_ADD                  1
+
+ 38           LOAD_CONST              48 ('Inf')
+              LOAD_CONST              19 ('Use `np.inf` instead.')
+
+  6           MAP_ADD                  1
+
+ 39           LOAD_CONST              49 ('Infinity')
+              LOAD_CONST              19 ('Use `np.inf` instead.')
+
+  6           MAP_ADD                  1
+
+ 40           LOAD_CONST              50 ('NaN')
+              LOAD_CONST              51 ('Use `np.nan` instead.')
+
+  6           MAP_ADD                  1
+
+ 41           LOAD_CONST              52 ('infty')
+              LOAD_CONST              19 ('Use `np.inf` instead.')
+
+  6           MAP_ADD                  1
+
+ 42           LOAD_CONST              53 ('issctype')
+              LOAD_CONST              54 ('Use `issubclass(rep, np.generic)` instead.')
+
+  6           MAP_ADD                  1
+
+ 43           LOAD_CONST              55 ('maximum_sctype')
+
+ 44           LOAD_CONST              56 ('Use a specific dtype instead. You should avoid relying on any implicit mechanism and select the largest dtype of a kind explicitly in the code.')
+
+  6           MAP_ADD                  1
+
+ 47           LOAD_CONST              57 ('obj2sctype')
+              LOAD_CONST              58 ('Use `np.dtype(obj).type` instead.')
+
+  6           MAP_ADD                  1
+
+ 48           LOAD_CONST              59 ('sctype2char')
+              LOAD_CONST              60 ('Use `np.dtype(obj).char` instead.')
+
+  6           MAP_ADD                  1
+
+ 49           LOAD_CONST              61 ('sctypes')
+              LOAD_CONST              62 ('Access dtypes explicitly instead.')
+
+  6           MAP_ADD                  1
+              DICT_UPDATE              1
+              BUILD_MAP                0
+
+ 50           LOAD_CONST              63 ('issubsctype')
+              LOAD_CONST              64 ('Use `np.issubdtype` instead.')
+
+  6           MAP_ADD                  1
+
+ 51           LOAD_CONST              65 ('set_string_function')
+
+ 52           LOAD_CONST              66 ('Use `np.set_printoptions` instead with a formatter for custom printing of NumPy objects.')
+
+  6           MAP_ADD                  1
+
+ 54           LOAD_CONST              67 ('asfarray')
+              LOAD_CONST              68 ('Use `np.asarray` with a proper dtype instead.')
+
+  6           MAP_ADD                  1
+
+ 55           LOAD_CONST              69 ('issubclass_')
+              LOAD_CONST              70 ('Use `issubclass` builtin instead.')
+
+  6           MAP_ADD                  1
+
+ 56           LOAD_CONST              71 ('tracemalloc_domain')
+              LOAD_CONST              72 ("It's now available from `np.lib`.")
+
+  6           MAP_ADD                  1
+
+ 57           LOAD_CONST              73 ('mat')
+              LOAD_CONST              74 ('Use `np.asmatrix` instead.')
+
+  6           MAP_ADD                  1
+
+ 58           LOAD_CONST              75 ('recfromcsv')
+              LOAD_CONST              76 ('Use `np.genfromtxt` with comma delimiter instead.')
+
+  6           MAP_ADD                  1
+
+ 59           LOAD_CONST              77 ('recfromtxt')
+              LOAD_CONST              78 ('Use `np.genfromtxt` instead.')
+
+  6           MAP_ADD                  1
+
+ 60           LOAD_CONST              79 ('deprecate')
+              LOAD_CONST              80 ('Emit `DeprecationWarning` with `warnings.warn` directly, or use `typing.deprecated`.')
+
+  6           MAP_ADD                  1
+
+ 62           LOAD_CONST              81 ('deprecate_with_doc')
+              LOAD_CONST              80 ('Emit `DeprecationWarning` with `warnings.warn` directly, or use `typing.deprecated`.')
+
+  6           MAP_ADD                  1
+
+ 64           LOAD_CONST              82 ('disp')
+              LOAD_CONST              83 ('Use your own printing function instead.')
+
+  6           MAP_ADD                  1
+
+ 65           LOAD_CONST              84 ('find_common_type')
+
+ 66           LOAD_CONST              85 ('Use `numpy.promote_types` or `numpy.result_type` instead. To achieve semantics for the `scalar_types` argument, use `numpy.result_type` and pass the Python values `0`, `0.0`, or `0j`.')
+
+  6           MAP_ADD                  1
+
+ 69           LOAD_CONST              86 ('round_')
+              LOAD_CONST              87 ('Use `np.round` instead.')
+
+  6           MAP_ADD                  1
+
+ 70           LOAD_CONST              88 ('get_array_wrap')
+              LOAD_CONST              89 ('')
+
+  6           MAP_ADD                  1
+
+ 71           LOAD_CONST              90 ('DataSource')
+              LOAD_CONST              91 ("It's still available as `np.lib.npyio.DataSource`.")
+
+  6           MAP_ADD                  1
+
+ 72           LOAD_CONST              92 ('nbytes')
+              LOAD_CONST              93 ('Use `np.dtype(<dtype>).itemsize` instead.')
+
+  6           MAP_ADD                  1
+
+ 73           LOAD_CONST              94 ('byte_bounds')
+              LOAD_CONST              95 ("Now it's available under `np.lib.array_utils.byte_bounds`")
+
+  6           MAP_ADD                  1
+              DICT_UPDATE              1
+
+ 74           LOAD_CONST              96 ('compare_chararrays')
+
+ 75           LOAD_CONST              97 ("It's still available as `np.char.compare_chararrays`.")
+
+ 76           LOAD_CONST              98 ('format_parser')
+              LOAD_CONST              99 ("It's still available as `np.rec.format_parser`.")
+
+ 77           LOAD_CONST             100 ('alltrue')
+              LOAD_CONST             101 ('Use `np.all` instead.')
+
+ 78           LOAD_CONST             102 ('sometrue')
+              LOAD_CONST             103 ('Use `np.any` instead.')
+
+  6           BUILD_MAP                4
+              DICT_UPDATE              1
+              STORE_NAME               1 (__expired_attributes__)
+              LOAD_CONST             104 (None)
+              RETURN_VALUE

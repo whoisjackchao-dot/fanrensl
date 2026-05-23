@@ -1,0 +1,964 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/coroutines.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\coroutines.py
+
+# Constants:
+#   0: 'iscoroutinefunction'
+#   1: None
+#   2: <code object _is_debug_mode at 0x7987c992a4f0, file "asyncio\coroutines.py", line 10>
+#   3: <code object iscoroutinefunction at 0x7987c95816b0, file "asyncio\coroutines.py", line 20>
+#   4: <code object _iscoroutinefunction at 0x7987c95812f0, file "asyncio\coroutines.py", line 30>
+#   5: <code object iscoroutine at 0x7987c98fb910, file "asyncio\coroutines.py", line 41>
+#   6: <code object _format_coroutine at 0x128f7df0, file "asyncio\coroutines.py", line 57>
+#   7: ('iscoroutinefunction', 'iscoroutine')
+
+# Names:
+#   0: __all__
+#   1: collections.abc
+#   2: collections
+#   3: inspect
+#   4: os
+#   5: sys
+#   6: types
+#   7: _is_debug_mode
+#   8: object
+#   9: _is_coroutine
+#   10: iscoroutinefunction
+#   11: _iscoroutinefunction
+#   12: CoroutineType
+#   13: abc
+#   14: Coroutine
+#   15: _COROUTINE_TYPES
+#   16: set
+#   17: _iscoroutine_typecache
+#   18: iscoroutine
+#   19: _format_coroutine
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               7 (('iscoroutinefunction', 'iscoroutine'))
+              STORE_NAME               0 (__all__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (collections.abc)
+              STORE_NAME               2 (collections)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (inspect)
+              STORE_NAME               3 (inspect)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (os)
+              STORE_NAME               4 (os)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (sys)
+              STORE_NAME               5 (sys)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              6 (types)
+              STORE_NAME               6 (types)
+
+ 10           LOAD_CONST               2 (<code object _is_debug_mode at 0x7987c992a4f0, file "asyncio\coroutines.py", line 10>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_is_debug_mode)
+
+ 17           LOAD_NAME                8 (object)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               9 (_is_coroutine)
+
+ 20           LOAD_CONST               3 (<code object iscoroutinefunction at 0x7987c95816b0, file "asyncio\coroutines.py", line 20>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (iscoroutinefunction)
+
+ 30           LOAD_CONST               4 (<code object _iscoroutinefunction at 0x7987c95812f0, file "asyncio\coroutines.py", line 30>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_iscoroutinefunction)
+
+ 37           LOAD_NAME                6 (types)
+              LOAD_ATTR               24 (CoroutineType)
+              LOAD_NAME                2 (collections)
+              LOAD_ATTR               26 (abc)
+              LOAD_ATTR               28 (Coroutine)
+              BUILD_TUPLE              2
+              STORE_NAME              15 (_COROUTINE_TYPES)
+
+ 38           LOAD_NAME               16 (set)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              17 (_iscoroutine_typecache)
+
+ 41           LOAD_CONST               5 (<code object iscoroutine at 0x7987c98fb910, file "asyncio\coroutines.py", line 41>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (iscoroutine)
+
+ 57           LOAD_CONST               6 (<code object _format_coroutine at 0x128f7df0, file "asyncio\coroutines.py", line 57>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_format_coroutine)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _is_debug_mode at 0x7987c992a4f0, file "asyncio\coroutines.py", line 10>:
+ 10           RESUME                   0
+
+ 12           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                4 (dev_mode)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        80 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                6 (ignore_environment)
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       41 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 13           LOAD_GLOBAL              9 (bool + NULL)
+              LOAD_GLOBAL             10 (os)
+              LOAD_ATTR               12 (environ)
+              LOAD_ATTR               15 (get + NULL|self)
+              LOAD_CONST               0 ('PYTHONASYNCIODEBUG')
+              CALL                     1
+              CALL                     1
+
+ 12   L1:     RETURN_VALUE
+
+Disassembly of <code object iscoroutinefunction at 0x7987c95816b0, file "asyncio\coroutines.py", line 20>:
+ 20           RESUME                   0
+
+ 21           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (warnings)
+              STORE_FAST               1 (warnings)
+
+ 22           NOP
+
+ 23           LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR                3 (_deprecated + NULL|self)
+              LOAD_CONST               2 ('asyncio.iscoroutinefunction')
+
+ 24           LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR                4 (_DEPRECATED_MSG)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('; use inspect.iscoroutinefunction() instead')
+              BUILD_STRING             2
+
+ 26           LOAD_CONST               5 ((3, 16))
+
+ 23           LOAD_CONST               4 (('remove',))
+              CALL_KW                  3
+              POP_TOP
+
+ 27           LOAD_GLOBAL              7 (_iscoroutinefunction + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _iscoroutinefunction at 0x7987c95812f0, file "asyncio\coroutines.py", line 30>:
+ 30           RESUME                   0
+
+ 31           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                2 (iscoroutinefunction)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 32           LOAD_GLOBAL              5 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               0 ('_is_coroutine')
+              LOAD_CONST               1 (None)
+              CALL                     3
+              LOAD_GLOBAL              6 (_is_coroutine)
+              IS_OP                    0 (is)
+
+ 31   L1:     RETURN_VALUE
+
+Disassembly of <code object iscoroutine at 0x7987c98fb910, file "asyncio\coroutines.py", line 41>:
+ 41           RESUME                   0
+
+ 43           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              CALL                     1
+              LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 44           LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+ 46   L1:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              LOAD_GLOBAL              6 (_COROUTINE_TYPES)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              NOT_TAKEN
+
+ 50           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              CALL                     1
+              LOAD_SMALL_INT         100
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+ 51           LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              LOAD_ATTR               11 (add + NULL|self)
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 52   L2:     LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+ 54   L3:     LOAD_CONST               2 (False)
+              RETURN_VALUE
+
+Disassembly of <code object _format_coroutine at 0x128f7df0, file "asyncio\coroutines.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (iscoroutine + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+ 60   L1:     LOAD_CONST               0 (<code object get_name at 0x7987c994fe10, file "asyncio\coroutines.py", line 60>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (get_name)
+
+ 74           LOAD_CONST               1 (<code object is_running at 0x7987c9594ea0, file "asyncio\coroutines.py", line 74>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (is_running)
+
+ 83           LOAD_CONST               2 (None)
+              STORE_FAST               3 (coro_code)
+
+ 84           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               3 ('cr_code')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (cr_code)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 85           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (cr_code)
+              STORE_FAST               3 (coro_code)
+              JUMP_FORWARD            48 (to L3)
+
+ 86   L2:     LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               4 ('gi_code')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                6 (gi_code)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+              NOT_TAKEN
+
+ 87           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                6 (gi_code)
+              STORE_FAST               3 (coro_code)
+
+ 89   L3:     LOAD_FAST_BORROW         1 (get_name)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              STORE_FAST               4 (coro_name)
+
+ 91           LOAD_FAST_BORROW         3 (coro_code)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L5)
+              NOT_TAKEN
+
+ 93           LOAD_FAST_BORROW         2 (is_running)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L4)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' running')
+              BUILD_STRING             2
+              RETURN_VALUE
+
+ 96   L4:     LOAD_FAST_BORROW         4 (coro_name)
+              RETURN_VALUE
+
+ 98   L5:     LOAD_CONST               2 (None)
+              STORE_FAST               5 (coro_frame)
+
+ 99           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               6 ('gi_frame')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                8 (gi_frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L6)
+              NOT_TAKEN
+
+100           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                8 (gi_frame)
+              STORE_FAST               5 (coro_frame)
+              JUMP_FORWARD            48 (to L7)
+
+101   L6:     LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               7 ('cr_frame')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR               10 (cr_frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L7)
+              NOT_TAKEN
+
+102           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR               10 (cr_frame)
+              STORE_FAST               5 (coro_frame)
+
+106   L7:     LOAD_FAST_BORROW         3 (coro_code)
+              LOAD_ATTR               12 (co_filename)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L8)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_CONST               8 ('<empty co_filename>')
+      L8:     STORE_FAST               6 (filename)
+
+108           LOAD_SMALL_INT           0
+              STORE_FAST               7 (lineno)
+
+110           LOAD_FAST_BORROW         5 (coro_frame)
+              POP_JUMP_IF_NONE        25 (to L9)
+              NOT_TAKEN
+
+111           LOAD_FAST_BORROW         5 (coro_frame)
+              LOAD_ATTR               14 (f_lineno)
+              STORE_FAST               7 (lineno)
+
+112           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 (' running at ')
+              LOAD_FAST_BORROW         6 (filename)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (':')
+              LOAD_FAST_BORROW         7 (lineno)
+              FORMAT_SIMPLE
+              BUILD_STRING             5
+              STORE_FAST               8 (coro_repr)
+
+118           LOAD_FAST_BORROW         8 (coro_repr)
+              RETURN_VALUE
+
+115   L9:     LOAD_FAST_BORROW         3 (coro_code)
+              LOAD_ATTR               16 (co_firstlineno)
+              STORE_FAST               7 (lineno)
+
+116           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              11 (' done, defined at ')
+              LOAD_FAST_BORROW         6 (filename)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (':')
+              LOAD_FAST_BORROW         7 (lineno)
+              FORMAT_SIMPLE
+              BUILD_STRING             5
+              STORE_FAST               8 (coro_repr)
+
+118           LOAD_FAST_BORROW         8 (coro_repr)
+              RETURN_VALUE
+
+Disassembly of <code object get_name at 0x7987c994fe10, file "asyncio\coroutines.py", line 60>:
+ 60           RESUME                   0
+
+ 65           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               0 ('__qualname__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                2 (__qualname__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                2 (__qualname__)
+              STORE_FAST               1 (coro_name)
+              JUMP_FORWARD            74 (to L3)
+
+ 67   L1:     LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               1 ('__name__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (__name__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (coro_name)
+              JUMP_FORWARD            25 (to L3)
+
+ 71   L2:     LOAD_CONST               2 ('<')
+              LOAD_GLOBAL              7 (type + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              LOAD_ATTR                4 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' without __name__>')
+              BUILD_STRING             3
+              STORE_FAST               1 (coro_name)
+
+ 72   L3:     LOAD_FAST_BORROW         1 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('()')
+              BUILD_STRING             2
+              RETURN_VALUE
+
+Disassembly of <code object is_running at 0x7987c9594ea0, file "asyncio\coroutines.py", line 74>:
+  74            RESUME                   0
+
+  75            NOP
+
+  76    L1:     LOAD_FAST_BORROW         0 (coro)
+                LOAD_ATTR                0 (cr_running)
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  77            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       36 (to L13)
+                NOT_TAKEN
+                POP_TOP
+
+  78    L4:     NOP
+
+  79    L5:     LOAD_FAST                0 (coro)
+                LOAD_ATTR                4 (gi_running)
+        L6:     SWAP                     2
+        L7:     POP_EXCEPT
+                RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+  80            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L11)
+                NOT_TAKEN
+                POP_TOP
+
+  81    L9:     POP_EXCEPT
+       L10:     POP_EXCEPT
+                LOAD_CONST               0 (False)
+                RETURN_VALUE
+
+  80   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  77   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L14 [1] lasti
+  L5 to L6 -> L8 [1]
+  L6 to L7 -> L14 [1] lasti
+  L8 to L9 -> L12 [2] lasti
+  L9 to L10 -> L14 [1] lasti
+  L11 to L12 -> L12 [2] lasti
+  L12 to L14 -> L14 [1] lasti
+
+
+# --- Nested code: const[2] = _is_debug_mode (file: asyncio\coroutines.py) ---
+
+ 10           RESUME                   0
+
+ 12           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                4 (dev_mode)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        80 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                6 (ignore_environment)
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       41 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 13           LOAD_GLOBAL              9 (bool + NULL)
+              LOAD_GLOBAL             10 (os)
+              LOAD_ATTR               12 (environ)
+              LOAD_ATTR               15 (get + NULL|self)
+              LOAD_CONST               0 ('PYTHONASYNCIODEBUG')
+              CALL                     1
+              CALL                     1
+
+ 12   L1:     RETURN_VALUE
+
+
+# --- Nested code: const[3] = iscoroutinefunction (file: asyncio\coroutines.py) ---
+
+ 20           RESUME                   0
+
+ 21           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (warnings)
+              STORE_FAST               1 (warnings)
+
+ 22           NOP
+
+ 23           LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR                3 (_deprecated + NULL|self)
+              LOAD_CONST               2 ('asyncio.iscoroutinefunction')
+
+ 24           LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR                4 (_DEPRECATED_MSG)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('; use inspect.iscoroutinefunction() instead')
+              BUILD_STRING             2
+
+ 26           LOAD_CONST               5 ((3, 16))
+
+ 23           LOAD_CONST               4 (('remove',))
+              CALL_KW                  3
+              POP_TOP
+
+ 27           LOAD_GLOBAL              7 (_iscoroutinefunction + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = _iscoroutinefunction (file: asyncio\coroutines.py) ---
+
+ 30           RESUME                   0
+
+ 31           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                2 (iscoroutinefunction)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 32           LOAD_GLOBAL              5 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               0 ('_is_coroutine')
+              LOAD_CONST               1 (None)
+              CALL                     3
+              LOAD_GLOBAL              6 (_is_coroutine)
+              IS_OP                    0 (is)
+
+ 31   L1:     RETURN_VALUE
+
+
+# --- Nested code: const[5] = iscoroutine (file: asyncio\coroutines.py) ---
+
+ 41           RESUME                   0
+
+ 43           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              CALL                     1
+              LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 44           LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+ 46   L1:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              LOAD_GLOBAL              6 (_COROUTINE_TYPES)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              NOT_TAKEN
+
+ 50           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              CALL                     1
+              LOAD_SMALL_INT         100
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+ 51           LOAD_GLOBAL              2 (_iscoroutine_typecache)
+              LOAD_ATTR               11 (add + NULL|self)
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 52   L2:     LOAD_CONST               1 (True)
+              RETURN_VALUE
+
+ 54   L3:     LOAD_CONST               2 (False)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _format_coroutine (file: asyncio\coroutines.py) ---
+
+ 57           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (iscoroutine + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+ 60   L1:     LOAD_CONST               0 (<code object get_name at 0x7987c994fe10, file "asyncio\coroutines.py", line 60>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (get_name)
+
+ 74           LOAD_CONST               1 (<code object is_running at 0x7987c9594ea0, file "asyncio\coroutines.py", line 74>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (is_running)
+
+ 83           LOAD_CONST               2 (None)
+              STORE_FAST               3 (coro_code)
+
+ 84           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               3 ('cr_code')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (cr_code)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 85           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (cr_code)
+              STORE_FAST               3 (coro_code)
+              JUMP_FORWARD            48 (to L3)
+
+ 86   L2:     LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               4 ('gi_code')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                6 (gi_code)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+              NOT_TAKEN
+
+ 87           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                6 (gi_code)
+              STORE_FAST               3 (coro_code)
+
+ 89   L3:     LOAD_FAST_BORROW         1 (get_name)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              STORE_FAST               4 (coro_name)
+
+ 91           LOAD_FAST_BORROW         3 (coro_code)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L5)
+              NOT_TAKEN
+
+ 93           LOAD_FAST_BORROW         2 (is_running)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L4)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' running')
+              BUILD_STRING             2
+              RETURN_VALUE
+
+ 96   L4:     LOAD_FAST_BORROW         4 (coro_name)
+              RETURN_VALUE
+
+ 98   L5:     LOAD_CONST               2 (None)
+              STORE_FAST               5 (coro_frame)
+
+ 99           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               6 ('gi_frame')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                8 (gi_frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L6)
+              NOT_TAKEN
+
+100           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                8 (gi_frame)
+              STORE_FAST               5 (coro_frame)
+              JUMP_FORWARD            48 (to L7)
+
+101   L6:     LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               7 ('cr_frame')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR               10 (cr_frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L7)
+              NOT_TAKEN
+
+102           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR               10 (cr_frame)
+              STORE_FAST               5 (coro_frame)
+
+106   L7:     LOAD_FAST_BORROW         3 (coro_code)
+              LOAD_ATTR               12 (co_filename)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L8)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_CONST               8 ('<empty co_filename>')
+      L8:     STORE_FAST               6 (filename)
+
+108           LOAD_SMALL_INT           0
+              STORE_FAST               7 (lineno)
+
+110           LOAD_FAST_BORROW         5 (coro_frame)
+              POP_JUMP_IF_NONE        25 (to L9)
+              NOT_TAKEN
+
+111           LOAD_FAST_BORROW         5 (coro_frame)
+              LOAD_ATTR               14 (f_lineno)
+              STORE_FAST               7 (lineno)
+
+112           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 (' running at ')
+              LOAD_FAST_BORROW         6 (filename)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (':')
+              LOAD_FAST_BORROW         7 (lineno)
+              FORMAT_SIMPLE
+              BUILD_STRING             5
+              STORE_FAST               8 (coro_repr)
+
+118           LOAD_FAST_BORROW         8 (coro_repr)
+              RETURN_VALUE
+
+115   L9:     LOAD_FAST_BORROW         3 (coro_code)
+              LOAD_ATTR               16 (co_firstlineno)
+              STORE_FAST               7 (lineno)
+
+116           LOAD_FAST_BORROW         4 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              11 (' done, defined at ')
+              LOAD_FAST_BORROW         6 (filename)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (':')
+              LOAD_FAST_BORROW         7 (lineno)
+              FORMAT_SIMPLE
+              BUILD_STRING             5
+              STORE_FAST               8 (coro_repr)
+
+118           LOAD_FAST_BORROW         8 (coro_repr)
+              RETURN_VALUE
+
+Disassembly of <code object get_name at 0x7987c994fe10, file "asyncio\coroutines.py", line 60>:
+ 60           RESUME                   0
+
+ 65           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               0 ('__qualname__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                2 (__qualname__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                2 (__qualname__)
+              STORE_FAST               1 (coro_name)
+              JUMP_FORWARD            74 (to L3)
+
+ 67   L1:     LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_CONST               1 ('__name__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (__name__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 68           LOAD_FAST_BORROW         0 (coro)
+              LOAD_ATTR                4 (__name__)
+              STORE_FAST               1 (coro_name)
+              JUMP_FORWARD            25 (to L3)
+
+ 71   L2:     LOAD_CONST               2 ('<')
+              LOAD_GLOBAL              7 (type + NULL)
+              LOAD_FAST_BORROW         0 (coro)
+              CALL                     1
+              LOAD_ATTR                4 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' without __name__>')
+              BUILD_STRING             3
+              STORE_FAST               1 (coro_name)
+
+ 72   L3:     LOAD_FAST_BORROW         1 (coro_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('()')
+              BUILD_STRING             2
+              RETURN_VALUE
+
+Disassembly of <code object is_running at 0x7987c9594ea0, file "asyncio\coroutines.py", line 74>:
+  74            RESUME                   0
+
+  75            NOP
+
+  76    L1:     LOAD_FAST_BORROW         0 (coro)
+                LOAD_ATTR                0 (cr_running)
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  77            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       36 (to L13)
+                NOT_TAKEN
+                POP_TOP
+
+  78    L4:     NOP
+
+  79    L5:     LOAD_FAST                0 (coro)
+                LOAD_ATTR                4 (gi_running)
+        L6:     SWAP                     2
+        L7:     POP_EXCEPT
+                RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+  80            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L11)
+                NOT_TAKEN
+                POP_TOP
+
+  81    L9:     POP_EXCEPT
+       L10:     POP_EXCEPT
+                LOAD_CONST               0 (False)
+                RETURN_VALUE
+
+  80   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  77   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L14 [1] lasti
+  L5 to L6 -> L8 [1]
+  L6 to L7 -> L14 [1] lasti
+  L8 to L9 -> L12 [2] lasti
+  L9 to L10 -> L14 [1] lasti
+  L11 to L12 -> L12 [2] lasti
+  L12 to L14 -> L14 [1] lasti

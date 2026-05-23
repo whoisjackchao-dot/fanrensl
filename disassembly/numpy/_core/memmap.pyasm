@@ -1,0 +1,1580 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/memmap.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\memmap.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('nullcontext',)
+#   3: ('set_module',)
+#   4: ('dtype', 'ndarray', 'uint8')
+#   5: 'memmap'
+#   6: 'r'
+#   7: 'c'
+#   8: 'r+'
+#   9: 'w+'
+#   10: 'readonly'
+#   11: 'copyonwrite'
+#   12: 'readwrite'
+#   13: 'write'
+#   14: 'numpy'
+#   15: <code object memmap at 0x7987c95816b0, file "numpy\_core\memmap.py", line 23>
+#   16: ('r', 'c', 'r+', 'w+')
+
+# Names:
+#   0: operator
+#   1: contextlib
+#   2: nullcontext
+#   3: numpy
+#   4: np
+#   5: numpy._utils
+#   6: set_module
+#   7: numeric
+#   8: dtype
+#   9: ndarray
+#   10: uint8
+#   11: __all__
+#   12: dtypedescr
+#   13: valid_filemodes
+#   14: writeable_filemodes
+#   15: mode_equivalents
+#   16: memmap
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (operator)
+              STORE_NAME               0 (operator)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('nullcontext',))
+              IMPORT_NAME              1 (contextlib)
+              IMPORT_FROM              2 (nullcontext)
+              STORE_NAME               2 (nullcontext)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (numpy)
+              STORE_NAME               4 (np)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('set_module',))
+              IMPORT_NAME              5 (numpy._utils)
+              IMPORT_FROM              6 (set_module)
+              STORE_NAME               6 (set_module)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('dtype', 'ndarray', 'uint8'))
+              IMPORT_NAME              7 (numeric)
+              IMPORT_FROM              8 (dtype)
+              STORE_NAME               8 (dtype)
+              IMPORT_FROM              9 (ndarray)
+              STORE_NAME               9 (ndarray)
+              IMPORT_FROM             10 (uint8)
+              STORE_NAME              10 (uint8)
+              POP_TOP
+
+  9           LOAD_CONST               5 ('memmap')
+              BUILD_LIST               1
+              STORE_NAME              11 (__all__)
+
+ 11           LOAD_NAME                8 (dtype)
+              STORE_NAME              12 (dtypedescr)
+
+ 12           BUILD_LIST               0
+              LOAD_CONST              16 (('r', 'c', 'r+', 'w+'))
+              LIST_EXTEND              1
+              STORE_NAME              13 (valid_filemodes)
+
+ 13           LOAD_CONST               8 ('r+')
+              LOAD_CONST               9 ('w+')
+              BUILD_LIST               2
+              STORE_NAME              14 (writeable_filemodes)
+
+ 16           LOAD_CONST              10 ('readonly')
+              LOAD_CONST               6 ('r')
+
+ 17           LOAD_CONST              11 ('copyonwrite')
+              LOAD_CONST               7 ('c')
+
+ 18           LOAD_CONST              12 ('readwrite')
+              LOAD_CONST               8 ('r+')
+
+ 19           LOAD_CONST              13 ('write')
+              LOAD_CONST               9 ('w+')
+
+ 15           BUILD_MAP                4
+              STORE_NAME              15 (mode_equivalents)
+
+ 23           LOAD_NAME                6 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+ 24           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object memmap at 0x7987c95816b0, file "numpy\_core\memmap.py", line 23>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('memmap')
+              LOAD_NAME                9 (ndarray)
+              CALL                     3
+
+ 23           CALL                     0
+
+ 24           STORE_NAME              16 (memmap)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object memmap at 0x7987c95816b0, file "numpy\_core\memmap.py", line 23>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  23           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('memmap')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          23
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  25           LOAD_CONST               1 ("Create a memory-map to an array stored in a *binary* file on disk.\n\nMemory-mapped files are used for accessing small segments of large files\non disk, without reading the entire file into memory.  NumPy's\nmemmap's are array-like objects.  This differs from Python's ``mmap``\nmodule, which uses file-like objects.\n\nThis subclass of ndarray has some unpleasant interactions with\nsome operations, because it doesn't quite fit properly as a subclass.\nAn alternative to using this subclass is to create the ``mmap``\nobject yourself, then create an ndarray with ndarray.__new__ directly,\npassing the object created in its 'buffer=' parameter.\n\nThis class may at some point be turned into a factory function\nwhich returns a view into an mmap buffer.\n\nFlush the memmap instance to write the changes to the file. Currently there\nis no API to close the underlying ``mmap``. It is tricky to ensure the\nresource is actually closed, since it may be shared between different\nmemmap instances.\n\n\nParameters\n----------\nfilename : str, file-like object, or pathlib.Path instance\n    The file name or file object to be used as the array data buffer.\ndtype : data-type, optional\n    The data-type used to interpret the file contents.\n    Default is `uint8`.\nmode : {'r+', 'r', 'w+', 'c'}, optional\n    The file is opened in this mode:\n\n    +------+-------------------------------------------------------------+\n    | 'r'  | Open existing file for reading only.                        |\n    +------+-------------------------------------------------------------+\n    | 'r+' | Open existing file for reading and writing.                 |\n    +------+-------------------------------------------------------------+\n    | 'w+' | Create or overwrite existing file for reading and writing.  |\n    |      | If ``mode == 'w+'`` then `shape` must also be specified.    |\n    +------+-------------------------------------------------------------+\n    | 'c'  | Copy-on-write: assignments affect data in memory, but       |\n    |      | changes are not saved to disk.  The file on disk is         |\n    |      | read-only.                                                  |\n    +------+-------------------------------------------------------------+\n\n    Default is 'r+'.\noffset : int, optional\n    In the file, array data starts at this offset. Since `offset` is\n    measured in bytes, it should normally be a multiple of the byte-size\n    of `dtype`. When ``mode != 'r'``, even positive offsets beyond end of\n    file are valid; The file will be extended to accommodate the\n    additional data. By default, ``memmap`` will start at the beginning of\n    the file, even if ``filename`` is a file pointer ``fp`` and\n    ``fp.tell() != 0``.\nshape : int or sequence of ints, optional\n    The desired shape of the array. If ``mode == 'r'`` and the number\n    of remaining bytes after `offset` is not a multiple of the byte-size\n    of `dtype`, you must specify `shape`. By default, the returned array\n    will be 1-D with the number of elements determined by file size\n    and data-type.\n\n    .. versionchanged:: 2.0\n     The shape parameter can now be any integer sequence type, previously\n     types were limited to tuple and int.\n\norder : {'C', 'F'}, optional\n    Specify the order of the ndarray memory layout:\n    :term:`row-major`, C-style or :term:`column-major`,\n    Fortran-style.  This only has an effect if the shape is\n    greater than 1-D.  The default order is 'C'.\n\nAttributes\n----------\nfilename : str or pathlib.Path instance\n    Path to the mapped file.\noffset : int\n    Offset position in the file.\nmode : str\n    File mode.\n\nMethods\n-------\nflush\n    Flush any changes in memory to file on disk.\n    When you delete a memmap object, flush is called first to write\n    changes to disk.\n\n\nSee also\n--------\nlib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.\n\nNotes\n-----\nThe memmap object can be used anywhere an ndarray is accepted.\nGiven a memmap ``fp``, ``isinstance(fp, numpy.ndarray)`` returns\n``True``.\n\nMemory-mapped files cannot be larger than 2GB on 32-bit systems.\n\nWhen a memmap causes a file to be created or extended beyond its\ncurrent size in the filesystem, the contents of the new part are\nunspecified. On systems with POSIX filesystem semantics, the extended\npart will be filled with zero bytes.\n\nExamples\n--------\n>>> import numpy as np\n>>> data = np.arange(12, dtype='float32')\n>>> data.resize((3,4))\n\nThis example uses a temporary file so that doctest doesn't write\nfiles to your directory. You would use a 'normal' filename.\n\n>>> from tempfile import mkdtemp\n>>> import os.path as path\n>>> filename = path.join(mkdtemp(), 'newfile.dat')\n\nCreate a memmap with dtype and shape that matches our data:\n\n>>> fp = np.memmap(filename, dtype='float32', mode='w+', shape=(3,4))\n>>> fp\nmemmap([[0., 0., 0., 0.],\n        [0., 0., 0., 0.],\n        [0., 0., 0., 0.]], dtype=float32)\n\nWrite data to memmap array:\n\n>>> fp[:] = data[:]\n>>> fp\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\n>>> fp.filename == path.abspath(filename)\nTrue\n\nFlushes memory changes to disk in order to read them back\n\n>>> fp.flush()\n\nLoad the memmap and verify data was stored:\n\n>>> newfp = np.memmap(filename, dtype='float32', mode='r', shape=(3,4))\n>>> newfp\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nRead-only memmap:\n\n>>> fpr = np.memmap(filename, dtype='float32', mode='r', shape=(3,4))\n>>> fpr.flags.writeable\nFalse\n\nCopy-on-write memmap:\n\n>>> fpc = np.memmap(filename, dtype='float32', mode='c', shape=(3,4))\n>>> fpc.flags.writeable\nTrue\n\nIt's possible to assign to copy-on-write array, but values are only\nwritten into the memory copy of the array, and not written to disk:\n\n>>> fpc\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n>>> fpc[0,:] = 0\n>>> fpc\nmemmap([[  0.,   0.,   0.,   0.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nFile on disk is unchanged:\n\n>>> fpr\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nOffset into a memmap:\n\n>>> fpo = np.memmap(filename, dtype='float32', mode='r', offset=16)\n>>> fpo\nmemmap([  4.,   5.,   6.,   7.,   8.,   9.,  10.,  11.], dtype=float32)\n\n")
+               STORE_NAME               4 (__doc__)
+
+ 214           LOAD_CONST              11 (-100.0)
+               STORE_NAME               5 (__array_priority__)
+
+ 216           LOAD_NAME                6 (uint8)
+               LOAD_CONST               2 ('r+')
+               LOAD_SMALL_INT           0
+
+ 217           LOAD_CONST               3 (None)
+               LOAD_CONST               4 ('C')
+
+ 216           BUILD_TUPLE              5
+               LOAD_CONST               5 (<code object __new__ at 0x128eb2b0, file "numpy\_core\memmap.py", line 216>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (__new__)
+
+ 312           LOAD_CONST               6 (<code object __array_finalize__ at 0x7987c98e6a30, file "numpy\_core\memmap.py", line 312>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__array_finalize__)
+
+ 324           LOAD_CONST               7 (<code object flush at 0x7987c997f3f0, file "numpy\_core\memmap.py", line 324>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (flush)
+
+ 342           LOAD_CONST              12 ((None, False))
+               LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __array_wrap__ at 0x7987c95fed80, file "numpy\_core\memmap.py", line 342>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (__array_wrap__)
+
+ 359           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object __getitem__ at 0x7987c997f9b0, file "numpy\_core\memmap.py", line 359>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME              11 (__getitem__)
+               LOAD_CONST              10 (('_mmap', 'filename', 'mode', 'offset'))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              14 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x128eb2b0, file "numpy\_core\memmap.py", line 216>:
+ 216            RESUME                   0
+
+ 219            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (mmap)
+                STORE_FAST               7 (mmap)
+
+ 220            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (os.path)
+                STORE_FAST               8 (os)
+
+ 221            NOP
+
+ 222    L1:     LOAD_GLOBAL              4 (mode_equivalents)
+                LOAD_FAST_BORROW         3 (mode)
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (mode)
+
+ 230    L2:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               5 ('w+')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       16 (to L3)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         5 (shape)
+                POP_JUMP_IF_NOT_NONE    12 (to L3)
+                NOT_TAKEN
+
+ 231            LOAD_GLOBAL             15 (ValueError + NULL)
+                LOAD_CONST               6 ("shape must be given if mode == 'w+'")
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 233    L3:     LOAD_GLOBAL             17 (hasattr + NULL)
+                LOAD_FAST_BORROW         1 (filename)
+                LOAD_CONST               7 ('read')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L4)
+                NOT_TAKEN
+
+ 234            LOAD_GLOBAL             19 (nullcontext + NULL)
+                LOAD_FAST_BORROW         1 (filename)
+                CALL                     1
+                STORE_FAST              11 (f_ctx)
+                JUMP_FORWARD            43 (to L7)
+
+ 236    L4:     LOAD_GLOBAL             21 (open + NULL)
+
+ 237            LOAD_FAST_BORROW         8 (os)
+                LOAD_ATTR               23 (fspath + NULL|self)
+                LOAD_FAST_BORROW         1 (filename)
+                CALL                     1
+
+ 238            LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               8 ('c')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+                LOAD_CONST               9 ('r')
+                JUMP_FORWARD             1 (to L6)
+        L5:     LOAD_FAST                3 (mode)
+        L6:     LOAD_CONST              10 ('b')
+                BINARY_OP                0 (+)
+
+ 236            CALL                     2
+                STORE_FAST              11 (f_ctx)
+
+ 241    L7:     LOAD_FAST               11 (f_ctx)
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     STORE_FAST              12 (fid)
+
+ 242            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               25 (seek + NULL|self)
+                LOAD_SMALL_INT           0
+                LOAD_SMALL_INT           2
+                CALL                     2
+                POP_TOP
+
+ 243            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               27 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              13 (flen)
+
+ 244            LOAD_GLOBAL             29 (dtypedescr + NULL)
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+                STORE_FAST              14 (descr)
+
+ 245            LOAD_FAST_BORROW        14 (descr)
+                LOAD_ATTR               30 (itemsize)
+                STORE_FAST              15 (_dbytes)
+
+ 247            LOAD_FAST_BORROW         5 (shape)
+                POP_JUMP_IF_NOT_NONE    48 (to L10)
+                NOT_TAKEN
+
+ 248            LOAD_FAST_BORROW_LOAD_FAST_BORROW 212 (flen, offset)
+                BINARY_OP               10 (-)
+                STORE_FAST              16 (bytes)
+
+ 249            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                6 (%)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L9)
+                NOT_TAKEN
+
+ 250            LOAD_GLOBAL             15 (ValueError + NULL)
+                LOAD_CONST              11 ('Size of available data is not a multiple of the data-type size.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 252    L9:     LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                2 (//)
+                STORE_FAST              17 (size)
+
+ 253            LOAD_FAST_BORROW        17 (size)
+                BUILD_TUPLE              1
+                STORE_FAST               5 (shape)
+                JUMP_FORWARD           103 (to L16)
+
+ 255   L10:     LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                LOAD_GLOBAL             34 (tuple)
+                LOAD_GLOBAL             10 (list)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        25 (to L13)
+                NOT_TAKEN
+
+ 256   L11:     NOP
+
+ 257   L12:     LOAD_GLOBAL             36 (operator)
+                LOAD_ATTR               38 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                BUILD_LIST               1
+                STORE_FAST               5 (shape)
+
+ 260   L13:     LOAD_GLOBAL             35 (tuple + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                STORE_FAST               5 (shape)
+
+ 261            LOAD_GLOBAL             42 (np)
+                LOAD_ATTR               44 (intp)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                STORE_FAST              17 (size)
+
+ 262            LOAD_FAST_BORROW         5 (shape)
+                GET_ITER
+       L14:     FOR_ITER                12 (to L15)
+                STORE_FAST              18 (k)
+
+ 263            LOAD_FAST_BORROW        17 (size)
+                LOAD_FAST_BORROW        18 (k)
+                BINARY_OP               18 (*=)
+                STORE_FAST              17 (size)
+                JUMP_BACKWARD           14 (to L14)
+
+ 262   L15:     END_FOR
+                POP_ITER
+
+ 265   L16:     LOAD_GLOBAL             47 (int + NULL)
+                LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        17 (size)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                CALL                     1
+                STORE_FAST              16 (bytes)
+
+ 267            LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST              16 (('w+', 'r+'))
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       78 (to L17)
+                NOT_TAKEN
+
+ 270            LOAD_GLOBAL             49 (max + NULL)
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           1
+                CALL                     2
+                STORE_FAST              16 (bytes)
+
+ 271            LOAD_FAST_BORROW        13 (flen)
+                LOAD_FAST_BORROW        16 (bytes)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       59 (to L17)
+                NOT_TAKEN
+
+ 272            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               25 (seek + NULL|self)
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                POP_TOP
+
+ 273            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               51 (write + NULL|self)
+                LOAD_CONST              12 (b'\x00')
+                CALL                     1
+                POP_TOP
+
+ 274            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               53 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 276   L17:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               8 ('c')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L18)
+                NOT_TAKEN
+
+ 277            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               54 (ACCESS_COPY)
+                STORE_FAST              19 (acc)
+                JUMP_FORWARD            32 (to L20)
+
+ 278   L18:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               9 ('r')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L19)
+                NOT_TAKEN
+
+ 279            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               56 (ACCESS_READ)
+                STORE_FAST              19 (acc)
+                JUMP_FORWARD            12 (to L20)
+
+ 281   L19:     LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               58 (ACCESS_WRITE)
+                STORE_FAST              19 (acc)
+
+ 283   L20:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (offset, offset)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP                6 (%)
+                BINARY_OP               10 (-)
+                STORE_FAST              20 (start)
+
+ 284            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        20 (start)
+                BINARY_OP               23 (-=)
+                STORE_FAST              16 (bytes)
+
+ 287            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       46 (to L21)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        20 (start)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       39 (to L21)
+                NOT_TAKEN
+
+ 288            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP               13 (+=)
+                STORE_FAST              16 (bytes)
+
+ 289            LOAD_FAST_BORROW        20 (start)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP               23 (-=)
+                STORE_FAST              20 (start)
+
+ 290   L21:     LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        20 (start)
+                BINARY_OP               10 (-)
+                STORE_FAST              21 (array_offset)
+
+ 291            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR                1 (mmap + NULL|self)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               63 (fileno + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        19 (acc)
+                LOAD_FAST_BORROW        20 (start)
+                LOAD_CONST              13 (('access', 'offset'))
+                CALL_KW                  4
+                STORE_FAST              22 (mm)
+
+ 293            LOAD_GLOBAL             64 (ndarray)
+                LOAD_ATTR               66 (__new__)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (subtype, shape)
+                LOAD_FAST_BORROW        14 (descr)
+                LOAD_FAST_BORROW        22 (mm)
+
+ 294            LOAD_FAST_BORROW        21 (array_offset)
+                LOAD_FAST_BORROW         6 (order)
+
+ 293            LOAD_CONST              14 (('dtype', 'buffer', 'offset', 'order'))
+                CALL_KW                  6
+                STORE_FAST              23 (self)
+
+ 295            LOAD_FAST_BORROW        22 (mm)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              34 (_mmap)
+
+ 296            LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              35 (offset)
+
+ 297            LOAD_FAST_BORROW         3 (mode)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              36 (mode)
+
+ 299            LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 24 (filename, os)
+                LOAD_ATTR               74 (PathLike)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L22)
+                NOT_TAKEN
+
+ 302            LOAD_FAST_BORROW         1 (filename)
+                LOAD_ATTR               77 (resolve + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+                JUMP_FORWARD           100 (to L24)
+
+ 303   L22:     LOAD_GLOBAL             17 (hasattr + NULL)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_CONST              15 ('name')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       76 (to L23)
+                NOT_TAKEN
+                LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               80 (name)
+                LOAD_GLOBAL             82 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L23)
+                NOT_TAKEN
+
+ 305            LOAD_FAST_BORROW         8 (os)
+                LOAD_ATTR               84 (path)
+                LOAD_ATTR               87 (abspath + NULL|self)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               80 (name)
+                CALL                     1
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+                JUMP_FORWARD             7 (to L24)
+
+ 308   L23:     LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+
+ 241   L24:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     3
+                POP_TOP
+
+ 310            LOAD_FAST_BORROW        23 (self)
+                RETURN_VALUE
+
+  --   L25:     PUSH_EXC_INFO
+
+ 223            LOAD_GLOBAL              6 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       84 (to L29)
+                NOT_TAKEN
+                STORE_FAST               9 (e)
+
+ 224   L26:     LOAD_FAST                3 (mode)
+                LOAD_GLOBAL              8 (valid_filemodes)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       62 (to L27)
+                NOT_TAKEN
+
+ 225            LOAD_GLOBAL              8 (valid_filemodes)
+                LOAD_GLOBAL             11 (list + NULL)
+                LOAD_GLOBAL              4 (mode_equivalents)
+                LOAD_ATTR               13 (keys + NULL|self)
+                CALL                     0
+                CALL                     1
+                BINARY_OP                0 (+)
+                STORE_FAST              10 (all_modes)
+
+ 226            LOAD_GLOBAL             15 (ValueError + NULL)
+
+ 227            LOAD_CONST               2 ('mode must be one of ')
+                LOAD_FAST               10 (all_modes)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 (' (got ')
+                LOAD_FAST                3 (mode)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 (')')
+                BUILD_STRING             5
+
+ 226            CALL                     1
+
+ 228            LOAD_CONST               1 (None)
+
+ 226            RAISE_VARARGS            2
+
+ 224   L27:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                EXTENDED_ARG             3
+                JUMP_BACKWARD_NO_INTERRUPT 904 (to L2)
+
+  --   L28:     LOAD_CONST               1 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                RERAISE                  1
+
+ 223   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L31:     PUSH_EXC_INFO
+
+ 258            LOAD_GLOBAL             40 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L33)
+                NOT_TAKEN
+                POP_TOP
+
+ 259   L32:     POP_EXCEPT
+                EXTENDED_ARG             2
+                JUMP_BACKWARD_NO_INTERRUPT 660 (to L13)
+
+ 258   L33:     RERAISE                  0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 241   L35:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L36)
+                NOT_TAKEN
+                RERAISE                  2
+       L36:     POP_TOP
+       L37:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+
+ 310            LOAD_FAST_CHECK         23 (self)
+                RETURN_VALUE
+
+  --   L38:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L25 [0]
+  L8 to L11 -> L35 [2] lasti
+  L12 to L13 -> L31 [2]
+  L13 to L24 -> L35 [2] lasti
+  L25 to L26 -> L30 [1] lasti
+  L26 to L27 -> L28 [1] lasti
+  L28 to L30 -> L30 [1] lasti
+  L31 to L32 -> L34 [3] lasti
+  L32 to L33 -> L35 [2] lasti
+  L33 to L34 -> L34 [3] lasti
+  L34 to L35 -> L35 [2] lasti
+  L35 to L37 -> L38 [4] lasti
+
+Disassembly of <code object __array_finalize__ at 0x7987c98e6a30, file "numpy\_core\memmap.py", line 312>:
+312           RESUME                   0
+
+313           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         1 (obj)
+              LOAD_CONST               0 ('_mmap')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       99 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (may_share_memory)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, obj)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L1)
+              NOT_TAKEN
+
+314           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR                6 (_mmap)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mmap)
+
+315           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR                8 (filename)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (filename)
+
+316           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR               10 (offset)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (offset)
+
+317           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR               12 (mode)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (mode)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+319   L1:     LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mmap)
+
+320           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (filename)
+
+321           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (offset)
+
+322           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (mode)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object flush at 0x7987c997f3f0, file "numpy\_core\memmap.py", line 324>:
+324           RESUME                   0
+
+339           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              POP_JUMP_IF_NONE        59 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              LOAD_CONST               2 ('flush')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L1)
+              NOT_TAKEN
+
+340           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              LOAD_ATTR                5 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+339   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __array_wrap__ at 0x7987c95fed80, file "numpy\_core\memmap.py", line 342>:
+  --           COPY_FREE_VARS           1
+
+ 342           RESUME                   0
+
+ 343           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__array_wrap__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (arr, context)
+               CALL                     2
+               STORE_FAST               1 (arr)
+
+ 348           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, arr)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_TRUE        20 (to L1)
+               NOT_TAKEN
+               LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               CALL                     1
+               LOAD_GLOBAL              6 (memmap)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 349   L1:     LOAD_FAST_BORROW         1 (arr)
+               RETURN_VALUE
+
+ 353   L2:     LOAD_FAST_BORROW         3 (return_scalar)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+
+ 354           LOAD_FAST_BORROW         1 (arr)
+               LOAD_CONST               1 (())
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+ 357   L3:     LOAD_FAST_BORROW         1 (arr)
+               LOAD_ATTR                9 (view + NULL|self)
+               LOAD_GLOBAL             10 (np)
+               LOAD_ATTR               12 (ndarray)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x7987c997f9b0, file "numpy\_core\memmap.py", line 359>:
+  --           COPY_FREE_VARS           1
+
+ 359           RESUME                   0
+
+ 360           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__getitem__ + NULL|self)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               STORE_FAST               2 (res)
+
+ 361           LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST_BORROW         2 (res)
+               CALL                     1
+               LOAD_GLOBAL              6 (memmap)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       37 (to L1)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         2 (res)
+               LOAD_ATTR                8 (_mmap)
+               POP_JUMP_IF_NOT_NONE    23 (to L1)
+               NOT_TAKEN
+
+ 362           LOAD_FAST_BORROW         2 (res)
+               LOAD_ATTR               11 (view + NULL|self)
+               LOAD_GLOBAL             12 (ndarray)
+               LOAD_CONST               1 (('type',))
+               CALL_KW                  1
+               RETURN_VALUE
+
+ 363   L1:     LOAD_FAST_BORROW         2 (res)
+               RETURN_VALUE
+
+
+# --- Nested code: const[15] = memmap (file: numpy\_core\memmap.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  23           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('memmap')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          23
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  25           LOAD_CONST               1 ("Create a memory-map to an array stored in a *binary* file on disk.\n\nMemory-mapped files are used for accessing small segments of large files\non disk, without reading the entire file into memory.  NumPy's\nmemmap's are array-like objects.  This differs from Python's ``mmap``\nmodule, which uses file-like objects.\n\nThis subclass of ndarray has some unpleasant interactions with\nsome operations, because it doesn't quite fit properly as a subclass.\nAn alternative to using this subclass is to create the ``mmap``\nobject yourself, then create an ndarray with ndarray.__new__ directly,\npassing the object created in its 'buffer=' parameter.\n\nThis class may at some point be turned into a factory function\nwhich returns a view into an mmap buffer.\n\nFlush the memmap instance to write the changes to the file. Currently there\nis no API to close the underlying ``mmap``. It is tricky to ensure the\nresource is actually closed, since it may be shared between different\nmemmap instances.\n\n\nParameters\n----------\nfilename : str, file-like object, or pathlib.Path instance\n    The file name or file object to be used as the array data buffer.\ndtype : data-type, optional\n    The data-type used to interpret the file contents.\n    Default is `uint8`.\nmode : {'r+', 'r', 'w+', 'c'}, optional\n    The file is opened in this mode:\n\n    +------+-------------------------------------------------------------+\n    | 'r'  | Open existing file for reading only.                        |\n    +------+-------------------------------------------------------------+\n    | 'r+' | Open existing file for reading and writing.                 |\n    +------+-------------------------------------------------------------+\n    | 'w+' | Create or overwrite existing file for reading and writing.  |\n    |      | If ``mode == 'w+'`` then `shape` must also be specified.    |\n    +------+-------------------------------------------------------------+\n    | 'c'  | Copy-on-write: assignments affect data in memory, but       |\n    |      | changes are not saved to disk.  The file on disk is         |\n    |      | read-only.                                                  |\n    +------+-------------------------------------------------------------+\n\n    Default is 'r+'.\noffset : int, optional\n    In the file, array data starts at this offset. Since `offset` is\n    measured in bytes, it should normally be a multiple of the byte-size\n    of `dtype`. When ``mode != 'r'``, even positive offsets beyond end of\n    file are valid; The file will be extended to accommodate the\n    additional data. By default, ``memmap`` will start at the beginning of\n    the file, even if ``filename`` is a file pointer ``fp`` and\n    ``fp.tell() != 0``.\nshape : int or sequence of ints, optional\n    The desired shape of the array. If ``mode == 'r'`` and the number\n    of remaining bytes after `offset` is not a multiple of the byte-size\n    of `dtype`, you must specify `shape`. By default, the returned array\n    will be 1-D with the number of elements determined by file size\n    and data-type.\n\n    .. versionchanged:: 2.0\n     The shape parameter can now be any integer sequence type, previously\n     types were limited to tuple and int.\n\norder : {'C', 'F'}, optional\n    Specify the order of the ndarray memory layout:\n    :term:`row-major`, C-style or :term:`column-major`,\n    Fortran-style.  This only has an effect if the shape is\n    greater than 1-D.  The default order is 'C'.\n\nAttributes\n----------\nfilename : str or pathlib.Path instance\n    Path to the mapped file.\noffset : int\n    Offset position in the file.\nmode : str\n    File mode.\n\nMethods\n-------\nflush\n    Flush any changes in memory to file on disk.\n    When you delete a memmap object, flush is called first to write\n    changes to disk.\n\n\nSee also\n--------\nlib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.\n\nNotes\n-----\nThe memmap object can be used anywhere an ndarray is accepted.\nGiven a memmap ``fp``, ``isinstance(fp, numpy.ndarray)`` returns\n``True``.\n\nMemory-mapped files cannot be larger than 2GB on 32-bit systems.\n\nWhen a memmap causes a file to be created or extended beyond its\ncurrent size in the filesystem, the contents of the new part are\nunspecified. On systems with POSIX filesystem semantics, the extended\npart will be filled with zero bytes.\n\nExamples\n--------\n>>> import numpy as np\n>>> data = np.arange(12, dtype='float32')\n>>> data.resize((3,4))\n\nThis example uses a temporary file so that doctest doesn't write\nfiles to your directory. You would use a 'normal' filename.\n\n>>> from tempfile import mkdtemp\n>>> import os.path as path\n>>> filename = path.join(mkdtemp(), 'newfile.dat')\n\nCreate a memmap with dtype and shape that matches our data:\n\n>>> fp = np.memmap(filename, dtype='float32', mode='w+', shape=(3,4))\n>>> fp\nmemmap([[0., 0., 0., 0.],\n        [0., 0., 0., 0.],\n        [0., 0., 0., 0.]], dtype=float32)\n\nWrite data to memmap array:\n\n>>> fp[:] = data[:]\n>>> fp\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\n>>> fp.filename == path.abspath(filename)\nTrue\n\nFlushes memory changes to disk in order to read them back\n\n>>> fp.flush()\n\nLoad the memmap and verify data was stored:\n\n>>> newfp = np.memmap(filename, dtype='float32', mode='r', shape=(3,4))\n>>> newfp\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nRead-only memmap:\n\n>>> fpr = np.memmap(filename, dtype='float32', mode='r', shape=(3,4))\n>>> fpr.flags.writeable\nFalse\n\nCopy-on-write memmap:\n\n>>> fpc = np.memmap(filename, dtype='float32', mode='c', shape=(3,4))\n>>> fpc.flags.writeable\nTrue\n\nIt's possible to assign to copy-on-write array, but values are only\nwritten into the memory copy of the array, and not written to disk:\n\n>>> fpc\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n>>> fpc[0,:] = 0\n>>> fpc\nmemmap([[  0.,   0.,   0.,   0.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nFile on disk is unchanged:\n\n>>> fpr\nmemmap([[  0.,   1.,   2.,   3.],\n        [  4.,   5.,   6.,   7.],\n        [  8.,   9.,  10.,  11.]], dtype=float32)\n\nOffset into a memmap:\n\n>>> fpo = np.memmap(filename, dtype='float32', mode='r', offset=16)\n>>> fpo\nmemmap([  4.,   5.,   6.,   7.,   8.,   9.,  10.,  11.], dtype=float32)\n\n")
+               STORE_NAME               4 (__doc__)
+
+ 214           LOAD_CONST              11 (-100.0)
+               STORE_NAME               5 (__array_priority__)
+
+ 216           LOAD_NAME                6 (uint8)
+               LOAD_CONST               2 ('r+')
+               LOAD_SMALL_INT           0
+
+ 217           LOAD_CONST               3 (None)
+               LOAD_CONST               4 ('C')
+
+ 216           BUILD_TUPLE              5
+               LOAD_CONST               5 (<code object __new__ at 0x128eb2b0, file "numpy\_core\memmap.py", line 216>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (__new__)
+
+ 312           LOAD_CONST               6 (<code object __array_finalize__ at 0x7987c98e6a30, file "numpy\_core\memmap.py", line 312>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__array_finalize__)
+
+ 324           LOAD_CONST               7 (<code object flush at 0x7987c997f3f0, file "numpy\_core\memmap.py", line 324>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (flush)
+
+ 342           LOAD_CONST              12 ((None, False))
+               LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __array_wrap__ at 0x7987c95fed80, file "numpy\_core\memmap.py", line 342>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (__array_wrap__)
+
+ 359           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object __getitem__ at 0x7987c997f9b0, file "numpy\_core\memmap.py", line 359>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME              11 (__getitem__)
+               LOAD_CONST              10 (('_mmap', 'filename', 'mode', 'offset'))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              14 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x128eb2b0, file "numpy\_core\memmap.py", line 216>:
+ 216            RESUME                   0
+
+ 219            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (mmap)
+                STORE_FAST               7 (mmap)
+
+ 220            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (os.path)
+                STORE_FAST               8 (os)
+
+ 221            NOP
+
+ 222    L1:     LOAD_GLOBAL              4 (mode_equivalents)
+                LOAD_FAST_BORROW         3 (mode)
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (mode)
+
+ 230    L2:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               5 ('w+')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       16 (to L3)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         5 (shape)
+                POP_JUMP_IF_NOT_NONE    12 (to L3)
+                NOT_TAKEN
+
+ 231            LOAD_GLOBAL             15 (ValueError + NULL)
+                LOAD_CONST               6 ("shape must be given if mode == 'w+'")
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 233    L3:     LOAD_GLOBAL             17 (hasattr + NULL)
+                LOAD_FAST_BORROW         1 (filename)
+                LOAD_CONST               7 ('read')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L4)
+                NOT_TAKEN
+
+ 234            LOAD_GLOBAL             19 (nullcontext + NULL)
+                LOAD_FAST_BORROW         1 (filename)
+                CALL                     1
+                STORE_FAST              11 (f_ctx)
+                JUMP_FORWARD            43 (to L7)
+
+ 236    L4:     LOAD_GLOBAL             21 (open + NULL)
+
+ 237            LOAD_FAST_BORROW         8 (os)
+                LOAD_ATTR               23 (fspath + NULL|self)
+                LOAD_FAST_BORROW         1 (filename)
+                CALL                     1
+
+ 238            LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               8 ('c')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+                LOAD_CONST               9 ('r')
+                JUMP_FORWARD             1 (to L6)
+        L5:     LOAD_FAST                3 (mode)
+        L6:     LOAD_CONST              10 ('b')
+                BINARY_OP                0 (+)
+
+ 236            CALL                     2
+                STORE_FAST              11 (f_ctx)
+
+ 241    L7:     LOAD_FAST               11 (f_ctx)
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     STORE_FAST              12 (fid)
+
+ 242            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               25 (seek + NULL|self)
+                LOAD_SMALL_INT           0
+                LOAD_SMALL_INT           2
+                CALL                     2
+                POP_TOP
+
+ 243            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               27 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              13 (flen)
+
+ 244            LOAD_GLOBAL             29 (dtypedescr + NULL)
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+                STORE_FAST              14 (descr)
+
+ 245            LOAD_FAST_BORROW        14 (descr)
+                LOAD_ATTR               30 (itemsize)
+                STORE_FAST              15 (_dbytes)
+
+ 247            LOAD_FAST_BORROW         5 (shape)
+                POP_JUMP_IF_NOT_NONE    48 (to L10)
+                NOT_TAKEN
+
+ 248            LOAD_FAST_BORROW_LOAD_FAST_BORROW 212 (flen, offset)
+                BINARY_OP               10 (-)
+                STORE_FAST              16 (bytes)
+
+ 249            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                6 (%)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L9)
+                NOT_TAKEN
+
+ 250            LOAD_GLOBAL             15 (ValueError + NULL)
+                LOAD_CONST              11 ('Size of available data is not a multiple of the data-type size.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 252    L9:     LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                2 (//)
+                STORE_FAST              17 (size)
+
+ 253            LOAD_FAST_BORROW        17 (size)
+                BUILD_TUPLE              1
+                STORE_FAST               5 (shape)
+                JUMP_FORWARD           103 (to L16)
+
+ 255   L10:     LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                LOAD_GLOBAL             34 (tuple)
+                LOAD_GLOBAL             10 (list)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        25 (to L13)
+                NOT_TAKEN
+
+ 256   L11:     NOP
+
+ 257   L12:     LOAD_GLOBAL             36 (operator)
+                LOAD_ATTR               38 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                BUILD_LIST               1
+                STORE_FAST               5 (shape)
+
+ 260   L13:     LOAD_GLOBAL             35 (tuple + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                STORE_FAST               5 (shape)
+
+ 261            LOAD_GLOBAL             42 (np)
+                LOAD_ATTR               44 (intp)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                STORE_FAST              17 (size)
+
+ 262            LOAD_FAST_BORROW         5 (shape)
+                GET_ITER
+       L14:     FOR_ITER                12 (to L15)
+                STORE_FAST              18 (k)
+
+ 263            LOAD_FAST_BORROW        17 (size)
+                LOAD_FAST_BORROW        18 (k)
+                BINARY_OP               18 (*=)
+                STORE_FAST              17 (size)
+                JUMP_BACKWARD           14 (to L14)
+
+ 262   L15:     END_FOR
+                POP_ITER
+
+ 265   L16:     LOAD_GLOBAL             47 (int + NULL)
+                LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        17 (size)
+                LOAD_FAST_BORROW        15 (_dbytes)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                CALL                     1
+                STORE_FAST              16 (bytes)
+
+ 267            LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST              16 (('w+', 'r+'))
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       78 (to L17)
+                NOT_TAKEN
+
+ 270            LOAD_GLOBAL             49 (max + NULL)
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           1
+                CALL                     2
+                STORE_FAST              16 (bytes)
+
+ 271            LOAD_FAST_BORROW        13 (flen)
+                LOAD_FAST_BORROW        16 (bytes)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       59 (to L17)
+                NOT_TAKEN
+
+ 272            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               25 (seek + NULL|self)
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                POP_TOP
+
+ 273            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               51 (write + NULL|self)
+                LOAD_CONST              12 (b'\x00')
+                CALL                     1
+                POP_TOP
+
+ 274            LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               53 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 276   L17:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               8 ('c')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L18)
+                NOT_TAKEN
+
+ 277            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               54 (ACCESS_COPY)
+                STORE_FAST              19 (acc)
+                JUMP_FORWARD            32 (to L20)
+
+ 278   L18:     LOAD_FAST_BORROW         3 (mode)
+                LOAD_CONST               9 ('r')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L19)
+                NOT_TAKEN
+
+ 279            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               56 (ACCESS_READ)
+                STORE_FAST              19 (acc)
+                JUMP_FORWARD            12 (to L20)
+
+ 281   L19:     LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               58 (ACCESS_WRITE)
+                STORE_FAST              19 (acc)
+
+ 283   L20:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (offset, offset)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP                6 (%)
+                BINARY_OP               10 (-)
+                STORE_FAST              20 (start)
+
+ 284            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        20 (start)
+                BINARY_OP               23 (-=)
+                STORE_FAST              16 (bytes)
+
+ 287            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       46 (to L21)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        20 (start)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       39 (to L21)
+                NOT_TAKEN
+
+ 288            LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP               13 (+=)
+                STORE_FAST              16 (bytes)
+
+ 289            LOAD_FAST_BORROW        20 (start)
+                LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR               60 (ALLOCATIONGRANULARITY)
+                BINARY_OP               23 (-=)
+                STORE_FAST              20 (start)
+
+ 290   L21:     LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        20 (start)
+                BINARY_OP               10 (-)
+                STORE_FAST              21 (array_offset)
+
+ 291            LOAD_FAST_BORROW         7 (mmap)
+                LOAD_ATTR                1 (mmap + NULL|self)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               63 (fileno + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW        16 (bytes)
+                LOAD_FAST_BORROW        19 (acc)
+                LOAD_FAST_BORROW        20 (start)
+                LOAD_CONST              13 (('access', 'offset'))
+                CALL_KW                  4
+                STORE_FAST              22 (mm)
+
+ 293            LOAD_GLOBAL             64 (ndarray)
+                LOAD_ATTR               66 (__new__)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (subtype, shape)
+                LOAD_FAST_BORROW        14 (descr)
+                LOAD_FAST_BORROW        22 (mm)
+
+ 294            LOAD_FAST_BORROW        21 (array_offset)
+                LOAD_FAST_BORROW         6 (order)
+
+ 293            LOAD_CONST              14 (('dtype', 'buffer', 'offset', 'order'))
+                CALL_KW                  6
+                STORE_FAST              23 (self)
+
+ 295            LOAD_FAST_BORROW        22 (mm)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              34 (_mmap)
+
+ 296            LOAD_FAST_BORROW         4 (offset)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              35 (offset)
+
+ 297            LOAD_FAST_BORROW         3 (mode)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              36 (mode)
+
+ 299            LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 24 (filename, os)
+                LOAD_ATTR               74 (PathLike)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L22)
+                NOT_TAKEN
+
+ 302            LOAD_FAST_BORROW         1 (filename)
+                LOAD_ATTR               77 (resolve + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+                JUMP_FORWARD           100 (to L24)
+
+ 303   L22:     LOAD_GLOBAL             17 (hasattr + NULL)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_CONST              15 ('name')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       76 (to L23)
+                NOT_TAKEN
+                LOAD_GLOBAL             33 (isinstance + NULL)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               80 (name)
+                LOAD_GLOBAL             82 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L23)
+                NOT_TAKEN
+
+ 305            LOAD_FAST_BORROW         8 (os)
+                LOAD_ATTR               84 (path)
+                LOAD_ATTR               87 (abspath + NULL|self)
+                LOAD_FAST_BORROW        12 (fid)
+                LOAD_ATTR               80 (name)
+                CALL                     1
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+                JUMP_FORWARD             7 (to L24)
+
+ 308   L23:     LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW        23 (self)
+                STORE_ATTR              39 (filename)
+
+ 241   L24:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     3
+                POP_TOP
+
+ 310            LOAD_FAST_BORROW        23 (self)
+                RETURN_VALUE
+
+  --   L25:     PUSH_EXC_INFO
+
+ 223            LOAD_GLOBAL              6 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       84 (to L29)
+                NOT_TAKEN
+                STORE_FAST               9 (e)
+
+ 224   L26:     LOAD_FAST                3 (mode)
+                LOAD_GLOBAL              8 (valid_filemodes)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       62 (to L27)
+                NOT_TAKEN
+
+ 225            LOAD_GLOBAL              8 (valid_filemodes)
+                LOAD_GLOBAL             11 (list + NULL)
+                LOAD_GLOBAL              4 (mode_equivalents)
+                LOAD_ATTR               13 (keys + NULL|self)
+                CALL                     0
+                CALL                     1
+                BINARY_OP                0 (+)
+                STORE_FAST              10 (all_modes)
+
+ 226            LOAD_GLOBAL             15 (ValueError + NULL)
+
+ 227            LOAD_CONST               2 ('mode must be one of ')
+                LOAD_FAST               10 (all_modes)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 (' (got ')
+                LOAD_FAST                3 (mode)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 (')')
+                BUILD_STRING             5
+
+ 226            CALL                     1
+
+ 228            LOAD_CONST               1 (None)
+
+ 226            RAISE_VARARGS            2
+
+ 224   L27:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                EXTENDED_ARG             3
+                JUMP_BACKWARD_NO_INTERRUPT 904 (to L2)
+
+  --   L28:     LOAD_CONST               1 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                RERAISE                  1
+
+ 223   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L31:     PUSH_EXC_INFO
+
+ 258            LOAD_GLOBAL             40 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L33)
+                NOT_TAKEN
+                POP_TOP
+
+ 259   L32:     POP_EXCEPT
+                EXTENDED_ARG             2
+                JUMP_BACKWARD_NO_INTERRUPT 660 (to L13)
+
+ 258   L33:     RERAISE                  0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 241   L35:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L36)
+                NOT_TAKEN
+                RERAISE                  2
+       L36:     POP_TOP
+       L37:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+
+ 310            LOAD_FAST_CHECK         23 (self)
+                RETURN_VALUE
+
+  --   L38:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L25 [0]
+  L8 to L11 -> L35 [2] lasti
+  L12 to L13 -> L31 [2]
+  L13 to L24 -> L35 [2] lasti
+  L25 to L26 -> L30 [1] lasti
+  L26 to L27 -> L28 [1] lasti
+  L28 to L30 -> L30 [1] lasti
+  L31 to L32 -> L34 [3] lasti
+  L32 to L33 -> L35 [2] lasti
+  L33 to L34 -> L34 [3] lasti
+  L34 to L35 -> L35 [2] lasti
+  L35 to L37 -> L38 [4] lasti
+
+Disassembly of <code object __array_finalize__ at 0x7987c98e6a30, file "numpy\_core\memmap.py", line 312>:
+312           RESUME                   0
+
+313           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         1 (obj)
+              LOAD_CONST               0 ('_mmap')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       99 (to L1)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (may_share_memory)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, obj)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L1)
+              NOT_TAKEN
+
+314           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR                6 (_mmap)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mmap)
+
+315           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR                8 (filename)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (filename)
+
+316           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR               10 (offset)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (offset)
+
+317           LOAD_FAST_BORROW         1 (obj)
+              LOAD_ATTR               12 (mode)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (mode)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+319   L1:     LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_mmap)
+
+320           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (filename)
+
+321           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (offset)
+
+322           LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (mode)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object flush at 0x7987c997f3f0, file "numpy\_core\memmap.py", line 324>:
+324           RESUME                   0
+
+339           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              POP_JUMP_IF_NONE        59 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              LOAD_CONST               2 ('flush')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L1)
+              NOT_TAKEN
+
+340           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (base)
+              LOAD_ATTR                5 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+339   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+      L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __array_wrap__ at 0x7987c95fed80, file "numpy\_core\memmap.py", line 342>:
+  --           COPY_FREE_VARS           1
+
+ 342           RESUME                   0
+
+ 343           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__array_wrap__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (arr, context)
+               CALL                     2
+               STORE_FAST               1 (arr)
+
+ 348           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (self, arr)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_TRUE        20 (to L1)
+               NOT_TAKEN
+               LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               CALL                     1
+               LOAD_GLOBAL              6 (memmap)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 349   L1:     LOAD_FAST_BORROW         1 (arr)
+               RETURN_VALUE
+
+ 353   L2:     LOAD_FAST_BORROW         3 (return_scalar)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+
+ 354           LOAD_FAST_BORROW         1 (arr)
+               LOAD_CONST               1 (())
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+ 357   L3:     LOAD_FAST_BORROW         1 (arr)
+               LOAD_ATTR                9 (view + NULL|self)
+               LOAD_GLOBAL             10 (np)
+               LOAD_ATTR               12 (ndarray)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x7987c997f9b0, file "numpy\_core\memmap.py", line 359>:
+  --           COPY_FREE_VARS           1
+
+ 359           RESUME                   0
+
+ 360           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__getitem__ + NULL|self)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               STORE_FAST               2 (res)
+
+ 361           LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST_BORROW         2 (res)
+               CALL                     1
+               LOAD_GLOBAL              6 (memmap)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       37 (to L1)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         2 (res)
+               LOAD_ATTR                8 (_mmap)
+               POP_JUMP_IF_NOT_NONE    23 (to L1)
+               NOT_TAKEN
+
+ 362           LOAD_FAST_BORROW         2 (res)
+               LOAD_ATTR               11 (view + NULL|self)
+               LOAD_GLOBAL             12 (ndarray)
+               LOAD_CONST               1 (('type',))
+               CALL_KW                  1
+               RETURN_VALUE
+
+ 363   L1:     LOAD_FAST_BORROW         2 (res)
+               RETURN_VALUE

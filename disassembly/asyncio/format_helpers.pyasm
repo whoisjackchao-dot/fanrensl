@@ -1,0 +1,837 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/format_helpers.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\format_helpers.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('constants',)
+#   3: <code object _get_function_source at 0x12898d80, file "asyncio\format_helpers.py", line 10>
+#   4: 'debug'
+#   5: False
+#   6: <code object _format_callback_source at 0x7987c98ff470, file "asyncio\format_helpers.py", line 22>
+#   7: <code object _format_args_and_kwargs at 0x7987c98db2f0, file "asyncio\format_helpers.py", line 30>
+#   8: 'suffix'
+#   9: ''
+#   10: <code object _format_callback at 0x12899690, file "asyncio\format_helpers.py", line 51>
+#   11: <code object extract_stack at 0x7987c98db690, file "asyncio\format_helpers.py", line 70>
+#   12: (None, None)
+
+# Names:
+#   0: functools
+#   1: inspect
+#   2: reprlib
+#   3: sys
+#   4: traceback
+#   5: 
+#   6: constants
+#   7: _get_function_source
+#   8: _format_callback_source
+#   9: _format_args_and_kwargs
+#   10: _format_callback
+#   11: extract_stack
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (functools)
+              STORE_NAME               0 (functools)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (inspect)
+              STORE_NAME               1 (inspect)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (reprlib)
+              STORE_NAME               2 (reprlib)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (traceback)
+              STORE_NAME               4 (traceback)
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('constants',))
+              IMPORT_NAME              5
+              IMPORT_FROM              6 (constants)
+              STORE_NAME               6 (constants)
+              POP_TOP
+
+ 10           LOAD_CONST               3 (<code object _get_function_source at 0x12898d80, file "asyncio\format_helpers.py", line 10>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_get_function_source)
+
+ 22           LOAD_CONST               4 ('debug')
+              LOAD_CONST               5 (False)
+              BUILD_MAP                1
+              LOAD_CONST               6 (<code object _format_callback_source at 0x7987c98ff470, file "asyncio\format_helpers.py", line 22>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               8 (_format_callback_source)
+
+ 30           LOAD_CONST               4 ('debug')
+              LOAD_CONST               5 (False)
+              BUILD_MAP                1
+              LOAD_CONST               7 (<code object _format_args_and_kwargs at 0x7987c98db2f0, file "asyncio\format_helpers.py", line 30>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               9 (_format_args_and_kwargs)
+
+ 51           LOAD_CONST               4 ('debug')
+              LOAD_CONST               5 (False)
+              LOAD_CONST               8 ('suffix')
+              LOAD_CONST               9 ('')
+              BUILD_MAP                2
+              LOAD_CONST              10 (<code object _format_callback at 0x12899690, file "asyncio\format_helpers.py", line 51>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              10 (_format_callback)
+
+ 70           LOAD_CONST              12 ((None, None))
+              LOAD_CONST              11 (<code object extract_stack at 0x7987c98db690, file "asyncio\format_helpers.py", line 70>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (extract_stack)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get_function_source at 0x12898d80, file "asyncio\format_helpers.py", line 10>:
+ 10           RESUME                   0
+
+ 11           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                2 (unwrap)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               0 (func)
+
+ 12           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                4 (isfunction)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L1)
+              NOT_TAKEN
+
+ 13           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR                6 (__code__)
+              STORE_FAST               1 (code)
+
+ 14           LOAD_FAST_BORROW         1 (code)
+              LOAD_ATTR                8 (co_filename)
+              LOAD_FAST_BORROW         1 (code)
+              LOAD_ATTR               10 (co_firstlineno)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+ 15   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL             14 (functools)
+              LOAD_ATTR               16 (partial)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L2)
+              NOT_TAKEN
+
+ 16           LOAD_GLOBAL             19 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (func)
+              CALL                     1
+              RETURN_VALUE
+
+ 17   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL             14 (functools)
+              LOAD_ATTR               22 (partialmethod)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L3)
+              NOT_TAKEN
+
+ 18           LOAD_GLOBAL             19 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (func)
+              CALL                     1
+              RETURN_VALUE
+
+ 19   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _format_callback_source at 0x7987c98ff470, file "asyncio\format_helpers.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_GLOBAL              1 (_format_callback + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (func, args)
+              LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         2 (debug)
+              LOAD_CONST               1 (('debug',))
+              CALL_KW                  4
+              STORE_FAST               3 (func_repr)
+
+ 24           LOAD_GLOBAL              3 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               4 (source)
+
+ 25           LOAD_FAST_BORROW         4 (source)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+ 26           LOAD_FAST_BORROW         3 (func_repr)
+              LOAD_CONST               2 (' at ')
+              LOAD_FAST_BORROW         4 (source)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (':')
+              LOAD_FAST_BORROW         4 (source)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (func_repr)
+
+ 27   L1:     LOAD_FAST_BORROW         3 (func_repr)
+              RETURN_VALUE
+
+Disassembly of <code object _format_args_and_kwargs at 0x7987c98db2f0, file "asyncio\format_helpers.py", line 30>:
+ 30           RESUME                   0
+
+ 39           LOAD_FAST_BORROW         2 (debug)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 40           LOAD_CONST               1 ('()')
+              RETURN_VALUE
+
+ 43   L1:     BUILD_LIST               0
+              STORE_FAST               3 (items)
+
+ 44           LOAD_FAST_BORROW         0 (args)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L2)
+              NOT_TAKEN
+
+ 45           LOAD_FAST_BORROW         3 (items)
+              LOAD_ATTR                1 (extend + NULL|self)
+              LOAD_CONST               2 (<code object <genexpr> at 0x7987c9577090, file "asyncio\format_helpers.py", line 45>)
+              MAKE_FUNCTION
+              LOAD_FAST_BORROW         0 (args)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 46   L2:     LOAD_FAST_BORROW         1 (kwargs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L3)
+              NOT_TAKEN
+
+ 47           LOAD_FAST_BORROW         3 (items)
+              LOAD_ATTR                1 (extend + NULL|self)
+              LOAD_CONST               3 (<code object <genexpr> at 0x7987c95da630, file "asyncio\format_helpers.py", line 47>)
+              MAKE_FUNCTION
+              LOAD_FAST_BORROW         1 (kwargs)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 48   L3:     LOAD_CONST               4 ('({})')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_CONST               5 (', ')
+              LOAD_ATTR                7 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (items)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9577090, file "asyncio\format_helpers.py", line 45>:
+  45           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                27 (to L3)
+               STORE_FAST               1 (arg)
+               LOAD_GLOBAL              0 (reprlib)
+               LOAD_ATTR                2 (repr)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (arg)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95da630, file "asyncio\format_helpers.py", line 47>:
+  47           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                34 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (k, v)
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 ('=')
+               LOAD_GLOBAL              0 (reprlib)
+               LOAD_ATTR                2 (repr)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (v)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           36 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _format_callback at 0x12899690, file "asyncio\format_helpers.py", line 51>:
+ 51           RESUME                   0
+
+ 52           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              2 (functools)
+              LOAD_ATTR                4 (partial)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       66 (to L1)
+              NOT_TAKEN
+
+ 53           LOAD_GLOBAL              7 (_format_args_and_kwargs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, kwargs)
+              LOAD_FAST_BORROW         3 (debug)
+              LOAD_CONST               0 (('debug',))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         4 (suffix)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (suffix)
+
+ 54           LOAD_GLOBAL              9 (_format_callback + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               10 (func)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               12 (args)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               14 (keywords)
+
+ 55           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (debug, suffix)
+
+ 54           LOAD_CONST               1 (('debug', 'suffix'))
+              CALL_KW                  5
+              RETURN_VALUE
+
+ 57   L1:     LOAD_GLOBAL             17 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               2 ('__qualname__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               18 (__qualname__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 58           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               18 (__qualname__)
+              STORE_FAST               5 (func_repr)
+              JUMP_FORWARD            60 (to L4)
+
+ 59   L2:     LOAD_GLOBAL             17 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               3 ('__name__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (__name__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (__name__)
+              STORE_FAST               5 (func_repr)
+              JUMP_FORWARD            11 (to L4)
+
+ 62   L3:     LOAD_GLOBAL             23 (repr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               5 (func_repr)
+
+ 64   L4:     LOAD_FAST_BORROW         5 (func_repr)
+              LOAD_GLOBAL              7 (_format_args_and_kwargs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, kwargs)
+              LOAD_FAST_BORROW         3 (debug)
+              LOAD_CONST               0 (('debug',))
+              CALL_KW                  3
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (func_repr)
+
+ 65           LOAD_FAST_BORROW         4 (suffix)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        9 (to L5)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (func_repr, suffix)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (func_repr)
+
+ 67   L5:     LOAD_FAST_BORROW         5 (func_repr)
+              RETURN_VALUE
+
+Disassembly of <code object extract_stack at 0x7987c98db690, file "asyncio\format_helpers.py", line 70>:
+ 70           RESUME                   0
+
+ 74           LOAD_FAST_BORROW         0 (f)
+              POP_JUMP_IF_NOT_NONE    32 (to L1)
+              NOT_TAKEN
+
+ 75           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (_getframe)
+              PUSH_NULL
+              CALL                     0
+              LOAD_ATTR                4 (f_back)
+              STORE_FAST               0 (f)
+
+ 76   L1:     LOAD_FAST_BORROW         1 (limit)
+              POP_JUMP_IF_NOT_NONE    17 (to L2)
+              NOT_TAKEN
+
+ 79           LOAD_GLOBAL              6 (constants)
+              LOAD_ATTR                8 (DEBUG_STACK_DEPTH)
+              STORE_FAST               1 (limit)
+
+ 80   L2:     LOAD_GLOBAL             10 (traceback)
+              LOAD_ATTR               12 (StackSummary)
+              LOAD_ATTR               15 (extract + NULL|self)
+              LOAD_GLOBAL             10 (traceback)
+              LOAD_ATTR               16 (walk_stack)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (f)
+              CALL                     1
+
+ 81           LOAD_FAST_BORROW         1 (limit)
+
+ 82           LOAD_CONST               1 (False)
+
+ 80           LOAD_CONST               2 (('limit', 'lookup_lines'))
+              CALL_KW                  3
+              STORE_FAST               2 (stack)
+
+ 83           LOAD_FAST_BORROW         2 (stack)
+              LOAD_ATTR               19 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 84           LOAD_FAST_BORROW         2 (stack)
+              RETURN_VALUE
+
+
+# --- Nested code: const[3] = _get_function_source (file: asyncio\format_helpers.py) ---
+
+ 10           RESUME                   0
+
+ 11           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                2 (unwrap)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               0 (func)
+
+ 12           LOAD_GLOBAL              0 (inspect)
+              LOAD_ATTR                4 (isfunction)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L1)
+              NOT_TAKEN
+
+ 13           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR                6 (__code__)
+              STORE_FAST               1 (code)
+
+ 14           LOAD_FAST_BORROW         1 (code)
+              LOAD_ATTR                8 (co_filename)
+              LOAD_FAST_BORROW         1 (code)
+              LOAD_ATTR               10 (co_firstlineno)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+ 15   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL             14 (functools)
+              LOAD_ATTR               16 (partial)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L2)
+              NOT_TAKEN
+
+ 16           LOAD_GLOBAL             19 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (func)
+              CALL                     1
+              RETURN_VALUE
+
+ 17   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL             14 (functools)
+              LOAD_ATTR               22 (partialmethod)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L3)
+              NOT_TAKEN
+
+ 18           LOAD_GLOBAL             19 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (func)
+              CALL                     1
+              RETURN_VALUE
+
+ 19   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _format_callback_source (file: asyncio\format_helpers.py) ---
+
+ 22           RESUME                   0
+
+ 23           LOAD_GLOBAL              1 (_format_callback + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (func, args)
+              LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         2 (debug)
+              LOAD_CONST               1 (('debug',))
+              CALL_KW                  4
+              STORE_FAST               3 (func_repr)
+
+ 24           LOAD_GLOBAL              3 (_get_function_source + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               4 (source)
+
+ 25           LOAD_FAST_BORROW         4 (source)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+ 26           LOAD_FAST_BORROW         3 (func_repr)
+              LOAD_CONST               2 (' at ')
+              LOAD_FAST_BORROW         4 (source)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (':')
+              LOAD_FAST_BORROW         4 (source)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (func_repr)
+
+ 27   L1:     LOAD_FAST_BORROW         3 (func_repr)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _format_args_and_kwargs (file: asyncio\format_helpers.py) ---
+
+ 30           RESUME                   0
+
+ 39           LOAD_FAST_BORROW         2 (debug)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 40           LOAD_CONST               1 ('()')
+              RETURN_VALUE
+
+ 43   L1:     BUILD_LIST               0
+              STORE_FAST               3 (items)
+
+ 44           LOAD_FAST_BORROW         0 (args)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L2)
+              NOT_TAKEN
+
+ 45           LOAD_FAST_BORROW         3 (items)
+              LOAD_ATTR                1 (extend + NULL|self)
+              LOAD_CONST               2 (<code object <genexpr> at 0x7987c9577090, file "asyncio\format_helpers.py", line 45>)
+              MAKE_FUNCTION
+              LOAD_FAST_BORROW         0 (args)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 46   L2:     LOAD_FAST_BORROW         1 (kwargs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L3)
+              NOT_TAKEN
+
+ 47           LOAD_FAST_BORROW         3 (items)
+              LOAD_ATTR                1 (extend + NULL|self)
+              LOAD_CONST               3 (<code object <genexpr> at 0x7987c95da630, file "asyncio\format_helpers.py", line 47>)
+              MAKE_FUNCTION
+              LOAD_FAST_BORROW         1 (kwargs)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 48   L3:     LOAD_CONST               4 ('({})')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_CONST               5 (', ')
+              LOAD_ATTR                7 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (items)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9577090, file "asyncio\format_helpers.py", line 45>:
+  45           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                27 (to L3)
+               STORE_FAST               1 (arg)
+               LOAD_GLOBAL              0 (reprlib)
+               LOAD_ATTR                2 (repr)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (arg)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95da630, file "asyncio\format_helpers.py", line 47>:
+  47           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                34 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (k, v)
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 ('=')
+               LOAD_GLOBAL              0 (reprlib)
+               LOAD_ATTR                2 (repr)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (v)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           36 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[10] = _format_callback (file: asyncio\format_helpers.py) ---
+
+ 51           RESUME                   0
+
+ 52           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              2 (functools)
+              LOAD_ATTR                4 (partial)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       66 (to L1)
+              NOT_TAKEN
+
+ 53           LOAD_GLOBAL              7 (_format_args_and_kwargs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, kwargs)
+              LOAD_FAST_BORROW         3 (debug)
+              LOAD_CONST               0 (('debug',))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         4 (suffix)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (suffix)
+
+ 54           LOAD_GLOBAL              9 (_format_callback + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               10 (func)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               12 (args)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               14 (keywords)
+
+ 55           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (debug, suffix)
+
+ 54           LOAD_CONST               1 (('debug', 'suffix'))
+              CALL_KW                  5
+              RETURN_VALUE
+
+ 57   L1:     LOAD_GLOBAL             17 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               2 ('__qualname__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               18 (__qualname__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L2)
+              NOT_TAKEN
+
+ 58           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               18 (__qualname__)
+              STORE_FAST               5 (func_repr)
+              JUMP_FORWARD            60 (to L4)
+
+ 59   L2:     LOAD_GLOBAL             17 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_CONST               3 ('__name__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (__name__)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L3)
+              NOT_TAKEN
+
+ 60           LOAD_FAST_BORROW         0 (func)
+              LOAD_ATTR               20 (__name__)
+              STORE_FAST               5 (func_repr)
+              JUMP_FORWARD            11 (to L4)
+
+ 62   L3:     LOAD_GLOBAL             23 (repr + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              CALL                     1
+              STORE_FAST               5 (func_repr)
+
+ 64   L4:     LOAD_FAST_BORROW         5 (func_repr)
+              LOAD_GLOBAL              7 (_format_args_and_kwargs + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, kwargs)
+              LOAD_FAST_BORROW         3 (debug)
+              LOAD_CONST               0 (('debug',))
+              CALL_KW                  3
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (func_repr)
+
+ 65           LOAD_FAST_BORROW         4 (suffix)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        9 (to L5)
+              NOT_TAKEN
+
+ 66           LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (func_repr, suffix)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (func_repr)
+
+ 67   L5:     LOAD_FAST_BORROW         5 (func_repr)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = extract_stack (file: asyncio\format_helpers.py) ---
+
+ 70           RESUME                   0
+
+ 74           LOAD_FAST_BORROW         0 (f)
+              POP_JUMP_IF_NOT_NONE    32 (to L1)
+              NOT_TAKEN
+
+ 75           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (_getframe)
+              PUSH_NULL
+              CALL                     0
+              LOAD_ATTR                4 (f_back)
+              STORE_FAST               0 (f)
+
+ 76   L1:     LOAD_FAST_BORROW         1 (limit)
+              POP_JUMP_IF_NOT_NONE    17 (to L2)
+              NOT_TAKEN
+
+ 79           LOAD_GLOBAL              6 (constants)
+              LOAD_ATTR                8 (DEBUG_STACK_DEPTH)
+              STORE_FAST               1 (limit)
+
+ 80   L2:     LOAD_GLOBAL             10 (traceback)
+              LOAD_ATTR               12 (StackSummary)
+              LOAD_ATTR               15 (extract + NULL|self)
+              LOAD_GLOBAL             10 (traceback)
+              LOAD_ATTR               16 (walk_stack)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (f)
+              CALL                     1
+
+ 81           LOAD_FAST_BORROW         1 (limit)
+
+ 82           LOAD_CONST               1 (False)
+
+ 80           LOAD_CONST               2 (('limit', 'lookup_lines'))
+              CALL_KW                  3
+              STORE_FAST               2 (stack)
+
+ 83           LOAD_FAST_BORROW         2 (stack)
+              LOAD_ATTR               19 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 84           LOAD_FAST_BORROW         2 (stack)
+              RETURN_VALUE

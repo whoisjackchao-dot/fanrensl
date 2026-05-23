@@ -1,0 +1,278 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/pyiboot01_bootstrap.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:47 2026
+# Code object: <module>
+# File: pyiboot01_bootstrap.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: 'frozen'
+#   3: True
+#   4: 'VIRTUAL_ENV'
+#   5: ''
+#   6: 'win'
+#   7: '.egg'
+
+# Names:
+#   0: sys
+#   1: pyimod02_importers
+#   2: install
+#   3: os
+#   4: hasattr
+#   5: frozen
+#   6: _MEIPASS
+#   7: prefix
+#   8: exec_prefix
+#   9: base_prefix
+#   10: base_exec_prefix
+#   11: VIRTENV
+#   12: environ
+#   13: python_path
+#   14: path
+#   15: pth
+#   16: append
+#   17: abspath
+#   18: encodings
+#   19: ImportError
+#   20: warnoptions
+#   21: warnings
+#   22: pyimod03_ctypes
+#   23: platform
+#   24: startswith
+#   25: pyimod04_pywin32
+#   26: listdir
+#   27: entry
+#   28: join
+#   29: isdir
+#   30: endswith
+
+# Varnames:
+
+# Main bytecode:
+   0            RESUME                   0
+
+  15            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (sys)
+                STORE_NAME               0 (sys)
+
+  17            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (pyimod02_importers)
+                STORE_NAME               1 (pyimod02_importers)
+
+  20            LOAD_NAME                1 (pyimod02_importers)
+                LOAD_ATTR                4 (install)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  25            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              3 (os)
+                STORE_NAME               3 (os)
+
+  28            LOAD_NAME                4 (hasattr)
+                PUSH_NULL
+                LOAD_NAME                0 (sys)
+                LOAD_CONST               2 ('frozen')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         8 (to L1)
+                NOT_TAKEN
+
+  29            LOAD_CONST               3 (True)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR               5 (frozen)
+
+  35    L1:     LOAD_NAME                0 (sys)
+                LOAD_ATTR               12 (_MEIPASS)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR               7 (prefix)
+
+  36            LOAD_NAME                0 (sys)
+                LOAD_ATTR               14 (prefix)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR               8 (exec_prefix)
+
+  39            LOAD_NAME                0 (sys)
+                LOAD_ATTR               14 (prefix)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR               9 (base_prefix)
+
+  40            LOAD_NAME                0 (sys)
+                LOAD_ATTR               16 (exec_prefix)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR              10 (base_exec_prefix)
+
+  44            LOAD_CONST               4 ('VIRTUAL_ENV')
+                STORE_NAME              11 (VIRTENV)
+
+  45            LOAD_NAME               11 (VIRTENV)
+                LOAD_NAME                3 (os)
+                LOAD_ATTR               24 (environ)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       29 (to L2)
+                NOT_TAKEN
+
+  48            LOAD_CONST               5 ('')
+                LOAD_NAME                3 (os)
+                LOAD_ATTR               24 (environ)
+                LOAD_NAME               11 (VIRTENV)
+                STORE_SUBSCR
+
+  49            LOAD_NAME                3 (os)
+                LOAD_ATTR               24 (environ)
+                LOAD_NAME               11 (VIRTENV)
+                DELETE_SUBSCR
+
+  53    L2:     BUILD_LIST               0
+                STORE_NAME              13 (python_path)
+
+  54            LOAD_NAME                0 (sys)
+                LOAD_ATTR               28 (path)
+                GET_ITER
+        L3:     FOR_ITER                52 (to L4)
+                STORE_NAME              15 (pth)
+
+  55            LOAD_NAME               13 (python_path)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_NAME                3 (os)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               35 (abspath + NULL|self)
+                LOAD_NAME               15 (pth)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+  56            LOAD_NAME               13 (python_path)
+                LOAD_NAME                0 (sys)
+                STORE_ATTR              14 (path)
+                JUMP_BACKWARD           54 (to L3)
+
+  54    L4:     END_FOR
+                POP_ITER
+
+  66            NOP
+
+  67    L5:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             18 (encodings)
+                STORE_NAME              18 (encodings)
+
+  72    L6:     LOAD_NAME                0 (sys)
+                LOAD_ATTR               40 (warnoptions)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L7)
+                NOT_TAKEN
+
+  73            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             21 (warnings)
+                STORE_NAME              21 (warnings)
+
+  76    L7:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             22 (pyimod03_ctypes)
+                STORE_NAME              22 (pyimod03_ctypes)
+
+  78            LOAD_NAME               22 (pyimod03_ctypes)
+                LOAD_ATTR                4 (install)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  81            LOAD_NAME                0 (sys)
+                LOAD_ATTR               46 (platform)
+                LOAD_ATTR               49 (startswith + NULL|self)
+                LOAD_CONST               6 ('win')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L8)
+                NOT_TAKEN
+
+  82            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             25 (pyimod04_pywin32)
+                STORE_NAME              25 (pyimod04_pywin32)
+
+  83            LOAD_NAME               25 (pyimod04_pywin32)
+                LOAD_ATTR                4 (install)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  90    L8:     LOAD_NAME                3 (os)
+                LOAD_ATTR               52 (listdir)
+                PUSH_NULL
+                LOAD_NAME                0 (sys)
+                LOAD_ATTR               12 (_MEIPASS)
+                CALL                     1
+                GET_ITER
+        L9:     FOR_ITER               128 (to L12)
+                STORE_NAME              27 (entry)
+
+  91            LOAD_NAME                3 (os)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               57 (join + NULL|self)
+                LOAD_NAME                0 (sys)
+                LOAD_ATTR               12 (_MEIPASS)
+                LOAD_NAME               27 (entry)
+                CALL                     2
+                STORE_NAME              27 (entry)
+
+  92            LOAD_NAME                3 (os)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               59 (isdir + NULL|self)
+                LOAD_NAME               27 (entry)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L10)
+                NOT_TAKEN
+
+  93            JUMP_BACKWARD           76 (to L9)
+
+  94   L10:     LOAD_NAME               27 (entry)
+                LOAD_ATTR               61 (endswith + NULL|self)
+                LOAD_CONST               7 ('.egg')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L11)
+                NOT_TAKEN
+                JUMP_BACKWARD          101 (to L9)
+
+  95   L11:     LOAD_NAME                0 (sys)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_NAME               27 (entry)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          130 (to L9)
+
+  90   L12:     END_FOR
+                POP_ITER
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+  68            LOAD_NAME               19 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L15)
+                NOT_TAKEN
+                POP_TOP
+
+  69   L14:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 269 (to L6)
+
+  68   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L13 [0]
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti

@@ -1,0 +1,4380 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/polynomial/legendre.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\polynomial\legendre.py
+
+# Constants:
+#   0: '\n==================================================\nLegendre Series (:mod:`numpy.polynomial.legendre...'
+#   1: None
+#   2: ('normalize_axis_index',)
+#   3: ('polyutils',)
+#   4: ('ABCPolyBase',)
+#   5: 'legzero'
+#   6: 'legone'
+#   7: 'legx'
+#   8: 'legdomain'
+#   9: 'legline'
+#   10: 'legadd'
+#   11: 'legsub'
+#   12: 'legmulx'
+#   13: 'legmul'
+#   14: 'legdiv'
+#   15: 'legpow'
+#   16: 'legval'
+#   17: 'legder'
+#   18: 'legint'
+#   19: 'leg2poly'
+#   20: 'poly2leg'
+#   21: 'legfromroots'
+#   22: 'legvander'
+#   23: 'legfit'
+#   24: 'legtrim'
+#   25: 'legroots'
+#   26: 'Legendre'
+#   27: 'legval2d'
+#   28: 'legval3d'
+#   29: 'leggrid2d'
+#   30: 'leggrid3d'
+#   31: 'legvander2d'
+#   32: 'legvander3d'
+#   33: 'legcompanion'
+#   34: 'leggauss'
+#   35: 'legweight'
+#   36: <code object poly2leg at 0x7987c95ffb90, file "numpy\polynomial\legendre.py", line 100>
+#   37: <code object leg2poly at 0x128eb9a0, file "numpy\polynomial\legendre.py", line 149>
+#   38: 1.0
+#   39: <code object legline at 0x7987c95816b0, file "numpy\polynomial\legendre.py", line 229>
+#   40: <code object legfromroots at 0x7987c9920930, file "numpy\polynomial\legendre.py", line 269>
+#   41: <code object legadd at 0x7987c9553130, file "numpy\polynomial\legendre.py", line 324>
+#   42: <code object legsub at 0x7987c9553530, file "numpy\polynomial\legendre.py", line 366>
+#   43: <code object legmulx at 0x1280e260, file "numpy\polynomial\legendre.py", line 410>
+#   44: <code object legmul at 0x129213f0, file "numpy\polynomial\legendre.py", line 466>
+#   45: <code object legdiv at 0x7987c942d8a0, file "numpy\polynomial\legendre.py", line 534>
+#   46: <code object legpow at 0x7987c942cad0, file "numpy\polynomial\legendre.py", line 583>
+#   47: <code object legder at 0x129294e0, file "numpy\polynomial\legendre.py", line 614>
+#   48: <code object legint at 0x12912af0, file "numpy\polynomial\legendre.py", line 704>
+#   49: <code object legval at 0x12922b60, file "numpy\polynomial\legendre.py", line 830>
+#   50: <code object legval2d at 0x7987c95cc030, file "numpy\polynomial\legendre.py", line 913>
+#   51: <code object leggrid2d at 0x7987c95cce00, file "numpy\polynomial\legendre.py", line 956>
+#   52: <code object legval3d at 0x7987c95cf220, file "numpy\polynomial\legendre.py", line 1003>
+#   53: <code object leggrid3d at 0x7987c95cfaa0, file "numpy\polynomial\legendre.py", line 1048>
+#   54: <code object legvander at 0x128dded0, file "numpy\polynomial\legendre.py", line 1098>
+#   55: <code object legvander2d at 0x7987c94cb3f0, file "numpy\polynomial\legendre.py", line 1151>
+#   56: <code object legvander3d at 0x7987c997bcc0, file "numpy\polynomial\legendre.py", line 1198>
+#   57: <code object legfit at 0x7987c95cf330, file "numpy\polynomial\legendre.py", line 1246>
+#   58: <code object legcompanion at 0x12908c20, file "numpy\polynomial\legendre.py", line 1373>
+#   59: <code object legroots at 0x1292b6b0, file "numpy\polynomial\legendre.py", line 1411>
+#   60: <code object leggauss at 0x1292b920, file "numpy\polynomial\legendre.py", line 1472>
+#   61: <code object legweight at 0x7987c9551b30, file "numpy\polynomial\legendre.py", line 1537>
+#   62: <code object Legendre at 0x7987c98e6a30, file "numpy\polynomial\legendre.py", line 1562>
+#   63: -1.0
+#   64: (16,)
+#   65: (1, 1, 0)
+#   66: (True,)
+#   67: (None, False, None)
+
+# Names:
+#   0: __doc__
+#   1: numpy
+#   2: np
+#   3: numpy.linalg
+#   4: linalg
+#   5: la
+#   6: numpy.lib.array_utils
+#   7: normalize_axis_index
+#   8: 
+#   9: polyutils
+#   10: pu
+#   11: _polybase
+#   12: ABCPolyBase
+#   13: __all__
+#   14: trimcoef
+#   15: legtrim
+#   16: poly2leg
+#   17: leg2poly
+#   18: array
+#   19: legdomain
+#   20: legzero
+#   21: legone
+#   22: legx
+#   23: legline
+#   24: legfromroots
+#   25: legadd
+#   26: legsub
+#   27: legmulx
+#   28: legmul
+#   29: legdiv
+#   30: legpow
+#   31: legder
+#   32: legint
+#   33: legval
+#   34: legval2d
+#   35: leggrid2d
+#   36: legval3d
+#   37: leggrid3d
+#   38: legvander
+#   39: legvander2d
+#   40: legvander3d
+#   41: legfit
+#   42: legcompanion
+#   43: legroots
+#   44: leggauss
+#   45: legweight
+#   46: Legendre
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\n==================================================\nLegendre Series (:mod:`numpy.polynomial.legendre`)\n==================================================\n\nThis module provides a number of objects (mostly functions) useful for\ndealing with Legendre series, including a `Legendre` class that\nencapsulates the usual arithmetic operations.  (General information\non how this module represents and works with such polynomials is in the\ndocstring for its "parent" sub-package, `numpy.polynomial`).\n\nClasses\n-------\n.. autosummary::\n   :toctree: generated/\n\n    Legendre\n\nConstants\n---------\n\n.. autosummary::\n   :toctree: generated/\n\n   legdomain\n   legzero\n   legone\n   legx\n\nArithmetic\n----------\n\n.. autosummary::\n   :toctree: generated/\n\n   legadd\n   legsub\n   legmulx\n   legmul\n   legdiv\n   legpow\n   legval\n   legval2d\n   legval3d\n   leggrid2d\n   leggrid3d\n\nCalculus\n--------\n\n.. autosummary::\n   :toctree: generated/\n\n   legder\n   legint\n\nMisc Functions\n--------------\n\n.. autosummary::\n   :toctree: generated/\n\n   legfromroots\n   legroots\n   legvander\n   legvander2d\n   legvander3d\n   leggauss\n   legweight\n   legcompanion\n   legfit\n   legtrim\n   legline\n   leg2poly\n   poly2leg\n\nSee also\n--------\nnumpy.polynomial\n\n')
+               STORE_NAME               0 (__doc__)
+
+  82           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (numpy)
+               STORE_NAME               2 (np)
+
+  83           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              3 (numpy.linalg)
+               IMPORT_FROM              4 (linalg)
+               STORE_NAME               5 (la)
+               POP_TOP
+
+  84           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('normalize_axis_index',))
+               IMPORT_NAME              6 (numpy.lib.array_utils)
+               IMPORT_FROM              7 (normalize_axis_index)
+               STORE_NAME               7 (normalize_axis_index)
+               POP_TOP
+
+  86           LOAD_SMALL_INT           1
+               LOAD_CONST               3 (('polyutils',))
+               IMPORT_NAME              8
+               IMPORT_FROM              9 (polyutils)
+               STORE_NAME              10 (pu)
+               POP_TOP
+
+  87           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('ABCPolyBase',))
+               IMPORT_NAME             11 (_polybase)
+               IMPORT_FROM             12 (ABCPolyBase)
+               STORE_NAME              12 (ABCPolyBase)
+               POP_TOP
+
+  89           BUILD_LIST               0
+
+  90           LOAD_CONST               5 ('legzero')
+
+  89           LIST_APPEND              1
+
+  90           LOAD_CONST               6 ('legone')
+
+  89           LIST_APPEND              1
+
+  90           LOAD_CONST               7 ('legx')
+
+  89           LIST_APPEND              1
+
+  90           LOAD_CONST               8 ('legdomain')
+
+  89           LIST_APPEND              1
+
+  90           LOAD_CONST               9 ('legline')
+
+  89           LIST_APPEND              1
+
+  90           LOAD_CONST              10 ('legadd')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              11 ('legsub')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              12 ('legmulx')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              13 ('legmul')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              14 ('legdiv')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              15 ('legpow')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              16 ('legval')
+
+  89           LIST_APPEND              1
+
+  91           LOAD_CONST              17 ('legder')
+
+  89           LIST_APPEND              1
+
+  92           LOAD_CONST              18 ('legint')
+
+  89           LIST_APPEND              1
+
+  92           LOAD_CONST              19 ('leg2poly')
+
+  89           LIST_APPEND              1
+
+  92           LOAD_CONST              20 ('poly2leg')
+
+  89           LIST_APPEND              1
+
+  92           LOAD_CONST              21 ('legfromroots')
+
+  89           LIST_APPEND              1
+
+  92           LOAD_CONST              22 ('legvander')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              23 ('legfit')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              24 ('legtrim')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              25 ('legroots')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              26 ('Legendre')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              27 ('legval2d')
+
+  89           LIST_APPEND              1
+
+  93           LOAD_CONST              28 ('legval3d')
+
+  89           LIST_APPEND              1
+
+  94           LOAD_CONST              29 ('leggrid2d')
+
+  89           LIST_APPEND              1
+
+  94           LOAD_CONST              30 ('leggrid3d')
+
+  89           LIST_APPEND              1
+
+  94           LOAD_CONST              31 ('legvander2d')
+
+  89           LIST_APPEND              1
+
+  94           LOAD_CONST              32 ('legvander3d')
+
+  89           LIST_APPEND              1
+
+  94           LOAD_CONST              33 ('legcompanion')
+
+  89           LIST_APPEND              1
+
+  95           LOAD_CONST              34 ('leggauss')
+
+  89           LIST_APPEND              1
+
+  95           LOAD_CONST              35 ('legweight')
+
+  89           LIST_APPEND              1
+               STORE_NAME              13 (__all__)
+
+  97           LOAD_NAME               10 (pu)
+               LOAD_ATTR               28 (trimcoef)
+               STORE_NAME              15 (legtrim)
+
+ 100           LOAD_CONST              36 (<code object poly2leg at 0x7987c95ffb90, file "numpy\polynomial\legendre.py", line 100>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (poly2leg)
+
+ 149           LOAD_CONST              37 (<code object leg2poly at 0x128eb9a0, file "numpy\polynomial\legendre.py", line 149>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (leg2poly)
+
+ 217           LOAD_NAME                2 (np)
+               LOAD_ATTR               36 (array)
+               PUSH_NULL
+               LOAD_CONST              63 (-1.0)
+               LOAD_CONST              38 (1.0)
+               BUILD_LIST               2
+               CALL                     1
+               STORE_NAME              19 (legdomain)
+
+ 220           LOAD_NAME                2 (np)
+               LOAD_ATTR               36 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               CALL                     1
+               STORE_NAME              20 (legzero)
+
+ 223           LOAD_NAME                2 (np)
+               LOAD_ATTR               36 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               BUILD_LIST               1
+               CALL                     1
+               STORE_NAME              21 (legone)
+
+ 226           LOAD_NAME                2 (np)
+               LOAD_ATTR               36 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               LOAD_SMALL_INT           1
+               BUILD_LIST               2
+               CALL                     1
+               STORE_NAME              22 (legx)
+
+ 229           LOAD_CONST              39 (<code object legline at 0x7987c95816b0, file "numpy\polynomial\legendre.py", line 229>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (legline)
+
+ 269           LOAD_CONST              40 (<code object legfromroots at 0x7987c9920930, file "numpy\polynomial\legendre.py", line 269>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (legfromroots)
+
+ 324           LOAD_CONST              41 (<code object legadd at 0x7987c9553130, file "numpy\polynomial\legendre.py", line 324>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (legadd)
+
+ 366           LOAD_CONST              42 (<code object legsub at 0x7987c9553530, file "numpy\polynomial\legendre.py", line 366>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (legsub)
+
+ 410           LOAD_CONST              43 (<code object legmulx at 0x1280e260, file "numpy\polynomial\legendre.py", line 410>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (legmulx)
+
+ 466           LOAD_CONST              44 (<code object legmul at 0x129213f0, file "numpy\polynomial\legendre.py", line 466>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (legmul)
+
+ 534           LOAD_CONST              45 (<code object legdiv at 0x7987c942d8a0, file "numpy\polynomial\legendre.py", line 534>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (legdiv)
+
+ 583           LOAD_CONST              64 ((16,))
+               LOAD_CONST              46 (<code object legpow at 0x7987c942cad0, file "numpy\polynomial\legendre.py", line 583>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              30 (legpow)
+
+ 614           LOAD_CONST              65 ((1, 1, 0))
+               LOAD_CONST              47 (<code object legder at 0x129294e0, file "numpy\polynomial\legendre.py", line 614>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              31 (legder)
+
+ 704           LOAD_SMALL_INT           1
+               BUILD_LIST               0
+               LOAD_SMALL_INT           0
+               LOAD_SMALL_INT           1
+               LOAD_SMALL_INT           0
+               BUILD_TUPLE              5
+               LOAD_CONST              48 (<code object legint at 0x12912af0, file "numpy\polynomial\legendre.py", line 704>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              32 (legint)
+
+ 830           LOAD_CONST              66 ((True,))
+               LOAD_CONST              49 (<code object legval at 0x12922b60, file "numpy\polynomial\legendre.py", line 830>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              33 (legval)
+
+ 913           LOAD_CONST              50 (<code object legval2d at 0x7987c95cc030, file "numpy\polynomial\legendre.py", line 913>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (legval2d)
+
+ 956           LOAD_CONST              51 (<code object leggrid2d at 0x7987c95cce00, file "numpy\polynomial\legendre.py", line 956>)
+               MAKE_FUNCTION
+               STORE_NAME              35 (leggrid2d)
+
+1003           LOAD_CONST              52 (<code object legval3d at 0x7987c95cf220, file "numpy\polynomial\legendre.py", line 1003>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (legval3d)
+
+1048           LOAD_CONST              53 (<code object leggrid3d at 0x7987c95cfaa0, file "numpy\polynomial\legendre.py", line 1048>)
+               MAKE_FUNCTION
+               STORE_NAME              37 (leggrid3d)
+
+1098           LOAD_CONST              54 (<code object legvander at 0x128dded0, file "numpy\polynomial\legendre.py", line 1098>)
+               MAKE_FUNCTION
+               STORE_NAME              38 (legvander)
+
+1151           LOAD_CONST              55 (<code object legvander2d at 0x7987c94cb3f0, file "numpy\polynomial\legendre.py", line 1151>)
+               MAKE_FUNCTION
+               STORE_NAME              39 (legvander2d)
+
+1198           LOAD_CONST              56 (<code object legvander3d at 0x7987c997bcc0, file "numpy\polynomial\legendre.py", line 1198>)
+               MAKE_FUNCTION
+               STORE_NAME              40 (legvander3d)
+
+1246           LOAD_CONST              67 ((None, False, None))
+               LOAD_CONST              57 (<code object legfit at 0x7987c95cf330, file "numpy\polynomial\legendre.py", line 1246>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              41 (legfit)
+
+1373           LOAD_CONST              58 (<code object legcompanion at 0x12908c20, file "numpy\polynomial\legendre.py", line 1373>)
+               MAKE_FUNCTION
+               STORE_NAME              42 (legcompanion)
+
+1411           LOAD_CONST              59 (<code object legroots at 0x1292b6b0, file "numpy\polynomial\legendre.py", line 1411>)
+               MAKE_FUNCTION
+               STORE_NAME              43 (legroots)
+
+1472           LOAD_CONST              60 (<code object leggauss at 0x1292b920, file "numpy\polynomial\legendre.py", line 1472>)
+               MAKE_FUNCTION
+               STORE_NAME              44 (leggauss)
+
+1537           LOAD_CONST              61 (<code object legweight at 0x7987c9551b30, file "numpy\polynomial\legendre.py", line 1537>)
+               MAKE_FUNCTION
+               STORE_NAME              45 (legweight)
+
+1562           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              62 (<code object Legendre at 0x7987c98e6a30, file "numpy\polynomial\legendre.py", line 1562>)
+               MAKE_FUNCTION
+               LOAD_CONST              26 ('Legendre')
+               LOAD_NAME               12 (ABCPolyBase)
+               CALL                     3
+               STORE_NAME              46 (Legendre)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object poly2leg at 0x7987c95ffb90, file "numpy\polynomial\legendre.py", line 100>:
+100           RESUME                   0
+
+141           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (pol)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (pol)
+
+142           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (pol)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               1 (deg)
+
+143           LOAD_SMALL_INT           0
+              STORE_FAST               2 (res)
+
+144           LOAD_GLOBAL              7 (range + NULL)
+              LOAD_FAST_BORROW         1 (deg)
+              LOAD_CONST               1 (-1)
+              LOAD_CONST               1 (-1)
+              CALL                     3
+              GET_ITER
+      L1:     FOR_ITER                30 (to L2)
+              STORE_FAST               3 (i)
+
+145           LOAD_GLOBAL              9 (legadd + NULL)
+              LOAD_GLOBAL             11 (legmulx + NULL)
+              LOAD_FAST_BORROW         2 (res)
+              CALL                     1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (pol, i)
+              BINARY_OP               26 ([])
+              CALL                     2
+              STORE_FAST               2 (res)
+              JUMP_BACKWARD           32 (to L1)
+
+144   L2:     END_FOR
+              POP_ITER
+
+146           LOAD_FAST_BORROW         2 (res)
+              RETURN_VALUE
+
+Disassembly of <code object leg2poly at 0x128eb9a0, file "numpy\polynomial\legendre.py", line 149>:
+149           RESUME                   0
+
+194           LOAD_SMALL_INT           1
+              LOAD_CONST               1 (('polyadd', 'polymulx', 'polysub'))
+              IMPORT_NAME              0 (polynomial)
+              IMPORT_FROM              1 (polyadd)
+              STORE_FAST               1 (polyadd)
+              IMPORT_FROM              2 (polymulx)
+              STORE_FAST               2 (polymulx)
+              IMPORT_FROM              3 (polysub)
+              STORE_FAST               3 (polysub)
+              POP_TOP
+
+196           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+197           LOAD_GLOBAL             13 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              STORE_FAST               4 (n)
+
+198           LOAD_FAST_BORROW         4 (n)
+              LOAD_SMALL_INT           3
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+199           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+201   L1:     LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               2 (-2)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (c0)
+
+202           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (c1)
+
+204           LOAD_GLOBAL             15 (range + NULL)
+              LOAD_FAST_BORROW         4 (n)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               3 (-1)
+              CALL                     3
+              GET_ITER
+      L2:     FOR_ITER                89 (to L3)
+              STORE_FAST               7 (i)
+
+205           LOAD_FAST                5 (c0)
+              STORE_FAST               8 (tmp)
+
+206           LOAD_FAST_BORROW         3 (polysub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c, i)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (c1, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               5 (c0)
+
+207           LOAD_FAST_BORROW         1 (polyadd)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 130 (tmp, polymulx)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (c1)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               6 (c1)
+              JUMP_BACKWARD           91 (to L2)
+
+204   L3:     END_FOR
+              POP_ITER
+
+208           LOAD_FAST_BORROW         1 (polyadd)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (c0, polymulx)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (c1)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object legline at 0x7987c95816b0, file "numpy\polynomial\legendre.py", line 229>:
+229           RESUME                   0
+
+263           LOAD_FAST_BORROW         1 (scl)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (off, scl)
+              BUILD_LIST               2
+              CALL                     1
+              RETURN_VALUE
+
+266   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (off)
+              BUILD_LIST               1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object legfromroots at 0x7987c9920930, file "numpy\polynomial\legendre.py", line 269>:
+269           RESUME                   0
+
+321           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_fromroots)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legline)
+              LOAD_GLOBAL              6 (legmul)
+              LOAD_FAST_BORROW         0 (roots)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object legadd at 0x7987c9553130, file "numpy\polynomial\legendre.py", line 324>:
+324           RESUME                   0
+
+363           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_add)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object legsub at 0x7987c9553530, file "numpy\polynomial\legendre.py", line 366>:
+366           RESUME                   0
+
+407           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_sub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object legmulx at 0x1280e260, file "numpy\polynomial\legendre.py", line 410>:
+410           RESUME                   0
+
+449           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+451           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+452           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+454   L1:     LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               1 (prd)
+
+455           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+456           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           1
+              STORE_SUBSCR
+
+457           LOAD_GLOBAL             13 (range + NULL)
+              LOAD_SMALL_INT           1
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                93 (to L3)
+              STORE_FAST               2 (i)
+
+458           LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (j)
+
+459           LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (k)
+
+460           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (i, j)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (s)
+
+461           LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (j)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (s)
+              BINARY_OP               11 (/)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (prd, j)
+              STORE_SUBSCR
+
+462           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (prd, k)
+              COPY                     2
+              COPY                     2
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (i)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (s)
+              BINARY_OP               11 (/)
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           95 (to L2)
+
+457   L3:     END_FOR
+              POP_ITER
+
+463           LOAD_FAST_BORROW         1 (prd)
+              RETURN_VALUE
+
+Disassembly of <code object legmul at 0x129213f0, file "numpy\polynomial\legendre.py", line 466>:
+466           RESUME                   0
+
+507           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+509           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         1 (c2)
+              CALL                     1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              NOT_TAKEN
+
+510           LOAD_FAST                1 (c2)
+              STORE_FAST               2 (c)
+
+511           LOAD_FAST                0 (c1)
+              STORE_FAST               3 (xs)
+              JUMP_FORWARD             4 (to L2)
+
+513   L1:     LOAD_FAST                0 (c1)
+              STORE_FAST               2 (c)
+
+514           LOAD_FAST                1 (c2)
+              STORE_FAST               3 (xs)
+
+516   L2:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L3)
+              NOT_TAKEN
+
+517           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+518           LOAD_SMALL_INT           0
+              STORE_FAST               0 (c1)
+              JUMP_FORWARD           233 (to L7)
+
+519   L3:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       34 (to L4)
+              NOT_TAKEN
+
+520           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+521           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c1)
+              JUMP_FORWARD           184 (to L7)
+
+523   L4:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              STORE_FAST               5 (nd)
+
+524           LOAD_FAST_BORROW         2 (c)
+              LOAD_CONST               1 (-2)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+525           LOAD_FAST_BORROW         2 (c)
+              LOAD_CONST               2 (-1)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c1)
+
+526           LOAD_GLOBAL              7 (range + NULL)
+              LOAD_SMALL_INT           3
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L5:     FOR_ITER               109 (to L6)
+              STORE_FAST               6 (i)
+
+527           LOAD_FAST                4 (c0)
+              STORE_FAST               7 (tmp)
+
+528           LOAD_FAST_BORROW         5 (nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (nd)
+
+529           LOAD_GLOBAL              9 (legsub + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 38 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (c1, nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               4 (c0)
+
+530           LOAD_GLOBAL             11 (legadd + NULL)
+              LOAD_FAST_BORROW         7 (tmp)
+              LOAD_GLOBAL             13 (legmulx + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               0 (c1)
+              JUMP_BACKWARD          111 (to L5)
+
+526   L6:     END_FOR
+              POP_ITER
+
+531   L7:     LOAD_GLOBAL             11 (legadd + NULL)
+              LOAD_FAST_BORROW         4 (c0)
+              LOAD_GLOBAL             13 (legmulx + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object legdiv at 0x7987c942d8a0, file "numpy\polynomial\legendre.py", line 534>:
+534           RESUME                   0
+
+580           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_div)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legmul)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object legpow at 0x7987c942cad0, file "numpy\polynomial\legendre.py", line 583>:
+583           RESUME                   0
+
+611           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_pow)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legmul)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, pow)
+              LOAD_FAST_BORROW         2 (maxpower)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object legder at 0x129294e0, file "numpy\polynomial\legendre.py", line 614>:
+614            RESUME                   0
+
+672            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+673            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       32 (to L1)
+               NOT_TAKEN
+
+674            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                9 (astype + NULL|self)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (double)
+               CALL                     1
+               STORE_FAST               0 (c)
+
+675    L1:     LOAD_GLOBAL             12 (pu)
+               LOAD_ATTR               14 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               4 ('the order of derivation')
+               CALL                     2
+               STORE_FAST               4 (cnt)
+
+676            LOAD_GLOBAL             12 (pu)
+               LOAD_ATTR               14 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (axis)
+               LOAD_CONST               5 ('the axis')
+               CALL                     2
+               STORE_FAST               5 (iaxis)
+
+677            LOAD_FAST_BORROW         4 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L2)
+               NOT_TAKEN
+
+678            LOAD_GLOBAL             17 (ValueError + NULL)
+               LOAD_CONST               6 ('The order of derivation must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+679    L2:     LOAD_GLOBAL             19 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (iaxis, c)
+               LOAD_ATTR               20 (ndim)
+               CALL                     2
+               STORE_FAST               5 (iaxis)
+
+681            LOAD_FAST_BORROW         4 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+682            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+684    L3:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+685            LOAD_GLOBAL             25 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               6 (n)
+
+686            LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (cnt, n)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+
+687            LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               7 (slice(None, 1, None))
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               STORE_FAST               0 (c)
+               JUMP_FORWARD           225 (to L10)
+
+689    L4:     LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         4 (cnt)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER               210 (to L9)
+               STORE_FAST               7 (i)
+
+690            LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (n)
+
+691            LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+692            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW         6 (n)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               30 (shape)
+               LOAD_CONST               8 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_CONST               9 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               8 (der)
+
+693            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           2
+               LOAD_CONST              10 (-1)
+               CALL                     3
+               GET_ITER
+       L6:     FOR_ITER                74 (to L7)
+               STORE_FAST               9 (j)
+
+694            LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         9 (j)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               BINARY_OP               26 ([])
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (der, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_SUBSCR
+
+695            LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           76 (to L6)
+
+693    L7:     END_FOR
+               POP_ITER
+
+696            LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       20 (to L8)
+               NOT_TAKEN
+
+697            LOAD_SMALL_INT           3
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           2
+               BINARY_OP               26 ([])
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         8 (der)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+698    L8:     LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         8 (der)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+699            LOAD_FAST                8 (der)
+               STORE_FAST               0 (c)
+               JUMP_BACKWARD          212 (to L5)
+
+689    L9:     END_FOR
+               POP_ITER
+
+700   L10:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         5 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+701            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+Disassembly of <code object legint at 0x12912af0, file "numpy\polynomial\legendre.py", line 704>:
+704            RESUME                   0
+
+787            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+788            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       32 (to L1)
+               NOT_TAKEN
+
+789            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                9 (astype + NULL|self)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (double)
+               CALL                     1
+               STORE_FAST               0 (c)
+
+790    L1:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               12 (iterable)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L2)
+               NOT_TAKEN
+
+791            LOAD_FAST_BORROW         2 (k)
+               BUILD_LIST               1
+               STORE_FAST               2 (k)
+
+792    L2:     LOAD_GLOBAL             14 (pu)
+               LOAD_ATTR               16 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               4 ('the order of integration')
+               CALL                     2
+               STORE_FAST               6 (cnt)
+
+793            LOAD_GLOBAL             14 (pu)
+               LOAD_ATTR               16 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (axis)
+               LOAD_CONST               5 ('the axis')
+               CALL                     2
+               STORE_FAST               7 (iaxis)
+
+794            LOAD_FAST_BORROW         6 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+795            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               6 ('The order of integration must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+796    L3:     LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_FAST_BORROW         6 (cnt)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+797            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               7 ('Too many integration constants')
+               CALL                     1
+               RAISE_VARARGS            1
+
+798    L4:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (lbnd)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+
+799            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               8 ('lbnd must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+800    L5:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (scl)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L6)
+               NOT_TAKEN
+
+801            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               9 ('scl must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+802    L6:     LOAD_GLOBAL             25 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (iaxis, c)
+               LOAD_ATTR               22 (ndim)
+               CALL                     2
+               STORE_FAST               7 (iaxis)
+
+804            LOAD_FAST_BORROW         6 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+
+805            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+807    L7:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+808            LOAD_GLOBAL             29 (list + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         6 (cnt)
+               LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (k)
+
+809            LOAD_GLOBAL             31 (range + NULL)
+               LOAD_FAST_BORROW         6 (cnt)
+               CALL                     1
+               GET_ITER
+       L8:     EXTENDED_ARG             1
+               FOR_ITER               351 (to L13)
+               STORE_FAST               8 (i)
+
+810            LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               9 (n)
+
+811            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+812            LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       68 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               32 (all)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L9)
+               NOT_TAKEN
+
+813            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (k, i)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           97 (to L8)
+
+815    L9:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               34 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               36 (shape)
+               LOAD_CONST              10 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_CONST              11 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              10 (tmp)
+
+816            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+817            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+818            LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       20 (to L10)
+               NOT_TAKEN
+
+819            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           3
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           2
+               STORE_SUBSCR
+
+820   L10:     LOAD_GLOBAL             31 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         9 (n)
+               CALL                     2
+               GET_ITER
+      L11:     FOR_ITER                70 (to L12)
+               STORE_FAST              11 (j)
+
+821            LOAD_FAST_BORROW_LOAD_FAST_BORROW 11 (c, j)
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW        11 (j)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               11 (/)
+               STORE_FAST              12 (t)
+
+822            LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (t, tmp)
+               LOAD_FAST_BORROW        11 (j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_SUBSCR
+
+823            LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (tmp, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        12 (t)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           72 (to L11)
+
+820   L12:     END_FOR
+               POP_ITER
+
+824            LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (k, i)
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL             39 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 58 (lbnd, tmp)
+               CALL                     2
+               BINARY_OP               10 (-)
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+825            LOAD_FAST               10 (tmp)
+               STORE_FAST               0 (c)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          354 (to L8)
+
+809   L13:     END_FOR
+               POP_ITER
+
+826            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         7 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+827            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+Disassembly of <code object legval at 0x12922b60, file "numpy\polynomial\legendre.py", line 830>:
+830           RESUME                   0
+
+887           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (c)
+
+888           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+889           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                9 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (double)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+890   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             14 (tuple)
+              LOAD_GLOBAL             16 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+891           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+892   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               20 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L3)
+              NOT_TAKEN
+
+893           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               23 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               24 (shape)
+              LOAD_CONST               4 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+895   L3:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L4)
+              NOT_TAKEN
+
+896           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+897           LOAD_SMALL_INT           0
+              STORE_FAST               4 (c1)
+              JUMP_FORWARD           189 (to L8)
+
+898   L4:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L5)
+              NOT_TAKEN
+
+899           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+900           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               4 (c1)
+              JUMP_FORWARD           154 (to L8)
+
+902   L5:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              STORE_FAST               5 (nd)
+
+903           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               5 (-2)
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+904           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               6 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               4 (c1)
+
+905           LOAD_GLOBAL             31 (range + NULL)
+              LOAD_SMALL_INT           3
+              LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L6:     FOR_ITER                93 (to L7)
+              STORE_FAST               6 (i)
+
+906           LOAD_FAST                3 (c0)
+              STORE_FAST               7 (tmp)
+
+907           LOAD_FAST_BORROW         5 (nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (nd)
+
+908           LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (c1, nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (c0)
+
+909           LOAD_FAST_BORROW_LOAD_FAST_BORROW 116 (tmp, c1)
+              LOAD_FAST_BORROW         0 (x)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (c1)
+              JUMP_BACKWARD           95 (to L6)
+
+905   L7:     END_FOR
+              POP_ITER
+
+910   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (c0, c1)
+              LOAD_FAST_BORROW         0 (x)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object legval2d at 0x7987c95cc030, file "numpy\polynomial\legendre.py", line 913>:
+913           RESUME                   0
+
+953           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_valnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object leggrid2d at 0x7987c95cce00, file "numpy\polynomial\legendre.py", line 956>:
+ 956           RESUME                   0
+
+1000           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+               LOAD_FAST_BORROW         1 (y)
+               CALL                     4
+               RETURN_VALUE
+
+Disassembly of <code object legval3d at 0x7987c95cf220, file "numpy\polynomial\legendre.py", line 1003>:
+1003           RESUME                   0
+
+1045           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_valnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object leggrid3d at 0x7987c95cfaa0, file "numpy\polynomial\legendre.py", line 1048>:
+1048           RESUME                   0
+
+1095           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object legvander at 0x128dded0, file "numpy\polynomial\legendre.py", line 1098>:
+1098           RESUME                   0
+
+1133           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               2 (ideg)
+
+1134           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1135           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1137   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               3 (None)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('copy', 'ndmin'))
+               CALL_KW                  3
+               LOAD_CONST               5 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (x)
+
+1138           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               10 (shape)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dims)
+
+1139           LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               4 (dtyp)
+
+1140           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               14 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (dims, dtyp)
+               LOAD_CONST               6 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               5 (v)
+
+1143           LOAD_FAST_BORROW         0 (x)
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+1144           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      117 (to L4)
+               NOT_TAKEN
+
+1145           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (x, v)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+1146           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                89 (to L3)
+               STORE_FAST               6 (i)
+
+1147           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (x)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         6 (i)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         6 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         6 (i)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               STORE_SUBSCR
+               JUMP_BACKWARD           91 (to L2)
+
+1146   L3:     END_FOR
+               POP_ITER
+
+1148   L4:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               18 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               7 (-1)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object legvander2d at 0x7987c94cb3f0, file "numpy\polynomial\legendre.py", line 1151>:
+1151           RESUME                   0
+
+1195           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         2 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object legvander3d at 0x7987c997bcc0, file "numpy\polynomial\legendre.py", line 1198>:
+1198           RESUME                   0
+
+1243           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW         2 (z)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW         3 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object legfit at 0x7987c95cf330, file "numpy\polynomial\legendre.py", line 1246>:
+1246           RESUME                   0
+
+1370           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_fit)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (deg, rcond)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (full, w)
+               CALL                     7
+               RETURN_VALUE
+
+Disassembly of <code object legcompanion at 0x12908c20, file "numpy\polynomial\legendre.py", line 1373>:
+1373           RESUME                   0
+
+1394           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1395           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1396           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               1 ('Series must have maximum degree of at least 1.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1397   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       47 (to L2)
+               NOT_TAKEN
+
+1398           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1400   L2:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               1 (n)
+
+1401           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               12 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (n, n)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               14 (dtype)
+               LOAD_CONST               2 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               2 (mat)
+
+1402           LOAD_CONST               3 (1.0)
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               16 (sqrt)
+               PUSH_NULL
+               LOAD_SMALL_INT           2
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               18 (arange)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (n)
+               CALL                     1
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     1
+               BINARY_OP               11 (/)
+               STORE_FAST               3 (scl)
+
+1403           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               21 (reshape + NULL|self)
+               LOAD_CONST               6 (-1)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (top)
+
+1404           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               21 (reshape + NULL|self)
+               LOAD_CONST               6 (-1)
+               CALL                     1
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               5 (bot)
+
+1405           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               18 (arange)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         1 (n)
+               CALL                     2
+               LOAD_FAST_BORROW         3 (scl)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_SLICE
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         3 (scl)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         1 (n)
+               BINARY_SLICE
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         4 (top)
+               LOAD_CONST               5 (Ellipsis)
+               STORE_SUBSCR
+
+1406           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (top, bot)
+               LOAD_CONST               5 (Ellipsis)
+               STORE_SUBSCR
+
+1407           LOAD_FAST_BORROW         2 (mat)
+               LOAD_CONST               7 ((slice(None, None, None), -1))
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               6 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (scl, scl)
+               LOAD_CONST               6 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         1 (n)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+               BINARY_OP                5 (*)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+1408           LOAD_FAST_BORROW         2 (mat)
+               RETURN_VALUE
+
+Disassembly of <code object legroots at 0x1292b6b0, file "numpy\polynomial\legendre.py", line 1411>:
+1411           RESUME                   0
+
+1459           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1460           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       35 (to L1)
+               NOT_TAKEN
+
+1461           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               10 (dtype)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+1462   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       46 (to L2)
+               NOT_TAKEN
+
+1463           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1466   L2:     LOAD_GLOBAL             13 (legcompanion + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               BUILD_SLICE              3
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               BUILD_SLICE              3
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (m)
+
+1467           LOAD_GLOBAL             14 (la)
+               LOAD_ATTR               16 (eigvals)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               CALL                     1
+               STORE_FAST               2 (r)
+
+1468           LOAD_FAST_BORROW         2 (r)
+               LOAD_ATTR               19 (sort + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1469           LOAD_FAST_BORROW         2 (r)
+               RETURN_VALUE
+
+Disassembly of <code object leggauss at 0x1292b920, file "numpy\polynomial\legendre.py", line 1472>:
+1472           RESUME                   0
+
+1505           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               1 (ideg)
+
+1506           LOAD_FAST_BORROW         1 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1507           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be a positive integer')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1511   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         0 (deg)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               CALL                     1
+               STORE_FAST               2 (c)
+
+1512           LOAD_GLOBAL             11 (legcompanion + NULL)
+               LOAD_FAST_BORROW         2 (c)
+               CALL                     1
+               STORE_FAST               3 (m)
+
+1513           LOAD_GLOBAL             12 (la)
+               LOAD_ATTR               14 (eigvalsh)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (m)
+               CALL                     1
+               STORE_FAST               4 (x)
+
+1516           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (x, c)
+               CALL                     2
+               STORE_FAST               5 (dy)
+
+1517           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW         4 (x)
+               LOAD_GLOBAL             19 (legder + NULL)
+               LOAD_FAST_BORROW         2 (c)
+               CALL                     1
+               CALL                     2
+               STORE_FAST               6 (df)
+
+1518           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (x, dy)
+               LOAD_FAST_BORROW         6 (df)
+               BINARY_OP               11 (/)
+               BINARY_OP               23 (-=)
+               STORE_FAST               4 (x)
+
+1522           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (x, c)
+               LOAD_CONST               3 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               CALL                     2
+               STORE_FAST               7 (fm)
+
+1523           LOAD_FAST_BORROW         7 (fm)
+               LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               20 (abs)
+               PUSH_NULL
+               LOAD_FAST_BORROW         7 (fm)
+               CALL                     1
+               LOAD_ATTR               23 (max + NULL|self)
+               CALL                     0
+               BINARY_OP               24 (/=)
+               STORE_FAST               7 (fm)
+
+1524           LOAD_FAST_BORROW         6 (df)
+               LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               20 (abs)
+               PUSH_NULL
+               LOAD_FAST_BORROW         6 (df)
+               CALL                     1
+               LOAD_ATTR               23 (max + NULL|self)
+               CALL                     0
+               BINARY_OP               24 (/=)
+               STORE_FAST               6 (df)
+
+1525           LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 118 (fm, df)
+               BINARY_OP                5 (*)
+               BINARY_OP               11 (/)
+               STORE_FAST               8 (w)
+
+1528           LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (w, w)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           2
+               BINARY_OP               11 (/)
+               STORE_FAST               8 (w)
+
+1529           LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (x, x)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           2
+               BINARY_OP               11 (/)
+               STORE_FAST               4 (x)
+
+1532           LOAD_FAST_BORROW         8 (w)
+               LOAD_CONST               5 (2.0)
+               LOAD_FAST_BORROW         8 (w)
+               LOAD_ATTR               25 (sum + NULL|self)
+               CALL                     0
+               BINARY_OP               11 (/)
+               BINARY_OP               18 (*=)
+               STORE_FAST               8 (w)
+
+1534           LOAD_FAST_BORROW_LOAD_FAST_BORROW 72 (x, w)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object legweight at 0x7987c9551b30, file "numpy\polynomial\legendre.py", line 1537>:
+1537           RESUME                   0
+
+1555           LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               1 (0.0)
+               BINARY_OP                5 (*)
+               LOAD_CONST               2 (1.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               1 (w)
+
+1556           LOAD_FAST_BORROW         1 (w)
+               RETURN_VALUE
+
+Disassembly of <code object Legendre at 0x7987c98e6a30, file "numpy\polynomial\legendre.py", line 1562>:
+1562           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Legendre')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1562)
+               STORE_NAME               3 (__firstlineno__)
+
+1563           LOAD_CONST               2 ("A Legendre series class.\n\nThe Legendre class provides the standard Python numerical methods\n'+', '-', '*', '//', '%', 'divmod', '**', and '()' as well as the\nattributes and methods listed below.\n\nParameters\n----------\ncoef : array_like\n    Legendre coefficients in order of increasing degree, i.e.,\n    ``(1, 2, 3)`` gives ``1*P_0(x) + 2*P_1(x) + 3*P_2(x)``.\ndomain : (2,) array_like, optional\n    Domain to use. The interval ``[domain[0], domain[1]]`` is mapped\n    to the interval ``[window[0], window[1]]`` by shifting and scaling.\n    The default value is [-1., 1.].\nwindow : (2,) array_like, optional\n    Window, see `domain` for its use. The default value is [-1., 1.].\nsymbol : str, optional\n    Symbol used to represent the independent variable in string\n    representations of the polynomial expression, e.g. for printing.\n    The symbol must be a valid Python identifier. Default value is 'x'.\n\n    .. versionadded:: 1.24\n\n")
+               STORE_NAME               4 (__doc__)
+
+1589           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                6 (legadd)
+               CALL                     1
+               STORE_NAME               7 (_add)
+
+1590           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (legsub)
+               CALL                     1
+               STORE_NAME               9 (_sub)
+
+1591           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               10 (legmul)
+               CALL                     1
+               STORE_NAME              11 (_mul)
+
+1592           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               12 (legdiv)
+               CALL                     1
+               STORE_NAME              13 (_div)
+
+1593           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               14 (legpow)
+               CALL                     1
+               STORE_NAME              15 (_pow)
+
+1594           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               16 (legval)
+               CALL                     1
+               STORE_NAME              17 (_val)
+
+1595           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               18 (legint)
+               CALL                     1
+               STORE_NAME              19 (_int)
+
+1596           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (legder)
+               CALL                     1
+               STORE_NAME              21 (_der)
+
+1597           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               22 (legfit)
+               CALL                     1
+               STORE_NAME              23 (_fit)
+
+1598           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               24 (legline)
+               CALL                     1
+               STORE_NAME              25 (_line)
+
+1599           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               26 (legroots)
+               CALL                     1
+               STORE_NAME              27 (_roots)
+
+1600           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               28 (legfromroots)
+               CALL                     1
+               STORE_NAME              29 (_fromroots)
+
+1603           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (legdomain)
+               CALL                     1
+               STORE_NAME              33 (domain)
+
+1604           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (legdomain)
+               CALL                     1
+               STORE_NAME              34 (window)
+
+1605           LOAD_CONST               3 ('P')
+               STORE_NAME              35 (basis_name)
+               LOAD_CONST               4 (())
+               STORE_NAME              36 (__static_attributes__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[36] = poly2leg (file: numpy\polynomial\legendre.py) ---
+
+100           RESUME                   0
+
+141           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (pol)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (pol)
+
+142           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (pol)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               1 (deg)
+
+143           LOAD_SMALL_INT           0
+              STORE_FAST               2 (res)
+
+144           LOAD_GLOBAL              7 (range + NULL)
+              LOAD_FAST_BORROW         1 (deg)
+              LOAD_CONST               1 (-1)
+              LOAD_CONST               1 (-1)
+              CALL                     3
+              GET_ITER
+      L1:     FOR_ITER                30 (to L2)
+              STORE_FAST               3 (i)
+
+145           LOAD_GLOBAL              9 (legadd + NULL)
+              LOAD_GLOBAL             11 (legmulx + NULL)
+              LOAD_FAST_BORROW         2 (res)
+              CALL                     1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (pol, i)
+              BINARY_OP               26 ([])
+              CALL                     2
+              STORE_FAST               2 (res)
+              JUMP_BACKWARD           32 (to L1)
+
+144   L2:     END_FOR
+              POP_ITER
+
+146           LOAD_FAST_BORROW         2 (res)
+              RETURN_VALUE
+
+
+# --- Nested code: const[37] = leg2poly (file: numpy\polynomial\legendre.py) ---
+
+149           RESUME                   0
+
+194           LOAD_SMALL_INT           1
+              LOAD_CONST               1 (('polyadd', 'polymulx', 'polysub'))
+              IMPORT_NAME              0 (polynomial)
+              IMPORT_FROM              1 (polyadd)
+              STORE_FAST               1 (polyadd)
+              IMPORT_FROM              2 (polymulx)
+              STORE_FAST               2 (polymulx)
+              IMPORT_FROM              3 (polysub)
+              STORE_FAST               3 (polysub)
+              POP_TOP
+
+196           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+197           LOAD_GLOBAL             13 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              STORE_FAST               4 (n)
+
+198           LOAD_FAST_BORROW         4 (n)
+              LOAD_SMALL_INT           3
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+199           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+201   L1:     LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               2 (-2)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (c0)
+
+202           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (c1)
+
+204           LOAD_GLOBAL             15 (range + NULL)
+              LOAD_FAST_BORROW         4 (n)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               3 (-1)
+              CALL                     3
+              GET_ITER
+      L2:     FOR_ITER                89 (to L3)
+              STORE_FAST               7 (i)
+
+205           LOAD_FAST                5 (c0)
+              STORE_FAST               8 (tmp)
+
+206           LOAD_FAST_BORROW         3 (polysub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c, i)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (c1, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               5 (c0)
+
+207           LOAD_FAST_BORROW         1 (polyadd)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 130 (tmp, polymulx)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (c1)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         7 (i)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               6 (c1)
+              JUMP_BACKWARD           91 (to L2)
+
+204   L3:     END_FOR
+              POP_ITER
+
+208           LOAD_FAST_BORROW         1 (polyadd)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (c0, polymulx)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (c1)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[39] = legline (file: numpy\polynomial\legendre.py) ---
+
+229           RESUME                   0
+
+263           LOAD_FAST_BORROW         1 (scl)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (off, scl)
+              BUILD_LIST               2
+              CALL                     1
+              RETURN_VALUE
+
+266   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (off)
+              BUILD_LIST               1
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[40] = legfromroots (file: numpy\polynomial\legendre.py) ---
+
+269           RESUME                   0
+
+321           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_fromroots)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legline)
+              LOAD_GLOBAL              6 (legmul)
+              LOAD_FAST_BORROW         0 (roots)
+              CALL                     3
+              RETURN_VALUE
+
+
+# --- Nested code: const[41] = legadd (file: numpy\polynomial\legendre.py) ---
+
+324           RESUME                   0
+
+363           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_add)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[42] = legsub (file: numpy\polynomial\legendre.py) ---
+
+366           RESUME                   0
+
+407           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_sub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[43] = legmulx (file: numpy\polynomial\legendre.py) ---
+
+410           RESUME                   0
+
+449           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+451           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+452           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+454   L1:     LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               1 (prd)
+
+455           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+456           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           1
+              STORE_SUBSCR
+
+457           LOAD_GLOBAL             13 (range + NULL)
+              LOAD_SMALL_INT           1
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                93 (to L3)
+              STORE_FAST               2 (i)
+
+458           LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (j)
+
+459           LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (k)
+
+460           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (i, j)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (s)
+
+461           LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (j)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (s)
+              BINARY_OP               11 (/)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (prd, j)
+              STORE_SUBSCR
+
+462           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (prd, k)
+              COPY                     2
+              COPY                     2
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, i)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (i)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (s)
+              BINARY_OP               11 (/)
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           95 (to L2)
+
+457   L3:     END_FOR
+              POP_ITER
+
+463           LOAD_FAST_BORROW         1 (prd)
+              RETURN_VALUE
+
+
+# --- Nested code: const[44] = legmul (file: numpy\polynomial\legendre.py) ---
+
+466           RESUME                   0
+
+507           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+509           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         1 (c2)
+              CALL                     1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              NOT_TAKEN
+
+510           LOAD_FAST                1 (c2)
+              STORE_FAST               2 (c)
+
+511           LOAD_FAST                0 (c1)
+              STORE_FAST               3 (xs)
+              JUMP_FORWARD             4 (to L2)
+
+513   L1:     LOAD_FAST                0 (c1)
+              STORE_FAST               2 (c)
+
+514           LOAD_FAST                1 (c2)
+              STORE_FAST               3 (xs)
+
+516   L2:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L3)
+              NOT_TAKEN
+
+517           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+518           LOAD_SMALL_INT           0
+              STORE_FAST               0 (c1)
+              JUMP_FORWARD           233 (to L7)
+
+519   L3:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       34 (to L4)
+              NOT_TAKEN
+
+520           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+521           LOAD_FAST_BORROW         2 (c)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c1)
+              JUMP_FORWARD           184 (to L7)
+
+523   L4:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              STORE_FAST               5 (nd)
+
+524           LOAD_FAST_BORROW         2 (c)
+              LOAD_CONST               1 (-2)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (c0)
+
+525           LOAD_FAST_BORROW         2 (c)
+              LOAD_CONST               2 (-1)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c1)
+
+526           LOAD_GLOBAL              7 (range + NULL)
+              LOAD_SMALL_INT           3
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         2 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L5:     FOR_ITER               109 (to L6)
+              STORE_FAST               6 (i)
+
+527           LOAD_FAST                4 (c0)
+              STORE_FAST               7 (tmp)
+
+528           LOAD_FAST_BORROW         5 (nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (nd)
+
+529           LOAD_GLOBAL              9 (legsub + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 38 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         3 (xs)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (c1, nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               4 (c0)
+
+530           LOAD_GLOBAL             11 (legadd + NULL)
+              LOAD_FAST_BORROW         7 (tmp)
+              LOAD_GLOBAL             13 (legmulx + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               0 (c1)
+              JUMP_BACKWARD          111 (to L5)
+
+526   L6:     END_FOR
+              POP_ITER
+
+531   L7:     LOAD_GLOBAL             11 (legadd + NULL)
+              LOAD_FAST_BORROW         4 (c0)
+              LOAD_GLOBAL             13 (legmulx + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[45] = legdiv (file: numpy\polynomial\legendre.py) ---
+
+534           RESUME                   0
+
+580           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_div)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legmul)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     3
+              RETURN_VALUE
+
+
+# --- Nested code: const[46] = legpow (file: numpy\polynomial\legendre.py) ---
+
+583           RESUME                   0
+
+611           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_pow)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legmul)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, pow)
+              LOAD_FAST_BORROW         2 (maxpower)
+              CALL                     4
+              RETURN_VALUE
+
+
+# --- Nested code: const[47] = legder (file: numpy\polynomial\legendre.py) ---
+
+614            RESUME                   0
+
+672            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+673            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       32 (to L1)
+               NOT_TAKEN
+
+674            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                9 (astype + NULL|self)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (double)
+               CALL                     1
+               STORE_FAST               0 (c)
+
+675    L1:     LOAD_GLOBAL             12 (pu)
+               LOAD_ATTR               14 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               4 ('the order of derivation')
+               CALL                     2
+               STORE_FAST               4 (cnt)
+
+676            LOAD_GLOBAL             12 (pu)
+               LOAD_ATTR               14 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (axis)
+               LOAD_CONST               5 ('the axis')
+               CALL                     2
+               STORE_FAST               5 (iaxis)
+
+677            LOAD_FAST_BORROW         4 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L2)
+               NOT_TAKEN
+
+678            LOAD_GLOBAL             17 (ValueError + NULL)
+               LOAD_CONST               6 ('The order of derivation must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+679    L2:     LOAD_GLOBAL             19 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (iaxis, c)
+               LOAD_ATTR               20 (ndim)
+               CALL                     2
+               STORE_FAST               5 (iaxis)
+
+681            LOAD_FAST_BORROW         4 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+682            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+684    L3:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+685            LOAD_GLOBAL             25 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               6 (n)
+
+686            LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (cnt, n)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+
+687            LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               7 (slice(None, 1, None))
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               STORE_FAST               0 (c)
+               JUMP_FORWARD           225 (to L10)
+
+689    L4:     LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         4 (cnt)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER               210 (to L9)
+               STORE_FAST               7 (i)
+
+690            LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (n)
+
+691            LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+692            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW         6 (n)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               30 (shape)
+               LOAD_CONST               8 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_CONST               9 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               8 (der)
+
+693            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           2
+               LOAD_CONST              10 (-1)
+               CALL                     3
+               GET_ITER
+       L6:     FOR_ITER                74 (to L7)
+               STORE_FAST               9 (j)
+
+694            LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         9 (j)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               BINARY_OP               26 ([])
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (der, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_SUBSCR
+
+695            LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (c, j)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           76 (to L6)
+
+693    L7:     END_FOR
+               POP_ITER
+
+696            LOAD_FAST_BORROW         6 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       20 (to L8)
+               NOT_TAKEN
+
+697            LOAD_SMALL_INT           3
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           2
+               BINARY_OP               26 ([])
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         8 (der)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+698    L8:     LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         8 (der)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+699            LOAD_FAST                8 (der)
+               STORE_FAST               0 (c)
+               JUMP_BACKWARD          212 (to L5)
+
+689    L9:     END_FOR
+               POP_ITER
+
+700   L10:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         5 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+701            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+
+# --- Nested code: const[48] = legint (file: numpy\polynomial\legendre.py) ---
+
+704            RESUME                   0
+
+787            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+788            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       32 (to L1)
+               NOT_TAKEN
+
+789            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                9 (astype + NULL|self)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (double)
+               CALL                     1
+               STORE_FAST               0 (c)
+
+790    L1:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               12 (iterable)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L2)
+               NOT_TAKEN
+
+791            LOAD_FAST_BORROW         2 (k)
+               BUILD_LIST               1
+               STORE_FAST               2 (k)
+
+792    L2:     LOAD_GLOBAL             14 (pu)
+               LOAD_ATTR               16 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               4 ('the order of integration')
+               CALL                     2
+               STORE_FAST               6 (cnt)
+
+793            LOAD_GLOBAL             14 (pu)
+               LOAD_ATTR               16 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (axis)
+               LOAD_CONST               5 ('the axis')
+               CALL                     2
+               STORE_FAST               7 (iaxis)
+
+794            LOAD_FAST_BORROW         6 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+795            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               6 ('The order of integration must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+796    L3:     LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_FAST_BORROW         6 (cnt)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+797            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               7 ('Too many integration constants')
+               CALL                     1
+               RAISE_VARARGS            1
+
+798    L4:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (lbnd)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+
+799            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               8 ('lbnd must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+800    L5:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (scl)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L6)
+               NOT_TAKEN
+
+801            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               9 ('scl must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+802    L6:     LOAD_GLOBAL             25 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (iaxis, c)
+               LOAD_ATTR               22 (ndim)
+               CALL                     2
+               STORE_FAST               7 (iaxis)
+
+804            LOAD_FAST_BORROW         6 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+
+805            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+807    L7:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+808            LOAD_GLOBAL             29 (list + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         6 (cnt)
+               LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (k)
+
+809            LOAD_GLOBAL             31 (range + NULL)
+               LOAD_FAST_BORROW         6 (cnt)
+               CALL                     1
+               GET_ITER
+       L8:     EXTENDED_ARG             1
+               FOR_ITER               351 (to L13)
+               STORE_FAST               8 (i)
+
+810            LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               9 (n)
+
+811            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+812            LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       68 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               32 (all)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L9)
+               NOT_TAKEN
+
+813            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (k, i)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           97 (to L8)
+
+815    L9:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               34 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               36 (shape)
+               LOAD_CONST              10 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_CONST              11 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              10 (tmp)
+
+816            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+817            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+818            LOAD_FAST_BORROW         9 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       20 (to L10)
+               NOT_TAKEN
+
+819            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           3
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           2
+               STORE_SUBSCR
+
+820   L10:     LOAD_GLOBAL             31 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         9 (n)
+               CALL                     2
+               GET_ITER
+      L11:     FOR_ITER                70 (to L12)
+               STORE_FAST              11 (j)
+
+821            LOAD_FAST_BORROW_LOAD_FAST_BORROW 11 (c, j)
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW        11 (j)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               11 (/)
+               STORE_FAST              12 (t)
+
+822            LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (t, tmp)
+               LOAD_FAST_BORROW        11 (j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_SUBSCR
+
+823            LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (tmp, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        12 (t)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           72 (to L11)
+
+820   L12:     END_FOR
+               POP_ITER
+
+824            LOAD_FAST_BORROW        10 (tmp)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (k, i)
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL             39 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 58 (lbnd, tmp)
+               CALL                     2
+               BINARY_OP               10 (-)
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+825            LOAD_FAST               10 (tmp)
+               STORE_FAST               0 (c)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          354 (to L8)
+
+809   L13:     END_FOR
+               POP_ITER
+
+826            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         7 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+827            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+
+# --- Nested code: const[49] = legval (file: numpy\polynomial\legendre.py) ---
+
+830           RESUME                   0
+
+887           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (c)
+
+888           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+889           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                9 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (double)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+890   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             14 (tuple)
+              LOAD_GLOBAL             16 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+891           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+892   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               20 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L3)
+              NOT_TAKEN
+
+893           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               23 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               24 (shape)
+              LOAD_CONST               4 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+895   L3:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L4)
+              NOT_TAKEN
+
+896           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+897           LOAD_SMALL_INT           0
+              STORE_FAST               4 (c1)
+              JUMP_FORWARD           189 (to L8)
+
+898   L4:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       20 (to L5)
+              NOT_TAKEN
+
+899           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+900           LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               4 (c1)
+              JUMP_FORWARD           154 (to L8)
+
+902   L5:     LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              STORE_FAST               5 (nd)
+
+903           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               5 (-2)
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (c0)
+
+904           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               6 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               4 (c1)
+
+905           LOAD_GLOBAL             31 (range + NULL)
+              LOAD_SMALL_INT           3
+              LOAD_GLOBAL             29 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L6:     FOR_ITER                93 (to L7)
+              STORE_FAST               6 (i)
+
+906           LOAD_FAST                3 (c0)
+              STORE_FAST               7 (tmp)
+
+907           LOAD_FAST_BORROW         5 (nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (nd)
+
+908           LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (c1, nd)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (c0)
+
+909           LOAD_FAST_BORROW_LOAD_FAST_BORROW 116 (tmp, c1)
+              LOAD_FAST_BORROW         0 (x)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         5 (nd)
+              BINARY_OP               11 (/)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (c1)
+              JUMP_BACKWARD           95 (to L6)
+
+905   L7:     END_FOR
+              POP_ITER
+
+910   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (c0, c1)
+              LOAD_FAST_BORROW         0 (x)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[50] = legval2d (file: numpy\polynomial\legendre.py) ---
+
+913           RESUME                   0
+
+953           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_valnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (legval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+
+# --- Nested code: const[51] = leggrid2d (file: numpy\polynomial\legendre.py) ---
+
+ 956           RESUME                   0
+
+1000           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+               LOAD_FAST_BORROW         1 (y)
+               CALL                     4
+               RETURN_VALUE
+
+
+# --- Nested code: const[52] = legval3d (file: numpy\polynomial\legendre.py) ---
+
+1003           RESUME                   0
+
+1045           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_valnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+
+# --- Nested code: const[53] = leggrid3d (file: numpy\polynomial\legendre.py) ---
+
+1048           RESUME                   0
+
+1095           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+
+# --- Nested code: const[54] = legvander (file: numpy\polynomial\legendre.py) ---
+
+1098           RESUME                   0
+
+1133           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               2 (ideg)
+
+1134           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1135           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1137   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               3 (None)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('copy', 'ndmin'))
+               CALL_KW                  3
+               LOAD_CONST               5 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (x)
+
+1138           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               10 (shape)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dims)
+
+1139           LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               4 (dtyp)
+
+1140           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               14 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (dims, dtyp)
+               LOAD_CONST               6 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               5 (v)
+
+1143           LOAD_FAST_BORROW         0 (x)
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+1144           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      117 (to L4)
+               NOT_TAKEN
+
+1145           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (x, v)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+1146           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                89 (to L3)
+               STORE_FAST               6 (i)
+
+1147           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (x)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         6 (i)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         6 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         6 (i)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               STORE_SUBSCR
+               JUMP_BACKWARD           91 (to L2)
+
+1146   L3:     END_FOR
+               POP_ITER
+
+1148   L4:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               18 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               7 (-1)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[55] = legvander2d (file: numpy\polynomial\legendre.py) ---
+
+1151           RESUME                   0
+
+1195           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         2 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[56] = legvander3d (file: numpy\polynomial\legendre.py) ---
+
+1198           RESUME                   0
+
+1243           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_GLOBAL              4 (legvander)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW         2 (z)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW         3 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[57] = legfit (file: numpy\polynomial\legendre.py) ---
+
+1246           RESUME                   0
+
+1370           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_fit)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (legvander)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (deg, rcond)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (full, w)
+               CALL                     7
+               RETURN_VALUE
+
+
+# --- Nested code: const[58] = legcompanion (file: numpy\polynomial\legendre.py) ---
+
+1373           RESUME                   0
+
+1394           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1395           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1396           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               1 ('Series must have maximum degree of at least 1.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1397   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       47 (to L2)
+               NOT_TAKEN
+
+1398           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1400   L2:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               1 (n)
+
+1401           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               12 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (n, n)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               14 (dtype)
+               LOAD_CONST               2 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               2 (mat)
+
+1402           LOAD_CONST               3 (1.0)
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               16 (sqrt)
+               PUSH_NULL
+               LOAD_SMALL_INT           2
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               18 (arange)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (n)
+               CALL                     1
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     1
+               BINARY_OP               11 (/)
+               STORE_FAST               3 (scl)
+
+1403           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               21 (reshape + NULL|self)
+               LOAD_CONST               6 (-1)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (top)
+
+1404           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               21 (reshape + NULL|self)
+               LOAD_CONST               6 (-1)
+               CALL                     1
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               5 (bot)
+
+1405           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               18 (arange)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         1 (n)
+               CALL                     2
+               LOAD_FAST_BORROW         3 (scl)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_SLICE
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         3 (scl)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         1 (n)
+               BINARY_SLICE
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         4 (top)
+               LOAD_CONST               5 (Ellipsis)
+               STORE_SUBSCR
+
+1406           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (top, bot)
+               LOAD_CONST               5 (Ellipsis)
+               STORE_SUBSCR
+
+1407           LOAD_FAST_BORROW         2 (mat)
+               LOAD_CONST               7 ((slice(None, None, None), -1))
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               6 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (scl, scl)
+               LOAD_CONST               6 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         1 (n)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+               BINARY_OP                5 (*)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+1408           LOAD_FAST_BORROW         2 (mat)
+               RETURN_VALUE
+
+
+# --- Nested code: const[59] = legroots (file: numpy\polynomial\legendre.py) ---
+
+1411           RESUME                   0
+
+1459           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1460           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       35 (to L1)
+               NOT_TAKEN
+
+1461           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               10 (dtype)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+1462   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       46 (to L2)
+               NOT_TAKEN
+
+1463           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1466   L2:     LOAD_GLOBAL             13 (legcompanion + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               BUILD_SLICE              3
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               BUILD_SLICE              3
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (m)
+
+1467           LOAD_GLOBAL             14 (la)
+               LOAD_ATTR               16 (eigvals)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               CALL                     1
+               STORE_FAST               2 (r)
+
+1468           LOAD_FAST_BORROW         2 (r)
+               LOAD_ATTR               19 (sort + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1469           LOAD_FAST_BORROW         2 (r)
+               RETURN_VALUE
+
+
+# --- Nested code: const[60] = leggauss (file: numpy\polynomial\legendre.py) ---
+
+1472           RESUME                   0
+
+1505           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               1 (ideg)
+
+1506           LOAD_FAST_BORROW         1 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1507           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be a positive integer')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1511   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         0 (deg)
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               CALL                     1
+               STORE_FAST               2 (c)
+
+1512           LOAD_GLOBAL             11 (legcompanion + NULL)
+               LOAD_FAST_BORROW         2 (c)
+               CALL                     1
+               STORE_FAST               3 (m)
+
+1513           LOAD_GLOBAL             12 (la)
+               LOAD_ATTR               14 (eigvalsh)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (m)
+               CALL                     1
+               STORE_FAST               4 (x)
+
+1516           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (x, c)
+               CALL                     2
+               STORE_FAST               5 (dy)
+
+1517           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW         4 (x)
+               LOAD_GLOBAL             19 (legder + NULL)
+               LOAD_FAST_BORROW         2 (c)
+               CALL                     1
+               CALL                     2
+               STORE_FAST               6 (df)
+
+1518           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (x, dy)
+               LOAD_FAST_BORROW         6 (df)
+               BINARY_OP               11 (/)
+               BINARY_OP               23 (-=)
+               STORE_FAST               4 (x)
+
+1522           LOAD_GLOBAL             17 (legval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (x, c)
+               LOAD_CONST               3 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               CALL                     2
+               STORE_FAST               7 (fm)
+
+1523           LOAD_FAST_BORROW         7 (fm)
+               LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               20 (abs)
+               PUSH_NULL
+               LOAD_FAST_BORROW         7 (fm)
+               CALL                     1
+               LOAD_ATTR               23 (max + NULL|self)
+               CALL                     0
+               BINARY_OP               24 (/=)
+               STORE_FAST               7 (fm)
+
+1524           LOAD_FAST_BORROW         6 (df)
+               LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               20 (abs)
+               PUSH_NULL
+               LOAD_FAST_BORROW         6 (df)
+               CALL                     1
+               LOAD_ATTR               23 (max + NULL|self)
+               CALL                     0
+               BINARY_OP               24 (/=)
+               STORE_FAST               6 (df)
+
+1525           LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 118 (fm, df)
+               BINARY_OP                5 (*)
+               BINARY_OP               11 (/)
+               STORE_FAST               8 (w)
+
+1528           LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (w, w)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           2
+               BINARY_OP               11 (/)
+               STORE_FAST               8 (w)
+
+1529           LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (x, x)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               6 (-1)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           2
+               BINARY_OP               11 (/)
+               STORE_FAST               4 (x)
+
+1532           LOAD_FAST_BORROW         8 (w)
+               LOAD_CONST               5 (2.0)
+               LOAD_FAST_BORROW         8 (w)
+               LOAD_ATTR               25 (sum + NULL|self)
+               CALL                     0
+               BINARY_OP               11 (/)
+               BINARY_OP               18 (*=)
+               STORE_FAST               8 (w)
+
+1534           LOAD_FAST_BORROW_LOAD_FAST_BORROW 72 (x, w)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+
+# --- Nested code: const[61] = legweight (file: numpy\polynomial\legendre.py) ---
+
+1537           RESUME                   0
+
+1555           LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               1 (0.0)
+               BINARY_OP                5 (*)
+               LOAD_CONST               2 (1.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               1 (w)
+
+1556           LOAD_FAST_BORROW         1 (w)
+               RETURN_VALUE
+
+
+# --- Nested code: const[62] = Legendre (file: numpy\polynomial\legendre.py) ---
+
+1562           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Legendre')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1562)
+               STORE_NAME               3 (__firstlineno__)
+
+1563           LOAD_CONST               2 ("A Legendre series class.\n\nThe Legendre class provides the standard Python numerical methods\n'+', '-', '*', '//', '%', 'divmod', '**', and '()' as well as the\nattributes and methods listed below.\n\nParameters\n----------\ncoef : array_like\n    Legendre coefficients in order of increasing degree, i.e.,\n    ``(1, 2, 3)`` gives ``1*P_0(x) + 2*P_1(x) + 3*P_2(x)``.\ndomain : (2,) array_like, optional\n    Domain to use. The interval ``[domain[0], domain[1]]`` is mapped\n    to the interval ``[window[0], window[1]]`` by shifting and scaling.\n    The default value is [-1., 1.].\nwindow : (2,) array_like, optional\n    Window, see `domain` for its use. The default value is [-1., 1.].\nsymbol : str, optional\n    Symbol used to represent the independent variable in string\n    representations of the polynomial expression, e.g. for printing.\n    The symbol must be a valid Python identifier. Default value is 'x'.\n\n    .. versionadded:: 1.24\n\n")
+               STORE_NAME               4 (__doc__)
+
+1589           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                6 (legadd)
+               CALL                     1
+               STORE_NAME               7 (_add)
+
+1590           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (legsub)
+               CALL                     1
+               STORE_NAME               9 (_sub)
+
+1591           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               10 (legmul)
+               CALL                     1
+               STORE_NAME              11 (_mul)
+
+1592           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               12 (legdiv)
+               CALL                     1
+               STORE_NAME              13 (_div)
+
+1593           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               14 (legpow)
+               CALL                     1
+               STORE_NAME              15 (_pow)
+
+1594           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               16 (legval)
+               CALL                     1
+               STORE_NAME              17 (_val)
+
+1595           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               18 (legint)
+               CALL                     1
+               STORE_NAME              19 (_int)
+
+1596           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (legder)
+               CALL                     1
+               STORE_NAME              21 (_der)
+
+1597           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               22 (legfit)
+               CALL                     1
+               STORE_NAME              23 (_fit)
+
+1598           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               24 (legline)
+               CALL                     1
+               STORE_NAME              25 (_line)
+
+1599           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               26 (legroots)
+               CALL                     1
+               STORE_NAME              27 (_roots)
+
+1600           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               28 (legfromroots)
+               CALL                     1
+               STORE_NAME              29 (_fromroots)
+
+1603           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (legdomain)
+               CALL                     1
+               STORE_NAME              33 (domain)
+
+1604           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (legdomain)
+               CALL                     1
+               STORE_NAME              34 (window)
+
+1605           LOAD_CONST               3 ('P')
+               STORE_NAME              35 (basis_name)
+               LOAD_CONST               4 (())
+               STORE_NAME              36 (__static_attributes__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE

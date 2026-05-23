@@ -1,0 +1,2486 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/queues.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\queues.py
+
+# Constants:
+#   0: 'Queue'
+#   1: 'PriorityQueue'
+#   2: 'LifoQueue'
+#   3: 'QueueFull'
+#   4: 'QueueEmpty'
+#   5: 'QueueShutDown'
+#   6: None
+#   7: ('GenericAlias',)
+#   8: ('locks',)
+#   9: ('mixins',)
+#   10: <code object QueueEmpty at 0x7987c94866a0, file "asyncio\queues.py", line 18>
+#   11: <code object QueueFull at 0x7987c9485f20, file "asyncio\queues.py", line 23>
+#   12: <code object QueueShutDown at 0x7987c94863d0, file "asyncio\queues.py", line 28>
+#   13: <code object Queue at 0x7987c95ffb90, file "asyncio\queues.py", line 33>
+#   14: <code object PriorityQueue at 0x7987c95816b0, file "asyncio\queues.py", line 282>
+#   15: <code object LifoQueue at 0x7987c95cc030, file "asyncio\queues.py", line 298>
+#   16: ('Queue', 'PriorityQueue', 'LifoQueue', 'QueueFull', 'QueueEmpty', 'QueueShutDown')
+
+# Names:
+#   0: __all__
+#   1: collections
+#   2: heapq
+#   3: types
+#   4: GenericAlias
+#   5: 
+#   6: locks
+#   7: mixins
+#   8: Exception
+#   9: QueueEmpty
+#   10: QueueFull
+#   11: QueueShutDown
+#   12: _LoopBoundMixin
+#   13: Queue
+#   14: PriorityQueue
+#   15: LifoQueue
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST              16 (('Queue', 'PriorityQueue', 'LifoQueue', 'QueueFull', 'QueueEmpty', 'QueueShutDown'))
+              STORE_NAME               0 (__all__)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (None)
+              IMPORT_NAME              1 (collections)
+              STORE_NAME               1 (collections)
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (None)
+              IMPORT_NAME              2 (heapq)
+              STORE_NAME               2 (heapq)
+
+ 12           LOAD_SMALL_INT           0
+              LOAD_CONST               7 (('GenericAlias',))
+              IMPORT_NAME              3 (types)
+              IMPORT_FROM              4 (GenericAlias)
+              STORE_NAME               4 (GenericAlias)
+              POP_TOP
+
+ 14           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('locks',))
+              IMPORT_NAME              5
+              IMPORT_FROM              6 (locks)
+              STORE_NAME               6 (locks)
+              POP_TOP
+
+ 15           LOAD_SMALL_INT           1
+              LOAD_CONST               9 (('mixins',))
+              IMPORT_NAME              5
+              IMPORT_FROM              7 (mixins)
+              STORE_NAME               7 (mixins)
+              POP_TOP
+
+ 18           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object QueueEmpty at 0x7987c94866a0, file "asyncio\queues.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('QueueEmpty')
+              LOAD_NAME                8 (Exception)
+              CALL                     3
+              STORE_NAME               9 (QueueEmpty)
+
+ 23           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object QueueFull at 0x7987c9485f20, file "asyncio\queues.py", line 23>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('QueueFull')
+              LOAD_NAME                8 (Exception)
+              CALL                     3
+              STORE_NAME              10 (QueueFull)
+
+ 28           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object QueueShutDown at 0x7987c94863d0, file "asyncio\queues.py", line 28>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('QueueShutDown')
+              LOAD_NAME                8 (Exception)
+              CALL                     3
+              STORE_NAME              11 (QueueShutDown)
+
+ 33           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object Queue at 0x7987c95ffb90, file "asyncio\queues.py", line 33>)
+              MAKE_FUNCTION
+              LOAD_CONST               0 ('Queue')
+              LOAD_NAME                7 (mixins)
+              LOAD_ATTR               24 (_LoopBoundMixin)
+              CALL                     3
+              STORE_NAME              13 (Queue)
+
+282           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object PriorityQueue at 0x7987c95816b0, file "asyncio\queues.py", line 282>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('PriorityQueue')
+              LOAD_NAME               13 (Queue)
+              CALL                     3
+              STORE_NAME              14 (PriorityQueue)
+
+298           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object LifoQueue at 0x7987c95cc030, file "asyncio\queues.py", line 298>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('LifoQueue')
+              LOAD_NAME               13 (Queue)
+              CALL                     3
+              STORE_NAME              15 (LifoQueue)
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+Disassembly of <code object QueueEmpty at 0x7987c94866a0, file "asyncio\queues.py", line 18>:
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueEmpty')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          18
+              STORE_NAME               3 (__firstlineno__)
+
+ 19           LOAD_CONST               1 ('Raised when Queue.get_nowait() is called on an empty Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 20           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object QueueFull at 0x7987c9485f20, file "asyncio\queues.py", line 23>:
+ 23           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueFull')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          23
+              STORE_NAME               3 (__firstlineno__)
+
+ 24           LOAD_CONST               1 ('Raised when the Queue.put_nowait() method is called on a full Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 25           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object QueueShutDown at 0x7987c94863d0, file "asyncio\queues.py", line 28>:
+ 28           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueShutDown')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          28
+              STORE_NAME               3 (__firstlineno__)
+
+ 29           LOAD_CONST               1 ('Raised when putting on to or getting from a shut-down Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 30           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Queue at 0x7987c95ffb90, file "asyncio\queues.py", line 33>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  33           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Queue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          33
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  34           LOAD_CONST               1 ('A queue, useful for coordinating producer and consumer coroutines.\n\nIf maxsize is less than or equal to zero, the queue size is infinite. If it\nis an integer greater than 0, then "await put()" will block when the\nqueue reaches maxsize, until an item is removed by get().\n\nUnlike the standard library Queue, you can reliably know this Queue\'s size\nwith qsize(), since your single-threaded asyncio application won\'t be\ninterrupted between calling qsize() and doing an operation on the Queue.\n')
+               STORE_NAME               4 (__doc__)
+
+  45           LOAD_CONST              23 ((0,))
+               LOAD_CONST               2 (<code object __init__ at 0x7987c99328e0, file "asyncio\queues.py", line 45>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+  60           LOAD_CONST               3 (<code object _init at 0x7987c942cad0, file "asyncio\queues.py", line 60>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_init)
+
+  63           LOAD_CONST               4 (<code object _get at 0x7987c942d8a0, file "asyncio\queues.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_get)
+
+  66           LOAD_CONST               5 (<code object _put at 0x7987c95cf220, file "asyncio\queues.py", line 66>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_put)
+
+  71           LOAD_CONST               6 (<code object _wakeup_next at 0x7987c98fdbb0, file "asyncio\queues.py", line 71>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (_wakeup_next)
+
+  79           LOAD_CONST               7 (<code object __repr__ at 0x7987c95811b0, file "asyncio\queues.py", line 79>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__repr__)
+
+  82           LOAD_CONST               8 (<code object __str__ at 0x7987c997bcc0, file "asyncio\queues.py", line 82>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__str__)
+
+  85           LOAD_NAME               12 (classmethod)
+               PUSH_NULL
+               LOAD_NAME               13 (GenericAlias)
+               CALL                     1
+               STORE_NAME              14 (__class_getitem__)
+
+  87           LOAD_CONST               9 (<code object _format at 0x128e7fd0, file "asyncio\queues.py", line 87>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (_format)
+
+ 101           LOAD_CONST              10 (<code object qsize at 0x7987c9551b30, file "asyncio\queues.py", line 101>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (qsize)
+
+ 105           LOAD_NAME               17 (property)
+
+ 106           LOAD_CONST              11 (<code object maxsize at 0x7987c9486010, file "asyncio\queues.py", line 105>)
+               MAKE_FUNCTION
+
+ 105           CALL                     0
+
+ 106           STORE_NAME              18 (maxsize)
+
+ 110           LOAD_CONST              12 (<code object empty at 0x7987c9553430, file "asyncio\queues.py", line 110>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (empty)
+
+ 114           LOAD_CONST              13 (<code object full at 0x7987c95812f0, file "asyncio\queues.py", line 114>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (full)
+
+ 125           LOAD_CONST              14 (<code object put at 0x128bac50, file "asyncio\queues.py", line 125>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (put)
+
+ 156           LOAD_CONST              15 (<code object put_nowait at 0x7987c98e6a30, file "asyncio\queues.py", line 156>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (put_nowait)
+
+ 172           LOAD_CONST              16 (<code object get at 0x128d6b50, file "asyncio\queues.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (get)
+
+ 203           LOAD_CONST              17 (<code object get_nowait at 0x7987c98fb910, file "asyncio\queues.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (get_nowait)
+
+ 219           LOAD_CONST              18 (<code object task_done at 0x7987c98fa0b0, file "asyncio\queues.py", line 219>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (task_done)
+
+ 242           LOAD_CONST              19 (<code object join at 0x7987c9594d50, file "asyncio\queues.py", line 242>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (join)
+
+ 253           LOAD_CONST              24 ((False,))
+               LOAD_CONST              20 (<code object shutdown at 0x128de700, file "asyncio\queues.py", line 253>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              27 (shutdown)
+               LOAD_CONST              21 (('_finished', '_getters', '_is_shutdown', '_maxsize', '_putters', '_queue', '_unfinished_tasks'))
+               STORE_NAME              28 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              29 (__classdictcell__)
+               LOAD_CONST              22 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c99328e0, file "asyncio\queues.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (maxsize, self)
+              STORE_ATTR               0 (_maxsize)
+
+ 49           LOAD_GLOBAL              2 (collections)
+              LOAD_ATTR                4 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_getters)
+
+ 51           LOAD_GLOBAL              2 (collections)
+              LOAD_ATTR                4 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_putters)
+
+ 52           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_unfinished_tasks)
+
+ 53           LOAD_GLOBAL             12 (locks)
+              LOAD_ATTR               14 (Event)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_finished)
+
+ 54           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_finished)
+              LOAD_ATTR               19 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               21 (_init + NULL|self)
+              LOAD_FAST_BORROW         1 (maxsize)
+              CALL                     1
+              POP_TOP
+
+ 56           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (_is_shutdown)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c942cad0, file "asyncio\queues.py", line 60>:
+ 60           RESUME                   0
+
+ 61           LOAD_GLOBAL              0 (collections)
+              LOAD_ATTR                2 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c942d8a0, file "asyncio\queues.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (popleft + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95cf220, file "asyncio\queues.py", line 66>:
+ 66           RESUME                   0
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _wakeup_next at 0x7987c98fdbb0, file "asyncio\queues.py", line 71>:
+ 71           RESUME                   0
+
+ 73   L1:     LOAD_FAST_BORROW         1 (waiters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+
+ 74           LOAD_FAST_BORROW         1 (waiters)
+              LOAD_ATTR                1 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (waiter)
+
+ 75           LOAD_FAST_BORROW         2 (waiter)
+              LOAD_ATTR                3 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           48 (to L1)
+
+ 76   L2:     LOAD_FAST_BORROW         2 (waiter)
+              LOAD_ATTR                5 (set_result + NULL|self)
+              LOAD_CONST               0 (None)
+              CALL                     1
+              POP_TOP
+
+ 77           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 73   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95811b0, file "asyncio\queues.py", line 79>:
+ 79           RESUME                   0
+
+ 80           LOAD_CONST               0 ('<')
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' at ')
+              LOAD_GLOBAL              5 (id + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_CONST               2 ('#x')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (_format + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('>')
+              BUILD_STRING             7
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c997bcc0, file "asyncio\queues.py", line 82>:
+ 82           RESUME                   0
+
+ 83           LOAD_CONST               0 ('<')
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_format + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object _format at 0x128e7fd0, file "asyncio\queues.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_CONST               0 ('maxsize=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              STORE_FAST               1 (result)
+
+ 89           LOAD_GLOBAL              3 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('_queue')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L1)
+              NOT_TAKEN
+
+ 90           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               3 (' _queue=')
+              LOAD_GLOBAL              5 (list + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_queue)
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 91   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_getters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L2)
+              NOT_TAKEN
+
+ 92           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               4 (' _getters[')
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_getters)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 93   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L3)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               6 (' _putters[')
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 95   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_unfinished_tasks)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L4)
+              NOT_TAKEN
+
+ 96           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               7 (' tasks=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_unfinished_tasks)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 97   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L5)
+              NOT_TAKEN
+
+ 98           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               8 (' shutdown')
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 99   L5:     LOAD_FAST_BORROW         1 (result)
+              RETURN_VALUE
+
+Disassembly of <code object qsize at 0x7987c9551b30, file "asyncio\queues.py", line 101>:
+101           RESUME                   0
+
+103           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_queue)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object maxsize at 0x7987c9486010, file "asyncio\queues.py", line 105>:
+105           RESUME                   0
+
+108           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              RETURN_VALUE
+
+Disassembly of <code object empty at 0x7987c9553430, file "asyncio\queues.py", line 110>:
+110           RESUME                   0
+
+112           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object full at 0x7987c95812f0, file "asyncio\queues.py", line 114>:
+114           RESUME                   0
+
+120           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+121           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+123   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (qsize + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              COMPARE_OP             172 (>=)
+              RETURN_VALUE
+
+Disassembly of <code object put at 0x128bac50, file "asyncio\queues.py", line 125>:
+ 125            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 133    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (full + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       95 (to L15)
+        L3:     NOT_TAKEN
+
+ 134    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (_is_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L7)
+        L5:     NOT_TAKEN
+
+ 135    L6:     LOAD_GLOBAL              4 (QueueShutDown)
+                RAISE_VARARGS            1
+
+ 136    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_get_loop + NULL|self)
+                CALL                     0
+                LOAD_ATTR                9 (create_future + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (putter)
+
+ 137            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (_putters)
+                LOAD_ATTR               13 (append + NULL|self)
+                LOAD_FAST_BORROW         2 (putter)
+                CALL                     1
+                POP_TOP
+
+ 138    L8:     NOP
+
+ 139    L9:     LOAD_FAST_BORROW         2 (putter)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                POP_TOP
+       L14:     JUMP_BACKWARD          116 (to L2)
+
+ 154   L15:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               25 (put_nowait + NULL|self)
+                LOAD_FAST_BORROW         1 (item)
+                CALL                     1
+                RETURN_VALUE
+
+ 139   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 23 (to L13)
+
+  --   L18:     PUSH_EXC_INFO
+
+ 140            POP_TOP
+
+ 141            LOAD_FAST                2 (putter)
+                LOAD_ATTR               15 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 142   L19:     NOP
+
+ 144   L20:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_putters)
+                LOAD_ATTR               17 (remove + NULL|self)
+                LOAD_FAST                2 (putter)
+                CALL                     1
+                POP_TOP
+       L21:     JUMP_FORWARD            17 (to L26)
+
+  --   L22:     PUSH_EXC_INFO
+
+ 145            LOAD_GLOBAL             18 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+                POP_TOP
+
+ 148   L23:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L26)
+
+ 145   L24:     RERAISE                  0
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 149   L26:     LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (full + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        50 (to L31)
+       L27:     NOT_TAKEN
+       L28:     LOAD_FAST                2 (putter)
+                LOAD_ATTR               21 (cancelled + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        28 (to L31)
+       L29:     NOT_TAKEN
+
+ 152   L30:     LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (_wakeup_next + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_putters)
+                CALL                     1
+                POP_TOP
+
+ 153   L31:     RAISE_VARARGS            0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L33 [0] lasti
+  L4 to L5 -> L33 [0] lasti
+  L6 to L8 -> L33 [0] lasti
+  L9 to L11 -> L18 [0]
+  L11 to L12 -> L16 [2]
+  L12 to L14 -> L18 [0]
+  L14 to L16 -> L33 [0] lasti
+  L16 to L17 -> L18 [0]
+  L18 to L19 -> L32 [1] lasti
+  L20 to L21 -> L22 [1]
+  L21 to L22 -> L32 [1] lasti
+  L22 to L23 -> L25 [2] lasti
+  L23 to L24 -> L32 [1] lasti
+  L24 to L25 -> L25 [2] lasti
+  L25 to L27 -> L32 [1] lasti
+  L28 to L29 -> L32 [1] lasti
+  L30 to L32 -> L32 [1] lasti
+  L32 to L33 -> L33 [0] lasti
+
+Disassembly of <code object put_nowait at 0x7987c98e6a30, file "asyncio\queues.py", line 156>:
+156           RESUME                   0
+
+163           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+164           LOAD_GLOBAL              2 (QueueShutDown)
+              RAISE_VARARGS            1
+
+165   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (full + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+166           LOAD_GLOBAL              6 (QueueFull)
+              RAISE_VARARGS            1
+
+167   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_put + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+
+168           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR               10 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               5 (_unfinished_tasks)
+
+169           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_finished)
+              LOAD_ATTR               15 (clear + NULL|self)
+              CALL                     0
+              POP_TOP
+
+170           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               17 (_wakeup_next + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (_getters)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get at 0x128d6b50, file "asyncio\queues.py", line 172>:
+ 172            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 180    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE      117 (to L17)
+        L3:     NOT_TAKEN
+
+ 181    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (_is_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L9)
+        L5:     NOT_TAKEN
+        L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L9)
+        L7:     NOT_TAKEN
+
+ 182    L8:     LOAD_GLOBAL              4 (QueueShutDown)
+                RAISE_VARARGS            1
+
+ 183    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_get_loop + NULL|self)
+                CALL                     0
+                LOAD_ATTR                9 (create_future + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (getter)
+
+ 184            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (_getters)
+                LOAD_ATTR               13 (append + NULL|self)
+                LOAD_FAST_BORROW         1 (getter)
+                CALL                     1
+                POP_TOP
+
+ 185   L10:     NOP
+
+ 186   L11:     LOAD_FAST_BORROW         1 (getter)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L12:     SEND                     3 (to L15)
+       L13:     YIELD_VALUE              1
+       L14:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L12)
+       L15:     END_SEND
+                POP_TOP
+       L16:     JUMP_BACKWARD          138 (to L2)
+
+ 201   L17:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               25 (get_nowait + NULL|self)
+                CALL                     0
+                RETURN_VALUE
+
+ 186   L18:     CLEANUP_THROW
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 22 (to L15)
+
+  --   L20:     PUSH_EXC_INFO
+
+ 187            POP_TOP
+
+ 188            LOAD_FAST                1 (getter)
+                LOAD_ATTR               15 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 189   L21:     NOP
+
+ 191   L22:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_getters)
+                LOAD_ATTR               17 (remove + NULL|self)
+                LOAD_FAST                1 (getter)
+                CALL                     1
+                POP_TOP
+       L23:     JUMP_FORWARD            17 (to L28)
+
+  --   L24:     PUSH_EXC_INFO
+
+ 192            LOAD_GLOBAL             18 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L26)
+                NOT_TAKEN
+                POP_TOP
+
+ 195   L25:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L28)
+
+ 192   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 196   L28:     LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        50 (to L33)
+       L29:     NOT_TAKEN
+       L30:     LOAD_FAST                1 (getter)
+                LOAD_ATTR               21 (cancelled + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        28 (to L33)
+       L31:     NOT_TAKEN
+
+ 199   L32:     LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (_wakeup_next + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_getters)
+                CALL                     1
+                POP_TOP
+
+ 200   L33:     RAISE_VARARGS            0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L35:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L35 [0] lasti
+  L4 to L5 -> L35 [0] lasti
+  L6 to L7 -> L35 [0] lasti
+  L8 to L10 -> L35 [0] lasti
+  L11 to L13 -> L20 [0]
+  L13 to L14 -> L18 [2]
+  L14 to L16 -> L20 [0]
+  L16 to L18 -> L35 [0] lasti
+  L18 to L19 -> L20 [0]
+  L20 to L21 -> L34 [1] lasti
+  L22 to L23 -> L24 [1]
+  L23 to L24 -> L34 [1] lasti
+  L24 to L25 -> L27 [2] lasti
+  L25 to L26 -> L34 [1] lasti
+  L26 to L27 -> L27 [2] lasti
+  L27 to L29 -> L34 [1] lasti
+  L30 to L31 -> L34 [1] lasti
+  L32 to L34 -> L34 [1] lasti
+  L34 to L35 -> L35 [0] lasti
+
+Disassembly of <code object get_nowait at 0x7987c98fb910, file "asyncio\queues.py", line 203>:
+203           RESUME                   0
+
+211           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (empty + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+212           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+213           LOAD_GLOBAL              4 (QueueShutDown)
+              RAISE_VARARGS            1
+
+214   L1:     LOAD_GLOBAL              6 (QueueEmpty)
+              RAISE_VARARGS            1
+
+215   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_get + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (item)
+
+216           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_wakeup_next + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              CALL                     1
+              POP_TOP
+
+217           LOAD_FAST_BORROW         1 (item)
+              RETURN_VALUE
+
+Disassembly of <code object task_done at 0x7987c98fa0b0, file "asyncio\queues.py", line 219>:
+219           RESUME                   0
+
+236           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+237           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               1 ('task_done() called too many times')
+              CALL                     1
+              RAISE_VARARGS            1
+
+238   L1:     LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               0 (_unfinished_tasks)
+
+239           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+
+240           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_finished)
+              LOAD_ATTR                7 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+239   L2:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object join at 0x7987c9594d50, file "asyncio\queues.py", line 242>:
+ 242           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 250           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_unfinished_tasks)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       37 (to L6)
+               NOT_TAKEN
+
+ 251           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (_finished)
+               LOAD_ATTR                5 (wait + NULL|self)
+               CALL                     0
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 250   L6:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 251   L7:     CLEANUP_THROW
+       L8:     JUMP_BACKWARD_NO_INTERRUPT 8 (to L5)
+
+  --   L9:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L9 [0] lasti
+  L3 to L4 -> L7 [2]
+  L4 to L8 -> L9 [0] lasti
+
+Disassembly of <code object shutdown at 0x128de700, file "asyncio\queues.py", line 253>:
+253           RESUME                   0
+
+263           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_is_shutdown)
+
+264           LOAD_FAST_BORROW         1 (immediate)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      128 (to L4)
+              NOT_TAKEN
+
+265   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (empty + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        63 (to L3)
+              NOT_TAKEN
+
+266           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_get + NULL|self)
+              CALL                     0
+              POP_TOP
+
+267           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           57 (to L1)
+
+268   L2:     LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               3 (_unfinished_tasks)
+              JUMP_BACKWARD           84 (to L1)
+
+269   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       27 (to L4)
+              NOT_TAKEN
+
+270           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_finished)
+              LOAD_ATTR               11 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+
+272   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_getters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L6)
+              NOT_TAKEN
+
+273           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_getters)
+              LOAD_ATTR               15 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (getter)
+
+274           LOAD_FAST_BORROW         2 (getter)
+              LOAD_ATTR               17 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           68 (to L4)
+
+275   L5:     LOAD_FAST_BORROW         2 (getter)
+              LOAD_ATTR               19 (set_result + NULL|self)
+              LOAD_CONST               2 (None)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           87 (to L4)
+
+276   L6:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_putters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L8)
+              NOT_TAKEN
+
+277           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_putters)
+              LOAD_ATTR               15 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (putter)
+
+278           LOAD_FAST_BORROW         3 (putter)
+              LOAD_ATTR               17 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L7)
+              NOT_TAKEN
+              JUMP_BACKWARD           68 (to L6)
+
+279   L7:     LOAD_FAST_BORROW         3 (putter)
+              LOAD_ATTR               19 (set_result + NULL|self)
+              LOAD_CONST               2 (None)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           87 (to L6)
+
+276   L8:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object PriorityQueue at 0x7987c95816b0, file "asyncio\queues.py", line 282>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 282           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('PriorityQueue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (282)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 283           LOAD_CONST               2 ('A subclass of Queue; retrieves entries in priority order (lowest first).\n\nEntries are typically tuples of the form: (priority number, data).\n')
+               STORE_NAME               4 (__doc__)
+
+ 288           LOAD_CONST               3 (<code object _init at 0x7987c94865b0, file "asyncio\queues.py", line 288>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_init)
+
+ 291           LOAD_NAME                6 (heapq)
+               LOAD_ATTR               14 (heappush)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object _put at 0x7987c95d5630, file "asyncio\queues.py", line 291>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (_put)
+
+ 294           LOAD_NAME                6 (heapq)
+               LOAD_ATTR               18 (heappop)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object _get at 0x7987c95d5d30, file "asyncio\queues.py", line 294>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (_get)
+               LOAD_CONST               6 (('_queue',))
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c94865b0, file "asyncio\queues.py", line 288>:
+288           RESUME                   0
+
+289           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95d5630, file "asyncio\queues.py", line 291>:
+291           RESUME                   0
+
+292           LOAD_FAST_BORROW         2 (heappush)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c95d5d30, file "asyncio\queues.py", line 294>:
+294           RESUME                   0
+
+295           LOAD_FAST_BORROW         1 (heappop)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object LifoQueue at 0x7987c95cc030, file "asyncio\queues.py", line 298>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 298           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('LifoQueue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (298)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 299           LOAD_CONST               2 ('A subclass of Queue that retrieves most recently added entries first.')
+               STORE_NAME               4 (__doc__)
+
+ 301           LOAD_CONST               3 (<code object _init at 0x7987c94862e0, file "asyncio\queues.py", line 301>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_init)
+
+ 304           LOAD_CONST               4 (<code object _put at 0x7987c95cc580, file "asyncio\queues.py", line 304>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_put)
+
+ 307           LOAD_CONST               5 (<code object _get at 0x7987c95cce00, file "asyncio\queues.py", line 307>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_get)
+               LOAD_CONST               6 (('_queue',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c94862e0, file "asyncio\queues.py", line 301>:
+301           RESUME                   0
+
+302           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95cc580, file "asyncio\queues.py", line 304>:
+304           RESUME                   0
+
+305           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c95cce00, file "asyncio\queues.py", line 307>:
+307           RESUME                   0
+
+308           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (pop + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = QueueEmpty (file: asyncio\queues.py) ---
+
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueEmpty')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          18
+              STORE_NAME               3 (__firstlineno__)
+
+ 19           LOAD_CONST               1 ('Raised when Queue.get_nowait() is called on an empty Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 20           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = QueueFull (file: asyncio\queues.py) ---
+
+ 23           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueFull')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          23
+              STORE_NAME               3 (__firstlineno__)
+
+ 24           LOAD_CONST               1 ('Raised when the Queue.put_nowait() method is called on a full Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 25           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = QueueShutDown (file: asyncio\queues.py) ---
+
+ 28           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('QueueShutDown')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          28
+              STORE_NAME               3 (__firstlineno__)
+
+ 29           LOAD_CONST               1 ('Raised when putting on to or getting from a shut-down Queue.')
+              STORE_NAME               4 (__doc__)
+
+ 30           LOAD_CONST               2 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = Queue (file: asyncio\queues.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  33           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Queue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          33
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  34           LOAD_CONST               1 ('A queue, useful for coordinating producer and consumer coroutines.\n\nIf maxsize is less than or equal to zero, the queue size is infinite. If it\nis an integer greater than 0, then "await put()" will block when the\nqueue reaches maxsize, until an item is removed by get().\n\nUnlike the standard library Queue, you can reliably know this Queue\'s size\nwith qsize(), since your single-threaded asyncio application won\'t be\ninterrupted between calling qsize() and doing an operation on the Queue.\n')
+               STORE_NAME               4 (__doc__)
+
+  45           LOAD_CONST              23 ((0,))
+               LOAD_CONST               2 (<code object __init__ at 0x7987c99328e0, file "asyncio\queues.py", line 45>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+  60           LOAD_CONST               3 (<code object _init at 0x7987c942cad0, file "asyncio\queues.py", line 60>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_init)
+
+  63           LOAD_CONST               4 (<code object _get at 0x7987c942d8a0, file "asyncio\queues.py", line 63>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_get)
+
+  66           LOAD_CONST               5 (<code object _put at 0x7987c95cf220, file "asyncio\queues.py", line 66>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_put)
+
+  71           LOAD_CONST               6 (<code object _wakeup_next at 0x7987c98fdbb0, file "asyncio\queues.py", line 71>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (_wakeup_next)
+
+  79           LOAD_CONST               7 (<code object __repr__ at 0x7987c95811b0, file "asyncio\queues.py", line 79>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__repr__)
+
+  82           LOAD_CONST               8 (<code object __str__ at 0x7987c997bcc0, file "asyncio\queues.py", line 82>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__str__)
+
+  85           LOAD_NAME               12 (classmethod)
+               PUSH_NULL
+               LOAD_NAME               13 (GenericAlias)
+               CALL                     1
+               STORE_NAME              14 (__class_getitem__)
+
+  87           LOAD_CONST               9 (<code object _format at 0x128e7fd0, file "asyncio\queues.py", line 87>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (_format)
+
+ 101           LOAD_CONST              10 (<code object qsize at 0x7987c9551b30, file "asyncio\queues.py", line 101>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (qsize)
+
+ 105           LOAD_NAME               17 (property)
+
+ 106           LOAD_CONST              11 (<code object maxsize at 0x7987c9486010, file "asyncio\queues.py", line 105>)
+               MAKE_FUNCTION
+
+ 105           CALL                     0
+
+ 106           STORE_NAME              18 (maxsize)
+
+ 110           LOAD_CONST              12 (<code object empty at 0x7987c9553430, file "asyncio\queues.py", line 110>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (empty)
+
+ 114           LOAD_CONST              13 (<code object full at 0x7987c95812f0, file "asyncio\queues.py", line 114>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (full)
+
+ 125           LOAD_CONST              14 (<code object put at 0x128bac50, file "asyncio\queues.py", line 125>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (put)
+
+ 156           LOAD_CONST              15 (<code object put_nowait at 0x7987c98e6a30, file "asyncio\queues.py", line 156>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (put_nowait)
+
+ 172           LOAD_CONST              16 (<code object get at 0x128d6b50, file "asyncio\queues.py", line 172>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (get)
+
+ 203           LOAD_CONST              17 (<code object get_nowait at 0x7987c98fb910, file "asyncio\queues.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (get_nowait)
+
+ 219           LOAD_CONST              18 (<code object task_done at 0x7987c98fa0b0, file "asyncio\queues.py", line 219>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (task_done)
+
+ 242           LOAD_CONST              19 (<code object join at 0x7987c9594d50, file "asyncio\queues.py", line 242>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (join)
+
+ 253           LOAD_CONST              24 ((False,))
+               LOAD_CONST              20 (<code object shutdown at 0x128de700, file "asyncio\queues.py", line 253>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              27 (shutdown)
+               LOAD_CONST              21 (('_finished', '_getters', '_is_shutdown', '_maxsize', '_putters', '_queue', '_unfinished_tasks'))
+               STORE_NAME              28 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              29 (__classdictcell__)
+               LOAD_CONST              22 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c99328e0, file "asyncio\queues.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (maxsize, self)
+              STORE_ATTR               0 (_maxsize)
+
+ 49           LOAD_GLOBAL              2 (collections)
+              LOAD_ATTR                4 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (_getters)
+
+ 51           LOAD_GLOBAL              2 (collections)
+              LOAD_ATTR                4 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (_putters)
+
+ 52           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_unfinished_tasks)
+
+ 53           LOAD_GLOBAL             12 (locks)
+              LOAD_ATTR               14 (Event)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_finished)
+
+ 54           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_finished)
+              LOAD_ATTR               19 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               21 (_init + NULL|self)
+              LOAD_FAST_BORROW         1 (maxsize)
+              CALL                     1
+              POP_TOP
+
+ 56           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (_is_shutdown)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c942cad0, file "asyncio\queues.py", line 60>:
+ 60           RESUME                   0
+
+ 61           LOAD_GLOBAL              0 (collections)
+              LOAD_ATTR                2 (deque)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c942d8a0, file "asyncio\queues.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (popleft + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95cf220, file "asyncio\queues.py", line 66>:
+ 66           RESUME                   0
+
+ 67           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _wakeup_next at 0x7987c98fdbb0, file "asyncio\queues.py", line 71>:
+ 71           RESUME                   0
+
+ 73   L1:     LOAD_FAST_BORROW         1 (waiters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+
+ 74           LOAD_FAST_BORROW         1 (waiters)
+              LOAD_ATTR                1 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (waiter)
+
+ 75           LOAD_FAST_BORROW         2 (waiter)
+              LOAD_ATTR                3 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           48 (to L1)
+
+ 76   L2:     LOAD_FAST_BORROW         2 (waiter)
+              LOAD_ATTR                5 (set_result + NULL|self)
+              LOAD_CONST               0 (None)
+              CALL                     1
+              POP_TOP
+
+ 77           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 73   L3:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95811b0, file "asyncio\queues.py", line 79>:
+ 79           RESUME                   0
+
+ 80           LOAD_CONST               0 ('<')
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' at ')
+              LOAD_GLOBAL              5 (id + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_CONST               2 ('#x')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (_format + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('>')
+              BUILD_STRING             7
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c997bcc0, file "asyncio\queues.py", line 82>:
+ 82           RESUME                   0
+
+ 83           LOAD_CONST               0 ('<')
+              LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              CALL                     1
+              LOAD_ATTR                2 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_format + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object _format at 0x128e7fd0, file "asyncio\queues.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_CONST               0 ('maxsize=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              STORE_FAST               1 (result)
+
+ 89           LOAD_GLOBAL              3 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_CONST               1 ('_queue')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L1)
+              NOT_TAKEN
+
+ 90           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               3 (' _queue=')
+              LOAD_GLOBAL              5 (list + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_queue)
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 91   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_getters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L2)
+              NOT_TAKEN
+
+ 92           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               4 (' _getters[')
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_getters)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 93   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L3)
+              NOT_TAKEN
+
+ 94           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               6 (' _putters[')
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (']')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 95   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_unfinished_tasks)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L4)
+              NOT_TAKEN
+
+ 96           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               7 (' tasks=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               14 (_unfinished_tasks)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 97   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L5)
+              NOT_TAKEN
+
+ 98           LOAD_FAST_BORROW         1 (result)
+              LOAD_CONST               8 (' shutdown')
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (result)
+
+ 99   L5:     LOAD_FAST_BORROW         1 (result)
+              RETURN_VALUE
+
+Disassembly of <code object qsize at 0x7987c9551b30, file "asyncio\queues.py", line 101>:
+101           RESUME                   0
+
+103           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_queue)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object maxsize at 0x7987c9486010, file "asyncio\queues.py", line 105>:
+105           RESUME                   0
+
+108           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              RETURN_VALUE
+
+Disassembly of <code object empty at 0x7987c9553430, file "asyncio\queues.py", line 110>:
+110           RESUME                   0
+
+112           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object full at 0x7987c95812f0, file "asyncio\queues.py", line 114>:
+114           RESUME                   0
+
+120           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+121           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+123   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (qsize + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_maxsize)
+              COMPARE_OP             172 (>=)
+              RETURN_VALUE
+
+Disassembly of <code object put at 0x128bac50, file "asyncio\queues.py", line 125>:
+ 125            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 133    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (full + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       95 (to L15)
+        L3:     NOT_TAKEN
+
+ 134    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (_is_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L7)
+        L5:     NOT_TAKEN
+
+ 135    L6:     LOAD_GLOBAL              4 (QueueShutDown)
+                RAISE_VARARGS            1
+
+ 136    L7:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_get_loop + NULL|self)
+                CALL                     0
+                LOAD_ATTR                9 (create_future + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (putter)
+
+ 137            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (_putters)
+                LOAD_ATTR               13 (append + NULL|self)
+                LOAD_FAST_BORROW         2 (putter)
+                CALL                     1
+                POP_TOP
+
+ 138    L8:     NOP
+
+ 139    L9:     LOAD_FAST_BORROW         2 (putter)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                POP_TOP
+       L14:     JUMP_BACKWARD          116 (to L2)
+
+ 154   L15:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               25 (put_nowait + NULL|self)
+                LOAD_FAST_BORROW         1 (item)
+                CALL                     1
+                RETURN_VALUE
+
+ 139   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 23 (to L13)
+
+  --   L18:     PUSH_EXC_INFO
+
+ 140            POP_TOP
+
+ 141            LOAD_FAST                2 (putter)
+                LOAD_ATTR               15 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 142   L19:     NOP
+
+ 144   L20:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_putters)
+                LOAD_ATTR               17 (remove + NULL|self)
+                LOAD_FAST                2 (putter)
+                CALL                     1
+                POP_TOP
+       L21:     JUMP_FORWARD            17 (to L26)
+
+  --   L22:     PUSH_EXC_INFO
+
+ 145            LOAD_GLOBAL             18 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+                POP_TOP
+
+ 148   L23:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L26)
+
+ 145   L24:     RERAISE                  0
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 149   L26:     LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (full + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        50 (to L31)
+       L27:     NOT_TAKEN
+       L28:     LOAD_FAST                2 (putter)
+                LOAD_ATTR               21 (cancelled + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        28 (to L31)
+       L29:     NOT_TAKEN
+
+ 152   L30:     LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (_wakeup_next + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_putters)
+                CALL                     1
+                POP_TOP
+
+ 153   L31:     RAISE_VARARGS            0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L33 [0] lasti
+  L4 to L5 -> L33 [0] lasti
+  L6 to L8 -> L33 [0] lasti
+  L9 to L11 -> L18 [0]
+  L11 to L12 -> L16 [2]
+  L12 to L14 -> L18 [0]
+  L14 to L16 -> L33 [0] lasti
+  L16 to L17 -> L18 [0]
+  L18 to L19 -> L32 [1] lasti
+  L20 to L21 -> L22 [1]
+  L21 to L22 -> L32 [1] lasti
+  L22 to L23 -> L25 [2] lasti
+  L23 to L24 -> L32 [1] lasti
+  L24 to L25 -> L25 [2] lasti
+  L25 to L27 -> L32 [1] lasti
+  L28 to L29 -> L32 [1] lasti
+  L30 to L32 -> L32 [1] lasti
+  L32 to L33 -> L33 [0] lasti
+
+Disassembly of <code object put_nowait at 0x7987c98e6a30, file "asyncio\queues.py", line 156>:
+156           RESUME                   0
+
+163           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+164           LOAD_GLOBAL              2 (QueueShutDown)
+              RAISE_VARARGS            1
+
+165   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (full + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+166           LOAD_GLOBAL              6 (QueueFull)
+              RAISE_VARARGS            1
+
+167   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_put + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+
+168           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR               10 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               5 (_unfinished_tasks)
+
+169           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_finished)
+              LOAD_ATTR               15 (clear + NULL|self)
+              CALL                     0
+              POP_TOP
+
+170           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               17 (_wakeup_next + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (_getters)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get at 0x128d6b50, file "asyncio\queues.py", line 172>:
+ 172            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 180    L2:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE      117 (to L17)
+        L3:     NOT_TAKEN
+
+ 181    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (_is_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L9)
+        L5:     NOT_TAKEN
+        L6:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L9)
+        L7:     NOT_TAKEN
+
+ 182    L8:     LOAD_GLOBAL              4 (QueueShutDown)
+                RAISE_VARARGS            1
+
+ 183    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_get_loop + NULL|self)
+                CALL                     0
+                LOAD_ATTR                9 (create_future + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (getter)
+
+ 184            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (_getters)
+                LOAD_ATTR               13 (append + NULL|self)
+                LOAD_FAST_BORROW         1 (getter)
+                CALL                     1
+                POP_TOP
+
+ 185   L10:     NOP
+
+ 186   L11:     LOAD_FAST_BORROW         1 (getter)
+                GET_AWAITABLE            0
+                LOAD_CONST               1 (None)
+       L12:     SEND                     3 (to L15)
+       L13:     YIELD_VALUE              1
+       L14:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L12)
+       L15:     END_SEND
+                POP_TOP
+       L16:     JUMP_BACKWARD          138 (to L2)
+
+ 201   L17:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               25 (get_nowait + NULL|self)
+                CALL                     0
+                RETURN_VALUE
+
+ 186   L18:     CLEANUP_THROW
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 22 (to L15)
+
+  --   L20:     PUSH_EXC_INFO
+
+ 187            POP_TOP
+
+ 188            LOAD_FAST                1 (getter)
+                LOAD_ATTR               15 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 189   L21:     NOP
+
+ 191   L22:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_getters)
+                LOAD_ATTR               17 (remove + NULL|self)
+                LOAD_FAST                1 (getter)
+                CALL                     1
+                POP_TOP
+       L23:     JUMP_FORWARD            17 (to L28)
+
+  --   L24:     PUSH_EXC_INFO
+
+ 192            LOAD_GLOBAL             18 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L26)
+                NOT_TAKEN
+                POP_TOP
+
+ 195   L25:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L28)
+
+ 192   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 196   L28:     LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (empty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        50 (to L33)
+       L29:     NOT_TAKEN
+       L30:     LOAD_FAST                1 (getter)
+                LOAD_ATTR               21 (cancelled + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        28 (to L33)
+       L31:     NOT_TAKEN
+
+ 199   L32:     LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (_wakeup_next + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_getters)
+                CALL                     1
+                POP_TOP
+
+ 200   L33:     RAISE_VARARGS            0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L35:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L35 [0] lasti
+  L4 to L5 -> L35 [0] lasti
+  L6 to L7 -> L35 [0] lasti
+  L8 to L10 -> L35 [0] lasti
+  L11 to L13 -> L20 [0]
+  L13 to L14 -> L18 [2]
+  L14 to L16 -> L20 [0]
+  L16 to L18 -> L35 [0] lasti
+  L18 to L19 -> L20 [0]
+  L20 to L21 -> L34 [1] lasti
+  L22 to L23 -> L24 [1]
+  L23 to L24 -> L34 [1] lasti
+  L24 to L25 -> L27 [2] lasti
+  L25 to L26 -> L34 [1] lasti
+  L26 to L27 -> L27 [2] lasti
+  L27 to L29 -> L34 [1] lasti
+  L30 to L31 -> L34 [1] lasti
+  L32 to L34 -> L34 [1] lasti
+  L34 to L35 -> L35 [0] lasti
+
+Disassembly of <code object get_nowait at 0x7987c98fb910, file "asyncio\queues.py", line 203>:
+203           RESUME                   0
+
+211           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (empty + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+212           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_is_shutdown)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+213           LOAD_GLOBAL              4 (QueueShutDown)
+              RAISE_VARARGS            1
+
+214   L1:     LOAD_GLOBAL              6 (QueueEmpty)
+              RAISE_VARARGS            1
+
+215   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_get + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (item)
+
+216           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_wakeup_next + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_putters)
+              CALL                     1
+              POP_TOP
+
+217           LOAD_FAST_BORROW         1 (item)
+              RETURN_VALUE
+
+Disassembly of <code object task_done at 0x7987c98fa0b0, file "asyncio\queues.py", line 219>:
+219           RESUME                   0
+
+236           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+237           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               1 ('task_done() called too many times')
+              CALL                     1
+              RAISE_VARARGS            1
+
+238   L1:     LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               0 (_unfinished_tasks)
+
+239           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+
+240           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (_finished)
+              LOAD_ATTR                7 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+239   L2:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object join at 0x7987c9594d50, file "asyncio\queues.py", line 242>:
+ 242           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 250           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_unfinished_tasks)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       37 (to L6)
+               NOT_TAKEN
+
+ 251           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (_finished)
+               LOAD_ATTR                5 (wait + NULL|self)
+               CALL                     0
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 250   L6:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 251   L7:     CLEANUP_THROW
+       L8:     JUMP_BACKWARD_NO_INTERRUPT 8 (to L5)
+
+  --   L9:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L9 [0] lasti
+  L3 to L4 -> L7 [2]
+  L4 to L8 -> L9 [0] lasti
+
+Disassembly of <code object shutdown at 0x128de700, file "asyncio\queues.py", line 253>:
+253           RESUME                   0
+
+263           LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_is_shutdown)
+
+264           LOAD_FAST_BORROW         1 (immediate)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      128 (to L4)
+              NOT_TAKEN
+
+265   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (empty + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        63 (to L3)
+              NOT_TAKEN
+
+266           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (_get + NULL|self)
+              CALL                     0
+              POP_TOP
+
+267           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           57 (to L1)
+
+268   L2:     LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               3 (_unfinished_tasks)
+              JUMP_BACKWARD           84 (to L1)
+
+269   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_unfinished_tasks)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       27 (to L4)
+              NOT_TAKEN
+
+270           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (_finished)
+              LOAD_ATTR               11 (set + NULL|self)
+              CALL                     0
+              POP_TOP
+
+272   L4:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_getters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L6)
+              NOT_TAKEN
+
+273           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (_getters)
+              LOAD_ATTR               15 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (getter)
+
+274           LOAD_FAST_BORROW         2 (getter)
+              LOAD_ATTR               17 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           68 (to L4)
+
+275   L5:     LOAD_FAST_BORROW         2 (getter)
+              LOAD_ATTR               19 (set_result + NULL|self)
+              LOAD_CONST               2 (None)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           87 (to L4)
+
+276   L6:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_putters)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       70 (to L8)
+              NOT_TAKEN
+
+277           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (_putters)
+              LOAD_ATTR               15 (popleft + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (putter)
+
+278           LOAD_FAST_BORROW         3 (putter)
+              LOAD_ATTR               17 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L7)
+              NOT_TAKEN
+              JUMP_BACKWARD           68 (to L6)
+
+279   L7:     LOAD_FAST_BORROW         3 (putter)
+              LOAD_ATTR               19 (set_result + NULL|self)
+              LOAD_CONST               2 (None)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           87 (to L6)
+
+276   L8:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = PriorityQueue (file: asyncio\queues.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 282           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('PriorityQueue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (282)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 283           LOAD_CONST               2 ('A subclass of Queue; retrieves entries in priority order (lowest first).\n\nEntries are typically tuples of the form: (priority number, data).\n')
+               STORE_NAME               4 (__doc__)
+
+ 288           LOAD_CONST               3 (<code object _init at 0x7987c94865b0, file "asyncio\queues.py", line 288>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_init)
+
+ 291           LOAD_NAME                6 (heapq)
+               LOAD_ATTR               14 (heappush)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object _put at 0x7987c95d5630, file "asyncio\queues.py", line 291>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (_put)
+
+ 294           LOAD_NAME                6 (heapq)
+               LOAD_ATTR               18 (heappop)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object _get at 0x7987c95d5d30, file "asyncio\queues.py", line 294>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              10 (_get)
+               LOAD_CONST               6 (('_queue',))
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c94865b0, file "asyncio\queues.py", line 288>:
+288           RESUME                   0
+
+289           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95d5630, file "asyncio\queues.py", line 291>:
+291           RESUME                   0
+
+292           LOAD_FAST_BORROW         2 (heappush)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c95d5d30, file "asyncio\queues.py", line 294>:
+294           RESUME                   0
+
+295           LOAD_FAST_BORROW         1 (heappop)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = LifoQueue (file: asyncio\queues.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 298           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('LifoQueue')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (298)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 299           LOAD_CONST               2 ('A subclass of Queue that retrieves most recently added entries first.')
+               STORE_NAME               4 (__doc__)
+
+ 301           LOAD_CONST               3 (<code object _init at 0x7987c94862e0, file "asyncio\queues.py", line 301>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_init)
+
+ 304           LOAD_CONST               4 (<code object _put at 0x7987c95cc580, file "asyncio\queues.py", line 304>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_put)
+
+ 307           LOAD_CONST               5 (<code object _get at 0x7987c95cce00, file "asyncio\queues.py", line 307>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_get)
+               LOAD_CONST               6 (('_queue',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _init at 0x7987c94862e0, file "asyncio\queues.py", line 301>:
+301           RESUME                   0
+
+302           BUILD_LIST               0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (_queue)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _put at 0x7987c95cc580, file "asyncio\queues.py", line 304>:
+304           RESUME                   0
+
+305           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (item)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get at 0x7987c95cce00, file "asyncio\queues.py", line 307>:
+307           RESUME                   0
+
+308           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_queue)
+              LOAD_ATTR                3 (pop + NULL|self)
+              CALL                     0
+              RETURN_VALUE

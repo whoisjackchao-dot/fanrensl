@@ -1,0 +1,2541 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/f2py/cfuncs.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\f2py\cfuncs.py
+
+# Constants:
+#   0: '\nC declarations, CPP macros, and C functions for f2py2e.\nOnly required declarations/macros/functions...'
+#   1: None
+#   2: ('__version__',)
+#   3: <code object __annotate__ at 0x7987c9553130, file "numpy\f2py\cfuncs.py", line 20>
+#   4: <code object errmess at 0x7987c95811b0, file "numpy\f2py\cfuncs.py", line 20>
+#   5: 'includes0'
+#   6: 'includes'
+#   7: 'typedefs'
+#   8: 'typedefs_generated'
+#   9: 'userincludes'
+#   10: 'cppmacros'
+#   11: 'cfuncs'
+#   12: 'callbacks'
+#   13: 'f90modhooks'
+#   14: 'commonhooks'
+#   15: '/*need_includes0*/'
+#   16: '/*need_includes*/'
+#   17: '/*need_userincludes*/'
+#   18: '/*need_typedefs*/'
+#   19: '/*need_typedefs_generated*/'
+#   20: '/*need_cppmacros*/'
+#   21: '/*need_cfuncs*/'
+#   22: '/*need_callbacks*/'
+#   23: '/*need_f90modhooks*/'
+#   24: 'initf90modhooksstatic'
+#   25: '/*initf90modhooksstatic*/'
+#   26: 'initf90modhooksdynamic'
+#   27: '/*initf90modhooksdynamic*/'
+#   28: '/*need_commonhooks*/'
+#   29: 'initcommonhooks'
+#   30: '/*need_initcommonhooks*/'
+#   31: '#include <math.h>'
+#   32: 'math.h'
+#   33: '#include <string.h>'
+#   34: 'string.h'
+#   35: '#include <setjmp.h>'
+#   36: 'setjmp.h'
+#   37: '#define PY_ARRAY_UNIQUE_SYMBOL PyArray_API\n#include "arrayobject.h"'
+#   38: 'arrayobject.h'
+#   39: '#include "numpy/npy_math.h"'
+#   40: 'npy_math.h'
+#   41: '#include "fortranobject.h"'
+#   42: '#include <stdarg.h>'
+#   43: 'stdarg.h'
+#   44: 'typedef unsigned char unsigned_char;'
+#   45: 'unsigned_char'
+#   46: 'typedef unsigned short unsigned_short;'
+#   47: 'unsigned_short'
+#   48: 'typedef unsigned long unsigned_long;'
+#   49: 'unsigned_long'
+#   50: 'typedef signed char signed_char;'
+#   51: 'signed_char'
+#   52: '\n#if defined(NPY_OS_WIN32)\ntypedef __int64 long_long;\n#else\ntypedef long long long_long;\ntypedef uns...'
+#   53: 'long_long'
+#   54: '\n#if defined(NPY_OS_WIN32)\ntypedef __uint64 long_long;\n#else\ntypedef unsigned long long unsigned_lon...'
+#   55: 'unsigned_long_long'
+#   56: '\n#ifndef _LONG_DOUBLE\ntypedef long double long_double;\n#endif\n'
+#   57: 'long_double'
+#   58: 'typedef struct {long double r,i;} complex_long_double;'
+#   59: 'complex_long_double'
+#   60: 'typedef struct {float r,i;} complex_float;'
+#   61: 'complex_float'
+#   62: 'typedef struct {double r,i;} complex_double;'
+#   63: 'complex_double'
+#   64: 'typedef char * string;'
+#   65: 'string'
+#   66: 'typedef char character;'
+#   67: 'character'
+#   68: '\n#ifdef DEBUGCFUNCS\n#define CFUNCSMESS(mess) fprintf(stderr,"debug-capi:"mess);\n#define CFUNCSMESSPY...'
+#   69: 'CFUNCSMESS'
+#   70: '\n#if defined(PREPEND_FORTRAN)\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define ...'
+#   71: 'F_FUNC'
+#   72: '\n#if defined(PREPEND_FORTRAN)\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define ...'
+#   73: 'F_WRAPPEDFUNC'
+#   74: '\n#if defined(F90MOD2CCONV1) /*E.g. Compaq Fortran */\n#if defined(NO_APPEND_FORTRAN)\n#define F_MODFUN...'
+#   75: 'F_MODFUNC'
+#   76: '\n#define SWAP(a,b) (size_t)(a) = ((size_t)(a) ^ (size_t)(b));\\\n (size_t)(b) = ((size_t)(a) ^ (size_t...'
+#   77: 'SWAPUNSAFE'
+#   78: '\n#define SWAP(a,b,t) {\\\n    t *c;\\\n    c = a;\\\n    a = b;\\\n    b = c;}\n'
+#   79: 'SWAP'
+#   80: '\n#define PRINTPYOBJERR(obj)\\\n    fprintf(stderr,"#modulename#.error is related to ");\\\n    PyObject_...'
+#   81: 'PRINTPYOBJERR'
+#   82: '\n#ifndef max\n#define max(a,b) ((a > b) ? (a) : (b))\n#endif\n#ifndef min\n#define min(a,b) ((a < b) ? (...'
+#   83: 'MINMAX'
+#   84: '\n/* See fortranobject.h for definitions. The macros here are provided for BC. */\n#define rank f2py_r...'
+#   85: 'len..'
+#   86: '\n#define pyobj_from_char1(v) (PyLong_FromLong(v))\n'
+#   87: 'pyobj_from_char1'
+#   88: '\n#define pyobj_from_short1(v) (PyLong_FromLong(v))\n'
+#   89: 'pyobj_from_short1'
+#   90: 'pyobj_from_int1'
+#   91: '\n#define pyobj_from_int1(v) (PyLong_FromLong(v))\n'
+#   92: '\n#define pyobj_from_long1(v) (PyLong_FromLong(v))\n'
+#   93: 'pyobj_from_long1'
+#   94: 'pyobj_from_long_long1'
+#   95: '\n#ifdef HAVE_LONG_LONG\n#define pyobj_from_long_long1(v) (PyLong_FromLongLong(v))\n#else\n#warning HAVE...'
+#   96: 'pyobj_from_long_double1'
+#   97: '\n#define pyobj_from_long_double1(v) (PyFloat_FromDouble(v))'
+#   98: '\n#define pyobj_from_double1(v) (PyFloat_FromDouble(v))'
+#   99: 'pyobj_from_double1'
+#   100: '\n#define pyobj_from_float1(v) (PyFloat_FromDouble(v))'
+#   101: 'pyobj_from_float1'
+#   102: 'pyobj_from_complex_long_double1'
+#   103: '\n#define pyobj_from_complex_long_double1(v) (PyComplex_FromDoubles(v.r,v.i))'
+#   104: 'pyobj_from_complex_double1'
+#   105: '\n#define pyobj_from_complex_double1(v) (PyComplex_FromDoubles(v.r,v.i))'
+#   106: 'pyobj_from_complex_float1'
+#   107: '\n#define pyobj_from_complex_float1(v) (PyComplex_FromDoubles(v.r,v.i))'
+#   108: 'pyobj_from_string1'
+#   109: '\n#define pyobj_from_string1(v) (PyUnicode_FromString((char *)v))'
+#   110: 'pyobj_from_string1size'
+#   111: '\n#define pyobj_from_string1size(v,len) (PyUnicode_FromStringAndSize((char *)v, len))'
+#   112: 'TRYPYARRAYTEMPLATE'
+#   113: '\n/* New SciPy */\n#define TRYPYARRAYTEMPLATECHAR case NPY_STRING: *(char *)(PyArray_DATA(arr))=*v; br...'
+#   114: 'TRYCOMPLEXPYARRAYTEMPLATE'
+#   115: '\n#define TRYCOMPLEXPYARRAYTEMPLATEOBJECT case NPY_OBJECT: PyArray_SETITEM(arr, PyArray_DATA(arr), py...'
+#   116: 'STRINGCOPYN'
+#   117: 'GETSTRFROMPYTUPLE'
+#   118: '\n#define GETSTRFROMPYTUPLE(tuple,index,str,len) {\\\n        PyObject *rv_cb_str = PyTuple_GetItem((tu...'
+#   119: '\n#define GETSCALARFROMPYTUPLE(tuple,index,var,ctype,mess) {\\\n        if ((capi_tmp = PyTuple_GetItem...'
+#   120: 'GETSCALARFROMPYTUPLE'
+#   121: '#define FAILNULL(p) do {                                            \\\n    if ((p) == NULL) {        ...'
+#   122: 'FAILNULL'
+#   123: 'MEMCOPY'
+#   124: '\n#define MEMCOPY(to,from,n)\\\n    do { FAILNULL(to); FAILNULL(from); (void)memcpy(to,from,n); } while...'
+#   125: '\n#define STRINGMALLOC(str,len)\\\n    if ((str = (string)malloc(len+1)) == NULL) {\\\n        PyErr_SetS...'
+#   126: 'STRINGMALLOC'
+#   127: '\n#define STRINGFREE(str) do {if (!(str == NULL)) free(str);} while (0)\n'
+#   128: 'STRINGFREE'
+#   129: 'STRINGPADN'
+#   130: '\n/*\nSTRINGPADN replaces null values with padding values from the right.\n\n`to` must have size of at l...'
+#   131: '\n/*\nSTRINGCOPYN copies N bytes.\n\n`to` and `from` buffers must have sizes of at least N bytes.\n*/\n#de...'
+#   132: 'STRINGCOPY'
+#   133: '\n#define STRINGCOPY(to,from)\\\n    do { FAILNULL(to); FAILNULL(from); (void)strcpy(to,from); } while ...'
+#   134: '\n#define CHECKGENERIC(check,tcheck,name) \\\n    if (!(check)) {\\\n        PyErr_SetString(#modulename#...'
+#   135: 'CHECKGENERIC'
+#   136: '\n#define CHECKARRAY(check,tcheck,name) \\\n    if (!(check)) {\\\n        PyErr_SetString(#modulename#_e...'
+#   137: 'CHECKARRAY'
+#   138: '\n#define CHECKSTRING(check,tcheck,name,show,var)\\\n    if (!(check)) {\\\n        char errstring[256];\\...'
+#   139: 'CHECKSTRING'
+#   140: '\n#define CHECKSCALAR(check,tcheck,name,show,var)\\\n    if (!(check)) {\\\n        char errstring[256];\\...'
+#   141: 'CHECKSCALAR'
+#   142: '#define ARRSIZE(dims,rank) (_PyArray_multiply_list(dims,rank))'
+#   143: 'ARRSIZE'
+#   144: '\n#ifdef OLDPYNUM\n#error You need to install NumPy version 0.13 or higher. See https://scipy.org/inst...'
+#   145: 'OLDPYNUM'
+#   146: '\n#ifndef F2PY_THREAD_LOCAL_DECL\n#if defined(_MSC_VER)\n#define F2PY_THREAD_LOCAL_DECL __declspec(thre...'
+#   147: 'F2PY_THREAD_LOCAL_DECL'
+#   148: '\nstatic int calcarrindex(int *i,PyArrayObject *arr) {\n    int k,ii = i[0];\n    for (k=1; k < PyArray...'
+#   149: 'calcarrindex'
+#   150: '\nstatic int calcarrindextr(int *i,PyArrayObject *arr) {\n    int k,ii = i[PyArray_NDIM(arr)-1];\n    f...'
+#   151: 'calcarrindextr'
+#   152: '\nstruct ForcombCache { int nd;npy_intp *d;int *i,*i_tr,tr; };\nstatic int initforcomb(struct ForcombC...'
+#   153: 'forcomb'
+#   154: 'try_pyarr_from_string'
+#   155: '\n/*\n  try_pyarr_from_string copies str[:len(obj)] to the data of an `ndarray`.\n\n  If obj is an `ndar...'
+#   156: 'string_from_pyobj'
+#   157: '\n/*\n  Create a new string buffer `str` of at most length `len` from a\n  Python string-like object `o...'
+#   158: '\nstatic int\ncharacter_from_pyobj(character* v, PyObject *obj, const char *errmess) {\n    if (PyBytes...'
+#   159: 'character_from_pyobj'
+#   160: 'int_from_pyobj'
+#   161: 'char_from_pyobj'
+#   162: '\nstatic int\nchar_from_pyobj(char* v, PyObject *obj, const char *errmess) {\n    int i = 0;\n    if (in...'
+#   163: 'signed_char_from_pyobj'
+#   164: '\nstatic int\nsigned_char_from_pyobj(signed_char* v, PyObject *obj, const char *errmess) {\n    int i =...'
+#   165: 'short_from_pyobj'
+#   166: '\nstatic int\nshort_from_pyobj(short* v, PyObject *obj, const char *errmess) {\n    int i = 0;\n    if (...'
+#   167: '\nstatic int\nint_from_pyobj(int* v, PyObject *obj, const char *errmess)\n{\n    PyObject* tmp = NULL;\n\n...'
+#   168: '\nstatic int\nlong_from_pyobj(long* v, PyObject *obj, const char *errmess) {\n    PyObject* tmp = NULL;...'
+#   169: 'long_from_pyobj'
+#   170: 'long_long_from_pyobj'
+#   171: '\nstatic int\nlong_long_from_pyobj(long_long* v, PyObject *obj, const char *errmess)\n{\n    PyObject* t...'
+#   172: 'double_from_pyobj'
+#   173: 'long_double_from_pyobj'
+#   174: '\nstatic int\nlong_double_from_pyobj(long_double* v, PyObject *obj, const char *errmess)\n{\n    double ...'
+#   175: '\nstatic int\ndouble_from_pyobj(double* v, PyObject *obj, const char *errmess)\n{\n    PyObject* tmp = N...'
+#   176: 'float_from_pyobj'
+#   177: '\nstatic int\nfloat_from_pyobj(float* v, PyObject *obj, const char *errmess)\n{\n    double d=0.0;\n    i...'
+#   178: 'complex_double_from_pyobj'
+#   179: 'complex_long_double_from_pyobj'
+#   180: '\nstatic int\ncomplex_long_double_from_pyobj(complex_long_double* v, PyObject *obj, const char *errmes...'
+#   181: '\nstatic int\ncomplex_double_from_pyobj(complex_double* v, PyObject *obj, const char *errmess) {\n    P...'
+#   182: 'complex_float_from_pyobj'
+#   183: '\nstatic int\ncomplex_float_from_pyobj(complex_float* v,PyObject *obj,const char *errmess)\n{\n    compl...'
+#   184: '\nstatic int try_pyarr_from_character(PyObject* obj, character* v) {\n    PyArrayObject *arr = (PyArra...'
+#   185: 'try_pyarr_from_character'
+#   186: 'try_pyarr_from_char'
+#   187: "static int try_pyarr_from_char(PyObject* obj,char* v) {\n    TRYPYARRAYTEMPLATE(char,'c');\n}\n"
+#   188: 'try_pyarr_from_signed_char'
+#   189: 'static int try_pyarr_from_unsigned_char(PyObject* obj,unsigned_char* v) {\n    TRYPYARRAYTEMPLATE(uns...'
+#   190: 'try_pyarr_from_unsigned_char'
+#   191: 'static int try_pyarr_from_signed_char(PyObject* obj,signed_char* v) {\n    TRYPYARRAYTEMPLATE(signed_...'
+#   192: 'try_pyarr_from_short'
+#   193: "static int try_pyarr_from_short(PyObject* obj,short* v) {\n    TRYPYARRAYTEMPLATE(short,'s');\n}\n"
+#   194: 'try_pyarr_from_int'
+#   195: "static int try_pyarr_from_int(PyObject* obj,int* v) {\n    TRYPYARRAYTEMPLATE(int,'i');\n}\n"
+#   196: 'try_pyarr_from_long'
+#   197: "static int try_pyarr_from_long(PyObject* obj,long* v) {\n    TRYPYARRAYTEMPLATE(long,'l');\n}\n"
+#   198: 'try_pyarr_from_long_long'
+#   199: "static int try_pyarr_from_long_long(PyObject* obj,long_long* v) {\n    TRYPYARRAYTEMPLATE(long_long,'..."
+#   200: 'try_pyarr_from_float'
+#   201: "static int try_pyarr_from_float(PyObject* obj,float* v) {\n    TRYPYARRAYTEMPLATE(float,'f');\n}\n"
+#   202: 'try_pyarr_from_double'
+#   203: "static int try_pyarr_from_double(PyObject* obj,double* v) {\n    TRYPYARRAYTEMPLATE(double,'d');\n}\n"
+#   204: 'try_pyarr_from_complex_float'
+#   205: 'static int try_pyarr_from_complex_float(PyObject* obj,complex_float* v) {\n    TRYCOMPLEXPYARRAYTEMPL...'
+#   206: 'try_pyarr_from_complex_double'
+#   207: 'static int try_pyarr_from_complex_double(PyObject* obj,complex_double* v) {\n    TRYCOMPLEXPYARRAYTEM...'
+#   208: 'create_cb_arglist'
+#   209: '\nstatic int\ncreate_cb_arglist(PyObject* fun, PyTupleObject* xa , const int maxnofargs,\n             ...'
+#   210: <code object buildcfuncs at 0x7987c99428b0, file "numpy\f2py\cfuncs.py", line 1450>
+#   211: <code object append_needs at 0x129229d0, file "numpy\f2py\cfuncs.py", line 1465>
+#   212: <code object get_needs at 0x1290c340, file "numpy\f2py\cfuncs.py", line 1531>
+#   213: ('STRINGCOPYN', 'PRINTPYOBJERR', 'string')
+#   214: ('string', 'STRINGMALLOC', 'STRINGCOPYN')
+#   215: ('complex_long_double', 'long_double', 'complex_double_from_pyobj', 'npy_math.h')
+#   216: ('pyobj_from_long_long1', 'TRYPYARRAYTEMPLATE', 'long_long')
+#   217: ('pyobj_from_complex_float1', 'TRYCOMPLEXPYARRAYTEMPLATE', 'complex_float')
+#   218: ('pyobj_from_complex_double1', 'TRYCOMPLEXPYARRAYTEMPLATE', 'complex_double')
+#   219: ('CFUNCSMESS', 'PRINTPYOBJERR', 'MINMAX')
+#   220: (1,)
+
+# Names:
+#   0: __doc__
+#   1: copy
+#   2: sys
+#   3: 
+#   4: __version__
+#   5: version
+#   6: f2py_version
+#   7: errmess
+#   8: outneeds
+#   9: needs
+#   10: includes0
+#   11: includes
+#   12: userincludes
+#   13: typedefs
+#   14: typedefs_generated
+#   15: cppmacros
+#   16: cfuncs
+#   17: callbacks
+#   18: f90modhooks
+#   19: commonhooks
+#   20: buildcfuncs
+#   21: append_needs
+#   22: get_needs
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\nC declarations, CPP macros, and C functions for f2py2e.\nOnly required declarations/macros/functions will be used.\n\nCopyright 1999 -- 2011 Pearu Peterson all rights reserved.\nCopyright 2011 -- present NumPy Developers.\nPermission to use, modify, and distribute this software is given under the\nterms of the NumPy License.\n\nNO WARRANTY IS EXPRESSED OR IMPLIED.  USE AT YOUR OWN RISK.\n')
+               STORE_NAME               0 (__doc__)
+
+  12           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (copy)
+               STORE_NAME               1 (copy)
+
+  13           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (sys)
+               STORE_NAME               2 (sys)
+
+  15           LOAD_SMALL_INT           1
+               LOAD_CONST               2 (('__version__',))
+               IMPORT_NAME              3
+               IMPORT_FROM              4 (__version__)
+               STORE_NAME               4 (__version__)
+               POP_TOP
+
+  17           LOAD_NAME                4 (__version__)
+               LOAD_ATTR               10 (version)
+               STORE_NAME               6 (f2py_version)
+
+  20           LOAD_CONST               3 (<code object __annotate__ at 0x7987c9553130, file "numpy\f2py\cfuncs.py", line 20>)
+               MAKE_FUNCTION
+               LOAD_CONST               4 (<code object errmess at 0x7987c95811b0, file "numpy\f2py\cfuncs.py", line 20>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (errmess)
+
+  32           LOAD_CONST               5 ('includes0')
+               BUILD_LIST               0
+               LOAD_CONST               6 ('includes')
+               BUILD_LIST               0
+               LOAD_CONST               7 ('typedefs')
+               BUILD_LIST               0
+               LOAD_CONST               8 ('typedefs_generated')
+               BUILD_LIST               0
+
+  33           LOAD_CONST               9 ('userincludes')
+               BUILD_LIST               0
+
+  34           LOAD_CONST              10 ('cppmacros')
+               BUILD_LIST               0
+               LOAD_CONST              11 ('cfuncs')
+               BUILD_LIST               0
+               LOAD_CONST              12 ('callbacks')
+               BUILD_LIST               0
+               LOAD_CONST              13 ('f90modhooks')
+               BUILD_LIST               0
+
+  35           LOAD_CONST              14 ('commonhooks')
+               BUILD_LIST               0
+
+  32           BUILD_MAP               10
+               STORE_NAME               8 (outneeds)
+
+  36           BUILD_MAP                0
+               STORE_NAME               9 (needs)
+
+  37           LOAD_CONST               5 ('includes0')
+               LOAD_CONST              15 ('/*need_includes0*/')
+               BUILD_MAP                1
+               STORE_NAME              10 (includes0)
+
+  38           LOAD_CONST               6 ('includes')
+               LOAD_CONST              16 ('/*need_includes*/')
+               BUILD_MAP                1
+               STORE_NAME              11 (includes)
+
+  39           LOAD_CONST               9 ('userincludes')
+               LOAD_CONST              17 ('/*need_userincludes*/')
+               BUILD_MAP                1
+               STORE_NAME              12 (userincludes)
+
+  40           LOAD_CONST               7 ('typedefs')
+               LOAD_CONST              18 ('/*need_typedefs*/')
+               BUILD_MAP                1
+               STORE_NAME              13 (typedefs)
+
+  41           LOAD_CONST               8 ('typedefs_generated')
+               LOAD_CONST              19 ('/*need_typedefs_generated*/')
+               BUILD_MAP                1
+               STORE_NAME              14 (typedefs_generated)
+
+  42           LOAD_CONST              10 ('cppmacros')
+               LOAD_CONST              20 ('/*need_cppmacros*/')
+               BUILD_MAP                1
+               STORE_NAME              15 (cppmacros)
+
+  43           LOAD_CONST              11 ('cfuncs')
+               LOAD_CONST              21 ('/*need_cfuncs*/')
+               BUILD_MAP                1
+               STORE_NAME              16 (cfuncs)
+
+  44           LOAD_CONST              12 ('callbacks')
+               LOAD_CONST              22 ('/*need_callbacks*/')
+               BUILD_MAP                1
+               STORE_NAME              17 (callbacks)
+
+  45           LOAD_CONST              13 ('f90modhooks')
+               LOAD_CONST              23 ('/*need_f90modhooks*/')
+
+  46           LOAD_CONST              24 ('initf90modhooksstatic')
+               LOAD_CONST              25 ('/*initf90modhooksstatic*/')
+
+  47           LOAD_CONST              26 ('initf90modhooksdynamic')
+               LOAD_CONST              27 ('/*initf90modhooksdynamic*/')
+
+  45           BUILD_MAP                3
+               STORE_NAME              18 (f90modhooks)
+
+  49           LOAD_CONST              14 ('commonhooks')
+               LOAD_CONST              28 ('/*need_commonhooks*/')
+
+  50           LOAD_CONST              29 ('initcommonhooks')
+               LOAD_CONST              30 ('/*need_initcommonhooks*/')
+
+  49           BUILD_MAP                2
+               STORE_NAME              19 (commonhooks)
+
+  55           LOAD_CONST              31 ('#include <math.h>')
+               LOAD_NAME               10 (includes0)
+               LOAD_CONST              32 ('math.h')
+               STORE_SUBSCR
+
+  56           LOAD_CONST              33 ('#include <string.h>')
+               LOAD_NAME               10 (includes0)
+               LOAD_CONST              34 ('string.h')
+               STORE_SUBSCR
+
+  57           LOAD_CONST              35 ('#include <setjmp.h>')
+               LOAD_NAME               10 (includes0)
+               LOAD_CONST              36 ('setjmp.h')
+               STORE_SUBSCR
+
+  59           LOAD_CONST              37 ('#define PY_ARRAY_UNIQUE_SYMBOL PyArray_API\n#include "arrayobject.h"')
+               LOAD_NAME               11 (includes)
+               LOAD_CONST              38 ('arrayobject.h')
+               STORE_SUBSCR
+
+  61           LOAD_CONST              39 ('#include "numpy/npy_math.h"')
+               LOAD_NAME               11 (includes)
+               LOAD_CONST              40 ('npy_math.h')
+               STORE_SUBSCR
+
+  63           LOAD_CONST              41 ('#include "fortranobject.h"')
+               LOAD_NAME               11 (includes)
+               LOAD_CONST              38 ('arrayobject.h')
+               STORE_SUBSCR
+
+  64           LOAD_CONST              42 ('#include <stdarg.h>')
+               LOAD_NAME               11 (includes)
+               LOAD_CONST              43 ('stdarg.h')
+               STORE_SUBSCR
+
+  68           LOAD_CONST              44 ('typedef unsigned char unsigned_char;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              45 ('unsigned_char')
+               STORE_SUBSCR
+
+  69           LOAD_CONST              46 ('typedef unsigned short unsigned_short;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              47 ('unsigned_short')
+               STORE_SUBSCR
+
+  70           LOAD_CONST              48 ('typedef unsigned long unsigned_long;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              49 ('unsigned_long')
+               STORE_SUBSCR
+
+  71           LOAD_CONST              50 ('typedef signed char signed_char;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              51 ('signed_char')
+               STORE_SUBSCR
+
+  72           LOAD_CONST              52 ('\n#if defined(NPY_OS_WIN32)\ntypedef __int64 long_long;\n#else\ntypedef long long long_long;\ntypedef unsigned long long unsigned_long_long;\n#endif\n')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              53 ('long_long')
+               STORE_SUBSCR
+
+  80           LOAD_CONST              54 ('\n#if defined(NPY_OS_WIN32)\ntypedef __uint64 long_long;\n#else\ntypedef unsigned long long unsigned_long_long;\n#endif\n')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              55 ('unsigned_long_long')
+               STORE_SUBSCR
+
+  87           LOAD_CONST              56 ('\n#ifndef _LONG_DOUBLE\ntypedef long double long_double;\n#endif\n')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              57 ('long_double')
+               STORE_SUBSCR
+
+  93           LOAD_CONST              58 ('typedef struct {long double r,i;} complex_long_double;')
+
+  92           LOAD_NAME               13 (typedefs)
+
+  93           LOAD_CONST              59 ('complex_long_double')
+
+  92           STORE_SUBSCR
+
+  94           LOAD_CONST              60 ('typedef struct {float r,i;} complex_float;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              61 ('complex_float')
+               STORE_SUBSCR
+
+  95           LOAD_CONST              62 ('typedef struct {double r,i;} complex_double;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              63 ('complex_double')
+               STORE_SUBSCR
+
+  96           LOAD_CONST              64 ('typedef char * string;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              65 ('string')
+               STORE_SUBSCR
+
+  97           LOAD_CONST              66 ('typedef char character;')
+               LOAD_NAME               13 (typedefs)
+               LOAD_CONST              67 ('character')
+               STORE_SUBSCR
+
+ 101           LOAD_CONST              68 ('\n#ifdef DEBUGCFUNCS\n#define CFUNCSMESS(mess) fprintf(stderr,"debug-capi:"mess);\n#define CFUNCSMESSPY(mess,obj) CFUNCSMESS(mess) \\\n    PyObject_Print((PyObject *)obj,stderr,Py_PRINT_RAW);\\\n    fprintf(stderr,"\\n");\n#else\n#define CFUNCSMESS(mess)\n#define CFUNCSMESSPY(mess,obj)\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              69 ('CFUNCSMESS')
+               STORE_SUBSCR
+
+ 112           LOAD_CONST              70 ('\n#if defined(PREPEND_FORTRAN)\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define F_FUNC(f,F) _##F\n#else\n#define F_FUNC(f,F) _##f\n#endif\n#else\n#if defined(UPPERCASE_FORTRAN)\n#define F_FUNC(f,F) _##F##_\n#else\n#define F_FUNC(f,F) _##f##_\n#endif\n#endif\n#else\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define F_FUNC(f,F) F\n#else\n#define F_FUNC(f,F) f\n#endif\n#else\n#if defined(UPPERCASE_FORTRAN)\n#define F_FUNC(f,F) F##_\n#else\n#define F_FUNC(f,F) f##_\n#endif\n#endif\n#endif\n#if defined(UNDERSCORE_G77)\n#define F_FUNC_US(f,F) F_FUNC(f##_,F##_)\n#else\n#define F_FUNC_US(f,F) F_FUNC(f,F)\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              71 ('F_FUNC')
+               STORE_SUBSCR
+
+ 148           LOAD_CONST              72 ('\n#if defined(PREPEND_FORTRAN)\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define F_WRAPPEDFUNC(f,F) _F2PYWRAP##F\n#else\n#define F_WRAPPEDFUNC(f,F) _f2pywrap##f\n#endif\n#else\n#if defined(UPPERCASE_FORTRAN)\n#define F_WRAPPEDFUNC(f,F) _F2PYWRAP##F##_\n#else\n#define F_WRAPPEDFUNC(f,F) _f2pywrap##f##_\n#endif\n#endif\n#else\n#if defined(NO_APPEND_FORTRAN)\n#if defined(UPPERCASE_FORTRAN)\n#define F_WRAPPEDFUNC(f,F) F2PYWRAP##F\n#else\n#define F_WRAPPEDFUNC(f,F) f2pywrap##f\n#endif\n#else\n#if defined(UPPERCASE_FORTRAN)\n#define F_WRAPPEDFUNC(f,F) F2PYWRAP##F##_\n#else\n#define F_WRAPPEDFUNC(f,F) f2pywrap##f##_\n#endif\n#endif\n#endif\n#if defined(UNDERSCORE_G77)\n#define F_WRAPPEDFUNC_US(f,F) F_WRAPPEDFUNC(f##_,F##_)\n#else\n#define F_WRAPPEDFUNC_US(f,F) F_WRAPPEDFUNC(f,F)\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              73 ('F_WRAPPEDFUNC')
+               STORE_SUBSCR
+
+ 184           LOAD_CONST              74 ('\n#if defined(F90MOD2CCONV1) /*E.g. Compaq Fortran */\n#if defined(NO_APPEND_FORTRAN)\n#define F_MODFUNCNAME(m,f) $ ## m ## $ ## f\n#else\n#define F_MODFUNCNAME(m,f) $ ## m ## $ ## f ## _\n#endif\n#endif\n\n#if defined(F90MOD2CCONV2) /*E.g. IBM XL Fortran, not tested though */\n#if defined(NO_APPEND_FORTRAN)\n#define F_MODFUNCNAME(m,f)  __ ## m ## _MOD_ ## f\n#else\n#define F_MODFUNCNAME(m,f)  __ ## m ## _MOD_ ## f ## _\n#endif\n#endif\n\n#if defined(F90MOD2CCONV3) /*E.g. MIPSPro Compilers */\n#if defined(NO_APPEND_FORTRAN)\n#define F_MODFUNCNAME(m,f)  f ## .in. ## m\n#else\n#define F_MODFUNCNAME(m,f)  f ## .in. ## m ## _\n#endif\n#endif\n/*\n#if defined(UPPERCASE_FORTRAN)\n#define F_MODFUNC(m,M,f,F) F_MODFUNCNAME(M,F)\n#else\n#define F_MODFUNC(m,M,f,F) F_MODFUNCNAME(m,f)\n#endif\n*/\n\n#define F_MODFUNC(m,f) (*(f2pymodstruct##m##.##f))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              75 ('F_MODFUNC')
+               STORE_SUBSCR
+
+ 218           LOAD_CONST              76 ('\n#define SWAP(a,b) (size_t)(a) = ((size_t)(a) ^ (size_t)(b));\\\n (size_t)(b) = ((size_t)(a) ^ (size_t)(b));\\\n (size_t)(a) = ((size_t)(a) ^ (size_t)(b))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              77 ('SWAPUNSAFE')
+               STORE_SUBSCR
+
+ 223           LOAD_CONST              78 ('\n#define SWAP(a,b,t) {\\\n    t *c;\\\n    c = a;\\\n    a = b;\\\n    b = c;}\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              79 ('SWAP')
+               STORE_SUBSCR
+
+ 232           LOAD_CONST              80 ('\n#define PRINTPYOBJERR(obj)\\\n    fprintf(stderr,"#modulename#.error is related to ");\\\n    PyObject_Print((PyObject *)obj,stderr,Py_PRINT_RAW);\\\n    fprintf(stderr,"\\n");\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              81 ('PRINTPYOBJERR')
+               STORE_SUBSCR
+
+ 238           LOAD_CONST              82 ('\n#ifndef max\n#define max(a,b) ((a > b) ? (a) : (b))\n#endif\n#ifndef min\n#define min(a,b) ((a < b) ? (a) : (b))\n#endif\n#ifndef MAX\n#define MAX(a,b) ((a > b) ? (a) : (b))\n#endif\n#ifndef MIN\n#define MIN(a,b) ((a < b) ? (a) : (b))\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              83 ('MINMAX')
+               STORE_SUBSCR
+
+ 252           LOAD_CONST              84 ('\n/* See fortranobject.h for definitions. The macros here are provided for BC. */\n#define rank f2py_rank\n#define shape f2py_shape\n#define fshape f2py_shape\n#define len f2py_len\n#define flen f2py_flen\n#define slen f2py_slen\n#define size f2py_size\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              85 ('len..')
+               STORE_SUBSCR
+
+ 262           LOAD_CONST              86 ('\n#define pyobj_from_char1(v) (PyLong_FromLong(v))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              87 ('pyobj_from_char1')
+               STORE_SUBSCR
+
+ 265           LOAD_CONST              88 ('\n#define pyobj_from_short1(v) (PyLong_FromLong(v))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              89 ('pyobj_from_short1')
+               STORE_SUBSCR
+
+ 268           LOAD_CONST              51 ('signed_char')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST              90 ('pyobj_from_int1')
+               STORE_SUBSCR
+
+ 269           LOAD_CONST              91 ('\n#define pyobj_from_int1(v) (PyLong_FromLong(v))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              90 ('pyobj_from_int1')
+               STORE_SUBSCR
+
+ 272           LOAD_CONST              92 ('\n#define pyobj_from_long1(v) (PyLong_FromLong(v))\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              93 ('pyobj_from_long1')
+               STORE_SUBSCR
+
+ 275           LOAD_CONST              53 ('long_long')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST              94 ('pyobj_from_long_long1')
+               STORE_SUBSCR
+
+ 276           LOAD_CONST              95 ('\n#ifdef HAVE_LONG_LONG\n#define pyobj_from_long_long1(v) (PyLong_FromLongLong(v))\n#else\n#warning HAVE_LONG_LONG is not available. Redefining pyobj_from_long_long.\n#define pyobj_from_long_long1(v) (PyLong_FromLong(v))\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              94 ('pyobj_from_long_long1')
+               STORE_SUBSCR
+
+ 284           LOAD_CONST              57 ('long_double')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST              96 ('pyobj_from_long_double1')
+               STORE_SUBSCR
+
+ 285           LOAD_CONST              97 ('\n#define pyobj_from_long_double1(v) (PyFloat_FromDouble(v))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              96 ('pyobj_from_long_double1')
+               STORE_SUBSCR
+
+ 287           LOAD_CONST              98 ('\n#define pyobj_from_double1(v) (PyFloat_FromDouble(v))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST              99 ('pyobj_from_double1')
+               STORE_SUBSCR
+
+ 289           LOAD_CONST             100 ('\n#define pyobj_from_float1(v) (PyFloat_FromDouble(v))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             101 ('pyobj_from_float1')
+               STORE_SUBSCR
+
+ 291           LOAD_CONST              59 ('complex_long_double')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             102 ('pyobj_from_complex_long_double1')
+               STORE_SUBSCR
+
+ 292           LOAD_CONST             103 ('\n#define pyobj_from_complex_long_double1(v) (PyComplex_FromDoubles(v.r,v.i))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             102 ('pyobj_from_complex_long_double1')
+               STORE_SUBSCR
+
+ 294           LOAD_CONST              63 ('complex_double')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             104 ('pyobj_from_complex_double1')
+               STORE_SUBSCR
+
+ 295           LOAD_CONST             105 ('\n#define pyobj_from_complex_double1(v) (PyComplex_FromDoubles(v.r,v.i))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             104 ('pyobj_from_complex_double1')
+               STORE_SUBSCR
+
+ 297           LOAD_CONST              61 ('complex_float')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             106 ('pyobj_from_complex_float1')
+               STORE_SUBSCR
+
+ 298           LOAD_CONST             107 ('\n#define pyobj_from_complex_float1(v) (PyComplex_FromDoubles(v.r,v.i))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             106 ('pyobj_from_complex_float1')
+               STORE_SUBSCR
+
+ 300           LOAD_CONST              65 ('string')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             108 ('pyobj_from_string1')
+               STORE_SUBSCR
+
+ 301           LOAD_CONST             109 ('\n#define pyobj_from_string1(v) (PyUnicode_FromString((char *)v))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             108 ('pyobj_from_string1')
+               STORE_SUBSCR
+
+ 303           LOAD_CONST              65 ('string')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             110 ('pyobj_from_string1size')
+               STORE_SUBSCR
+
+ 304           LOAD_CONST             111 ('\n#define pyobj_from_string1size(v,len) (PyUnicode_FromStringAndSize((char *)v, len))')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             110 ('pyobj_from_string1size')
+               STORE_SUBSCR
+
+ 306           LOAD_CONST              81 ('PRINTPYOBJERR')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               STORE_SUBSCR
+
+ 307           LOAD_CONST             113 ('\n/* New SciPy */\n#define TRYPYARRAYTEMPLATECHAR case NPY_STRING: *(char *)(PyArray_DATA(arr))=*v; break;\n#define TRYPYARRAYTEMPLATELONG case NPY_LONG: *(long *)(PyArray_DATA(arr))=*v; break;\n#define TRYPYARRAYTEMPLATEOBJECT case NPY_OBJECT: PyArray_SETITEM(arr,PyArray_DATA(arr),pyobj_from_ ## ctype ## 1(*v)); break;\n\n#define TRYPYARRAYTEMPLATE(ctype,typecode) \\\n        PyArrayObject *arr = NULL;\\\n        if (!obj) return -2;\\\n        if (!PyArray_Check(obj)) return -1;\\\n        if (!(arr=(PyArrayObject *)obj)) {fprintf(stderr,"TRYPYARRAYTEMPLATE:");PRINTPYOBJERR(obj);return 0;}\\\n        if (PyArray_DESCR(arr)->type==typecode)  {*(ctype *)(PyArray_DATA(arr))=*v; return 1;}\\\n        switch (PyArray_TYPE(arr)) {\\\n                case NPY_DOUBLE: *(npy_double *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_INT: *(npy_int *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_LONG: *(npy_long *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_FLOAT: *(npy_float *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_CDOUBLE: *(npy_double *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_CFLOAT: *(npy_float *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_BOOL: *(npy_bool *)(PyArray_DATA(arr))=(*v!=0); break;\\\n                case NPY_UBYTE: *(npy_ubyte *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_BYTE: *(npy_byte *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_SHORT: *(npy_short *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_USHORT: *(npy_ushort *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_UINT: *(npy_uint *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_ULONG: *(npy_ulong *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_LONGLONG: *(npy_longlong *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_ULONGLONG: *(npy_ulonglong *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_LONGDOUBLE: *(npy_longdouble *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_CLONGDOUBLE: *(npy_longdouble *)(PyArray_DATA(arr))=*v; break;\\\n                case NPY_OBJECT: PyArray_SETITEM(arr, PyArray_DATA(arr), pyobj_from_ ## ctype ## 1(*v)); break;\\\n        default: return -2;\\\n        };\\\n        return 1\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               STORE_SUBSCR
+
+ 343           LOAD_CONST              81 ('PRINTPYOBJERR')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             114 ('TRYCOMPLEXPYARRAYTEMPLATE')
+               STORE_SUBSCR
+
+ 344           LOAD_CONST             115 ('\n#define TRYCOMPLEXPYARRAYTEMPLATEOBJECT case NPY_OBJECT: PyArray_SETITEM(arr, PyArray_DATA(arr), pyobj_from_complex_ ## ctype ## 1((*v))); break;\n#define TRYCOMPLEXPYARRAYTEMPLATE(ctype,typecode)\\\n        PyArrayObject *arr = NULL;\\\n        if (!obj) return -2;\\\n        if (!PyArray_Check(obj)) return -1;\\\n        if (!(arr=(PyArrayObject *)obj)) {fprintf(stderr,"TRYCOMPLEXPYARRAYTEMPLATE:");PRINTPYOBJERR(obj);return 0;}\\\n        if (PyArray_DESCR(arr)->type==typecode) {\\\n            *(ctype *)(PyArray_DATA(arr))=(*v).r;\\\n            *(ctype *)(PyArray_DATA(arr)+sizeof(ctype))=(*v).i;\\\n            return 1;\\\n        }\\\n        switch (PyArray_TYPE(arr)) {\\\n                case NPY_CDOUBLE: *(npy_double *)(PyArray_DATA(arr))=(*v).r;\\\n                                  *(npy_double *)(PyArray_DATA(arr)+sizeof(npy_double))=(*v).i;\\\n                                  break;\\\n                case NPY_CFLOAT: *(npy_float *)(PyArray_DATA(arr))=(*v).r;\\\n                                 *(npy_float *)(PyArray_DATA(arr)+sizeof(npy_float))=(*v).i;\\\n                                 break;\\\n                case NPY_DOUBLE: *(npy_double *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_LONG: *(npy_long *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_FLOAT: *(npy_float *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_INT: *(npy_int *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_SHORT: *(npy_short *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_UBYTE: *(npy_ubyte *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_BYTE: *(npy_byte *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_BOOL: *(npy_bool *)(PyArray_DATA(arr))=((*v).r!=0 && (*v).i!=0); break;\\\n                case NPY_USHORT: *(npy_ushort *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_UINT: *(npy_uint *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_ULONG: *(npy_ulong *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_LONGLONG: *(npy_longlong *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_ULONGLONG: *(npy_ulonglong *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_LONGDOUBLE: *(npy_longdouble *)(PyArray_DATA(arr))=(*v).r; break;\\\n                case NPY_CLONGDOUBLE: *(npy_longdouble *)(PyArray_DATA(arr))=(*v).r;\\\n                                      *(npy_longdouble *)(PyArray_DATA(arr)+sizeof(npy_longdouble))=(*v).i;\\\n                                      break;\\\n                case NPY_OBJECT: PyArray_SETITEM(arr, PyArray_DATA(arr), pyobj_from_complex_ ## ctype ## 1((*v))); break;\\\n                default: return -2;\\\n        };\\\n        return -1;\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             114 ('TRYCOMPLEXPYARRAYTEMPLATE')
+               STORE_SUBSCR
+
+ 418           LOAD_CONST             116 ('STRINGCOPYN')
+               LOAD_CONST              81 ('PRINTPYOBJERR')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             117 ('GETSTRFROMPYTUPLE')
+               STORE_SUBSCR
+
+ 419           LOAD_CONST             118 ('\n#define GETSTRFROMPYTUPLE(tuple,index,str,len) {\\\n        PyObject *rv_cb_str = PyTuple_GetItem((tuple),(index));\\\n        if (rv_cb_str == NULL)\\\n            goto capi_fail;\\\n        if (PyBytes_Check(rv_cb_str)) {\\\n            str[len-1]=\'\\0\';\\\n            STRINGCOPYN((str),PyBytes_AS_STRING((PyBytesObject*)rv_cb_str),(len));\\\n        } else {\\\n            PRINTPYOBJERR(rv_cb_str);\\\n            PyErr_SetString(#modulename#_error,"string object expected");\\\n            goto capi_fail;\\\n        }\\\n    }\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             117 ('GETSTRFROMPYTUPLE')
+               STORE_SUBSCR
+
+ 434           LOAD_CONST             119 ('\n#define GETSCALARFROMPYTUPLE(tuple,index,var,ctype,mess) {\\\n        if ((capi_tmp = PyTuple_GetItem((tuple),(index)))==NULL) goto capi_fail;\\\n        if (!(ctype ## _from_pyobj((var),capi_tmp,mess)))\\\n            goto capi_fail;\\\n    }\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             120 ('GETSCALARFROMPYTUPLE')
+               STORE_SUBSCR
+
+ 442           LOAD_CONST             121 ('#define FAILNULL(p) do {                                            \\\n    if ((p) == NULL) {                                              \\\n        PyErr_SetString(PyExc_MemoryError, "NULL pointer found");   \\\n        goto capi_fail;                                             \\\n    }                                                               \\\n} while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             122 ('FAILNULL')
+               STORE_SUBSCR
+
+ 450           LOAD_CONST              34 ('string.h')
+               LOAD_CONST             122 ('FAILNULL')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             123 ('MEMCOPY')
+               STORE_SUBSCR
+
+ 451           LOAD_CONST             124 ('\n#define MEMCOPY(to,from,n)\\\n    do { FAILNULL(to); FAILNULL(from); (void)memcpy(to,from,n); } while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             123 ('MEMCOPY')
+               STORE_SUBSCR
+
+ 455           LOAD_CONST             125 ('\n#define STRINGMALLOC(str,len)\\\n    if ((str = (string)malloc(len+1)) == NULL) {\\\n        PyErr_SetString(PyExc_MemoryError, "out of memory");\\\n        goto capi_fail;\\\n    } else {\\\n        (str)[len] = \'\\0\';\\\n    }\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             126 ('STRINGMALLOC')
+               STORE_SUBSCR
+
+ 464           LOAD_CONST             127 ('\n#define STRINGFREE(str) do {if (!(str == NULL)) free(str);} while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             128 ('STRINGFREE')
+               STORE_SUBSCR
+
+ 467           LOAD_CONST              34 ('string.h')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             129 ('STRINGPADN')
+               STORE_SUBSCR
+
+ 468           LOAD_CONST             130 ('\n/*\nSTRINGPADN replaces null values with padding values from the right.\n\n`to` must have size of at least N bytes.\n\nIf the `to[N-1]` has null value, then replace it and all the\npreceding, nulls with the given padding.\n\nSTRINGPADN(to, N, PADDING, NULLVALUE) is an inverse operation.\n*/\n#define STRINGPADN(to, N, NULLVALUE, PADDING)                   \\\n    do {                                                        \\\n        int _m = (N);                                           \\\n        char *_to = (to);                                       \\\n        for (_m -= 1; _m >= 0 && _to[_m] == NULLVALUE; _m--) {  \\\n             _to[_m] = PADDING;                                 \\\n        }                                                       \\\n    } while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             129 ('STRINGPADN')
+               STORE_SUBSCR
+
+ 488           LOAD_CONST              34 ('string.h')
+               LOAD_CONST             122 ('FAILNULL')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             116 ('STRINGCOPYN')
+               STORE_SUBSCR
+
+ 489           LOAD_CONST             131 ('\n/*\nSTRINGCOPYN copies N bytes.\n\n`to` and `from` buffers must have sizes of at least N bytes.\n*/\n#define STRINGCOPYN(to,from,N)                                  \\\n    do {                                                        \\\n        int _m = (N);                                           \\\n        char *_to = (to);                                       \\\n        char *_from = (from);                                   \\\n        FAILNULL(_to); FAILNULL(_from);                         \\\n        (void)strncpy(_to, _from, _m);             \\\n    } while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             116 ('STRINGCOPYN')
+               STORE_SUBSCR
+
+ 504           LOAD_CONST              34 ('string.h')
+               LOAD_CONST             122 ('FAILNULL')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             132 ('STRINGCOPY')
+               STORE_SUBSCR
+
+ 505           LOAD_CONST             133 ('\n#define STRINGCOPY(to,from)\\\n    do { FAILNULL(to); FAILNULL(from); (void)strcpy(to,from); } while (0)\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             132 ('STRINGCOPY')
+               STORE_SUBSCR
+
+ 509           LOAD_CONST             134 ('\n#define CHECKGENERIC(check,tcheck,name) \\\n    if (!(check)) {\\\n        PyErr_SetString(#modulename#_error,"("tcheck") failed for "name);\\\n        /*goto capi_fail;*/\\\n    } else ')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             135 ('CHECKGENERIC')
+               STORE_SUBSCR
+
+ 515           LOAD_CONST             136 ('\n#define CHECKARRAY(check,tcheck,name) \\\n    if (!(check)) {\\\n        PyErr_SetString(#modulename#_error,"("tcheck") failed for "name);\\\n        /*goto capi_fail;*/\\\n    } else ')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             137 ('CHECKARRAY')
+               STORE_SUBSCR
+
+ 521           LOAD_CONST             138 ('\n#define CHECKSTRING(check,tcheck,name,show,var)\\\n    if (!(check)) {\\\n        char errstring[256];\\\n        sprintf(errstring, "%s: "show, "("tcheck") failed for "name, slen(var), var);\\\n        PyErr_SetString(#modulename#_error, errstring);\\\n        /*goto capi_fail;*/\\\n    } else ')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             139 ('CHECKSTRING')
+               STORE_SUBSCR
+
+ 529           LOAD_CONST             140 ('\n#define CHECKSCALAR(check,tcheck,name,show,var)\\\n    if (!(check)) {\\\n        char errstring[256];\\\n        sprintf(errstring, "%s: "show, "("tcheck") failed for "name, var);\\\n        PyErr_SetString(#modulename#_error,errstring);\\\n        /*goto capi_fail;*/\\\n    } else ')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             141 ('CHECKSCALAR')
+               STORE_SUBSCR
+
+ 546           LOAD_CONST             142 ('#define ARRSIZE(dims,rank) (_PyArray_multiply_list(dims,rank))')
+
+ 545           LOAD_NAME               15 (cppmacros)
+
+ 546           LOAD_CONST             143 ('ARRSIZE')
+
+ 545           STORE_SUBSCR
+
+ 547           LOAD_CONST             144 ('\n#ifdef OLDPYNUM\n#error You need to install NumPy version 0.13 or higher. See https://scipy.org/install.html\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             145 ('OLDPYNUM')
+               STORE_SUBSCR
+
+ 570           LOAD_CONST             146 ('\n#ifndef F2PY_THREAD_LOCAL_DECL\n#if defined(_MSC_VER)\n#define F2PY_THREAD_LOCAL_DECL __declspec(thread)\n#elif defined(NPY_OS_MINGW)\n#define F2PY_THREAD_LOCAL_DECL __thread\n#elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)\n#define F2PY_THREAD_LOCAL_DECL _Thread_local\n#elif defined(__GNUC__) \\\n      && (__GNUC__ > 4 || (__GNUC__ == 4 && (__GNUC_MINOR__ >= 4)))\n#define F2PY_THREAD_LOCAL_DECL __thread\n#endif\n#endif\n')
+               LOAD_NAME               15 (cppmacros)
+               LOAD_CONST             147 ('F2PY_THREAD_LOCAL_DECL')
+               STORE_SUBSCR
+
+ 586           LOAD_CONST             148 ('\nstatic int calcarrindex(int *i,PyArrayObject *arr) {\n    int k,ii = i[0];\n    for (k=1; k < PyArray_NDIM(arr); k++)\n        ii += (ii*(PyArray_DIM(arr,k) - 1)+i[k]); /* assuming contiguous arr */\n    return ii;\n}')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             149 ('calcarrindex')
+               STORE_SUBSCR
+
+ 593           LOAD_CONST             150 ('\nstatic int calcarrindextr(int *i,PyArrayObject *arr) {\n    int k,ii = i[PyArray_NDIM(arr)-1];\n    for (k=1; k < PyArray_NDIM(arr); k++)\n        ii += (ii*(PyArray_DIM(arr,PyArray_NDIM(arr)-k-1) - 1)+i[PyArray_NDIM(arr)-k-1]); /* assuming contiguous arr */\n    return ii;\n}')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             151 ('calcarrindextr')
+               STORE_SUBSCR
+
+ 600           LOAD_CONST             152 ('\nstruct ForcombCache { int nd;npy_intp *d;int *i,*i_tr,tr; };\nstatic int initforcomb(struct ForcombCache *cache, npy_intp *dims,int nd,int tr) {\n  int k;\n  if (dims==NULL) return 0;\n  if (nd<0) return 0;\n  cache->nd = nd;\n  cache->d = dims;\n  cache->tr = tr;\n\n  cache->i = (int *)malloc(sizeof(int)*nd);\n  if (cache->i==NULL) return 0;\n  cache->i_tr = (int *)malloc(sizeof(int)*nd);\n  if (cache->i_tr==NULL) {free(cache->i); return 0;};\n\n  for (k=1;k<nd;k++) {\n    cache->i[k] = cache->i_tr[nd-k-1] = 0;\n  }\n  cache->i[0] = cache->i_tr[nd-1] = -1;\n  return 1;\n}\nstatic int *nextforcomb(struct ForcombCache *cache) {\n  if (cache==NULL) return NULL;\n  int j,*i,*i_tr,k;\n  int nd=cache->nd;\n  if ((i=cache->i) == NULL) return NULL;\n  if ((i_tr=cache->i_tr) == NULL) return NULL;\n  if (cache->d == NULL) return NULL;\n  i[0]++;\n  if (i[0]==cache->d[0]) {\n    j=1;\n    while ((j<nd) && (i[j]==cache->d[j]-1)) j++;\n    if (j==nd) {\n      free(i);\n      free(i_tr);\n      return NULL;\n    }\n    for (k=0;k<j;k++) i[k] = i_tr[nd-k-1] = 0;\n    i[j]++;\n    i_tr[nd-j-1]++;\n  } else\n    i_tr[nd-1]++;\n  if (cache->tr) return i_tr;\n  return i;\n}')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             153 ('forcomb')
+               STORE_SUBSCR
+
+ 645           BUILD_LIST               0
+               LOAD_CONST             213 (('STRINGCOPYN', 'PRINTPYOBJERR', 'string'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             154 ('try_pyarr_from_string')
+               STORE_SUBSCR
+
+ 646           LOAD_CONST             155 ('\n/*\n  try_pyarr_from_string copies str[:len(obj)] to the data of an `ndarray`.\n\n  If obj is an `ndarray`, it is assumed to be contiguous.\n\n  If the specified len==-1, str must be null-terminated.\n*/\nstatic int try_pyarr_from_string(PyObject *obj,\n                                 const string str, const int len) {\n#ifdef DEBUGCFUNCS\nfprintf(stderr, "try_pyarr_from_string(str=\'%s\', len=%d, obj=%p)\\n",\n        (char*)str,len, obj);\n#endif\n    if (!obj) return -2; /* Object missing */\n    if (obj == Py_None) return -1; /* None */\n    if (!PyArray_Check(obj)) goto capi_fail; /* not an ndarray */\n    if (PyArray_Check(obj)) {\n        PyArrayObject *arr = (PyArrayObject *)obj;\n        assert(ISCONTIGUOUS(arr));\n        string buf = PyArray_DATA(arr);\n        npy_intp n = len;\n        if (n == -1) {\n            /* Assuming null-terminated str. */\n            n = strlen(str);\n        }\n        if (n > PyArray_NBYTES(arr)) {\n            n = PyArray_NBYTES(arr);\n        }\n        STRINGCOPYN(buf, str, n);\n        return 1;\n    }\ncapi_fail:\n    PRINTPYOBJERR(obj);\n    PyErr_SetString(#modulename#_error, "try_pyarr_from_string failed");\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             154 ('try_pyarr_from_string')
+               STORE_SUBSCR
+
+ 684           BUILD_LIST               0
+               LOAD_CONST             214 (('string', 'STRINGMALLOC', 'STRINGCOPYN'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             156 ('string_from_pyobj')
+               STORE_SUBSCR
+
+ 685           LOAD_CONST             157 ('\n/*\n  Create a new string buffer `str` of at most length `len` from a\n  Python string-like object `obj`.\n\n  The string buffer has given size (len) or the size of inistr when len==-1.\n\n  The string buffer is padded with blanks: in Fortran, trailing blanks\n  are insignificant contrary to C nulls.\n */\nstatic int\nstring_from_pyobj(string *str, int *len, const string inistr, PyObject *obj,\n                  const char *errmess)\n{\n    PyObject *tmp = NULL;\n    string buf = NULL;\n    npy_intp n = -1;\n#ifdef DEBUGCFUNCS\nfprintf(stderr,"string_from_pyobj(str=\'%s\',len=%d,inistr=\'%s\',obj=%p)\\n",\n               (char*)str, *len, (char *)inistr, obj);\n#endif\n    if (obj == Py_None) {\n        n = strlen(inistr);\n        buf = inistr;\n    }\n    else if (PyArray_Check(obj)) {\n        PyArrayObject *arr = (PyArrayObject *)obj;\n        if (!ISCONTIGUOUS(arr)) {\n            PyErr_SetString(PyExc_ValueError,\n                            "array object is non-contiguous.");\n            goto capi_fail;\n        }\n        n = PyArray_NBYTES(arr);\n        buf = PyArray_DATA(arr);\n        n = strnlen(buf, n);\n    }\n    else {\n        if (PyBytes_Check(obj)) {\n            tmp = obj;\n            Py_INCREF(tmp);\n        }\n        else if (PyUnicode_Check(obj)) {\n            tmp = PyUnicode_AsASCIIString(obj);\n        }\n        else {\n            PyObject *tmp2;\n            tmp2 = PyObject_Str(obj);\n            if (tmp2) {\n                tmp = PyUnicode_AsASCIIString(tmp2);\n                Py_DECREF(tmp2);\n            }\n            else {\n                tmp = NULL;\n            }\n        }\n        if (tmp == NULL) goto capi_fail;\n        n = PyBytes_GET_SIZE(tmp);\n        buf = PyBytes_AS_STRING(tmp);\n    }\n    if (*len == -1) {\n        /* TODO: change the type of `len` so that we can remove this */\n        if (n > NPY_MAX_INT) {\n            PyErr_SetString(PyExc_OverflowError,\n                            "object too large for a 32-bit int");\n            goto capi_fail;\n        }\n        *len = n;\n    }\n    else if (*len < n) {\n        /* discard the last (len-n) bytes of input buf */\n        n = *len;\n    }\n    if (n < 0 || *len < 0 || buf == NULL) {\n        goto capi_fail;\n    }\n    STRINGMALLOC(*str, *len);  // *str is allocated with size (*len + 1)\n    if (n < *len) {\n        /*\n          Pad fixed-width string with nulls. The caller will replace\n          nulls with blanks when the corresponding argument is not\n          intent(c).\n        */\n        memset(*str + n, \'\\0\', *len - n);\n    }\n    STRINGCOPYN(*str, buf, n);\n    Py_XDECREF(tmp);\n    return 1;\ncapi_fail:\n    Py_XDECREF(tmp);\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = #modulename#_error;\n        }\n        PyErr_SetString(err, errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             156 ('string_from_pyobj')
+               STORE_SUBSCR
+
+ 785           LOAD_CONST             158 ('\nstatic int\ncharacter_from_pyobj(character* v, PyObject *obj, const char *errmess) {\n    if (PyBytes_Check(obj)) {\n        /* empty bytes has trailing null, so dereferencing is always safe */\n        *v = PyBytes_AS_STRING(obj)[0];\n        return 1;\n    } else if (PyUnicode_Check(obj)) {\n        PyObject* tmp = PyUnicode_AsASCIIString(obj);\n        if (tmp != NULL) {\n            *v = PyBytes_AS_STRING(tmp)[0];\n            Py_DECREF(tmp);\n            return 1;\n        }\n    } else if (PyArray_Check(obj)) {\n        PyArrayObject* arr = (PyArrayObject*)obj;\n        if (F2PY_ARRAY_IS_CHARACTER_COMPATIBLE(arr)) {\n            *v = PyArray_BYTES(arr)[0];\n            return 1;\n        } else if (F2PY_IS_UNICODE_ARRAY(arr)) {\n            // TODO: update when numpy will support 1-byte and\n            // 2-byte unicode dtypes\n            PyObject* tmp = PyUnicode_FromKindAndData(\n                              PyUnicode_4BYTE_KIND,\n                              PyArray_BYTES(arr),\n                              (PyArray_NBYTES(arr)>0?1:0));\n            if (tmp != NULL) {\n                if (character_from_pyobj(v, tmp, errmess)) {\n                    Py_DECREF(tmp);\n                    return 1;\n                }\n                Py_DECREF(tmp);\n            }\n        }\n    } else if (PySequence_Check(obj)) {\n        PyObject* tmp = PySequence_GetItem(obj,0);\n        if (tmp != NULL) {\n            if (character_from_pyobj(v, tmp, errmess)) {\n                Py_DECREF(tmp);\n                return 1;\n            }\n            Py_DECREF(tmp);\n        }\n    }\n    {\n        /* TODO: This error (and most other) error handling needs cleaning. */\n        char mess[F2PY_MESSAGE_BUFFER_SIZE];\n        strcpy(mess, errmess);\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = PyExc_TypeError;\n            Py_INCREF(err);\n        }\n        else {\n            Py_INCREF(err);\n            PyErr_Clear();\n        }\n        sprintf(mess + strlen(mess),\n                " -- expected str|bytes|sequence-of-str-or-bytes, got ");\n        f2py_describe(obj, mess + strlen(mess));\n        PyErr_SetString(err, mess);\n        Py_DECREF(err);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             159 ('character_from_pyobj')
+               STORE_SUBSCR
+
+ 854           LOAD_CONST             160 ('int_from_pyobj')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             161 ('char_from_pyobj')
+               STORE_SUBSCR
+
+ 855           LOAD_CONST             162 ('\nstatic int\nchar_from_pyobj(char* v, PyObject *obj, const char *errmess) {\n    int i = 0;\n    if (int_from_pyobj(&i, obj, errmess)) {\n        *v = (char)i;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             161 ('char_from_pyobj')
+               STORE_SUBSCR
+
+ 868           LOAD_CONST             160 ('int_from_pyobj')
+               LOAD_CONST              51 ('signed_char')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             163 ('signed_char_from_pyobj')
+               STORE_SUBSCR
+
+ 869           LOAD_CONST             164 ('\nstatic int\nsigned_char_from_pyobj(signed_char* v, PyObject *obj, const char *errmess) {\n    int i = 0;\n    if (int_from_pyobj(&i, obj, errmess)) {\n        *v = (signed_char)i;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             163 ('signed_char_from_pyobj')
+               STORE_SUBSCR
+
+ 882           LOAD_CONST             160 ('int_from_pyobj')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             165 ('short_from_pyobj')
+               STORE_SUBSCR
+
+ 883           LOAD_CONST             166 ('\nstatic int\nshort_from_pyobj(short* v, PyObject *obj, const char *errmess) {\n    int i = 0;\n    if (int_from_pyobj(&i, obj, errmess)) {\n        *v = (short)i;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             165 ('short_from_pyobj')
+               STORE_SUBSCR
+
+ 896           LOAD_CONST             167 ('\nstatic int\nint_from_pyobj(int* v, PyObject *obj, const char *errmess)\n{\n    PyObject* tmp = NULL;\n\n    if (PyLong_Check(obj)) {\n        *v = Npy__PyLong_AsInt(obj);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    tmp = PyNumber_Long(obj);\n    if (tmp) {\n        *v = Npy__PyLong_AsInt(tmp);\n        Py_DECREF(tmp);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    if (PyComplex_Check(obj)) {\n        PyErr_Clear();\n        tmp = PyObject_GetAttrString(obj,"real");\n    }\n    else if (PyBytes_Check(obj) || PyUnicode_Check(obj)) {\n        /*pass*/;\n    }\n    else if (PySequence_Check(obj)) {\n        PyErr_Clear();\n        tmp = PySequence_GetItem(obj, 0);\n    }\n\n    if (tmp) {\n        if (int_from_pyobj(v, tmp, errmess)) {\n            Py_DECREF(tmp);\n            return 1;\n        }\n        Py_DECREF(tmp);\n    }\n\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = #modulename#_error;\n        }\n        PyErr_SetString(err, errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             160 ('int_from_pyobj')
+               STORE_SUBSCR
+
+ 946           LOAD_CONST             168 ('\nstatic int\nlong_from_pyobj(long* v, PyObject *obj, const char *errmess) {\n    PyObject* tmp = NULL;\n\n    if (PyLong_Check(obj)) {\n        *v = PyLong_AsLong(obj);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    tmp = PyNumber_Long(obj);\n    if (tmp) {\n        *v = PyLong_AsLong(tmp);\n        Py_DECREF(tmp);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    if (PyComplex_Check(obj)) {\n        PyErr_Clear();\n        tmp = PyObject_GetAttrString(obj,"real");\n    }\n    else if (PyBytes_Check(obj) || PyUnicode_Check(obj)) {\n        /*pass*/;\n    }\n    else if (PySequence_Check(obj)) {\n        PyErr_Clear();\n        tmp = PySequence_GetItem(obj, 0);\n    }\n\n    if (tmp) {\n        if (long_from_pyobj(v, tmp, errmess)) {\n            Py_DECREF(tmp);\n            return 1;\n        }\n        Py_DECREF(tmp);\n    }\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = #modulename#_error;\n        }\n        PyErr_SetString(err, errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             169 ('long_from_pyobj')
+               STORE_SUBSCR
+
+ 994           LOAD_CONST              53 ('long_long')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             170 ('long_long_from_pyobj')
+               STORE_SUBSCR
+
+ 995           LOAD_CONST             171 ('\nstatic int\nlong_long_from_pyobj(long_long* v, PyObject *obj, const char *errmess)\n{\n    PyObject* tmp = NULL;\n\n    if (PyLong_Check(obj)) {\n        *v = PyLong_AsLongLong(obj);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    tmp = PyNumber_Long(obj);\n    if (tmp) {\n        *v = PyLong_AsLongLong(tmp);\n        Py_DECREF(tmp);\n        return !(*v == -1 && PyErr_Occurred());\n    }\n\n    if (PyComplex_Check(obj)) {\n        PyErr_Clear();\n        tmp = PyObject_GetAttrString(obj,"real");\n    }\n    else if (PyBytes_Check(obj) || PyUnicode_Check(obj)) {\n        /*pass*/;\n    }\n    else if (PySequence_Check(obj)) {\n        PyErr_Clear();\n        tmp = PySequence_GetItem(obj, 0);\n    }\n\n    if (tmp) {\n        if (long_long_from_pyobj(v, tmp, errmess)) {\n            Py_DECREF(tmp);\n            return 1;\n        }\n        Py_DECREF(tmp);\n    }\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = #modulename#_error;\n        }\n        PyErr_SetString(err,errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             170 ('long_long_from_pyobj')
+               STORE_SUBSCR
+
+1044           LOAD_CONST             172 ('double_from_pyobj')
+               LOAD_CONST              57 ('long_double')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             173 ('long_double_from_pyobj')
+               STORE_SUBSCR
+
+1045           LOAD_CONST             174 ('\nstatic int\nlong_double_from_pyobj(long_double* v, PyObject *obj, const char *errmess)\n{\n    double d=0;\n    if (PyArray_CheckScalar(obj)){\n        if PyArray_IsScalar(obj, LongDouble) {\n            PyArray_ScalarAsCtype(obj, v);\n            return 1;\n        }\n        else if (PyArray_Check(obj)) {\n            PyArrayObject *arr = (PyArrayObject *)obj;\n            if (PyArray_TYPE(arr) == NPY_LONGDOUBLE) {\n                (*v) = *((npy_longdouble *)PyArray_DATA(arr));\n                return 1;\n            }\n        }\n    }\n    if (double_from_pyobj(&d, obj, errmess)) {\n        *v = (long_double)d;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             173 ('long_double_from_pyobj')
+               STORE_SUBSCR
+
+1072           LOAD_CONST             175 ('\nstatic int\ndouble_from_pyobj(double* v, PyObject *obj, const char *errmess)\n{\n    PyObject* tmp = NULL;\n    if (PyFloat_Check(obj)) {\n        *v = PyFloat_AsDouble(obj);\n        return !(*v == -1.0 && PyErr_Occurred());\n    }\n\n    tmp = PyNumber_Float(obj);\n    if (tmp) {\n        *v = PyFloat_AsDouble(tmp);\n        Py_DECREF(tmp);\n        return !(*v == -1.0 && PyErr_Occurred());\n    }\n\n    if (PyComplex_Check(obj)) {\n        PyErr_Clear();\n        tmp = PyObject_GetAttrString(obj,"real");\n    }\n    else if (PyBytes_Check(obj) || PyUnicode_Check(obj)) {\n        /*pass*/;\n    }\n    else if (PySequence_Check(obj)) {\n        PyErr_Clear();\n        tmp = PySequence_GetItem(obj, 0);\n    }\n\n    if (tmp) {\n        if (double_from_pyobj(v,tmp,errmess)) {Py_DECREF(tmp); return 1;}\n        Py_DECREF(tmp);\n    }\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err==NULL) err = #modulename#_error;\n        PyErr_SetString(err,errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             172 ('double_from_pyobj')
+               STORE_SUBSCR
+
+1115           LOAD_CONST             172 ('double_from_pyobj')
+               BUILD_LIST               1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             176 ('float_from_pyobj')
+               STORE_SUBSCR
+
+1116           LOAD_CONST             177 ('\nstatic int\nfloat_from_pyobj(float* v, PyObject *obj, const char *errmess)\n{\n    double d=0.0;\n    if (double_from_pyobj(&d,obj,errmess)) {\n        *v = (float)d;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             176 ('float_from_pyobj')
+               STORE_SUBSCR
+
+1130           BUILD_LIST               0
+               LOAD_CONST             215 (('complex_long_double', 'long_double', 'complex_double_from_pyobj', 'npy_math.h'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             179 ('complex_long_double_from_pyobj')
+               STORE_SUBSCR
+
+1132           LOAD_CONST             180 ('\nstatic int\ncomplex_long_double_from_pyobj(complex_long_double* v, PyObject *obj, const char *errmess)\n{\n    complex_double cd = {0.0,0.0};\n    if (PyArray_CheckScalar(obj)){\n        if PyArray_IsScalar(obj, CLongDouble) {\n            PyArray_ScalarAsCtype(obj, v);\n            return 1;\n        }\n        else if (PyArray_Check(obj)) {\n            PyArrayObject *arr = (PyArrayObject *)obj;\n            if (PyArray_TYPE(arr)==NPY_CLONGDOUBLE) {\n                (*v).r = npy_creall(*(((npy_clongdouble *)PyArray_DATA(arr))));\n                (*v).i = npy_cimagl(*(((npy_clongdouble *)PyArray_DATA(arr))));\n                return 1;\n            }\n        }\n    }\n    if (complex_double_from_pyobj(&cd,obj,errmess)) {\n        (*v).r = (long_double)cd.r;\n        (*v).i = (long_double)cd.i;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             179 ('complex_long_double_from_pyobj')
+               STORE_SUBSCR
+
+1161           LOAD_CONST              63 ('complex_double')
+               LOAD_CONST              40 ('npy_math.h')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             178 ('complex_double_from_pyobj')
+               STORE_SUBSCR
+
+1162           LOAD_CONST             181 ('\nstatic int\ncomplex_double_from_pyobj(complex_double* v, PyObject *obj, const char *errmess) {\n    Py_complex c;\n    if (PyComplex_Check(obj)) {\n        c = PyComplex_AsCComplex(obj);\n        (*v).r = c.real;\n        (*v).i = c.imag;\n        return 1;\n    }\n    if (PyArray_IsScalar(obj, ComplexFloating)) {\n        if (PyArray_IsScalar(obj, CFloat)) {\n            npy_cfloat new;\n            PyArray_ScalarAsCtype(obj, &new);\n            (*v).r = (double)npy_crealf(new);\n            (*v).i = (double)npy_cimagf(new);\n        }\n        else if (PyArray_IsScalar(obj, CLongDouble)) {\n            npy_clongdouble new;\n            PyArray_ScalarAsCtype(obj, &new);\n            (*v).r = (double)npy_creall(new);\n            (*v).i = (double)npy_cimagl(new);\n        }\n        else { /* if (PyArray_IsScalar(obj, CDouble)) */\n            PyArray_ScalarAsCtype(obj, v);\n        }\n        return 1;\n    }\n    if (PyArray_CheckScalar(obj)) { /* 0-dim array or still array scalar */\n        PyArrayObject *arr;\n        if (PyArray_Check(obj)) {\n            arr = (PyArrayObject *)PyArray_Cast((PyArrayObject *)obj, NPY_CDOUBLE);\n        }\n        else {\n            arr = (PyArrayObject *)PyArray_FromScalar(obj, PyArray_DescrFromType(NPY_CDOUBLE));\n        }\n        if (arr == NULL) {\n            return 0;\n        }\n        (*v).r = npy_creal(*(((npy_cdouble *)PyArray_DATA(arr))));\n        (*v).i = npy_cimag(*(((npy_cdouble *)PyArray_DATA(arr))));\n        Py_DECREF(arr);\n        return 1;\n    }\n    /* Python does not provide PyNumber_Complex function :-( */\n    (*v).i = 0.0;\n    if (PyFloat_Check(obj)) {\n        (*v).r = PyFloat_AsDouble(obj);\n        return !((*v).r == -1.0 && PyErr_Occurred());\n    }\n    if (PyLong_Check(obj)) {\n        (*v).r = PyLong_AsDouble(obj);\n        return !((*v).r == -1.0 && PyErr_Occurred());\n    }\n    if (PySequence_Check(obj) && !(PyBytes_Check(obj) || PyUnicode_Check(obj))) {\n        PyObject *tmp = PySequence_GetItem(obj,0);\n        if (tmp) {\n            if (complex_double_from_pyobj(v,tmp,errmess)) {\n                Py_DECREF(tmp);\n                return 1;\n            }\n            Py_DECREF(tmp);\n        }\n    }\n    {\n        PyObject* err = PyErr_Occurred();\n        if (err==NULL)\n            err = PyExc_TypeError;\n        PyErr_SetString(err,errmess);\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             178 ('complex_double_from_pyobj')
+               STORE_SUBSCR
+
+1238           LOAD_CONST              61 ('complex_float')
+               LOAD_CONST             178 ('complex_double_from_pyobj')
+
+1237           BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             182 ('complex_float_from_pyobj')
+               STORE_SUBSCR
+
+1239           LOAD_CONST             183 ('\nstatic int\ncomplex_float_from_pyobj(complex_float* v,PyObject *obj,const char *errmess)\n{\n    complex_double cd={0.0,0.0};\n    if (complex_double_from_pyobj(&cd,obj,errmess)) {\n        (*v).r = (float)cd.r;\n        (*v).i = (float)cd.i;\n        return 1;\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             182 ('complex_float_from_pyobj')
+               STORE_SUBSCR
+
+1254           LOAD_CONST             184 ('\nstatic int try_pyarr_from_character(PyObject* obj, character* v) {\n    PyArrayObject *arr = (PyArrayObject*)obj;\n    if (!obj) return -2;\n    if (PyArray_Check(obj)) {\n        if (F2PY_ARRAY_IS_CHARACTER_COMPATIBLE(arr))  {\n            *(character *)(PyArray_DATA(arr)) = *v;\n            return 1;\n        }\n    }\n    {\n        char mess[F2PY_MESSAGE_BUFFER_SIZE];\n        PyObject* err = PyErr_Occurred();\n        if (err == NULL) {\n            err = PyExc_ValueError;\n            strcpy(mess, "try_pyarr_from_character failed"\n                         " -- expected bytes array-scalar|array, got ");\n            f2py_describe(obj, mess + strlen(mess));\n            PyErr_SetString(err, mess);\n        }\n    }\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             185 ('try_pyarr_from_character')
+               STORE_SUBSCR
+
+1279           LOAD_CONST              87 ('pyobj_from_char1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             186 ('try_pyarr_from_char')
+               STORE_SUBSCR
+
+1281           LOAD_CONST             187 ("static int try_pyarr_from_char(PyObject* obj,char* v) {\n    TRYPYARRAYTEMPLATE(char,'c');\n}\n")
+
+1280           LOAD_NAME               16 (cfuncs)
+
+1281           LOAD_CONST             186 ('try_pyarr_from_char')
+
+1280           STORE_SUBSCR
+
+1282           LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               LOAD_CONST              45 ('unsigned_char')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             188 ('try_pyarr_from_signed_char')
+               STORE_SUBSCR
+
+1284           LOAD_CONST             189 ("static int try_pyarr_from_unsigned_char(PyObject* obj,unsigned_char* v) {\n    TRYPYARRAYTEMPLATE(unsigned_char,'b');\n}\n")
+
+1283           LOAD_NAME               16 (cfuncs)
+
+1284           LOAD_CONST             190 ('try_pyarr_from_unsigned_char')
+
+1283           STORE_SUBSCR
+
+1285           LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               LOAD_CONST              51 ('signed_char')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             188 ('try_pyarr_from_signed_char')
+               STORE_SUBSCR
+
+1287           LOAD_CONST             191 ("static int try_pyarr_from_signed_char(PyObject* obj,signed_char* v) {\n    TRYPYARRAYTEMPLATE(signed_char,'1');\n}\n")
+
+1286           LOAD_NAME               16 (cfuncs)
+
+1287           LOAD_CONST             188 ('try_pyarr_from_signed_char')
+
+1286           STORE_SUBSCR
+
+1288           LOAD_CONST              89 ('pyobj_from_short1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             192 ('try_pyarr_from_short')
+               STORE_SUBSCR
+
+1290           LOAD_CONST             193 ("static int try_pyarr_from_short(PyObject* obj,short* v) {\n    TRYPYARRAYTEMPLATE(short,'s');\n}\n")
+
+1289           LOAD_NAME               16 (cfuncs)
+
+1290           LOAD_CONST             192 ('try_pyarr_from_short')
+
+1289           STORE_SUBSCR
+
+1291           LOAD_CONST              90 ('pyobj_from_int1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             194 ('try_pyarr_from_int')
+               STORE_SUBSCR
+
+1293           LOAD_CONST             195 ("static int try_pyarr_from_int(PyObject* obj,int* v) {\n    TRYPYARRAYTEMPLATE(int,'i');\n}\n")
+
+1292           LOAD_NAME               16 (cfuncs)
+
+1293           LOAD_CONST             194 ('try_pyarr_from_int')
+
+1292           STORE_SUBSCR
+
+1294           LOAD_CONST              93 ('pyobj_from_long1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             196 ('try_pyarr_from_long')
+               STORE_SUBSCR
+
+1296           LOAD_CONST             197 ("static int try_pyarr_from_long(PyObject* obj,long* v) {\n    TRYPYARRAYTEMPLATE(long,'l');\n}\n")
+
+1295           LOAD_NAME               16 (cfuncs)
+
+1296           LOAD_CONST             196 ('try_pyarr_from_long')
+
+1295           STORE_SUBSCR
+
+1297           BUILD_LIST               0
+               LOAD_CONST             216 (('pyobj_from_long_long1', 'TRYPYARRAYTEMPLATE', 'long_long'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             198 ('try_pyarr_from_long_long')
+               STORE_SUBSCR
+
+1300           LOAD_CONST             199 ("static int try_pyarr_from_long_long(PyObject* obj,long_long* v) {\n    TRYPYARRAYTEMPLATE(long_long,'L');\n}\n")
+
+1299           LOAD_NAME               16 (cfuncs)
+
+1300           LOAD_CONST             198 ('try_pyarr_from_long_long')
+
+1299           STORE_SUBSCR
+
+1301           LOAD_CONST             101 ('pyobj_from_float1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             200 ('try_pyarr_from_float')
+               STORE_SUBSCR
+
+1303           LOAD_CONST             201 ("static int try_pyarr_from_float(PyObject* obj,float* v) {\n    TRYPYARRAYTEMPLATE(float,'f');\n}\n")
+
+1302           LOAD_NAME               16 (cfuncs)
+
+1303           LOAD_CONST             200 ('try_pyarr_from_float')
+
+1302           STORE_SUBSCR
+
+1304           LOAD_CONST              99 ('pyobj_from_double1')
+               LOAD_CONST             112 ('TRYPYARRAYTEMPLATE')
+               BUILD_LIST               2
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             202 ('try_pyarr_from_double')
+               STORE_SUBSCR
+
+1306           LOAD_CONST             203 ("static int try_pyarr_from_double(PyObject* obj,double* v) {\n    TRYPYARRAYTEMPLATE(double,'d');\n}\n")
+
+1305           LOAD_NAME               16 (cfuncs)
+
+1306           LOAD_CONST             202 ('try_pyarr_from_double')
+
+1305           STORE_SUBSCR
+
+1307           BUILD_LIST               0
+               LOAD_CONST             217 (('pyobj_from_complex_float1', 'TRYCOMPLEXPYARRAYTEMPLATE', 'complex_float'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             204 ('try_pyarr_from_complex_float')
+               STORE_SUBSCR
+
+1310           LOAD_CONST             205 ("static int try_pyarr_from_complex_float(PyObject* obj,complex_float* v) {\n    TRYCOMPLEXPYARRAYTEMPLATE(float,'F');\n}\n")
+
+1309           LOAD_NAME               16 (cfuncs)
+
+1310           LOAD_CONST             204 ('try_pyarr_from_complex_float')
+
+1309           STORE_SUBSCR
+
+1311           BUILD_LIST               0
+               LOAD_CONST             218 (('pyobj_from_complex_double1', 'TRYCOMPLEXPYARRAYTEMPLATE', 'complex_double'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             206 ('try_pyarr_from_complex_double')
+               STORE_SUBSCR
+
+1314           LOAD_CONST             207 ("static int try_pyarr_from_complex_double(PyObject* obj,complex_double* v) {\n    TRYCOMPLEXPYARRAYTEMPLATE(double,'D');\n}\n")
+
+1313           LOAD_NAME               16 (cfuncs)
+
+1314           LOAD_CONST             206 ('try_pyarr_from_complex_double')
+
+1313           STORE_SUBSCR
+
+1317           BUILD_LIST               0
+               LOAD_CONST             219 (('CFUNCSMESS', 'PRINTPYOBJERR', 'MINMAX'))
+               LIST_EXTEND              1
+               LOAD_NAME                9 (needs)
+               LOAD_CONST             208 ('create_cb_arglist')
+               STORE_SUBSCR
+
+1319           LOAD_CONST             209 ('\nstatic int\ncreate_cb_arglist(PyObject* fun, PyTupleObject* xa , const int maxnofargs,\n                  const int nofoptargs, int *nofargs, PyTupleObject **args,\n                  const char *errmess)\n{\n    PyObject *tmp = NULL;\n    PyObject *tmp_fun = NULL;\n    Py_ssize_t tot, opt, ext, siz, i, di = 0;\n    CFUNCSMESS("create_cb_arglist\\n");\n    tot=opt=ext=siz=0;\n    /* Get the total number of arguments */\n    if (PyFunction_Check(fun)) {\n        tmp_fun = fun;\n        Py_INCREF(tmp_fun);\n    }\n    else {\n        di = 1;\n        if (PyObject_HasAttrString(fun,"im_func")) {\n            tmp_fun = PyObject_GetAttrString(fun,"im_func");\n        }\n        else if (PyObject_HasAttrString(fun,"__call__")) {\n            tmp = PyObject_GetAttrString(fun,"__call__");\n            if (PyObject_HasAttrString(tmp,"im_func"))\n                tmp_fun = PyObject_GetAttrString(tmp,"im_func");\n            else {\n                tmp_fun = fun; /* built-in function */\n                Py_INCREF(tmp_fun);\n                tot = maxnofargs;\n                if (PyCFunction_Check(fun)) {\n                    /* In case the function has a co_argcount (like on PyPy) */\n                    di = 0;\n                }\n                if (xa != NULL)\n                    tot += PyTuple_Size((PyObject *)xa);\n            }\n            Py_XDECREF(tmp);\n        }\n        else if (PyFortran_Check(fun) || PyFortran_Check1(fun)) {\n            tot = maxnofargs;\n            if (xa != NULL)\n                tot += PyTuple_Size((PyObject *)xa);\n            tmp_fun = fun;\n            Py_INCREF(tmp_fun);\n        }\n        else if (F2PyCapsule_Check(fun)) {\n            tot = maxnofargs;\n            if (xa != NULL)\n                ext = PyTuple_Size((PyObject *)xa);\n            if(ext>0) {\n                fprintf(stderr,"extra arguments tuple cannot be used with PyCapsule call-back\\n");\n                goto capi_fail;\n            }\n            tmp_fun = fun;\n            Py_INCREF(tmp_fun);\n        }\n    }\n\n    if (tmp_fun == NULL) {\n        fprintf(stderr,\n                "Call-back argument must be function|instance|instance.__call__|f2py-function "\n                "but got %s.\\n",\n                ((fun == NULL) ? "NULL" : Py_TYPE(fun)->tp_name));\n        goto capi_fail;\n    }\n\n    if (PyObject_HasAttrString(tmp_fun,"__code__")) {\n        if (PyObject_HasAttrString(tmp = PyObject_GetAttrString(tmp_fun,"__code__"),"co_argcount")) {\n            PyObject *tmp_argcount = PyObject_GetAttrString(tmp,"co_argcount");\n            Py_DECREF(tmp);\n            if (tmp_argcount == NULL) {\n                goto capi_fail;\n            }\n            tot = PyLong_AsSsize_t(tmp_argcount) - di;\n            Py_DECREF(tmp_argcount);\n        }\n    }\n    /* Get the number of optional arguments */\n    if (PyObject_HasAttrString(tmp_fun,"__defaults__")) {\n        if (PyTuple_Check(tmp = PyObject_GetAttrString(tmp_fun,"__defaults__")))\n            opt = PyTuple_Size(tmp);\n        Py_XDECREF(tmp);\n    }\n    /* Get the number of extra arguments */\n    if (xa != NULL)\n        ext = PyTuple_Size((PyObject *)xa);\n    /* Calculate the size of call-backs argument list */\n    siz = MIN(maxnofargs+ext,tot);\n    *nofargs = MAX(0,siz-ext);\n\n#ifdef DEBUGCFUNCS\n    fprintf(stderr,\n            "debug-capi:create_cb_arglist:maxnofargs(-nofoptargs),"\n            "tot,opt,ext,siz,nofargs = %d(-%d), %zd, %zd, %zd, %zd, %d\\n",\n            maxnofargs, nofoptargs, tot, opt, ext, siz, *nofargs);\n#endif\n\n    if (siz < tot-opt) {\n        fprintf(stderr,\n                "create_cb_arglist: Failed to build argument list "\n                "(siz) with enough arguments (tot-opt) required by "\n                "user-supplied function (siz,tot,opt=%zd, %zd, %zd).\\n",\n                siz, tot, opt);\n        goto capi_fail;\n    }\n\n    /* Initialize argument list */\n    *args = (PyTupleObject *)PyTuple_New(siz);\n    for (i=0;i<*nofargs;i++) {\n        Py_INCREF(Py_None);\n        PyTuple_SET_ITEM((PyObject *)(*args),i,Py_None);\n    }\n    if (xa != NULL)\n        for (i=(*nofargs);i<siz;i++) {\n            tmp = PyTuple_GetItem((PyObject *)xa,i-(*nofargs));\n            Py_INCREF(tmp);\n            PyTuple_SET_ITEM(*args,i,tmp);\n        }\n    CFUNCSMESS("create_cb_arglist-end\\n");\n    Py_DECREF(tmp_fun);\n    return 1;\n\ncapi_fail:\n    if (PyErr_Occurred() == NULL)\n        PyErr_SetString(#modulename#_error, errmess);\n    Py_XDECREF(tmp_fun);\n    return 0;\n}\n')
+               LOAD_NAME               16 (cfuncs)
+               LOAD_CONST             208 ('create_cb_arglist')
+               STORE_SUBSCR
+
+1450           LOAD_CONST             210 (<code object buildcfuncs at 0x7987c99428b0, file "numpy\f2py\cfuncs.py", line 1450>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (buildcfuncs)
+
+1465           LOAD_CONST             220 ((1,))
+               LOAD_CONST             211 (<code object append_needs at 0x129229d0, file "numpy\f2py\cfuncs.py", line 1465>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              21 (append_needs)
+
+1531           LOAD_CONST             212 (<code object get_needs at 0x1290c340, file "numpy\f2py\cfuncs.py", line 1531>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (get_needs)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "numpy\f2py\cfuncs.py", line 20>:
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('s')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('return')
+              LOAD_CONST               3 (None)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object errmess at 0x7987c95811b0, file "numpy\f2py\cfuncs.py", line 20>:
+ 20           RESUME                   0
+
+ 26           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              POP_JUMP_IF_NONE        34 (to L1)
+              NOT_TAKEN
+
+ 27           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 26   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object buildcfuncs at 0x7987c99428b0, file "numpy\f2py\cfuncs.py", line 1450>:
+1450           RESUME                   0
+
+1451           LOAD_SMALL_INT           1
+               LOAD_CONST               1 (('c2capi_map',))
+               IMPORT_NAME              0 (capi_maps)
+               IMPORT_FROM              1 (c2capi_map)
+               STORE_FAST               0 (c2capi_map)
+               POP_TOP
+
+1452           LOAD_FAST_BORROW         0 (c2capi_map)
+               LOAD_ATTR                5 (keys + NULL|self)
+               CALL                     0
+               GET_ITER
+       L1:     FOR_ITER                31 (to L2)
+               STORE_FAST               1 (k)
+
+1453           LOAD_CONST               2 ('pyarr_from_p_')
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('1')
+               BUILD_STRING             3
+               STORE_FAST               2 (m)
+
+1455           LOAD_CONST               4 ('#define ')
+               LOAD_FAST_BORROW         2 (m)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('(v) (PyArray_SimpleNewFromData(0,NULL,')
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c2capi_map, k)
+               BINARY_OP               26 ([])
+               FORMAT_SIMPLE
+               LOAD_CONST               6 (',(char *)v))')
+               BUILD_STRING             5
+
+1454           LOAD_GLOBAL              6 (cppmacros)
+
+1455           LOAD_FAST_BORROW         2 (m)
+
+1454           STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L1)
+
+1452   L2:     END_FOR
+               POP_ITER
+
+1456           LOAD_CONST               7 ('string')
+               STORE_FAST               1 (k)
+
+1457           LOAD_CONST               2 ('pyarr_from_p_')
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('1')
+               BUILD_STRING             3
+               STORE_FAST               2 (m)
+
+1460           LOAD_CONST               4 ('#define ')
+               LOAD_FAST_BORROW         2 (m)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('(v,dims) (PyArray_New(&PyArray_Type, 1, dims, NPY_STRING, NULL, v, 1, NPY_ARRAY_CARRAY, NULL))')
+               BUILD_STRING             3
+
+1459           LOAD_GLOBAL              6 (cppmacros)
+
+1460           LOAD_FAST_BORROW         2 (m)
+
+1459           STORE_SUBSCR
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+Disassembly of <code object append_needs at 0x129229d0, file "numpy\f2py\cfuncs.py", line 1465>:
+1465            RESUME                   0
+
+1467            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              2 (list)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L3)
+                NOT_TAKEN
+
+1468            LOAD_FAST_BORROW         0 (need)
+                GET_ITER
+        L1:     FOR_ITER                14 (to L2)
+                STORE_FAST               2 (n)
+
+1469            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (n, flag)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           16 (to L1)
+
+1468    L2:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1470    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              6 (str)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             2
+                POP_JUMP_IF_FALSE      607 (to L37)
+                NOT_TAKEN
+
+1471            LOAD_FAST_BORROW         0 (need)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L4)
+                NOT_TAKEN
+
+1472            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1473    L4:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              8 (includes0)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L5)
+                NOT_TAKEN
+
+1474            LOAD_CONST               1 ('includes0')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           138 (to L14)
+
+1475    L5:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             10 (includes)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L6)
+                NOT_TAKEN
+
+1476            LOAD_CONST               2 ('includes')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           124 (to L14)
+
+1477    L6:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             12 (typedefs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L7)
+                NOT_TAKEN
+
+1478            LOAD_CONST               3 ('typedefs')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           110 (to L14)
+
+1479    L7:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             14 (typedefs_generated)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L8)
+                NOT_TAKEN
+
+1480            LOAD_CONST               4 ('typedefs_generated')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            96 (to L14)
+
+1481    L8:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             16 (cppmacros)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L9)
+                NOT_TAKEN
+
+1482            LOAD_CONST               5 ('cppmacros')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            82 (to L14)
+
+1483    L9:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             18 (cfuncs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L10)
+                NOT_TAKEN
+
+1484            LOAD_CONST               6 ('cfuncs')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            68 (to L14)
+
+1485   L10:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             20 (callbacks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L11)
+                NOT_TAKEN
+
+1486            LOAD_CONST               7 ('callbacks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            54 (to L14)
+
+1487   L11:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             22 (f90modhooks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+
+1488            LOAD_CONST               8 ('f90modhooks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            40 (to L14)
+
+1489   L12:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             24 (commonhooks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L13)
+                NOT_TAKEN
+
+1490            LOAD_CONST               9 ('commonhooks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            26 (to L14)
+
+1492   L13:     LOAD_GLOBAL             27 (errmess + NULL)
+                LOAD_CONST              10 ('append_needs: unknown need ')
+                LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              11 ('\n')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+1493            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1494   L14:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         2 (n)
+                BINARY_OP               26 ([])
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        3 (to L15)
+                NOT_TAKEN
+
+1495            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1496   L15:     LOAD_FAST_BORROW         1 (flag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      250 (to L28)
+                NOT_TAKEN
+
+1497            BUILD_MAP                0
+                STORE_FAST               3 (tmp)
+
+1498            LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             32 (needs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      121 (to L22)
+                NOT_TAKEN
+
+1499            LOAD_GLOBAL             32 (needs)
+                LOAD_FAST_BORROW         0 (need)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L16:     FOR_ITER               103 (to L21)
+                STORE_FAST               4 (nn)
+
+1500            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW         4 (nn)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST               5 (t)
+
+1501            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (t)
+                LOAD_GLOBAL             34 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L17)
+                NOT_TAKEN
+                JUMP_BACKWARD           39 (to L16)
+
+1502   L17:     LOAD_FAST_BORROW         5 (t)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L18:     FOR_ITER                44 (to L20)
+                STORE_FAST               6 (nnn)
+
+1503            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (nnn, tmp)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       26 (to L19)
+                NOT_TAKEN
+
+1504            LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           34 (to L18)
+
+1506   L19:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           46 (to L18)
+
+1502   L20:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          105 (to L16)
+
+1499   L21:     END_FOR
+                POP_ITER
+
+1507   L22:     LOAD_FAST_BORROW         3 (tmp)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L23:     FOR_ITER                66 (to L27)
+                STORE_FAST               4 (nn)
+
+1508            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (tmp, nn)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L24:     FOR_ITER                51 (to L26)
+                STORE_FAST               6 (nnn)
+
+1509            LOAD_FAST_BORROW         6 (nnn)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                BINARY_OP               26 ([])
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_TRUE         3 (to L25)
+                NOT_TAKEN
+                JUMP_BACKWARD           23 (to L24)
+
+1510   L25:     LOAD_FAST_BORROW         6 (nnn)
+                BUILD_LIST               1
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           53 (to L24)
+
+1508   L26:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           68 (to L23)
+
+1507   L27:     END_FOR
+                POP_ITER
+
+1511            LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         2 (n)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1513   L28:     BUILD_MAP                0
+                STORE_FAST               3 (tmp)
+
+1514            LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             32 (needs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      120 (to L35)
+                NOT_TAKEN
+
+1515            LOAD_GLOBAL             32 (needs)
+                LOAD_FAST_BORROW         0 (need)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L29:     FOR_ITER               102 (to L34)
+                STORE_FAST               4 (nn)
+
+1516            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (nn, flag)
+                CALL                     2
+                STORE_FAST               5 (t)
+
+1517            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (t)
+                LOAD_GLOBAL             34 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L30)
+                NOT_TAKEN
+                JUMP_BACKWARD           38 (to L29)
+
+1518   L30:     LOAD_FAST_BORROW         5 (t)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L31:     FOR_ITER                44 (to L33)
+                STORE_FAST               6 (nnn)
+
+1519            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (nnn, tmp)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       26 (to L32)
+                NOT_TAKEN
+
+1520            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           34 (to L31)
+
+1522   L32:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           46 (to L31)
+
+1518   L33:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          104 (to L29)
+
+1515   L34:     END_FOR
+                POP_ITER
+
+1523   L35:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (n, tmp)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        5 (to L36)
+                NOT_TAKEN
+
+1524            BUILD_LIST               0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tmp, n)
+                STORE_SUBSCR
+
+1525   L36:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tmp, n)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                POP_TOP
+
+1526            LOAD_FAST_BORROW         3 (tmp)
+                RETURN_VALUE
+
+1528   L37:     LOAD_GLOBAL             27 (errmess + NULL)
+                LOAD_CONST              12 ('append_needs: expected list or string but got :')
+                LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              11 ('\n')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+Disassembly of <code object get_needs at 0x1290c340, file "numpy\f2py\cfuncs.py", line 1531>:
+1531            RESUME                   0
+
+1533            BUILD_MAP                0
+                STORE_FAST               0 (res)
+
+1534            LOAD_GLOBAL              0 (outneeds)
+                LOAD_ATTR                3 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+        L1:     EXTENDED_ARG             1
+                FOR_ITER               463 (to L13)
+                STORE_FAST               1 (n)
+
+1535            BUILD_LIST               0
+                STORE_FAST               2 (out)
+
+1536            LOAD_GLOBAL              4 (copy)
+                LOAD_ATTR                4 (copy)
+                PUSH_NULL
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (saveout)
+
+1537    L2:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      383 (to L11)
+                NOT_TAKEN
+
+1538            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL              8 (needs)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       51 (to L3)
+                NOT_TAKEN
+
+1539            LOAD_FAST_BORROW         2 (out)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+1540            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                DELETE_SUBSCR
+                JUMP_FORWARD           180 (to L9)
+
+1542    L3:     LOAD_SMALL_INT           0
+                STORE_FAST               4 (flag)
+
+1543            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                GET_ITER
+        L4:     FOR_ITER                43 (to L6)
+                STORE_FAST               5 (k)
+
+1544            LOAD_FAST_BORROW         5 (k)
+                LOAD_GLOBAL              8 (needs)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BINARY_OP               26 ([])
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           41 (to L4)
+
+1545    L5:     LOAD_SMALL_INT           1
+                STORE_FAST               4 (flag)
+
+1546            POP_TOP
+                JUMP_FORWARD             2 (to L7)
+
+1543    L6:     END_FOR
+                POP_ITER
+
+1547    L7:     LOAD_FAST_BORROW         4 (flag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       55 (to L8)
+                NOT_TAKEN
+
+1548            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BUILD_LIST               1
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                STORE_SUBSCR
+                JUMP_FORWARD            49 (to L9)
+
+1550    L8:     LOAD_FAST_BORROW         2 (out)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+1551            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                DELETE_SUBSCR
+
+1552    L9:     LOAD_FAST_BORROW         3 (saveout)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       80 (to L10)
+                NOT_TAKEN
+                LOAD_SMALL_INT           0
+                LOAD_GLOBAL             13 (map + NULL)
+                LOAD_CONST               2 (<code object <lambda> at 0x7987c941d1b0, file "numpy\f2py\cfuncs.py", line 1552>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         3 (saveout)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     3
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       50 (to L10)
+                NOT_TAKEN
+
+1553            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                BUILD_LIST               0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L10)
+                NOT_TAKEN
+
+1554            LOAD_GLOBAL             15 (print + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (n, saveout)
+                CALL                     2
+                POP_TOP
+
+1555            LOAD_GLOBAL             17 (errmess + NULL)
+
+1556            LOAD_CONST               3 ('get_needs: no progress in sorting needs, probably circular dependence, skipping.\n')
+
+1555            CALL                     1
+                POP_TOP
+
+1557            LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (out, saveout)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (out)
+
+1558            JUMP_FORWARD            36 (to L11)
+
+1559   L10:     LOAD_GLOBAL              4 (copy)
+                LOAD_ATTR                4 (copy)
+                PUSH_NULL
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (saveout)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          410 (to L2)
+
+1560   L11:     LOAD_FAST_BORROW         2 (out)
+                BUILD_LIST               0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+
+1561            LOAD_FAST_BORROW         1 (n)
+                BUILD_LIST               1
+                STORE_FAST               2 (out)
+
+1562   L12:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (out, res)
+                LOAD_FAST_BORROW         1 (n)
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          466 (to L1)
+
+1534   L13:     END_FOR
+                POP_ITER
+
+1563            LOAD_FAST_BORROW         0 (res)
+                RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c941d1b0, file "numpy\f2py\cfuncs.py", line 1552>:
+1552           RESUME                   0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               COMPARE_OP              72 (==)
+               RETURN_VALUE
+
+
+# --- Nested code: const[3] = __annotate__ (file: numpy\f2py\cfuncs.py) ---
+
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('s')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('return')
+              LOAD_CONST               3 (None)
+              BUILD_MAP                2
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = errmess (file: numpy\f2py\cfuncs.py) ---
+
+ 20           RESUME                   0
+
+ 26           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              POP_JUMP_IF_NONE        34 (to L1)
+              NOT_TAKEN
+
+ 27           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 26   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[210] = buildcfuncs (file: numpy\f2py\cfuncs.py) ---
+
+1450           RESUME                   0
+
+1451           LOAD_SMALL_INT           1
+               LOAD_CONST               1 (('c2capi_map',))
+               IMPORT_NAME              0 (capi_maps)
+               IMPORT_FROM              1 (c2capi_map)
+               STORE_FAST               0 (c2capi_map)
+               POP_TOP
+
+1452           LOAD_FAST_BORROW         0 (c2capi_map)
+               LOAD_ATTR                5 (keys + NULL|self)
+               CALL                     0
+               GET_ITER
+       L1:     FOR_ITER                31 (to L2)
+               STORE_FAST               1 (k)
+
+1453           LOAD_CONST               2 ('pyarr_from_p_')
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('1')
+               BUILD_STRING             3
+               STORE_FAST               2 (m)
+
+1455           LOAD_CONST               4 ('#define ')
+               LOAD_FAST_BORROW         2 (m)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('(v) (PyArray_SimpleNewFromData(0,NULL,')
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c2capi_map, k)
+               BINARY_OP               26 ([])
+               FORMAT_SIMPLE
+               LOAD_CONST               6 (',(char *)v))')
+               BUILD_STRING             5
+
+1454           LOAD_GLOBAL              6 (cppmacros)
+
+1455           LOAD_FAST_BORROW         2 (m)
+
+1454           STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L1)
+
+1452   L2:     END_FOR
+               POP_ITER
+
+1456           LOAD_CONST               7 ('string')
+               STORE_FAST               1 (k)
+
+1457           LOAD_CONST               2 ('pyarr_from_p_')
+               LOAD_FAST_BORROW         1 (k)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('1')
+               BUILD_STRING             3
+               STORE_FAST               2 (m)
+
+1460           LOAD_CONST               4 ('#define ')
+               LOAD_FAST_BORROW         2 (m)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ('(v,dims) (PyArray_New(&PyArray_Type, 1, dims, NPY_STRING, NULL, v, 1, NPY_ARRAY_CARRAY, NULL))')
+               BUILD_STRING             3
+
+1459           LOAD_GLOBAL              6 (cppmacros)
+
+1460           LOAD_FAST_BORROW         2 (m)
+
+1459           STORE_SUBSCR
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[211] = append_needs (file: numpy\f2py\cfuncs.py) ---
+
+1465            RESUME                   0
+
+1467            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              2 (list)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L3)
+                NOT_TAKEN
+
+1468            LOAD_FAST_BORROW         0 (need)
+                GET_ITER
+        L1:     FOR_ITER                14 (to L2)
+                STORE_FAST               2 (n)
+
+1469            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (n, flag)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           16 (to L1)
+
+1468    L2:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1470    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              6 (str)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             2
+                POP_JUMP_IF_FALSE      607 (to L37)
+                NOT_TAKEN
+
+1471            LOAD_FAST_BORROW         0 (need)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L4)
+                NOT_TAKEN
+
+1472            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1473    L4:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL              8 (includes0)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L5)
+                NOT_TAKEN
+
+1474            LOAD_CONST               1 ('includes0')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           138 (to L14)
+
+1475    L5:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             10 (includes)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L6)
+                NOT_TAKEN
+
+1476            LOAD_CONST               2 ('includes')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           124 (to L14)
+
+1477    L6:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             12 (typedefs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L7)
+                NOT_TAKEN
+
+1478            LOAD_CONST               3 ('typedefs')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD           110 (to L14)
+
+1479    L7:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             14 (typedefs_generated)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L8)
+                NOT_TAKEN
+
+1480            LOAD_CONST               4 ('typedefs_generated')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            96 (to L14)
+
+1481    L8:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             16 (cppmacros)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L9)
+                NOT_TAKEN
+
+1482            LOAD_CONST               5 ('cppmacros')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            82 (to L14)
+
+1483    L9:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             18 (cfuncs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L10)
+                NOT_TAKEN
+
+1484            LOAD_CONST               6 ('cfuncs')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            68 (to L14)
+
+1485   L10:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             20 (callbacks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L11)
+                NOT_TAKEN
+
+1486            LOAD_CONST               7 ('callbacks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            54 (to L14)
+
+1487   L11:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             22 (f90modhooks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+
+1488            LOAD_CONST               8 ('f90modhooks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            40 (to L14)
+
+1489   L12:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             24 (commonhooks)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L13)
+                NOT_TAKEN
+
+1490            LOAD_CONST               9 ('commonhooks')
+                STORE_FAST               2 (n)
+                JUMP_FORWARD            26 (to L14)
+
+1492   L13:     LOAD_GLOBAL             27 (errmess + NULL)
+                LOAD_CONST              10 ('append_needs: unknown need ')
+                LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              11 ('\n')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+1493            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1494   L14:     LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         2 (n)
+                BINARY_OP               26 ([])
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        3 (to L15)
+                NOT_TAKEN
+
+1495            LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1496   L15:     LOAD_FAST_BORROW         1 (flag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      250 (to L28)
+                NOT_TAKEN
+
+1497            BUILD_MAP                0
+                STORE_FAST               3 (tmp)
+
+1498            LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             32 (needs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      121 (to L22)
+                NOT_TAKEN
+
+1499            LOAD_GLOBAL             32 (needs)
+                LOAD_FAST_BORROW         0 (need)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L16:     FOR_ITER               103 (to L21)
+                STORE_FAST               4 (nn)
+
+1500            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW         4 (nn)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST               5 (t)
+
+1501            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (t)
+                LOAD_GLOBAL             34 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L17)
+                NOT_TAKEN
+                JUMP_BACKWARD           39 (to L16)
+
+1502   L17:     LOAD_FAST_BORROW         5 (t)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L18:     FOR_ITER                44 (to L20)
+                STORE_FAST               6 (nnn)
+
+1503            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (nnn, tmp)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       26 (to L19)
+                NOT_TAKEN
+
+1504            LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           34 (to L18)
+
+1506   L19:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           46 (to L18)
+
+1502   L20:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          105 (to L16)
+
+1499   L21:     END_FOR
+                POP_ITER
+
+1507   L22:     LOAD_FAST_BORROW         3 (tmp)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L23:     FOR_ITER                66 (to L27)
+                STORE_FAST               4 (nn)
+
+1508            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (tmp, nn)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L24:     FOR_ITER                51 (to L26)
+                STORE_FAST               6 (nnn)
+
+1509            LOAD_FAST_BORROW         6 (nnn)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                BINARY_OP               26 ([])
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_TRUE         3 (to L25)
+                NOT_TAKEN
+                JUMP_BACKWARD           23 (to L24)
+
+1510   L25:     LOAD_FAST_BORROW         6 (nnn)
+                BUILD_LIST               1
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         4 (nn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           53 (to L24)
+
+1508   L26:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           68 (to L23)
+
+1507   L27:     END_FOR
+                POP_ITER
+
+1511            LOAD_GLOBAL             30 (outneeds)
+                LOAD_FAST_BORROW         2 (n)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+1513   L28:     BUILD_MAP                0
+                STORE_FAST               3 (tmp)
+
+1514            LOAD_FAST_BORROW         0 (need)
+                LOAD_GLOBAL             32 (needs)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      120 (to L35)
+                NOT_TAKEN
+
+1515            LOAD_GLOBAL             32 (needs)
+                LOAD_FAST_BORROW         0 (need)
+                BINARY_OP               26 ([])
+                GET_ITER
+       L29:     FOR_ITER               102 (to L34)
+                STORE_FAST               4 (nn)
+
+1516            LOAD_GLOBAL              5 (append_needs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (nn, flag)
+                CALL                     2
+                STORE_FAST               5 (t)
+
+1517            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         5 (t)
+                LOAD_GLOBAL             34 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L30)
+                NOT_TAKEN
+                JUMP_BACKWARD           38 (to L29)
+
+1518   L30:     LOAD_FAST_BORROW         5 (t)
+                LOAD_ATTR               37 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L31:     FOR_ITER                44 (to L33)
+                STORE_FAST               6 (nnn)
+
+1519            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (nnn, tmp)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       26 (to L32)
+                NOT_TAKEN
+
+1520            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                BINARY_OP               26 ([])
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           34 (to L31)
+
+1522   L32:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (t, nnn)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (tmp, nnn)
+                STORE_SUBSCR
+                JUMP_BACKWARD           46 (to L31)
+
+1518   L33:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          104 (to L29)
+
+1515   L34:     END_FOR
+                POP_ITER
+
+1523   L35:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (n, tmp)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE        5 (to L36)
+                NOT_TAKEN
+
+1524            BUILD_LIST               0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tmp, n)
+                STORE_SUBSCR
+
+1525   L36:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (tmp, n)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                POP_TOP
+
+1526            LOAD_FAST_BORROW         3 (tmp)
+                RETURN_VALUE
+
+1528   L37:     LOAD_GLOBAL             27 (errmess + NULL)
+                LOAD_CONST              12 ('append_needs: expected list or string but got :')
+                LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST_BORROW         0 (need)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              11 ('\n')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+
+# --- Nested code: const[212] = get_needs (file: numpy\f2py\cfuncs.py) ---
+
+1531            RESUME                   0
+
+1533            BUILD_MAP                0
+                STORE_FAST               0 (res)
+
+1534            LOAD_GLOBAL              0 (outneeds)
+                LOAD_ATTR                3 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+        L1:     EXTENDED_ARG             1
+                FOR_ITER               463 (to L13)
+                STORE_FAST               1 (n)
+
+1535            BUILD_LIST               0
+                STORE_FAST               2 (out)
+
+1536            LOAD_GLOBAL              4 (copy)
+                LOAD_ATTR                4 (copy)
+                PUSH_NULL
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (saveout)
+
+1537    L2:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      383 (to L11)
+                NOT_TAKEN
+
+1538            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL              8 (needs)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       51 (to L3)
+                NOT_TAKEN
+
+1539            LOAD_FAST_BORROW         2 (out)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+1540            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                DELETE_SUBSCR
+                JUMP_FORWARD           180 (to L9)
+
+1542    L3:     LOAD_SMALL_INT           0
+                STORE_FAST               4 (flag)
+
+1543            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                GET_ITER
+        L4:     FOR_ITER                43 (to L6)
+                STORE_FAST               5 (k)
+
+1544            LOAD_FAST_BORROW         5 (k)
+                LOAD_GLOBAL              8 (needs)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BINARY_OP               26 ([])
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           41 (to L4)
+
+1545    L5:     LOAD_SMALL_INT           1
+                STORE_FAST               4 (flag)
+
+1546            POP_TOP
+                JUMP_FORWARD             2 (to L7)
+
+1543    L6:     END_FOR
+                POP_ITER
+
+1547    L7:     LOAD_FAST_BORROW         4 (flag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       55 (to L8)
+                NOT_TAKEN
+
+1548            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BUILD_LIST               1
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                STORE_SUBSCR
+                JUMP_FORWARD            49 (to L9)
+
+1550    L8:     LOAD_FAST_BORROW         2 (out)
+                LOAD_ATTR               11 (append + NULL|self)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+1551            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                DELETE_SUBSCR
+
+1552    L9:     LOAD_FAST_BORROW         3 (saveout)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       80 (to L10)
+                NOT_TAKEN
+                LOAD_SMALL_INT           0
+                LOAD_GLOBAL             13 (map + NULL)
+                LOAD_CONST               2 (<code object <lambda> at 0x7987c941d1b0, file "numpy\f2py\cfuncs.py", line 1552>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         3 (saveout)
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     3
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       50 (to L10)
+                NOT_TAKEN
+
+1553            LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                BUILD_LIST               0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L10)
+                NOT_TAKEN
+
+1554            LOAD_GLOBAL             15 (print + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (n, saveout)
+                CALL                     2
+                POP_TOP
+
+1555            LOAD_GLOBAL             17 (errmess + NULL)
+
+1556            LOAD_CONST               3 ('get_needs: no progress in sorting needs, probably circular dependence, skipping.\n')
+
+1555            CALL                     1
+                POP_TOP
+
+1557            LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (out, saveout)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (out)
+
+1558            JUMP_FORWARD            36 (to L11)
+
+1559   L10:     LOAD_GLOBAL              4 (copy)
+                LOAD_ATTR                4 (copy)
+                PUSH_NULL
+                LOAD_GLOBAL              0 (outneeds)
+                LOAD_FAST_BORROW         1 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (saveout)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          410 (to L2)
+
+1560   L11:     LOAD_FAST_BORROW         2 (out)
+                BUILD_LIST               0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+
+1561            LOAD_FAST_BORROW         1 (n)
+                BUILD_LIST               1
+                STORE_FAST               2 (out)
+
+1562   L12:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (out, res)
+                LOAD_FAST_BORROW         1 (n)
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          466 (to L1)
+
+1534   L13:     END_FOR
+                POP_ITER
+
+1563            LOAD_FAST_BORROW         0 (res)
+                RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c941d1b0, file "numpy\f2py\cfuncs.py", line 1552>:
+1552           RESUME                   0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               COMPARE_OP              72 (==)
+               RETURN_VALUE

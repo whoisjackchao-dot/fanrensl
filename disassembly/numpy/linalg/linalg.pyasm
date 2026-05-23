@@ -1,0 +1,139 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/linalg/linalg.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\linalg\linalg.py
+
+# Constants:
+#   0: <code object __getattr__ at 0x7987c98fd370, file "numpy\linalg\linalg.py", line 1>
+#   1: None
+
+# Names:
+#   0: __getattr__
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object __getattr__ at 0x7987c98fd370, file "numpy\linalg\linalg.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (__getattr__)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __getattr__ at 0x7987c98fd370, file "numpy\linalg\linalg.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (warnings)
+              STORE_FAST               1 (warnings)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('_linalg',))
+              IMPORT_NAME              1 (numpy.linalg)
+              IMPORT_FROM              2 (_linalg)
+              STORE_FAST               2 (_linalg)
+              POP_TOP
+
+  5           LOAD_GLOBAL              7 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (_linalg, attr_name)
+              LOAD_CONST               1 (None)
+              CALL                     3
+              STORE_FAST               3 (ret)
+
+  6           LOAD_FAST_BORROW         3 (ret)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+              NOT_TAKEN
+
+  7           LOAD_GLOBAL              9 (AttributeError + NULL)
+
+  8           LOAD_CONST               3 ("module 'numpy.linalg.linalg' has no attribute ")
+              LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+  7           CALL                     1
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR               11 (warn + NULL|self)
+
+ 10           LOAD_CONST               4 ('The numpy.linalg.linalg has been made private and renamed to numpy.linalg._linalg. All public functions exported by it are available from numpy.linalg. Please use numpy.linalg.')
+
+ 12           LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' instead.')
+
+ 10           BUILD_STRING             3
+
+ 14           LOAD_GLOBAL             12 (DeprecationWarning)
+
+ 15           LOAD_SMALL_INT           3
+
+  9           LOAD_CONST               6 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 17           LOAD_FAST_BORROW         3 (ret)
+              RETURN_VALUE
+
+
+# --- Nested code: const[0] = __getattr__ (file: numpy\linalg\linalg.py) ---
+
+  1           RESUME                   0
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (warnings)
+              STORE_FAST               1 (warnings)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('_linalg',))
+              IMPORT_NAME              1 (numpy.linalg)
+              IMPORT_FROM              2 (_linalg)
+              STORE_FAST               2 (_linalg)
+              POP_TOP
+
+  5           LOAD_GLOBAL              7 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (_linalg, attr_name)
+              LOAD_CONST               1 (None)
+              CALL                     3
+              STORE_FAST               3 (ret)
+
+  6           LOAD_FAST_BORROW         3 (ret)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+              NOT_TAKEN
+
+  7           LOAD_GLOBAL              9 (AttributeError + NULL)
+
+  8           LOAD_CONST               3 ("module 'numpy.linalg.linalg' has no attribute ")
+              LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+  7           CALL                     1
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_FAST_BORROW         1 (warnings)
+              LOAD_ATTR               11 (warn + NULL|self)
+
+ 10           LOAD_CONST               4 ('The numpy.linalg.linalg has been made private and renamed to numpy.linalg._linalg. All public functions exported by it are available from numpy.linalg. Please use numpy.linalg.')
+
+ 12           LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' instead.')
+
+ 10           BUILD_STRING             3
+
+ 14           LOAD_GLOBAL             12 (DeprecationWarning)
+
+ 15           LOAD_SMALL_INT           3
+
+  9           LOAD_CONST               6 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 17           LOAD_FAST_BORROW         3 (ret)
+              RETURN_VALUE

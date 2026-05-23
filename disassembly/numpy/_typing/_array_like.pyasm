@@ -1,0 +1,1704 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_typing/_array_like.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\_typing\_array_like.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('Callable', 'Collection', 'Sequence')
+#   3: ('TYPE_CHECKING', 'Any', 'Protocol', 'TypeAlias', 'TypeVar', 'runtime_checkable')
+#   4: ('dtype',)
+#   5: ('_32Bit', '_64Bit')
+#   6: ('_NestedSequence',)
+#   7: ('_AnyShape',)
+#   8: ('StringDType',)
+#   9: '_T'
+#   10: '_ScalarT'
+#   11: ('bound',)
+#   12: '_DTypeT'
+#   13: '_DTypeT_co'
+#   14: True
+#   15: ('covariant', 'bound')
+#   16: <code object _SupportsArray at 0x7987c942d8a0, file "numpy\_typing\_array_like.py", line 31>
+#   17: '_SupportsArray'
+#   18: <code object _SupportsArrayFunc at 0x7987c942cad0, file "numpy\_typing\_array_like.py", line 36>
+#   19: '_SupportsArrayFunc'
+#   20: ('Buffer',)
+#   21: <code object _Buffer at 0x7987c95cc030, file "numpy\_typing\_array_like.py", line 76>
+#   22: '_Buffer'
+#   23: <code object __annotate__ at 0x128e25e0, file "numpy\_typing\_array_like.py", line 1>
+#   24: (3, 12)
+
+# Names:
+#   0: __conditional_annotations__
+#   1: sys
+#   2: collections.abc
+#   3: Callable
+#   4: Collection
+#   5: Sequence
+#   6: typing
+#   7: TYPE_CHECKING
+#   8: Any
+#   9: Protocol
+#   10: TypeAlias
+#   11: TypeVar
+#   12: runtime_checkable
+#   13: numpy
+#   14: np
+#   15: dtype
+#   16: _nbit_base
+#   17: _32Bit
+#   18: _64Bit
+#   19: _nested_sequence
+#   20: _NestedSequence
+#   21: _shape
+#   22: _AnyShape
+#   23: dtypes
+#   24: StringDType
+#   25: numpy._core.multiarray
+#   26: _T
+#   27: generic
+#   28: _ScalarT
+#   29: _DTypeT
+#   30: _DTypeT_co
+#   31: ndarray
+#   32: NDArray
+#   33: _SupportsArray
+#   34: _SupportsArrayFunc
+#   35: _FiniteNestedSequence
+#   36: _ArrayLike
+#   37: _DualArrayLike
+#   38: version_info
+#   39: Buffer
+#   40: _Buffer
+#   41: complex
+#   42: bytes
+#   43: str
+#   44: ArrayLike
+#   45: bool
+#   46: _ArrayLikeBool_co
+#   47: unsignedinteger
+#   48: _ArrayLikeUInt_co
+#   49: integer
+#   50: int
+#   51: _ArrayLikeInt_co
+#   52: floating
+#   53: float
+#   54: _ArrayLikeFloat_co
+#   55: number
+#   56: _ArrayLikeComplex_co
+#   57: _ArrayLikeNumber_co
+#   58: timedelta64
+#   59: _ArrayLikeTD64_co
+#   60: datetime64
+#   61: _ArrayLikeDT64_co
+#   62: object_
+#   63: _ArrayLikeObject_co
+#   64: void
+#   65: _ArrayLikeVoid_co
+#   66: bytes_
+#   67: _ArrayLikeBytes_co
+#   68: str_
+#   69: _ArrayLikeStr_co
+#   70: _ArrayLikeString_co
+#   71: character
+#   72: _ArrayLikeAnyString_co
+#   73: float32
+#   74: float16
+#   75: __Float64_co
+#   76: __Complex128_co
+#   77: _ArrayLikeFloat64_co
+#   78: _ArrayLikeComplex128_co
+#   79: _ArrayLikeInt
+#   80: __annotate__
+
+# Varnames:
+
+# Main bytecode:
+  --           MAKE_CELL                0 (__conditional_annotations__)
+
+   0           RESUME                   0
+
+   1           LOAD_CONST              23 (<code object __annotate__ at 0x128e25e0, file "numpy\_typing\_array_like.py", line 1>)
+               MAKE_FUNCTION
+               STORE_NAME              80 (__annotate__)
+               BUILD_SET                0
+               STORE_NAME               0 (__conditional_annotations__)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (sys)
+               STORE_NAME               1 (sys)
+
+   2           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('Callable', 'Collection', 'Sequence'))
+               IMPORT_NAME              2 (collections.abc)
+               IMPORT_FROM              3 (Callable)
+               STORE_NAME               3 (Callable)
+               IMPORT_FROM              4 (Collection)
+               STORE_NAME               4 (Collection)
+               IMPORT_FROM              5 (Sequence)
+               STORE_NAME               5 (Sequence)
+               POP_TOP
+
+   3           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('TYPE_CHECKING', 'Any', 'Protocol', 'TypeAlias', 'TypeVar', 'runtime_checkable'))
+               IMPORT_NAME              6 (typing)
+               IMPORT_FROM              7 (TYPE_CHECKING)
+               STORE_NAME               7 (TYPE_CHECKING)
+               IMPORT_FROM              8 (Any)
+               STORE_NAME               8 (Any)
+               IMPORT_FROM              9 (Protocol)
+               STORE_NAME               9 (Protocol)
+               IMPORT_FROM             10 (TypeAlias)
+               STORE_NAME              10 (TypeAlias)
+               IMPORT_FROM             11 (TypeVar)
+               STORE_NAME              11 (TypeVar)
+               IMPORT_FROM             12 (runtime_checkable)
+               STORE_NAME              12 (runtime_checkable)
+               POP_TOP
+
+   5           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME             13 (numpy)
+               STORE_NAME              14 (np)
+
+   6           LOAD_SMALL_INT           0
+               LOAD_CONST               4 (('dtype',))
+               IMPORT_NAME             13 (numpy)
+               IMPORT_FROM             15 (dtype)
+               STORE_NAME              15 (dtype)
+               POP_TOP
+
+   8           LOAD_SMALL_INT           1
+               LOAD_CONST               5 (('_32Bit', '_64Bit'))
+               IMPORT_NAME             16 (_nbit_base)
+               IMPORT_FROM             17 (_32Bit)
+               STORE_NAME              17 (_32Bit)
+               IMPORT_FROM             18 (_64Bit)
+               STORE_NAME              18 (_64Bit)
+               POP_TOP
+
+   9           LOAD_SMALL_INT           1
+               LOAD_CONST               6 (('_NestedSequence',))
+               IMPORT_NAME             19 (_nested_sequence)
+               IMPORT_FROM             20 (_NestedSequence)
+               STORE_NAME              20 (_NestedSequence)
+               POP_TOP
+
+  10           LOAD_SMALL_INT           1
+               LOAD_CONST               7 (('_AnyShape',))
+               IMPORT_NAME             21 (_shape)
+               IMPORT_FROM             22 (_AnyShape)
+               STORE_NAME              22 (_AnyShape)
+               POP_TOP
+
+  12           LOAD_NAME                7 (TYPE_CHECKING)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L1)
+               NOT_TAKEN
+
+  13           LOAD_NAME               14 (np)
+               LOAD_ATTR               46 (dtypes)
+               LOAD_ATTR               48 (StringDType)
+               STORE_NAME              24 (StringDType)
+               JUMP_FORWARD             6 (to L2)
+
+  17   L1:     LOAD_SMALL_INT           0
+               LOAD_CONST               8 (('StringDType',))
+               IMPORT_NAME             25 (numpy._core.multiarray)
+               IMPORT_FROM             24 (StringDType)
+               STORE_NAME              24 (StringDType)
+               POP_TOP
+
+  19   L2:     LOAD_NAME               11 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST               9 ('_T')
+               CALL                     1
+               STORE_NAME              26 (_T)
+
+  20           LOAD_NAME               11 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST              10 ('_ScalarT')
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               54 (generic)
+               LOAD_CONST              11 (('bound',))
+               CALL_KW                  2
+               STORE_NAME              28 (_ScalarT)
+
+  21           LOAD_NAME               11 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST              12 ('_DTypeT')
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME                8 (Any)
+               BINARY_OP               26 ([])
+               LOAD_CONST              11 (('bound',))
+               CALL_KW                  2
+               STORE_NAME              29 (_DTypeT)
+
+  22           LOAD_NAME               11 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST              13 ('_DTypeT_co')
+               LOAD_CONST              14 (True)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME                8 (Any)
+               BINARY_OP               26 ([])
+               LOAD_CONST              15 (('covariant', 'bound'))
+               CALL_KW                  3
+               STORE_NAME              30 (_DTypeT_co)
+
+  24           LOAD_NAME               14 (np)
+               LOAD_ATTR               62 (ndarray)
+               LOAD_NAME               22 (_AnyShape)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               28 (_ScalarT)
+               BINARY_OP               26 ([])
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              32 (NDArray)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           0
+               SET_ADD                  1
+               POP_TOP
+
+  31           LOAD_NAME               12 (runtime_checkable)
+
+  32           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              16 (<code object _SupportsArray at 0x7987c942d8a0, file "numpy\_typing\_array_like.py", line 31>)
+               MAKE_FUNCTION
+               LOAD_CONST              17 ('_SupportsArray')
+               LOAD_NAME                9 (Protocol)
+               LOAD_NAME               30 (_DTypeT_co)
+               BINARY_OP               26 ([])
+               CALL                     3
+
+  31           CALL                     0
+
+  32           STORE_NAME              33 (_SupportsArray)
+
+  36           LOAD_NAME               12 (runtime_checkable)
+
+  37           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              18 (<code object _SupportsArrayFunc at 0x7987c942cad0, file "numpy\_typing\_array_like.py", line 36>)
+               MAKE_FUNCTION
+               LOAD_CONST              19 ('_SupportsArrayFunc')
+               LOAD_NAME                9 (Protocol)
+               CALL                     3
+
+  36           CALL                     0
+
+  37           STORE_NAME              34 (_SupportsArrayFunc)
+
+  50           LOAD_NAME               26 (_T)
+
+  51           LOAD_NAME                5 (Sequence)
+               LOAD_NAME               26 (_T)
+               BINARY_OP               26 ([])
+
+  50           BINARY_OP                7 (|)
+
+  52           LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME               26 (_T)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  50           BINARY_OP                7 (|)
+
+  53           LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME               26 (_T)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  50           BINARY_OP                7 (|)
+
+  54           LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME                5 (Sequence)
+               LOAD_NAME               26 (_T)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  50           BINARY_OP                7 (|)
+
+  49           STORE_NAME              35 (_FiniteNestedSequence)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           1
+               SET_ADD                  1
+               POP_TOP
+
+  59           LOAD_NAME               33 (_SupportsArray)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               28 (_ScalarT)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  60           LOAD_NAME               20 (_NestedSequence)
+               LOAD_NAME               33 (_SupportsArray)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               28 (_ScalarT)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  59           BINARY_OP                7 (|)
+
+  58           STORE_NAME              36 (_ArrayLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           2
+               SET_ADD                  1
+               POP_TOP
+
+  67           LOAD_NAME               33 (_SupportsArray)
+               LOAD_NAME               29 (_DTypeT)
+               BINARY_OP               26 ([])
+
+  68           LOAD_NAME               20 (_NestedSequence)
+               LOAD_NAME               33 (_SupportsArray)
+               LOAD_NAME               29 (_DTypeT)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  67           BINARY_OP                7 (|)
+
+  69           LOAD_NAME               26 (_T)
+
+  67           BINARY_OP                7 (|)
+
+  70           LOAD_NAME               20 (_NestedSequence)
+               LOAD_NAME               26 (_T)
+               BINARY_OP               26 ([])
+
+  67           BINARY_OP                7 (|)
+
+  66           STORE_NAME              37 (_DualArrayLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           3
+               SET_ADD                  1
+               POP_TOP
+
+  73           LOAD_NAME                1 (sys)
+               LOAD_ATTR               76 (version_info)
+               LOAD_CONST              24 ((3, 12))
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        8 (to L3)
+               NOT_TAKEN
+
+  74           LOAD_SMALL_INT           0
+               LOAD_CONST              20 (('Buffer',))
+               IMPORT_NAME              2 (collections.abc)
+               IMPORT_FROM             39 (Buffer)
+               STORE_NAME              40 (_Buffer)
+               POP_TOP
+               JUMP_FORWARD            16 (to L4)
+
+  76   L3:     LOAD_NAME               12 (runtime_checkable)
+
+  77           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              21 (<code object _Buffer at 0x7987c95cc030, file "numpy\_typing\_array_like.py", line 76>)
+               MAKE_FUNCTION
+               LOAD_CONST              22 ('_Buffer')
+               LOAD_NAME                9 (Protocol)
+               CALL                     3
+
+  76           CALL                     0
+
+  77           STORE_NAME              40 (_Buffer)
+
+  80   L4:     LOAD_NAME               40 (_Buffer)
+               LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME                8 (Any)
+               BINARY_OP               26 ([])
+               LOAD_NAME               41 (complex)
+               LOAD_NAME               42 (bytes)
+               BINARY_OP                7 (|)
+               LOAD_NAME               43 (str)
+               BINARY_OP                7 (|)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               STORE_NAME              44 (ArrayLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           4
+               SET_ADD                  1
+               POP_TOP
+
+  84           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               BINARY_OP               26 ([])
+               LOAD_NAME               45 (bool)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              46 (_ArrayLikeBool_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           5
+               SET_ADD                  1
+               POP_TOP
+
+  85           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               94 (unsignedinteger)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               LOAD_NAME               45 (bool)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              48 (_ArrayLikeUInt_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           6
+               SET_ADD                  1
+               POP_TOP
+
+  86           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               LOAD_NAME               50 (int)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              51 (_ArrayLikeInt_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           7
+               SET_ADD                  1
+               POP_TOP
+
+  87           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              104 (floating)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               LOAD_NAME               53 (float)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              54 (_ArrayLikeFloat_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           8
+               SET_ADD                  1
+               POP_TOP
+
+  88           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              110 (number)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               LOAD_NAME               41 (complex)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              56 (_ArrayLikeComplex_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           9
+               SET_ADD                  1
+               POP_TOP
+
+  89           LOAD_NAME               56 (_ArrayLikeComplex_co)
+               STORE_NAME              57 (_ArrayLikeNumber_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          10
+               SET_ADD                  1
+               POP_TOP
+
+  90           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              116 (timedelta64)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               LOAD_NAME               50 (int)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              59 (_ArrayLikeTD64_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          11
+               SET_ADD                  1
+               POP_TOP
+
+  91           LOAD_NAME               36 (_ArrayLike)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              120 (datetime64)
+               BINARY_OP               26 ([])
+               STORE_NAME              61 (_ArrayLikeDT64_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          12
+               SET_ADD                  1
+               POP_TOP
+
+  92           LOAD_NAME               36 (_ArrayLike)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              124 (object_)
+               BINARY_OP               26 ([])
+               STORE_NAME              63 (_ArrayLikeObject_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          13
+               SET_ADD                  1
+               POP_TOP
+
+  94           LOAD_NAME               36 (_ArrayLike)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              128 (void)
+               BINARY_OP               26 ([])
+               STORE_NAME              65 (_ArrayLikeVoid_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          14
+               SET_ADD                  1
+               POP_TOP
+
+  95           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              132 (bytes_)
+               BINARY_OP               26 ([])
+               LOAD_NAME               42 (bytes)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              67 (_ArrayLikeBytes_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          15
+               SET_ADD                  1
+               POP_TOP
+
+  96           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              136 (str_)
+               BINARY_OP               26 ([])
+               LOAD_NAME               43 (str)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              69 (_ArrayLikeStr_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          16
+               SET_ADD                  1
+               POP_TOP
+
+  97           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               24 (StringDType)
+               LOAD_NAME               43 (str)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              70 (_ArrayLikeString_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          17
+               SET_ADD                  1
+               POP_TOP
+
+  98           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              142 (character)
+               BINARY_OP               26 ([])
+               LOAD_NAME               24 (StringDType)
+               BINARY_OP                7 (|)
+               LOAD_NAME               42 (bytes)
+               LOAD_NAME               43 (str)
+               BINARY_OP                7 (|)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              72 (_ArrayLikeAnyString_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          18
+               SET_ADD                  1
+               POP_TOP
+
+ 100           LOAD_NAME               14 (np)
+               LOAD_ATTR              104 (floating)
+               LOAD_NAME               18 (_64Bit)
+               BINARY_OP               26 ([])
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              146 (float32)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              148 (float16)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               BINARY_OP                7 (|)
+               STORE_NAME              75 (__Float64_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          19
+               SET_ADD                  1
+               POP_TOP
+
+ 101           LOAD_NAME               14 (np)
+               LOAD_ATTR              110 (number)
+               LOAD_NAME               18 (_64Bit)
+               BINARY_OP               26 ([])
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              110 (number)
+               LOAD_NAME               17 (_32Bit)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR              148 (float16)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               90 (bool)
+               BINARY_OP                7 (|)
+               STORE_NAME              76 (__Complex128_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          20
+               SET_ADD                  1
+               POP_TOP
+
+ 102           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               75 (__Float64_co)
+               BINARY_OP               26 ([])
+               LOAD_NAME               53 (float)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              77 (_ArrayLikeFloat64_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          21
+               SET_ADD                  1
+               POP_TOP
+
+ 103           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               76 (__Complex128_co)
+               BINARY_OP               26 ([])
+               LOAD_NAME               41 (complex)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              78 (_ArrayLikeComplex128_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          22
+               SET_ADD                  1
+               POP_TOP
+
+ 106           LOAD_NAME               37 (_DualArrayLike)
+               LOAD_NAME               15 (dtype)
+               LOAD_NAME               14 (np)
+               LOAD_ATTR               98 (integer)
+               BINARY_OP               26 ([])
+               LOAD_NAME               50 (int)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               STORE_NAME              79 (_ArrayLikeInt)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          23
+               SET_ADD                  1
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _SupportsArray at 0x7987c942d8a0, file "numpy\_typing\_array_like.py", line 31>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsArray')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  33           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c9920930, file "numpy\_typing\_array_like.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object __array__ at 0x7987c958edb0, file "numpy\_typing\_array_like.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               4 (__array__)
+               LOAD_CONST               3 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9920930, file "numpy\_typing\_array_like.py", line 33>:
+  --           COPY_FREE_VARS           1
+
+  33           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (np)
+               LOAD_ATTR                2 (ndarray)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Any)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (_DTypeT_co)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __array__ at 0x7987c958edb0, file "numpy\_typing\_array_like.py", line 33>:
+ 33           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _SupportsArrayFunc at 0x7987c942cad0, file "numpy\_typing\_array_like.py", line 36>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  36           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsArrayFunc')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          36
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  38           LOAD_CONST               1 ('A protocol class representing `~class.__array_function__`.')
+               STORE_NAME               4 (__doc__)
+
+  39           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c997f9b0, file "numpy\_typing\_array_like.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __array_function__ at 0x7987c941d0d0, file "numpy\_typing\_array_like.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__array_function__)
+               LOAD_CONST               4 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c997f9b0, file "numpy\_typing\_array_like.py", line 39>:
+  --           COPY_FREE_VARS           1
+
+  39           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('func')
+
+  41           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Callable)
+               LOAD_CONST               2 (Ellipsis)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               3 ('types')
+
+  42           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Collection)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (type)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               4 ('args')
+
+  43           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 4 (tuple)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               LOAD_CONST               2 (Ellipsis)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               5 ('kwargs')
+
+  44           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 5 (dict)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 6 (str)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               6 ('return')
+
+  45           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 7 (object)
+
+  39           BUILD_MAP                5
+               RETURN_VALUE
+
+Disassembly of <code object __array_function__ at 0x7987c941d0d0, file "numpy\_typing\_array_like.py", line 39>:
+ 39           RESUME                   0
+
+ 45           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _Buffer at 0x7987c95cc030, file "numpy\_typing\_array_like.py", line 76>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  76           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_Buffer')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          76
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  78           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_array_like.py", line 78>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object __buffer__ at 0x7987c941d1b0, file "numpy\_typing\_array_like.py", line 78>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               4 (__buffer__)
+               LOAD_CONST               3 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_array_like.py", line 78>:
+  --           COPY_FREE_VARS           1
+
+  78           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('flags')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (memoryview)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __buffer__ at 0x7987c941d1b0, file "numpy\_typing\_array_like.py", line 78>:
+ 78           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x128e25e0, file "numpy\_typing\_array_like.py", line 1>:
+  1            RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+ 24            LOAD_SMALL_INT           0
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               1 ('NDArray')
+
+  1            STORE_SUBSCR
+
+ 49    L2:     LOAD_SMALL_INT           1
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               2 ('_FiniteNestedSequence')
+
+  1            STORE_SUBSCR
+
+ 58    L3:     LOAD_SMALL_INT           2
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L4)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               3 ('_ArrayLike')
+
+  1            STORE_SUBSCR
+
+ 66    L4:     LOAD_SMALL_INT           3
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               4 ('_DualArrayLike')
+
+  1            STORE_SUBSCR
+
+ 80    L5:     LOAD_SMALL_INT           4
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L6)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               5 ('ArrayLike')
+
+  1            STORE_SUBSCR
+
+ 84    L6:     LOAD_SMALL_INT           5
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L7)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               6 ('_ArrayLikeBool_co')
+
+  1            STORE_SUBSCR
+
+ 85    L7:     LOAD_SMALL_INT           6
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               7 ('_ArrayLikeUInt_co')
+
+  1            STORE_SUBSCR
+
+ 86    L8:     LOAD_SMALL_INT           7
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               8 ('_ArrayLikeInt_co')
+
+  1            STORE_SUBSCR
+
+ 87    L9:     LOAD_SMALL_INT           8
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               9 ('_ArrayLikeFloat_co')
+
+  1            STORE_SUBSCR
+
+ 88   L10:     LOAD_SMALL_INT           9
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              10 ('_ArrayLikeComplex_co')
+
+  1            STORE_SUBSCR
+
+ 89   L11:     LOAD_SMALL_INT          10
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              11 ('_ArrayLikeNumber_co')
+
+  1            STORE_SUBSCR
+
+ 90   L12:     LOAD_SMALL_INT          11
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L13)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              12 ('_ArrayLikeTD64_co')
+
+  1            STORE_SUBSCR
+
+ 91   L13:     LOAD_SMALL_INT          12
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L14)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              13 ('_ArrayLikeDT64_co')
+
+  1            STORE_SUBSCR
+
+ 92   L14:     LOAD_SMALL_INT          13
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L15)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              14 ('_ArrayLikeObject_co')
+
+  1            STORE_SUBSCR
+
+ 94   L15:     LOAD_SMALL_INT          14
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L16)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              15 ('_ArrayLikeVoid_co')
+
+  1            STORE_SUBSCR
+
+ 95   L16:     LOAD_SMALL_INT          15
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L17)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              16 ('_ArrayLikeBytes_co')
+
+  1            STORE_SUBSCR
+
+ 96   L17:     LOAD_SMALL_INT          16
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L18)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              17 ('_ArrayLikeStr_co')
+
+  1            STORE_SUBSCR
+
+ 97   L18:     LOAD_SMALL_INT          17
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L19)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              18 ('_ArrayLikeString_co')
+
+  1            STORE_SUBSCR
+
+ 98   L19:     LOAD_SMALL_INT          18
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L20)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              19 ('_ArrayLikeAnyString_co')
+
+  1            STORE_SUBSCR
+
+100   L20:     LOAD_SMALL_INT          19
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L21)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              20 ('__Float64_co')
+
+  1            STORE_SUBSCR
+
+101   L21:     LOAD_SMALL_INT          20
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L22)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              21 ('__Complex128_co')
+
+  1            STORE_SUBSCR
+
+102   L22:     LOAD_SMALL_INT          21
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L23)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              22 ('_ArrayLikeFloat64_co')
+
+  1            STORE_SUBSCR
+
+103   L23:     LOAD_SMALL_INT          22
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L24)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              23 ('_ArrayLikeComplex128_co')
+
+  1            STORE_SUBSCR
+
+106   L24:     LOAD_SMALL_INT          23
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L25)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              24 ('_ArrayLikeInt')
+
+  1            STORE_SUBSCR
+      L25:     RETURN_VALUE
+
+
+# --- Nested code: const[16] = _SupportsArray (file: numpy\_typing\_array_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsArray')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  33           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c9920930, file "numpy\_typing\_array_like.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object __array__ at 0x7987c958edb0, file "numpy\_typing\_array_like.py", line 33>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               4 (__array__)
+               LOAD_CONST               3 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9920930, file "numpy\_typing\_array_like.py", line 33>:
+  --           COPY_FREE_VARS           1
+
+  33           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (np)
+               LOAD_ATTR                2 (ndarray)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Any)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (_DTypeT_co)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __array__ at 0x7987c958edb0, file "numpy\_typing\_array_like.py", line 33>:
+ 33           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = _SupportsArrayFunc (file: numpy\_typing\_array_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  36           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsArrayFunc')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          36
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  38           LOAD_CONST               1 ('A protocol class representing `~class.__array_function__`.')
+               STORE_NAME               4 (__doc__)
+
+  39           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c997f9b0, file "numpy\_typing\_array_like.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __array_function__ at 0x7987c941d0d0, file "numpy\_typing\_array_like.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__array_function__)
+               LOAD_CONST               4 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c997f9b0, file "numpy\_typing\_array_like.py", line 39>:
+  --           COPY_FREE_VARS           1
+
+  39           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('func')
+
+  41           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Callable)
+               LOAD_CONST               2 (Ellipsis)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               3 ('types')
+
+  42           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Collection)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (type)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               4 ('args')
+
+  43           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 4 (tuple)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               LOAD_CONST               2 (Ellipsis)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               5 ('kwargs')
+
+  44           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 5 (dict)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 6 (str)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (Any)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  39           LOAD_CONST               6 ('return')
+
+  45           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 7 (object)
+
+  39           BUILD_MAP                5
+               RETURN_VALUE
+
+Disassembly of <code object __array_function__ at 0x7987c941d0d0, file "numpy\_typing\_array_like.py", line 39>:
+ 39           RESUME                   0
+
+ 45           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = _Buffer (file: numpy\_typing\_array_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  76           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_Buffer')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          76
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  78           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_array_like.py", line 78>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object __buffer__ at 0x7987c941d1b0, file "numpy\_typing\_array_like.py", line 78>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               4 (__buffer__)
+               LOAD_CONST               3 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_array_like.py", line 78>:
+  --           COPY_FREE_VARS           1
+
+  78           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('flags')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (memoryview)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __buffer__ at 0x7987c941d1b0, file "numpy\_typing\_array_like.py", line 78>:
+ 78           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = __annotate__ (file: numpy\_typing\_array_like.py) ---
+
+  1            RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+ 24            LOAD_SMALL_INT           0
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               1 ('NDArray')
+
+  1            STORE_SUBSCR
+
+ 49    L2:     LOAD_SMALL_INT           1
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               2 ('_FiniteNestedSequence')
+
+  1            STORE_SUBSCR
+
+ 58    L3:     LOAD_SMALL_INT           2
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L4)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               3 ('_ArrayLike')
+
+  1            STORE_SUBSCR
+
+ 66    L4:     LOAD_SMALL_INT           3
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               4 ('_DualArrayLike')
+
+  1            STORE_SUBSCR
+
+ 80    L5:     LOAD_SMALL_INT           4
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L6)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               5 ('ArrayLike')
+
+  1            STORE_SUBSCR
+
+ 84    L6:     LOAD_SMALL_INT           5
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L7)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               6 ('_ArrayLikeBool_co')
+
+  1            STORE_SUBSCR
+
+ 85    L7:     LOAD_SMALL_INT           6
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               7 ('_ArrayLikeUInt_co')
+
+  1            STORE_SUBSCR
+
+ 86    L8:     LOAD_SMALL_INT           7
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               8 ('_ArrayLikeInt_co')
+
+  1            STORE_SUBSCR
+
+ 87    L9:     LOAD_SMALL_INT           8
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               9 ('_ArrayLikeFloat_co')
+
+  1            STORE_SUBSCR
+
+ 88   L10:     LOAD_SMALL_INT           9
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              10 ('_ArrayLikeComplex_co')
+
+  1            STORE_SUBSCR
+
+ 89   L11:     LOAD_SMALL_INT          10
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              11 ('_ArrayLikeNumber_co')
+
+  1            STORE_SUBSCR
+
+ 90   L12:     LOAD_SMALL_INT          11
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L13)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              12 ('_ArrayLikeTD64_co')
+
+  1            STORE_SUBSCR
+
+ 91   L13:     LOAD_SMALL_INT          12
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L14)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              13 ('_ArrayLikeDT64_co')
+
+  1            STORE_SUBSCR
+
+ 92   L14:     LOAD_SMALL_INT          13
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L15)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              14 ('_ArrayLikeObject_co')
+
+  1            STORE_SUBSCR
+
+ 94   L15:     LOAD_SMALL_INT          14
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L16)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              15 ('_ArrayLikeVoid_co')
+
+  1            STORE_SUBSCR
+
+ 95   L16:     LOAD_SMALL_INT          15
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L17)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              16 ('_ArrayLikeBytes_co')
+
+  1            STORE_SUBSCR
+
+ 96   L17:     LOAD_SMALL_INT          16
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L18)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              17 ('_ArrayLikeStr_co')
+
+  1            STORE_SUBSCR
+
+ 97   L18:     LOAD_SMALL_INT          17
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L19)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              18 ('_ArrayLikeString_co')
+
+  1            STORE_SUBSCR
+
+ 98   L19:     LOAD_SMALL_INT          18
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L20)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              19 ('_ArrayLikeAnyString_co')
+
+  1            STORE_SUBSCR
+
+100   L20:     LOAD_SMALL_INT          19
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L21)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              20 ('__Float64_co')
+
+  1            STORE_SUBSCR
+
+101   L21:     LOAD_SMALL_INT          20
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L22)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              21 ('__Complex128_co')
+
+  1            STORE_SUBSCR
+
+102   L22:     LOAD_SMALL_INT          21
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L23)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              22 ('_ArrayLikeFloat64_co')
+
+  1            STORE_SUBSCR
+
+103   L23:     LOAD_SMALL_INT          22
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L24)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              23 ('_ArrayLikeComplex128_co')
+
+  1            STORE_SUBSCR
+
+106   L24:     LOAD_SMALL_INT          23
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L25)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              24 ('_ArrayLikeInt')
+
+  1            STORE_SUBSCR
+      L25:     RETURN_VALUE

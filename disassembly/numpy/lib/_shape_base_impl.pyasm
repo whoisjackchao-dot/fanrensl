@@ -1,0 +1,4186 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_shape_base_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\lib\_shape_base_impl.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('atleast_3d', 'overrides', 'vstack')
+#   3: ('_array_converter',)
+#   4: ('reshape', 'transpose')
+#   5: ('normalize_axis_index',)
+#   6: ('array', 'asanyarray', 'asarray', 'normalize_axis_tuple', 'zeros', 'zeros_like')
+#   7: ('set_module',)
+#   8: ('_arrays_for_stack_dispatcher',)
+#   9: ('ndindex',)
+#   10: ('matrix',)
+#   11: 'numpy'
+#   12: ('module',)
+#   13: <code object _make_along_axis_idx at 0x129294e0, file "numpy\lib\_shape_base_impl.py", line 34>
+#   14: <code object _take_along_axis_dispatcher at 0x7987c958edb0, file "numpy\lib\_shape_base_impl.py", line 57>
+#   15: <code object take_along_axis at 0x7987c99828b0, file "numpy\lib\_shape_base_impl.py", line 61>
+#   16: <code object _put_along_axis_dispatcher at 0x7987c941d0d0, file "numpy\lib\_shape_base_impl.py", line 185>
+#   17: <code object put_along_axis at 0x7987c99837e0, file "numpy\lib\_shape_base_impl.py", line 189>
+#   18: <code object _apply_along_axis_dispatcher at 0x7987c941d1b0, file "numpy\lib\_shape_base_impl.py", line 277>
+#   19: <code object apply_along_axis at 0x128d9f00, file "numpy\lib\_shape_base_impl.py", line 281>
+#   20: <code object _apply_over_axes_dispatcher at 0x7987c941cff0, file "numpy\lib\_shape_base_impl.py", line 422>
+#   21: <code object apply_over_axes at 0x128ead90, file "numpy\lib\_shape_base_impl.py", line 426>
+#   22: <code object _expand_dims_dispatcher at 0x7987c94d1df0, file "numpy\lib\_shape_base_impl.py", line 514>
+#   23: <code object expand_dims at 0x128e5ff0, file "numpy\lib\_shape_base_impl.py", line 518>
+#   24: 'dtype'
+#   25: 'casting'
+#   26: 'same_kind'
+#   27: <code object row_stack at 0x7987c997bcc0, file "numpy\lib\_shape_base_impl.py", line 609>
+#   28: <code object _column_stack_dispatcher at 0x7987c9486010, file "numpy\lib\_shape_base_impl.py", line 624>
+#   29: <code object column_stack at 0x7987c9494c00, file "numpy\lib\_shape_base_impl.py", line 628>
+#   30: <code object _dstack_dispatcher at 0x7987c94864c0, file "numpy\lib\_shape_base_impl.py", line 672>
+#   31: <code object dstack at 0x7987c9595290, file "numpy\lib\_shape_base_impl.py", line 676>
+#   32: <code object _replace_zero_by_x_arrays at 0x12899c00, file "numpy\lib\_shape_base_impl.py", line 736>
+#   33: <code object _array_split_dispatcher at 0x7987c94d0e30, file "numpy\lib\_shape_base_impl.py", line 745>
+#   34: <code object array_split at 0x12929990, file "numpy\lib\_shape_base_impl.py", line 749>
+#   35: <code object _split_dispatcher at 0x7987c94d18b0, file "numpy\lib\_shape_base_impl.py", line 806>
+#   36: <code object split at 0x7987c95fed80, file "numpy\lib\_shape_base_impl.py", line 810>
+#   37: <code object _hvdsplit_dispatcher at 0x7987c94d1450, file "numpy\lib\_shape_base_impl.py", line 889>
+#   38: <code object hsplit at 0x7987c997f9b0, file "numpy\lib\_shape_base_impl.py", line 893>
+#   39: <code object vsplit at 0x7987c95816b0, file "numpy\lib\_shape_base_impl.py", line 964>
+#   40: <code object dsplit at 0x7987c95811b0, file "numpy\lib\_shape_base_impl.py", line 1018>
+#   41: <code object get_array_wrap at 0x7987c9942a30, file "numpy\lib\_shape_base_impl.py", line 1064>
+#   42: <code object _kron_dispatcher at 0x7987c94d1370, file "numpy\lib\_shape_base_impl.py", line 1088>
+#   43: <code object kron at 0x12929d40, file "numpy\lib\_shape_base_impl.py", line 1092>
+#   44: <code object _tile_dispatcher at 0x7987c94d1fb0, file "numpy\lib\_shape_base_impl.py", line 1207>
+#   45: <code object tile at 0x12921f00, file "numpy\lib\_shape_base_impl.py", line 1211>
+#   46: ('column_stack', 'row_stack', 'dstack', 'array_split', 'split', 'hsplit', 'vsplit', 'dsplit', 'apply_over_axes', 'expand_dims', 'apply_along_axis', 'kron', 'tile', 'take_along_axis', 'put_along_axis')
+#   47: (None,)
+#   48: (-1,)
+#   49: (0,)
+
+# Names:
+#   0: functools
+#   1: warnings
+#   2: numpy._core.numeric
+#   3: _core
+#   4: numeric
+#   5: _nx
+#   6: numpy._core
+#   7: atleast_3d
+#   8: overrides
+#   9: vstack
+#   10: numpy._core._multiarray_umath
+#   11: _array_converter
+#   12: numpy._core.fromnumeric
+#   13: reshape
+#   14: transpose
+#   15: numpy._core.multiarray
+#   16: normalize_axis_index
+#   17: array
+#   18: asanyarray
+#   19: asarray
+#   20: normalize_axis_tuple
+#   21: zeros
+#   22: zeros_like
+#   23: numpy._core.overrides
+#   24: set_module
+#   25: numpy._core.shape_base
+#   26: _arrays_for_stack_dispatcher
+#   27: numpy.lib._index_tricks_impl
+#   28: ndindex
+#   29: numpy.matrixlib.defmatrix
+#   30: matrix
+#   31: __all__
+#   32: partial
+#   33: array_function_dispatch
+#   34: _make_along_axis_idx
+#   35: _take_along_axis_dispatcher
+#   36: take_along_axis
+#   37: _put_along_axis_dispatcher
+#   38: put_along_axis
+#   39: _apply_along_axis_dispatcher
+#   40: apply_along_axis
+#   41: _apply_over_axes_dispatcher
+#   42: apply_over_axes
+#   43: _expand_dims_dispatcher
+#   44: expand_dims
+#   45: row_stack
+#   46: __doc__
+#   47: _column_stack_dispatcher
+#   48: column_stack
+#   49: _dstack_dispatcher
+#   50: dstack
+#   51: _replace_zero_by_x_arrays
+#   52: _array_split_dispatcher
+#   53: array_split
+#   54: _split_dispatcher
+#   55: split
+#   56: _hvdsplit_dispatcher
+#   57: hsplit
+#   58: vsplit
+#   59: dsplit
+#   60: get_array_wrap
+#   61: _kron_dispatcher
+#   62: kron
+#   63: _tile_dispatcher
+#   64: tile
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (functools)
+               STORE_NAME               0 (functools)
+
+   2           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (warnings)
+               STORE_NAME               1 (warnings)
+
+   4           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (numpy._core.numeric)
+               IMPORT_FROM              3 (_core)
+               SWAP                     2
+               POP_TOP
+               IMPORT_FROM              4 (numeric)
+               STORE_NAME               5 (_nx)
+               POP_TOP
+
+   5           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('atleast_3d', 'overrides', 'vstack'))
+               IMPORT_NAME              6 (numpy._core)
+               IMPORT_FROM              7 (atleast_3d)
+               STORE_NAME               7 (atleast_3d)
+               IMPORT_FROM              8 (overrides)
+               STORE_NAME               8 (overrides)
+               IMPORT_FROM              9 (vstack)
+               STORE_NAME               9 (vstack)
+               POP_TOP
+
+   6           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('_array_converter',))
+               IMPORT_NAME             10 (numpy._core._multiarray_umath)
+               IMPORT_FROM             11 (_array_converter)
+               STORE_NAME              11 (_array_converter)
+               POP_TOP
+
+   7           LOAD_SMALL_INT           0
+               LOAD_CONST               4 (('reshape', 'transpose'))
+               IMPORT_NAME             12 (numpy._core.fromnumeric)
+               IMPORT_FROM             13 (reshape)
+               STORE_NAME              13 (reshape)
+               IMPORT_FROM             14 (transpose)
+               STORE_NAME              14 (transpose)
+               POP_TOP
+
+   8           LOAD_SMALL_INT           0
+               LOAD_CONST               5 (('normalize_axis_index',))
+               IMPORT_NAME             15 (numpy._core.multiarray)
+               IMPORT_FROM             16 (normalize_axis_index)
+               STORE_NAME              16 (normalize_axis_index)
+               POP_TOP
+
+   9           LOAD_SMALL_INT           0
+               LOAD_CONST               6 (('array', 'asanyarray', 'asarray', 'normalize_axis_tuple', 'zeros', 'zeros_like'))
+               IMPORT_NAME              2 (numpy._core.numeric)
+               IMPORT_FROM             17 (array)
+               STORE_NAME              17 (array)
+               IMPORT_FROM             18 (asanyarray)
+               STORE_NAME              18 (asanyarray)
+               IMPORT_FROM             19 (asarray)
+               STORE_NAME              19 (asarray)
+               IMPORT_FROM             20 (normalize_axis_tuple)
+               STORE_NAME              20 (normalize_axis_tuple)
+               IMPORT_FROM             21 (zeros)
+               STORE_NAME              21 (zeros)
+               IMPORT_FROM             22 (zeros_like)
+               STORE_NAME              22 (zeros_like)
+               POP_TOP
+
+  17           LOAD_SMALL_INT           0
+               LOAD_CONST               7 (('set_module',))
+               IMPORT_NAME             23 (numpy._core.overrides)
+               IMPORT_FROM             24 (set_module)
+               STORE_NAME              24 (set_module)
+               POP_TOP
+
+  18           LOAD_SMALL_INT           0
+               LOAD_CONST               8 (('_arrays_for_stack_dispatcher',))
+               IMPORT_NAME             25 (numpy._core.shape_base)
+               IMPORT_FROM             26 (_arrays_for_stack_dispatcher)
+               STORE_NAME              26 (_arrays_for_stack_dispatcher)
+               POP_TOP
+
+  19           LOAD_SMALL_INT           0
+               LOAD_CONST               9 (('ndindex',))
+               IMPORT_NAME             27 (numpy.lib._index_tricks_impl)
+               IMPORT_FROM             28 (ndindex)
+               STORE_NAME              28 (ndindex)
+               POP_TOP
+
+  20           LOAD_SMALL_INT           0
+               LOAD_CONST              10 (('matrix',))
+               IMPORT_NAME             29 (numpy.matrixlib.defmatrix)
+               IMPORT_FROM             30 (matrix)
+               STORE_NAME              30 (matrix)
+               POP_TOP
+
+  22           BUILD_LIST               0
+               LOAD_CONST              46 (('column_stack', 'row_stack', 'dstack', 'array_split', 'split', 'hsplit', 'vsplit', 'dsplit', 'apply_over_axes', 'expand_dims', 'apply_along_axis', 'kron', 'tile', 'take_along_axis', 'put_along_axis'))
+               LIST_EXTEND              1
+               STORE_NAME              31 (__all__)
+
+  30           LOAD_NAME                0 (functools)
+               LOAD_ATTR               64 (partial)
+               PUSH_NULL
+
+  31           LOAD_NAME                8 (overrides)
+               LOAD_ATTR               66 (array_function_dispatch)
+               LOAD_CONST              11 ('numpy')
+
+  30           LOAD_CONST              12 (('module',))
+               CALL_KW                  2
+               STORE_NAME              33 (array_function_dispatch)
+
+  34           LOAD_CONST              13 (<code object _make_along_axis_idx at 0x129294e0, file "numpy\lib\_shape_base_impl.py", line 34>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (_make_along_axis_idx)
+
+  57           LOAD_CONST              47 ((None,))
+               LOAD_CONST              14 (<code object _take_along_axis_dispatcher at 0x7987c958edb0, file "numpy\lib\_shape_base_impl.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              35 (_take_along_axis_dispatcher)
+
+  61           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               35 (_take_along_axis_dispatcher)
+               CALL                     1
+
+  62           LOAD_CONST              48 ((-1,))
+               LOAD_CONST              15 (<code object take_along_axis at 0x7987c99828b0, file "numpy\lib\_shape_base_impl.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+  61           CALL                     0
+
+  62           STORE_NAME              36 (take_along_axis)
+
+ 185           LOAD_CONST              16 (<code object _put_along_axis_dispatcher at 0x7987c941d0d0, file "numpy\lib\_shape_base_impl.py", line 185>)
+               MAKE_FUNCTION
+               STORE_NAME              37 (_put_along_axis_dispatcher)
+
+ 189           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               37 (_put_along_axis_dispatcher)
+               CALL                     1
+
+ 190           LOAD_CONST              17 (<code object put_along_axis at 0x7987c99837e0, file "numpy\lib\_shape_base_impl.py", line 189>)
+               MAKE_FUNCTION
+
+ 189           CALL                     0
+
+ 190           STORE_NAME              38 (put_along_axis)
+
+ 277           LOAD_CONST              18 (<code object _apply_along_axis_dispatcher at 0x7987c941d1b0, file "numpy\lib\_shape_base_impl.py", line 277>)
+               MAKE_FUNCTION
+               STORE_NAME              39 (_apply_along_axis_dispatcher)
+
+ 281           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               39 (_apply_along_axis_dispatcher)
+               CALL                     1
+
+ 282           LOAD_CONST              19 (<code object apply_along_axis at 0x128d9f00, file "numpy\lib\_shape_base_impl.py", line 281>)
+               MAKE_FUNCTION
+
+ 281           CALL                     0
+
+ 282           STORE_NAME              40 (apply_along_axis)
+
+ 422           LOAD_CONST              20 (<code object _apply_over_axes_dispatcher at 0x7987c941cff0, file "numpy\lib\_shape_base_impl.py", line 422>)
+               MAKE_FUNCTION
+               STORE_NAME              41 (_apply_over_axes_dispatcher)
+
+ 426           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               41 (_apply_over_axes_dispatcher)
+               CALL                     1
+
+ 427           LOAD_CONST              21 (<code object apply_over_axes at 0x128ead90, file "numpy\lib\_shape_base_impl.py", line 426>)
+               MAKE_FUNCTION
+
+ 426           CALL                     0
+
+ 427           STORE_NAME              42 (apply_over_axes)
+
+ 514           LOAD_CONST              22 (<code object _expand_dims_dispatcher at 0x7987c94d1df0, file "numpy\lib\_shape_base_impl.py", line 514>)
+               MAKE_FUNCTION
+               STORE_NAME              43 (_expand_dims_dispatcher)
+
+ 518           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               43 (_expand_dims_dispatcher)
+               CALL                     1
+
+ 519           LOAD_CONST              23 (<code object expand_dims at 0x128e5ff0, file "numpy\lib\_shape_base_impl.py", line 518>)
+               MAKE_FUNCTION
+
+ 518           CALL                     0
+
+ 519           STORE_NAME              44 (expand_dims)
+
+ 609           LOAD_NAME               24 (set_module)
+               PUSH_NULL
+               LOAD_CONST              11 ('numpy')
+               CALL                     1
+
+ 610           LOAD_CONST              24 ('dtype')
+               LOAD_CONST               1 (None)
+               LOAD_CONST              25 ('casting')
+               LOAD_CONST              26 ('same_kind')
+               BUILD_MAP                2
+               LOAD_CONST              27 (<code object row_stack at 0x7987c997bcc0, file "numpy\lib\_shape_base_impl.py", line 609>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+
+ 609           CALL                     0
+
+ 610           STORE_NAME              45 (row_stack)
+
+ 621           LOAD_NAME                9 (vstack)
+               LOAD_ATTR               92 (__doc__)
+               LOAD_NAME               45 (row_stack)
+               STORE_ATTR              46 (__doc__)
+
+ 624           LOAD_CONST              28 (<code object _column_stack_dispatcher at 0x7987c9486010, file "numpy\lib\_shape_base_impl.py", line 624>)
+               MAKE_FUNCTION
+               STORE_NAME              47 (_column_stack_dispatcher)
+
+ 628           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               47 (_column_stack_dispatcher)
+               CALL                     1
+
+ 629           LOAD_CONST              29 (<code object column_stack at 0x7987c9494c00, file "numpy\lib\_shape_base_impl.py", line 628>)
+               MAKE_FUNCTION
+
+ 628           CALL                     0
+
+ 629           STORE_NAME              48 (column_stack)
+
+ 672           LOAD_CONST              30 (<code object _dstack_dispatcher at 0x7987c94864c0, file "numpy\lib\_shape_base_impl.py", line 672>)
+               MAKE_FUNCTION
+               STORE_NAME              49 (_dstack_dispatcher)
+
+ 676           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               49 (_dstack_dispatcher)
+               CALL                     1
+
+ 677           LOAD_CONST              31 (<code object dstack at 0x7987c9595290, file "numpy\lib\_shape_base_impl.py", line 676>)
+               MAKE_FUNCTION
+
+ 676           CALL                     0
+
+ 677           STORE_NAME              50 (dstack)
+
+ 736           LOAD_CONST              32 (<code object _replace_zero_by_x_arrays at 0x12899c00, file "numpy\lib\_shape_base_impl.py", line 736>)
+               MAKE_FUNCTION
+               STORE_NAME              51 (_replace_zero_by_x_arrays)
+
+ 745           LOAD_CONST              47 ((None,))
+               LOAD_CONST              33 (<code object _array_split_dispatcher at 0x7987c94d0e30, file "numpy\lib\_shape_base_impl.py", line 745>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              52 (_array_split_dispatcher)
+
+ 749           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               52 (_array_split_dispatcher)
+               CALL                     1
+
+ 750           LOAD_CONST              49 ((0,))
+               LOAD_CONST              34 (<code object array_split at 0x12929990, file "numpy\lib\_shape_base_impl.py", line 749>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 749           CALL                     0
+
+ 750           STORE_NAME              53 (array_split)
+
+ 806           LOAD_CONST              47 ((None,))
+               LOAD_CONST              35 (<code object _split_dispatcher at 0x7987c94d18b0, file "numpy\lib\_shape_base_impl.py", line 806>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              54 (_split_dispatcher)
+
+ 810           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               54 (_split_dispatcher)
+               CALL                     1
+
+ 811           LOAD_CONST              49 ((0,))
+               LOAD_CONST              36 (<code object split at 0x7987c95fed80, file "numpy\lib\_shape_base_impl.py", line 810>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 810           CALL                     0
+
+ 811           STORE_NAME              55 (split)
+
+ 889           LOAD_CONST              37 (<code object _hvdsplit_dispatcher at 0x7987c94d1450, file "numpy\lib\_shape_base_impl.py", line 889>)
+               MAKE_FUNCTION
+               STORE_NAME              56 (_hvdsplit_dispatcher)
+
+ 893           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               56 (_hvdsplit_dispatcher)
+               CALL                     1
+
+ 894           LOAD_CONST              38 (<code object hsplit at 0x7987c997f9b0, file "numpy\lib\_shape_base_impl.py", line 893>)
+               MAKE_FUNCTION
+
+ 893           CALL                     0
+
+ 894           STORE_NAME              57 (hsplit)
+
+ 964           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               56 (_hvdsplit_dispatcher)
+               CALL                     1
+
+ 965           LOAD_CONST              39 (<code object vsplit at 0x7987c95816b0, file "numpy\lib\_shape_base_impl.py", line 964>)
+               MAKE_FUNCTION
+
+ 964           CALL                     0
+
+ 965           STORE_NAME              58 (vsplit)
+
+1018           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               56 (_hvdsplit_dispatcher)
+               CALL                     1
+
+1019           LOAD_CONST              40 (<code object dsplit at 0x7987c95811b0, file "numpy\lib\_shape_base_impl.py", line 1018>)
+               MAKE_FUNCTION
+
+1018           CALL                     0
+
+1019           STORE_NAME              59 (dsplit)
+
+1064           LOAD_CONST              41 (<code object get_array_wrap at 0x7987c9942a30, file "numpy\lib\_shape_base_impl.py", line 1064>)
+               MAKE_FUNCTION
+               STORE_NAME              60 (get_array_wrap)
+
+1088           LOAD_CONST              42 (<code object _kron_dispatcher at 0x7987c94d1370, file "numpy\lib\_shape_base_impl.py", line 1088>)
+               MAKE_FUNCTION
+               STORE_NAME              61 (_kron_dispatcher)
+
+1092           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               61 (_kron_dispatcher)
+               CALL                     1
+
+1093           LOAD_CONST              43 (<code object kron at 0x12929d40, file "numpy\lib\_shape_base_impl.py", line 1092>)
+               MAKE_FUNCTION
+
+1092           CALL                     0
+
+1093           STORE_NAME              62 (kron)
+
+1207           LOAD_CONST              44 (<code object _tile_dispatcher at 0x7987c94d1fb0, file "numpy\lib\_shape_base_impl.py", line 1207>)
+               MAKE_FUNCTION
+               STORE_NAME              63 (_tile_dispatcher)
+
+1211           LOAD_NAME               33 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               63 (_tile_dispatcher)
+               CALL                     1
+
+1212           LOAD_CONST              45 (<code object tile at 0x12921f00, file "numpy\lib\_shape_base_impl.py", line 1211>)
+               MAKE_FUNCTION
+
+1211           CALL                     0
+
+1212           STORE_NAME              64 (tile)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _make_along_axis_idx at 0x129294e0, file "numpy\lib\_shape_base_impl.py", line 34>:
+ 34           RESUME                   0
+
+ 36           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                4 (dtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                6 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L1)
+              NOT_TAKEN
+
+ 37           LOAD_GLOBAL              9 (IndexError + NULL)
+              LOAD_CONST               0 ('`indices` must be an integer array')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 38   L1:     LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr_shape)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 39           LOAD_GLOBAL             15 (ValueError + NULL)
+
+ 40           LOAD_CONST               1 ('`indices` and `arr` must have the same number of dimensions')
+
+ 39           CALL                     1
+              RAISE_VARARGS            1
+
+ 41   L2:     LOAD_CONST               3 ((1,))
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              BINARY_OP                5 (*)
+              STORE_FAST               3 (shape_ones)
+
+ 42           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL             19 (range + NULL)
+              LOAD_FAST_BORROW         2 (axis)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               2 (None)
+              BUILD_LIST               1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL             19 (range + NULL)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              CALL                     2
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (dest_dims)
+
+ 46           BUILD_LIST               0
+              STORE_FAST               5 (fancy_index)
+
+ 47           LOAD_GLOBAL             21 (zip + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (dest_dims, arr_shape)
+              CALL                     2
+              GET_ITER
+      L3:     FOR_ITER               108 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (dim, n)
+
+ 48           LOAD_FAST_BORROW         6 (dim)
+              POP_JUMP_IF_NOT_NONE    20 (to L4)
+              NOT_TAKEN
+
+ 49           LOAD_FAST_BORROW         5 (fancy_index)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (indices)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           28 (to L3)
+
+ 51   L4:     LOAD_FAST_BORROW         3 (shape_ones)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         6 (dim)
+              BINARY_SLICE
+              LOAD_CONST               4 ((-1,))
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (shape_ones, dim)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (ind_shape)
+
+ 52           LOAD_FAST_BORROW         5 (fancy_index)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               24 (arange)
+              PUSH_NULL
+              LOAD_FAST_BORROW         7 (n)
+              CALL                     1
+              LOAD_ATTR               27 (reshape + NULL|self)
+              LOAD_FAST_BORROW         8 (ind_shape)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          110 (to L3)
+
+ 47   L5:     END_FOR
+              POP_ITER
+
+ 54           LOAD_GLOBAL             29 (tuple + NULL)
+              LOAD_FAST_BORROW         5 (fancy_index)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _take_along_axis_dispatcher at 0x7987c958edb0, file "numpy\lib\_shape_base_impl.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (arr, indices)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object take_along_axis at 0x7987c99828b0, file "numpy\lib\_shape_base_impl.py", line 61>:
+ 61           RESUME                   0
+
+170           LOAD_FAST_BORROW         2 (axis)
+              POP_JUMP_IF_NOT_NONE    56 (to L2)
+              NOT_TAKEN
+
+171           LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+172           LOAD_GLOBAL              3 (ValueError + NULL)
+
+173           LOAD_CONST               1 ('when axis=None, `indices` must have a single dimension.')
+
+172           CALL                     1
+              RAISE_VARARGS            1
+
+174   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                4 (flat)
+              STORE_FAST               0 (arr)
+
+175           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              CALL                     1
+              BUILD_TUPLE              1
+              STORE_FAST               3 (arr_shape)
+
+176           LOAD_SMALL_INT           0
+              STORE_FAST               2 (axis)
+              JUMP_FORWARD            33 (to L3)
+
+178   L2:     LOAD_GLOBAL              9 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (axis, arr)
+              LOAD_ATTR                0 (ndim)
+              CALL                     2
+              STORE_FAST               2 (axis)
+
+179           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               10 (shape)
+              STORE_FAST               3 (arr_shape)
+
+182   L3:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_GLOBAL             13 (_make_along_axis_idx + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (arr_shape, indices)
+              LOAD_FAST_BORROW         2 (axis)
+              CALL                     3
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object _put_along_axis_dispatcher at 0x7987c941d0d0, file "numpy\lib\_shape_base_impl.py", line 185>:
+185           RESUME                   0
+
+186           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (arr, indices)
+              LOAD_FAST_BORROW         2 (values)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object put_along_axis at 0x7987c99837e0, file "numpy\lib\_shape_base_impl.py", line 189>:
+189           RESUME                   0
+
+262           LOAD_FAST_BORROW         3 (axis)
+              POP_JUMP_IF_NOT_NONE    56 (to L2)
+              NOT_TAKEN
+
+263           LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              3 (ValueError + NULL)
+
+265           LOAD_CONST               2 ('when axis=None, `indices` must have a single dimension.')
+
+264           CALL                     1
+              RAISE_VARARGS            1
+
+266   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                4 (flat)
+              STORE_FAST               0 (arr)
+
+267           LOAD_SMALL_INT           0
+              STORE_FAST               3 (axis)
+
+268           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              CALL                     1
+              BUILD_TUPLE              1
+              STORE_FAST               4 (arr_shape)
+              JUMP_FORWARD            33 (to L3)
+
+270   L2:     LOAD_GLOBAL              9 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (axis, arr)
+              LOAD_ATTR                0 (ndim)
+              CALL                     2
+              STORE_FAST               3 (axis)
+
+271           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               10 (shape)
+              STORE_FAST               4 (arr_shape)
+
+274   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (values, arr)
+              LOAD_GLOBAL             13 (_make_along_axis_idx + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (arr_shape, indices)
+              LOAD_FAST_BORROW         3 (axis)
+              CALL                     3
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _apply_along_axis_dispatcher at 0x7987c941d1b0, file "numpy\lib\_shape_base_impl.py", line 277>:
+277           RESUME                   0
+
+278           LOAD_FAST_BORROW         2 (arr)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object apply_along_axis at 0x128d9f00, file "numpy\lib\_shape_base_impl.py", line 281>:
+ 281           RESUME                   0
+
+ 371           LOAD_GLOBAL              1 (_array_converter + NULL)
+               LOAD_FAST_BORROW         2 (arr)
+               CALL                     1
+               STORE_FAST               5 (conv)
+
+ 372           LOAD_FAST_BORROW         5 (conv)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               STORE_FAST               2 (arr)
+
+ 374           LOAD_FAST_BORROW         2 (arr)
+               LOAD_ATTR                2 (ndim)
+               STORE_FAST               6 (nd)
+
+ 375           LOAD_GLOBAL              5 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (axis, nd)
+               CALL                     2
+               STORE_FAST               1 (axis)
+
+ 378           LOAD_GLOBAL              7 (list + NULL)
+               LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW         6 (nd)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               7 (in_dims)
+
+ 379           LOAD_GLOBAL             11 (transpose + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (arr, in_dims)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         1 (axis)
+               BINARY_SLICE
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 113 (in_dims, axis)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         1 (axis)
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               CALL                     2
+               STORE_FAST               8 (inarr_view)
+
+ 383           LOAD_GLOBAL             13 (ndindex + NULL)
+               LOAD_FAST_BORROW         8 (inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST               9 (inds)
+
+ 384           LOAD_CONST               2 (<code object <genexpr> at 0x7987c942d8a0, file "numpy\lib\_shape_base_impl.py", line 384>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         9 (inds)
+               GET_ITER
+               CALL                     0
+               STORE_FAST               9 (inds)
+
+ 387           NOP
+
+ 388   L1:     LOAD_GLOBAL             17 (next + NULL)
+               LOAD_FAST_BORROW         9 (inds)
+               CALL                     1
+               STORE_FAST              10 (ind0)
+
+ 393   L2:     LOAD_GLOBAL             23 (asanyarray + NULL)
+               LOAD_FAST                0 (func1d)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    138 (inarr_view, ind0)
+               BINARY_OP               26 ([])
+               BUILD_LIST               1
+               LOAD_FAST                3 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                4 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               CALL                     1
+               STORE_FAST              11 (res)
+
+ 399           LOAD_GLOBAL             25 (isinstance + NULL)
+               LOAD_FAST               11 (res)
+               LOAD_GLOBAL             26 (matrix)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        44 (to L3)
+               NOT_TAKEN
+
+ 400           LOAD_GLOBAL             29 (zeros_like + NULL)
+               LOAD_FAST_LOAD_FAST    184 (res, inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               14 (shape)
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (('shape',))
+               CALL_KW                  2
+               STORE_FAST              12 (buff)
+               JUMP_FORWARD            53 (to L4)
+
+ 403   L3:     LOAD_GLOBAL             31 (zeros + NULL)
+               LOAD_FAST                8 (inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               14 (shape)
+               BINARY_OP                0 (+)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               32 (dtype)
+               LOAD_CONST               5 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              12 (buff)
+
+ 406   L4:     LOAD_GLOBAL              7 (list + NULL)
+               LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               CALL                     1
+               CALL                     1
+               STORE_FAST              13 (buff_dims)
+
+ 408           LOAD_FAST               13 (buff_dims)
+               LOAD_SMALL_INT           0
+               LOAD_FAST                1 (axis)
+               BINARY_SLICE
+
+ 409           LOAD_FAST_LOAD_FAST    220 (buff_dims, buff)
+               LOAD_ATTR                2 (ndim)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR                2 (ndim)
+               BINARY_OP               10 (-)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               BINARY_SLICE
+
+ 408           BINARY_OP                0 (+)
+
+ 410           LOAD_FAST_LOAD_FAST    209 (buff_dims, axis)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR                2 (ndim)
+               BINARY_OP               10 (-)
+               BINARY_SLICE
+
+ 408           BINARY_OP                0 (+)
+
+ 407           STORE_FAST              14 (buff_permute)
+
+ 414           LOAD_FAST_LOAD_FAST    188 (res, buff)
+               LOAD_FAST               10 (ind0)
+               STORE_SUBSCR
+
+ 415           LOAD_FAST                9 (inds)
+               GET_ITER
+       L5:     FOR_ITER                32 (to L6)
+               STORE_FAST              15 (ind)
+
+ 416           LOAD_GLOBAL             23 (asanyarray + NULL)
+               LOAD_FAST                0 (func1d)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    143 (inarr_view, ind)
+               BINARY_OP               26 ([])
+               BUILD_LIST               1
+               LOAD_FAST                3 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                4 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               CALL                     1
+               LOAD_FAST_LOAD_FAST    207 (buff, ind)
+               STORE_SUBSCR
+               JUMP_BACKWARD           34 (to L5)
+
+ 415   L6:     END_FOR
+               POP_ITER
+
+ 418           LOAD_GLOBAL             11 (transpose + NULL)
+               LOAD_FAST_LOAD_FAST    206 (buff, buff_permute)
+               CALL                     2
+               STORE_FAST              11 (res)
+
+ 419           LOAD_FAST                5 (conv)
+               LOAD_ATTR               35 (wrap + NULL|self)
+               LOAD_FAST               11 (res)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L7:     PUSH_EXC_INFO
+
+ 389           LOAD_GLOBAL             18 (StopIteration)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       14 (to L8)
+               NOT_TAKEN
+               POP_TOP
+
+ 390           LOAD_GLOBAL             21 (ValueError + NULL)
+
+ 391           LOAD_CONST               3 ('Cannot apply_along_axis when any iteration dimensions are 0')
+
+ 390           CALL                     1
+
+ 392           LOAD_CONST               1 (None)
+
+ 390           RAISE_VARARGS            2
+
+ 389   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "numpy\lib\_shape_base_impl.py", line 384>:
+ 384           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                18 (to L3)
+               STORE_FAST_LOAD_FAST    17 (ind, ind)
+               LOAD_GLOBAL              0 (Ellipsis)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _apply_over_axes_dispatcher at 0x7987c941cff0, file "numpy\lib\_shape_base_impl.py", line 422>:
+422           RESUME                   0
+
+423           LOAD_FAST_BORROW         1 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object apply_over_axes at 0x128ead90, file "numpy\lib\_shape_base_impl.py", line 426>:
+426           RESUME                   0
+
+493           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         1 (a)
+              CALL                     1
+              STORE_FAST               3 (val)
+
+494           LOAD_FAST_BORROW         1 (a)
+              LOAD_ATTR                2 (ndim)
+              STORE_FAST               4 (N)
+
+495           LOAD_GLOBAL              5 (array + NULL)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     1
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        4 (to L1)
+              NOT_TAKEN
+
+496           LOAD_FAST_BORROW         2 (axes)
+              BUILD_TUPLE              1
+              STORE_FAST               2 (axes)
+
+497   L1:     LOAD_FAST_BORROW         2 (axes)
+              GET_ITER
+      L2:     FOR_ITER               109 (to L6)
+              STORE_FAST               5 (axis)
+
+498           LOAD_FAST_BORROW         5 (axis)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        9 (to L3)
+              NOT_TAKEN
+
+499           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (N, axis)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (axis)
+
+500   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (val, axis)
+              BUILD_TUPLE              2
+              STORE_FAST               6 (args)
+
+501           LOAD_FAST_BORROW         0 (func)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               7 (res)
+
+502           LOAD_FAST_BORROW         7 (res)
+              LOAD_ATTR                2 (ndim)
+              LOAD_FAST_BORROW         3 (val)
+              LOAD_ATTR                2 (ndim)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+503           LOAD_FAST                7 (res)
+              STORE_FAST               3 (val)
+              JUMP_BACKWARD           58 (to L2)
+
+505   L4:     LOAD_GLOBAL              7 (expand_dims + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (res, axis)
+              CALL                     2
+              STORE_FAST               7 (res)
+
+506           LOAD_FAST_BORROW         7 (res)
+              LOAD_ATTR                2 (ndim)
+              LOAD_FAST_BORROW         3 (val)
+              LOAD_ATTR                2 (ndim)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L5)
+              NOT_TAKEN
+
+507           LOAD_FAST                7 (res)
+              STORE_FAST               3 (val)
+              JUMP_BACKWARD          100 (to L2)
+
+509   L5:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               1 ('function is not returning an array of the correct shape')
+              CALL                     1
+              RAISE_VARARGS            1
+
+497   L6:     END_FOR
+              POP_ITER
+
+511           LOAD_FAST_BORROW         3 (val)
+              RETURN_VALUE
+
+Disassembly of <code object _expand_dims_dispatcher at 0x7987c94d1df0, file "numpy\lib\_shape_base_impl.py", line 514>:
+514           RESUME                   0
+
+515           LOAD_FAST_BORROW         0 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object expand_dims at 0x128e5ff0, file "numpy\lib\_shape_base_impl.py", line 518>:
+ 518            RESUME                   0
+
+ 591            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_GLOBAL              2 (matrix)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L1)
+                NOT_TAKEN
+
+ 592            LOAD_GLOBAL              5 (asarray + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     1
+                STORE_FAST               0 (a)
+                JUMP_FORWARD            11 (to L2)
+
+ 594    L1:     LOAD_GLOBAL              7 (asanyarray + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     1
+                STORE_FAST               0 (a)
+
+ 596    L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         1 (axis)
+                LOAD_GLOBAL              8 (tuple)
+                LOAD_GLOBAL             10 (list)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         4 (to L3)
+                NOT_TAKEN
+
+ 597            LOAD_FAST_BORROW         1 (axis)
+                BUILD_TUPLE              1
+                STORE_FAST               1 (axis)
+
+ 599    L3:     LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST_BORROW         1 (axis)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               14 (ndim)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (out_ndim)
+
+ 600            LOAD_GLOBAL             17 (normalize_axis_tuple + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (axis, out_ndim)
+                CALL                     2
+                STORE_FAST               1 (axis)
+
+ 602            LOAD_GLOBAL             19 (iter + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               20 (shape)
+                CALL                     1
+                STORE_FAST               3 (shape_it)
+
+ 603            LOAD_GLOBAL             23 (range + NULL)
+                LOAD_FAST_BORROW         2 (out_ndim)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (ax)
+                SWAP                     2
+        L4:     BUILD_LIST               0
+                SWAP                     2
+        L5:     FOR_ITER                22 (to L8)
+                STORE_FAST_LOAD_FAST    68 (ax, ax)
+                LOAD_FAST_BORROW         1 (axis)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                LOAD_SMALL_INT           1
+                JUMP_FORWARD            10 (to L7)
+        L6:     LOAD_GLOBAL             25 (next + NULL)
+                LOAD_FAST_BORROW         3 (shape_it)
+                CALL                     1
+        L7:     LIST_APPEND              2
+                JUMP_BACKWARD           24 (to L5)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST               5 (shape)
+                STORE_FAST               4 (ax)
+
+ 605            LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               27 (reshape + NULL|self)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 603            SWAP                     2
+                STORE_FAST               4 (ax)
+                RERAISE                  0
+ExceptionTable:
+  L4 to L9 -> L10 [2]
+
+Disassembly of <code object row_stack at 0x7987c997bcc0, file "numpy\lib\_shape_base_impl.py", line 609>:
+609           RESUME                   0
+
+612           LOAD_GLOBAL              0 (warnings)
+              LOAD_ATTR                2 (warn)
+              PUSH_NULL
+
+613           LOAD_CONST               0 ('`row_stack` alias is deprecated. Use `np.vstack` directly.')
+
+615           LOAD_GLOBAL              4 (DeprecationWarning)
+
+616           LOAD_SMALL_INT           2
+
+612           LOAD_CONST               1 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+618           LOAD_GLOBAL              7 (vstack + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (tup, dtype)
+              LOAD_FAST_BORROW         2 (casting)
+              LOAD_CONST               2 (('dtype', 'casting'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object _column_stack_dispatcher at 0x7987c9486010, file "numpy\lib\_shape_base_impl.py", line 624>:
+624           RESUME                   0
+
+625           LOAD_GLOBAL              1 (_arrays_for_stack_dispatcher + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object column_stack at 0x7987c9494c00, file "numpy\lib\_shape_base_impl.py", line 628>:
+628           RESUME                   0
+
+663           BUILD_LIST               0
+              STORE_FAST               1 (arrays)
+
+664           LOAD_FAST_BORROW         0 (tup)
+              GET_ITER
+      L1:     FOR_ITER                73 (to L3)
+              STORE_FAST               2 (v)
+
+665           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         2 (v)
+              CALL                     1
+              STORE_FAST               3 (arr)
+
+666           LOAD_FAST_BORROW         3 (arr)
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       26 (to L2)
+              NOT_TAKEN
+
+667           LOAD_GLOBAL              5 (array + NULL)
+              LOAD_FAST_BORROW         3 (arr)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (True)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               3 (('copy', 'subok', 'ndmin'))
+              CALL_KW                  4
+              LOAD_ATTR                6 (T)
+              STORE_FAST               3 (arr)
+
+668   L2:     LOAD_FAST_BORROW         1 (arrays)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         3 (arr)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           75 (to L1)
+
+664   L3:     END_FOR
+              POP_ITER
+
+669           LOAD_GLOBAL             10 (_nx)
+              LOAD_ATTR               12 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (arrays)
+              LOAD_SMALL_INT           1
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _dstack_dispatcher at 0x7987c94864c0, file "numpy\lib\_shape_base_impl.py", line 672>:
+672           RESUME                   0
+
+673           LOAD_GLOBAL              1 (_arrays_for_stack_dispatcher + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object dstack at 0x7987c9595290, file "numpy\lib\_shape_base_impl.py", line 676>:
+676           RESUME                   0
+
+730           LOAD_GLOBAL              1 (atleast_3d + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               1 (arrs)
+
+731           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (arrs)
+              LOAD_GLOBAL              4 (tuple)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         4 (to L1)
+              NOT_TAKEN
+
+732           LOAD_FAST_BORROW         1 (arrs)
+              BUILD_TUPLE              1
+              STORE_FAST               1 (arrs)
+
+733   L1:     LOAD_GLOBAL              6 (_nx)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (arrs)
+              LOAD_SMALL_INT           2
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _replace_zero_by_x_arrays at 0x12899c00, file "numpy\lib\_shape_base_impl.py", line 736>:
+736           RESUME                   0
+
+737           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST_BORROW         0 (sub_arys)
+              CALL                     1
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER               199 (to L4)
+              STORE_FAST               1 (i)
+
+738           LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                6 (ndim)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       45 (to L2)
+              NOT_TAKEN
+
+739           LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              STORE_SUBSCR
+              JUMP_BACKWARD           80 (to L1)
+
+740   L2:     LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               12 (sometrue)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               14 (equal)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               16 (shape)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_SMALL_INT           0
+              CALL                     2
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD          157 (to L1)
+
+741   L3:     LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              STORE_SUBSCR
+              JUMP_BACKWARD          201 (to L1)
+
+737   L4:     END_FOR
+              POP_ITER
+
+742           LOAD_FAST_BORROW         0 (sub_arys)
+              RETURN_VALUE
+
+Disassembly of <code object _array_split_dispatcher at 0x7987c94d0e30, file "numpy\lib\_shape_base_impl.py", line 745>:
+745           RESUME                   0
+
+746           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object array_split at 0x12929990, file "numpy\lib\_shape_base_impl.py", line 749>:
+ 749            RESUME                   0
+
+ 777            NOP
+
+ 778    L1:     LOAD_FAST_BORROW         0 (ary)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         2 (axis)
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (Ntotal)
+
+ 781    L2:     NOP
+
+ 783    L3:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST_BORROW         1 (indices_or_sections)
+                CALL                     1
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                STORE_FAST               4 (Nsections)
+
+ 784            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+                LOAD_GLOBAL              7 (list + NULL)
+                LOAD_FAST_BORROW         1 (indices_or_sections)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW         3 (Ntotal)
+                BUILD_LIST               1
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (div_points)
+
+ 796    L4:     BUILD_LIST               0
+                STORE_FAST               9 (sub_arys)
+
+ 797            LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               24 (swapaxes)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (ary, axis)
+                LOAD_SMALL_INT           0
+                CALL                     3
+                STORE_FAST              10 (sary)
+
+ 798            LOAD_GLOBAL             27 (range + NULL)
+                LOAD_FAST_BORROW         4 (Nsections)
+                CALL                     1
+                GET_ITER
+        L5:     FOR_ITER                67 (to L6)
+                STORE_FAST              11 (i)
+
+ 799            LOAD_FAST_BORROW_LOAD_FAST_BORROW 91 (div_points, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              12 (st)
+
+ 800            LOAD_FAST_BORROW_LOAD_FAST_BORROW 91 (div_points, i)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (end)
+
+ 801            LOAD_FAST_BORROW         9 (sub_arys)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               24 (swapaxes)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 172 (sary, st)
+                LOAD_FAST_BORROW        13 (end)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         2 (axis)
+                LOAD_SMALL_INT           0
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           69 (to L5)
+
+ 798    L6:     END_FOR
+                POP_ITER
+
+ 803            LOAD_FAST_BORROW         9 (sub_arys)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 779            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       15 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+ 780            LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                0 (ary)
+                CALL                     1
+                STORE_FAST               3 (Ntotal)
+        L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 179 (to L2)
+
+ 779    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     PUSH_EXC_INFO
+
+ 785            LOAD_GLOBAL              8 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      145 (to L14)
+                NOT_TAKEN
+                POP_TOP
+
+ 787            LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                1 (indices_or_sections)
+                CALL                     1
+                STORE_FAST               4 (Nsections)
+
+ 788            LOAD_FAST                4 (Nsections)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       13 (to L12)
+                NOT_TAKEN
+
+ 789            LOAD_GLOBAL             13 (ValueError + NULL)
+                LOAD_CONST               1 ('number sections must be larger than 0.')
+                CALL                     1
+                LOAD_CONST               2 (None)
+                RAISE_VARARGS            2
+
+ 790   L12:     LOAD_GLOBAL             15 (divmod + NULL)
+                LOAD_FAST_LOAD_FAST     52 (Ntotal, Nsections)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (Neach_section, extras)
+
+ 791            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+
+ 792            LOAD_FAST_LOAD_FAST    118 (extras, Neach_section)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+
+ 791            BINARY_OP                0 (+)
+
+ 793            LOAD_FAST_LOAD_FAST     71 (Nsections, extras)
+                BINARY_OP               10 (-)
+                LOAD_FAST                6 (Neach_section)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+
+ 791            BINARY_OP                0 (+)
+                STORE_FAST               8 (section_sizes)
+
+ 794            LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               18 (array)
+                PUSH_NULL
+                LOAD_FAST                8 (section_sizes)
+                LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               20 (intp)
+                LOAD_CONST               3 (('dtype',))
+                CALL_KW                  2
+                LOAD_ATTR               23 (cumsum + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (div_points)
+       L13:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 291 (to L4)
+
+ 785   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L3 to L4 -> L11 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+  L11 to L13 -> L15 [1] lasti
+  L14 to L15 -> L15 [1] lasti
+
+Disassembly of <code object _split_dispatcher at 0x7987c94d18b0, file "numpy\lib\_shape_base_impl.py", line 806>:
+806           RESUME                   0
+
+807           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object split at 0x7987c95fed80, file "numpy\lib\_shape_base_impl.py", line 810>:
+ 810           RESUME                   0
+
+ 878           NOP
+
+ 879   L1:     LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         1 (indices_or_sections)
+               CALL                     1
+               POP_TOP
+
+ 886   L2:     LOAD_GLOBAL              9 (array_split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_FAST_BORROW         2 (axis)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 880           LOAD_GLOBAL              2 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       51 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 881           LOAD_FAST                1 (indices_or_sections)
+               STORE_FAST               3 (sections)
+
+ 882           LOAD_FAST                0 (ary)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST                2 (axis)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (N)
+
+ 883           LOAD_FAST_LOAD_FAST     67 (N, sections)
+               BINARY_OP                6 (%)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       13 (to L4)
+               NOT_TAKEN
+
+ 884           LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 885           LOAD_CONST               1 ('array split does not result in an equal division')
+
+ 884           CALL                     1
+
+ 885           LOAD_CONST               2 (None)
+
+ 884           RAISE_VARARGS            2
+
+ 883   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 72 (to L2)
+
+ 880   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _hvdsplit_dispatcher at 0x7987c94d1450, file "numpy\lib\_shape_base_impl.py", line 889>:
+889           RESUME                   0
+
+890           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object hsplit at 0x7987c997f9b0, file "numpy\lib\_shape_base_impl.py", line 893>:
+893           RESUME                   0
+
+956           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (ndim)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (ary)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+957           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               1 ('hsplit only works on arrays of 1 or more dimensions')
+              CALL                     1
+              RAISE_VARARGS            1
+
+958   L1:     LOAD_FAST_BORROW         0 (ary)
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+959           LOAD_GLOBAL              7 (split + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              LOAD_SMALL_INT           1
+              CALL                     3
+              RETURN_VALUE
+
+961   L2:     LOAD_GLOBAL              7 (split + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              LOAD_SMALL_INT           0
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object vsplit at 0x7987c95816b0, file "numpy\lib\_shape_base_impl.py", line 964>:
+ 964           RESUME                   0
+
+1013           LOAD_GLOBAL              0 (_nx)
+               LOAD_ATTR                2 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (ary)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1014           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               1 ('vsplit only works on arrays of 2 or more dimensions')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1015   L1:     LOAD_GLOBAL              7 (split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object dsplit at 0x7987c95811b0, file "numpy\lib\_shape_base_impl.py", line 1018>:
+1018           RESUME                   0
+
+1059           LOAD_GLOBAL              0 (_nx)
+               LOAD_ATTR                2 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (ary)
+               CALL                     1
+               LOAD_SMALL_INT           3
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1060           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               1 ('dsplit only works on arrays of 3 or more dimensions')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1061   L1:     LOAD_GLOBAL              7 (split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object get_array_wrap at 0x7987c9942a30, file "numpy\lib\_shape_base_impl.py", line 1064>:
+1064           RESUME                   0
+
+1073           LOAD_GLOBAL              0 (warnings)
+               LOAD_ATTR                2 (warn)
+               PUSH_NULL
+
+1074           LOAD_CONST               1 ('`get_array_wrap` is deprecated. (deprecated in NumPy 2.0)')
+
+1076           LOAD_GLOBAL              4 (DeprecationWarning)
+
+1077           LOAD_SMALL_INT           2
+
+1073           LOAD_CONST               2 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+1080           LOAD_GLOBAL              7 (sorted + NULL)
+               LOAD_CONST               3 (<code object <genexpr> at 0x7987c98fd370, file "numpy\lib\_shape_base_impl.py", line 1080>)
+               MAKE_FUNCTION
+
+1081           LOAD_GLOBAL              9 (enumerate + NULL)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     1
+               GET_ITER
+
+1080           CALL                     0
+               CALL                     1
+               STORE_FAST               1 (wrappers)
+
+1083           LOAD_FAST_BORROW         1 (wrappers)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L1)
+               NOT_TAKEN
+
+1084           LOAD_FAST_BORROW         1 (wrappers)
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+1085   L1:     LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c98fd370, file "numpy\lib\_shape_base_impl.py", line 1080>:
+1080           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+1081   L2:     FOR_ITER                54 (to L5)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (i, x)
+
+1082           LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (x)
+               LOAD_CONST               0 ('__array_wrap__')
+               CALL                     2
+               TO_BOOL
+
+1080   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           25 (to L2)
+       L4:     LOAD_GLOBAL              3 (getattr + NULL)
+               LOAD_FAST_BORROW         2 (x)
+               LOAD_CONST               1 ('__array_priority__')
+               LOAD_SMALL_INT           0
+               CALL                     3
+               LOAD_FAST_BORROW         1 (i)
+               UNARY_NEGATIVE
+
+1081           LOAD_FAST_BORROW         2 (x)
+               LOAD_ATTR                4 (__array_wrap__)
+
+1080           BUILD_TUPLE              3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           56 (to L2)
+
+1081   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object _kron_dispatcher at 0x7987c94d1370, file "numpy\lib\_shape_base_impl.py", line 1088>:
+1088           RESUME                   0
+
+1089           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object kron at 0x12929d40, file "numpy\lib\_shape_base_impl.py", line 1092>:
+1092           RESUME                   0
+
+1171           LOAD_GLOBAL              1 (asanyarray + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               CALL                     1
+               STORE_FAST               1 (b)
+
+1172           LOAD_GLOBAL              3 (array + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (True)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR                4 (ndim)
+               LOAD_CONST               3 (('copy', 'subok', 'ndmin'))
+               CALL_KW                  4
+               STORE_FAST               0 (a)
+
+1173           LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_GLOBAL              8 (matrix)
+               CALL                     2
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        17 (to L1)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_GLOBAL              8 (matrix)
+               CALL                     2
+       L1:     STORE_FAST               2 (is_any_mat)
+
+1174           LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR                4 (ndim)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                4 (ndim)
+               STORE_FAST_STORE_FAST   67 (nda, ndb)
+
+1175           LOAD_GLOBAL             11 (max + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               CALL                     2
+               STORE_FAST               5 (nd)
+
+1177           LOAD_FAST_BORROW         4 (nda)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         8 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (ndb)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L3)
+               NOT_TAKEN
+
+1178   L2:     LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               CALL                     2
+               RETURN_VALUE
+
+1180   L3:     LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               16 (shape)
+               STORE_FAST               6 (as_)
+
+1181           LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR               16 (shape)
+               STORE_FAST               7 (bs)
+
+1182           LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               18 (flags)
+               LOAD_ATTR               20 (contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L4)
+               NOT_TAKEN
+
+1183           LOAD_GLOBAL             23 (reshape + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (a, as_)
+               CALL                     2
+               STORE_FAST               0 (a)
+
+1184   L4:     LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR               18 (flags)
+               LOAD_ATTR               20 (contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+               NOT_TAKEN
+
+1185           LOAD_GLOBAL             23 (reshape + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (b, bs)
+               CALL                     2
+               STORE_FAST               1 (b)
+
+1188   L5:     LOAD_CONST               8 ((1,))
+               LOAD_GLOBAL             11 (max + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               BINARY_OP               10 (-)
+               CALL                     2
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         6 (as_)
+               BINARY_OP                0 (+)
+               STORE_FAST               6 (as_)
+
+1189           LOAD_CONST               8 ((1,))
+               LOAD_GLOBAL             11 (max + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nda, ndb)
+               BINARY_OP               10 (-)
+               CALL                     2
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         7 (bs)
+               BINARY_OP                0 (+)
+               STORE_FAST               7 (bs)
+
+1192           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               BINARY_OP               10 (-)
+               CALL                     1
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               8 (a_arr)
+
+1193           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nda, ndb)
+               BINARY_OP               10 (-)
+               CALL                     1
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               9 (b_arr)
+
+1196           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         8 (a_arr)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         5 (nd)
+               LOAD_SMALL_INT           2
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               8 (a_arr)
+
+1197           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         9 (b_arr)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         5 (nd)
+               LOAD_SMALL_INT           2
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               9 (b_arr)
+
+1199           LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (a_arr, b_arr)
+               LOAD_FAST_BORROW         2 (is_any_mat)
+               TO_BOOL
+               UNARY_NOT
+               LOAD_CONST               5 (('subok',))
+               CALL_KW                  3
+               STORE_FAST              10 (result)
+
+1202           LOAD_FAST_BORROW        10 (result)
+               LOAD_ATTR               23 (reshape + NULL|self)
+               LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (as_, bs)
+               CALL                     2
+               CALL                     1
+               STORE_FAST              10 (result)
+
+1204           LOAD_FAST_BORROW         2 (is_any_mat)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        10 (result)
+               RETURN_VALUE
+       L6:     LOAD_GLOBAL              9 (matrix + NULL)
+               LOAD_FAST_BORROW        10 (result)
+               LOAD_CONST               6 (False)
+               LOAD_CONST               7 (('copy',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+Disassembly of <code object _tile_dispatcher at 0x7987c94d1fb0, file "numpy\lib\_shape_base_impl.py", line 1207>:
+1207           RESUME                   0
+
+1208           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (A, reps)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object tile at 0x12921f00, file "numpy\lib\_shape_base_impl.py", line 1211>:
+1211            RESUME                   0
+
+1279            NOP
+
+1280    L1:     LOAD_GLOBAL              1 (tuple + NULL)
+                LOAD_FAST_BORROW         1 (reps)
+                CALL                     1
+                STORE_FAST               2 (tup)
+
+1283    L2:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     1
+                STORE_FAST               3 (d)
+
+1284            LOAD_GLOBAL              6 (all)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     3 (<built-in function all>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       28 (to L6)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         2 (tup)
+                GET_ITER
+                CALL                     0
+        L3:     FOR_ITER                12 (to L5)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L4)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L3)
+        L4:     POP_ITER
+                LOAD_CONST               2 (False)
+                JUMP_FORWARD            17 (to L7)
+        L5:     END_FOR
+                POP_ITER
+                LOAD_CONST               3 (True)
+                JUMP_FORWARD            13 (to L7)
+        L6:     PUSH_NULL
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         2 (tup)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L7:     TO_BOOL
+                POP_JUMP_IF_FALSE       59 (to L8)
+                NOT_TAKEN
+                LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               12 (ndarray)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       27 (to L8)
+                NOT_TAKEN
+
+1287            LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               14 (array)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               3 (True)
+                LOAD_FAST_BORROW         3 (d)
+                LOAD_CONST               4 (('copy', 'subok', 'ndmin'))
+                CALL_KW                  4
+                RETURN_VALUE
+
+1291    L8:     LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               14 (array)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_CONST               5 (None)
+                LOAD_CONST               3 (True)
+                LOAD_FAST_BORROW         3 (d)
+                LOAD_CONST               4 (('copy', 'subok', 'ndmin'))
+                CALL_KW                  4
+                STORE_FAST               4 (c)
+
+1292            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (d, c)
+                LOAD_ATTR               16 (ndim)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       34 (to L9)
+                NOT_TAKEN
+
+1293            LOAD_CONST               7 ((1,))
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               16 (ndim)
+                LOAD_FAST_BORROW         3 (d)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_FAST_BORROW         2 (tup)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (tup)
+
+1294    L9:     LOAD_GLOBAL              0 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       40 (to L12)
+                NOT_TAKEN
+                POP_TOP
+                BUILD_LIST               0
+                LOAD_CONST               6 (<code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+                CALL                     0
+       L10:     FOR_ITER                 3 (to L11)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L10)
+       L11:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            33 (to L13)
+       L12:     PUSH_NULL
+                LOAD_CONST               6 (<code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L13:     STORE_FAST               5 (shape_out)
+
+1295            LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               22 (size)
+                STORE_FAST               6 (n)
+
+1296            LOAD_FAST_BORROW         6 (n)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       81 (to L17)
+                NOT_TAKEN
+
+1297            LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+       L14:     FOR_ITER                54 (to L16)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (dim_in, nrep)
+
+1298            LOAD_FAST_BORROW         8 (nrep)
+                LOAD_SMALL_INT           1
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       35 (to L15)
+                NOT_TAKEN
+
+1299            LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               25 (reshape + NULL|self)
+                LOAD_CONST               8 (-1)
+                LOAD_FAST_BORROW         6 (n)
+                CALL                     2
+                LOAD_ATTR               27 (repeat + NULL|self)
+                LOAD_FAST_BORROW         8 (nrep)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST               4 (c)
+
+1300   L15:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (n, dim_in)
+                BINARY_OP               15 (//=)
+                STORE_FAST               6 (n)
+                JUMP_BACKWARD           56 (to L14)
+
+1297   L16:     END_FOR
+                POP_ITER
+
+1301   L17:     LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               25 (reshape + NULL|self)
+                LOAD_FAST_BORROW         5 (shape_out)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+1281            LOAD_GLOBAL              2 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        8 (to L20)
+                NOT_TAKEN
+                POP_TOP
+
+1282            LOAD_FAST                1 (reps)
+                BUILD_TUPLE              1
+                STORE_FAST               2 (tup)
+       L19:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 419 (to L2)
+
+1281   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L18 [0]
+  L18 to L19 -> L21 [1] lasti
+  L20 to L21 -> L21 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>:
+1284           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (x, x)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              72 (==)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>:
+1294           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                15 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, t)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, t)
+               BINARY_OP                5 (*)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           17 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[13] = _make_along_axis_idx (file: numpy\lib\_shape_base_impl.py) ---
+
+ 34           RESUME                   0
+
+ 36           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                4 (dtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                6 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L1)
+              NOT_TAKEN
+
+ 37           LOAD_GLOBAL              9 (IndexError + NULL)
+              LOAD_CONST               0 ('`indices` must be an integer array')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 38   L1:     LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr_shape)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+ 39           LOAD_GLOBAL             15 (ValueError + NULL)
+
+ 40           LOAD_CONST               1 ('`indices` and `arr` must have the same number of dimensions')
+
+ 39           CALL                     1
+              RAISE_VARARGS            1
+
+ 41   L2:     LOAD_CONST               3 ((1,))
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              BINARY_OP                5 (*)
+              STORE_FAST               3 (shape_ones)
+
+ 42           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL             19 (range + NULL)
+              LOAD_FAST_BORROW         2 (axis)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               2 (None)
+              BUILD_LIST               1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL             19 (range + NULL)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR               12 (ndim)
+              CALL                     2
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (dest_dims)
+
+ 46           BUILD_LIST               0
+              STORE_FAST               5 (fancy_index)
+
+ 47           LOAD_GLOBAL             21 (zip + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (dest_dims, arr_shape)
+              CALL                     2
+              GET_ITER
+      L3:     FOR_ITER               108 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (dim, n)
+
+ 48           LOAD_FAST_BORROW         6 (dim)
+              POP_JUMP_IF_NOT_NONE    20 (to L4)
+              NOT_TAKEN
+
+ 49           LOAD_FAST_BORROW         5 (fancy_index)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (indices)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           28 (to L3)
+
+ 51   L4:     LOAD_FAST_BORROW         3 (shape_ones)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         6 (dim)
+              BINARY_SLICE
+              LOAD_CONST               4 ((-1,))
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (shape_ones, dim)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (ind_shape)
+
+ 52           LOAD_FAST_BORROW         5 (fancy_index)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               24 (arange)
+              PUSH_NULL
+              LOAD_FAST_BORROW         7 (n)
+              CALL                     1
+              LOAD_ATTR               27 (reshape + NULL|self)
+              LOAD_FAST_BORROW         8 (ind_shape)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          110 (to L3)
+
+ 47   L5:     END_FOR
+              POP_ITER
+
+ 54           LOAD_GLOBAL             29 (tuple + NULL)
+              LOAD_FAST_BORROW         5 (fancy_index)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = _take_along_axis_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+ 57           RESUME                   0
+
+ 58           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (arr, indices)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = take_along_axis (file: numpy\lib\_shape_base_impl.py) ---
+
+ 61           RESUME                   0
+
+170           LOAD_FAST_BORROW         2 (axis)
+              POP_JUMP_IF_NOT_NONE    56 (to L2)
+              NOT_TAKEN
+
+171           LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+172           LOAD_GLOBAL              3 (ValueError + NULL)
+
+173           LOAD_CONST               1 ('when axis=None, `indices` must have a single dimension.')
+
+172           CALL                     1
+              RAISE_VARARGS            1
+
+174   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                4 (flat)
+              STORE_FAST               0 (arr)
+
+175           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              CALL                     1
+              BUILD_TUPLE              1
+              STORE_FAST               3 (arr_shape)
+
+176           LOAD_SMALL_INT           0
+              STORE_FAST               2 (axis)
+              JUMP_FORWARD            33 (to L3)
+
+178   L2:     LOAD_GLOBAL              9 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (axis, arr)
+              LOAD_ATTR                0 (ndim)
+              CALL                     2
+              STORE_FAST               2 (axis)
+
+179           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               10 (shape)
+              STORE_FAST               3 (arr_shape)
+
+182   L3:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_GLOBAL             13 (_make_along_axis_idx + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (arr_shape, indices)
+              LOAD_FAST_BORROW         2 (axis)
+              CALL                     3
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = _put_along_axis_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+185           RESUME                   0
+
+186           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (arr, indices)
+              LOAD_FAST_BORROW         2 (values)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = put_along_axis (file: numpy\lib\_shape_base_impl.py) ---
+
+189           RESUME                   0
+
+262           LOAD_FAST_BORROW         3 (axis)
+              POP_JUMP_IF_NOT_NONE    56 (to L2)
+              NOT_TAKEN
+
+263           LOAD_FAST_BORROW         1 (indices)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+264           LOAD_GLOBAL              3 (ValueError + NULL)
+
+265           LOAD_CONST               2 ('when axis=None, `indices` must have a single dimension.')
+
+264           CALL                     1
+              RAISE_VARARGS            1
+
+266   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                4 (flat)
+              STORE_FAST               0 (arr)
+
+267           LOAD_SMALL_INT           0
+              STORE_FAST               3 (axis)
+
+268           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              CALL                     1
+              BUILD_TUPLE              1
+              STORE_FAST               4 (arr_shape)
+              JUMP_FORWARD            33 (to L3)
+
+270   L2:     LOAD_GLOBAL              9 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (axis, arr)
+              LOAD_ATTR                0 (ndim)
+              CALL                     2
+              STORE_FAST               3 (axis)
+
+271           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               10 (shape)
+              STORE_FAST               4 (arr_shape)
+
+274   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (values, arr)
+              LOAD_GLOBAL             13 (_make_along_axis_idx + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (arr_shape, indices)
+              LOAD_FAST_BORROW         3 (axis)
+              CALL                     3
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = _apply_along_axis_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+277           RESUME                   0
+
+278           LOAD_FAST_BORROW         2 (arr)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = apply_along_axis (file: numpy\lib\_shape_base_impl.py) ---
+
+ 281           RESUME                   0
+
+ 371           LOAD_GLOBAL              1 (_array_converter + NULL)
+               LOAD_FAST_BORROW         2 (arr)
+               CALL                     1
+               STORE_FAST               5 (conv)
+
+ 372           LOAD_FAST_BORROW         5 (conv)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               STORE_FAST               2 (arr)
+
+ 374           LOAD_FAST_BORROW         2 (arr)
+               LOAD_ATTR                2 (ndim)
+               STORE_FAST               6 (nd)
+
+ 375           LOAD_GLOBAL              5 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (axis, nd)
+               CALL                     2
+               STORE_FAST               1 (axis)
+
+ 378           LOAD_GLOBAL              7 (list + NULL)
+               LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW         6 (nd)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               7 (in_dims)
+
+ 379           LOAD_GLOBAL             11 (transpose + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (arr, in_dims)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         1 (axis)
+               BINARY_SLICE
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 113 (in_dims, axis)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         1 (axis)
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               CALL                     2
+               STORE_FAST               8 (inarr_view)
+
+ 383           LOAD_GLOBAL             13 (ndindex + NULL)
+               LOAD_FAST_BORROW         8 (inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST               9 (inds)
+
+ 384           LOAD_CONST               2 (<code object <genexpr> at 0x7987c942d8a0, file "numpy\lib\_shape_base_impl.py", line 384>)
+               MAKE_FUNCTION
+               LOAD_FAST_BORROW         9 (inds)
+               GET_ITER
+               CALL                     0
+               STORE_FAST               9 (inds)
+
+ 387           NOP
+
+ 388   L1:     LOAD_GLOBAL             17 (next + NULL)
+               LOAD_FAST_BORROW         9 (inds)
+               CALL                     1
+               STORE_FAST              10 (ind0)
+
+ 393   L2:     LOAD_GLOBAL             23 (asanyarray + NULL)
+               LOAD_FAST                0 (func1d)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    138 (inarr_view, ind0)
+               BINARY_OP               26 ([])
+               BUILD_LIST               1
+               LOAD_FAST                3 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                4 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               CALL                     1
+               STORE_FAST              11 (res)
+
+ 399           LOAD_GLOBAL             25 (isinstance + NULL)
+               LOAD_FAST               11 (res)
+               LOAD_GLOBAL             26 (matrix)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        44 (to L3)
+               NOT_TAKEN
+
+ 400           LOAD_GLOBAL             29 (zeros_like + NULL)
+               LOAD_FAST_LOAD_FAST    184 (res, inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               14 (shape)
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (('shape',))
+               CALL_KW                  2
+               STORE_FAST              12 (buff)
+               JUMP_FORWARD            53 (to L4)
+
+ 403   L3:     LOAD_GLOBAL             31 (zeros + NULL)
+               LOAD_FAST                8 (inarr_view)
+               LOAD_ATTR               14 (shape)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               6 (-1)
+               BINARY_SLICE
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               14 (shape)
+               BINARY_OP                0 (+)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR               32 (dtype)
+               LOAD_CONST               5 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              12 (buff)
+
+ 406   L4:     LOAD_GLOBAL              7 (list + NULL)
+               LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               CALL                     1
+               CALL                     1
+               STORE_FAST              13 (buff_dims)
+
+ 408           LOAD_FAST               13 (buff_dims)
+               LOAD_SMALL_INT           0
+               LOAD_FAST                1 (axis)
+               BINARY_SLICE
+
+ 409           LOAD_FAST_LOAD_FAST    220 (buff_dims, buff)
+               LOAD_ATTR                2 (ndim)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR                2 (ndim)
+               BINARY_OP               10 (-)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               BINARY_SLICE
+
+ 408           BINARY_OP                0 (+)
+
+ 410           LOAD_FAST_LOAD_FAST    209 (buff_dims, axis)
+               LOAD_FAST               12 (buff)
+               LOAD_ATTR                2 (ndim)
+               LOAD_FAST               11 (res)
+               LOAD_ATTR                2 (ndim)
+               BINARY_OP               10 (-)
+               BINARY_SLICE
+
+ 408           BINARY_OP                0 (+)
+
+ 407           STORE_FAST              14 (buff_permute)
+
+ 414           LOAD_FAST_LOAD_FAST    188 (res, buff)
+               LOAD_FAST               10 (ind0)
+               STORE_SUBSCR
+
+ 415           LOAD_FAST                9 (inds)
+               GET_ITER
+       L5:     FOR_ITER                32 (to L6)
+               STORE_FAST              15 (ind)
+
+ 416           LOAD_GLOBAL             23 (asanyarray + NULL)
+               LOAD_FAST                0 (func1d)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    143 (inarr_view, ind)
+               BINARY_OP               26 ([])
+               BUILD_LIST               1
+               LOAD_FAST                3 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                4 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               CALL                     1
+               LOAD_FAST_LOAD_FAST    207 (buff, ind)
+               STORE_SUBSCR
+               JUMP_BACKWARD           34 (to L5)
+
+ 415   L6:     END_FOR
+               POP_ITER
+
+ 418           LOAD_GLOBAL             11 (transpose + NULL)
+               LOAD_FAST_LOAD_FAST    206 (buff, buff_permute)
+               CALL                     2
+               STORE_FAST              11 (res)
+
+ 419           LOAD_FAST                5 (conv)
+               LOAD_ATTR               35 (wrap + NULL|self)
+               LOAD_FAST               11 (res)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L7:     PUSH_EXC_INFO
+
+ 389           LOAD_GLOBAL             18 (StopIteration)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       14 (to L8)
+               NOT_TAKEN
+               POP_TOP
+
+ 390           LOAD_GLOBAL             21 (ValueError + NULL)
+
+ 391           LOAD_CONST               3 ('Cannot apply_along_axis when any iteration dimensions are 0')
+
+ 390           CALL                     1
+
+ 392           LOAD_CONST               1 (None)
+
+ 390           RAISE_VARARGS            2
+
+ 389   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942d8a0, file "numpy\lib\_shape_base_impl.py", line 384>:
+ 384           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                18 (to L3)
+               STORE_FAST_LOAD_FAST    17 (ind, ind)
+               LOAD_GLOBAL              0 (Ellipsis)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[20] = _apply_over_axes_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+422           RESUME                   0
+
+423           LOAD_FAST_BORROW         1 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = apply_over_axes (file: numpy\lib\_shape_base_impl.py) ---
+
+426           RESUME                   0
+
+493           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         1 (a)
+              CALL                     1
+              STORE_FAST               3 (val)
+
+494           LOAD_FAST_BORROW         1 (a)
+              LOAD_ATTR                2 (ndim)
+              STORE_FAST               4 (N)
+
+495           LOAD_GLOBAL              5 (array + NULL)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     1
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        4 (to L1)
+              NOT_TAKEN
+
+496           LOAD_FAST_BORROW         2 (axes)
+              BUILD_TUPLE              1
+              STORE_FAST               2 (axes)
+
+497   L1:     LOAD_FAST_BORROW         2 (axes)
+              GET_ITER
+      L2:     FOR_ITER               109 (to L6)
+              STORE_FAST               5 (axis)
+
+498           LOAD_FAST_BORROW         5 (axis)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        9 (to L3)
+              NOT_TAKEN
+
+499           LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (N, axis)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (axis)
+
+500   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (val, axis)
+              BUILD_TUPLE              2
+              STORE_FAST               6 (args)
+
+501           LOAD_FAST_BORROW         0 (func)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (args)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               7 (res)
+
+502           LOAD_FAST_BORROW         7 (res)
+              LOAD_ATTR                2 (ndim)
+              LOAD_FAST_BORROW         3 (val)
+              LOAD_ATTR                2 (ndim)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+503           LOAD_FAST                7 (res)
+              STORE_FAST               3 (val)
+              JUMP_BACKWARD           58 (to L2)
+
+505   L4:     LOAD_GLOBAL              7 (expand_dims + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (res, axis)
+              CALL                     2
+              STORE_FAST               7 (res)
+
+506           LOAD_FAST_BORROW         7 (res)
+              LOAD_ATTR                2 (ndim)
+              LOAD_FAST_BORROW         3 (val)
+              LOAD_ATTR                2 (ndim)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L5)
+              NOT_TAKEN
+
+507           LOAD_FAST                7 (res)
+              STORE_FAST               3 (val)
+              JUMP_BACKWARD          100 (to L2)
+
+509   L5:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               1 ('function is not returning an array of the correct shape')
+              CALL                     1
+              RAISE_VARARGS            1
+
+497   L6:     END_FOR
+              POP_ITER
+
+511           LOAD_FAST_BORROW         3 (val)
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = _expand_dims_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+514           RESUME                   0
+
+515           LOAD_FAST_BORROW         0 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = expand_dims (file: numpy\lib\_shape_base_impl.py) ---
+
+ 518            RESUME                   0
+
+ 591            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_GLOBAL              2 (matrix)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L1)
+                NOT_TAKEN
+
+ 592            LOAD_GLOBAL              5 (asarray + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     1
+                STORE_FAST               0 (a)
+                JUMP_FORWARD            11 (to L2)
+
+ 594    L1:     LOAD_GLOBAL              7 (asanyarray + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     1
+                STORE_FAST               0 (a)
+
+ 596    L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         1 (axis)
+                LOAD_GLOBAL              8 (tuple)
+                LOAD_GLOBAL             10 (list)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         4 (to L3)
+                NOT_TAKEN
+
+ 597            LOAD_FAST_BORROW         1 (axis)
+                BUILD_TUPLE              1
+                STORE_FAST               1 (axis)
+
+ 599    L3:     LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST_BORROW         1 (axis)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               14 (ndim)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (out_ndim)
+
+ 600            LOAD_GLOBAL             17 (normalize_axis_tuple + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (axis, out_ndim)
+                CALL                     2
+                STORE_FAST               1 (axis)
+
+ 602            LOAD_GLOBAL             19 (iter + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               20 (shape)
+                CALL                     1
+                STORE_FAST               3 (shape_it)
+
+ 603            LOAD_GLOBAL             23 (range + NULL)
+                LOAD_FAST_BORROW         2 (out_ndim)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (ax)
+                SWAP                     2
+        L4:     BUILD_LIST               0
+                SWAP                     2
+        L5:     FOR_ITER                22 (to L8)
+                STORE_FAST_LOAD_FAST    68 (ax, ax)
+                LOAD_FAST_BORROW         1 (axis)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        3 (to L6)
+                NOT_TAKEN
+                LOAD_SMALL_INT           1
+                JUMP_FORWARD            10 (to L7)
+        L6:     LOAD_GLOBAL             25 (next + NULL)
+                LOAD_FAST_BORROW         3 (shape_it)
+                CALL                     1
+        L7:     LIST_APPEND              2
+                JUMP_BACKWARD           24 (to L5)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST               5 (shape)
+                STORE_FAST               4 (ax)
+
+ 605            LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               27 (reshape + NULL|self)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 603            SWAP                     2
+                STORE_FAST               4 (ax)
+                RERAISE                  0
+ExceptionTable:
+  L4 to L9 -> L10 [2]
+
+
+# --- Nested code: const[27] = row_stack (file: numpy\lib\_shape_base_impl.py) ---
+
+609           RESUME                   0
+
+612           LOAD_GLOBAL              0 (warnings)
+              LOAD_ATTR                2 (warn)
+              PUSH_NULL
+
+613           LOAD_CONST               0 ('`row_stack` alias is deprecated. Use `np.vstack` directly.')
+
+615           LOAD_GLOBAL              4 (DeprecationWarning)
+
+616           LOAD_SMALL_INT           2
+
+612           LOAD_CONST               1 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+618           LOAD_GLOBAL              7 (vstack + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (tup, dtype)
+              LOAD_FAST_BORROW         2 (casting)
+              LOAD_CONST               2 (('dtype', 'casting'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+
+# --- Nested code: const[28] = _column_stack_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+624           RESUME                   0
+
+625           LOAD_GLOBAL              1 (_arrays_for_stack_dispatcher + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[29] = column_stack (file: numpy\lib\_shape_base_impl.py) ---
+
+628           RESUME                   0
+
+663           BUILD_LIST               0
+              STORE_FAST               1 (arrays)
+
+664           LOAD_FAST_BORROW         0 (tup)
+              GET_ITER
+      L1:     FOR_ITER                73 (to L3)
+              STORE_FAST               2 (v)
+
+665           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         2 (v)
+              CALL                     1
+              STORE_FAST               3 (arr)
+
+666           LOAD_FAST_BORROW         3 (arr)
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       26 (to L2)
+              NOT_TAKEN
+
+667           LOAD_GLOBAL              5 (array + NULL)
+              LOAD_FAST_BORROW         3 (arr)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (True)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               3 (('copy', 'subok', 'ndmin'))
+              CALL_KW                  4
+              LOAD_ATTR                6 (T)
+              STORE_FAST               3 (arr)
+
+668   L2:     LOAD_FAST_BORROW         1 (arrays)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         3 (arr)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           75 (to L1)
+
+664   L3:     END_FOR
+              POP_ITER
+
+669           LOAD_GLOBAL             10 (_nx)
+              LOAD_ATTR               12 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (arrays)
+              LOAD_SMALL_INT           1
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[30] = _dstack_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+672           RESUME                   0
+
+673           LOAD_GLOBAL              1 (_arrays_for_stack_dispatcher + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[31] = dstack (file: numpy\lib\_shape_base_impl.py) ---
+
+676           RESUME                   0
+
+730           LOAD_GLOBAL              1 (atleast_3d + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               1 (arrs)
+
+731           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (arrs)
+              LOAD_GLOBAL              4 (tuple)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         4 (to L1)
+              NOT_TAKEN
+
+732           LOAD_FAST_BORROW         1 (arrs)
+              BUILD_TUPLE              1
+              STORE_FAST               1 (arrs)
+
+733   L1:     LOAD_GLOBAL              6 (_nx)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (arrs)
+              LOAD_SMALL_INT           2
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[32] = _replace_zero_by_x_arrays (file: numpy\lib\_shape_base_impl.py) ---
+
+736           RESUME                   0
+
+737           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST_BORROW         0 (sub_arys)
+              CALL                     1
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER               199 (to L4)
+              STORE_FAST               1 (i)
+
+738           LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                6 (ndim)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       45 (to L2)
+              NOT_TAKEN
+
+739           LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              STORE_SUBSCR
+              JUMP_BACKWARD           80 (to L1)
+
+740   L2:     LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               12 (sometrue)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               14 (equal)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR               16 (shape)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_SMALL_INT           0
+              CALL                     2
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD          157 (to L1)
+
+741   L3:     LOAD_GLOBAL              4 (_nx)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              BINARY_OP               26 ([])
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (sub_arys, i)
+              STORE_SUBSCR
+              JUMP_BACKWARD          201 (to L1)
+
+737   L4:     END_FOR
+              POP_ITER
+
+742           LOAD_FAST_BORROW         0 (sub_arys)
+              RETURN_VALUE
+
+
+# --- Nested code: const[33] = _array_split_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+745           RESUME                   0
+
+746           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[34] = array_split (file: numpy\lib\_shape_base_impl.py) ---
+
+ 749            RESUME                   0
+
+ 777            NOP
+
+ 778    L1:     LOAD_FAST_BORROW         0 (ary)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         2 (axis)
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (Ntotal)
+
+ 781    L2:     NOP
+
+ 783    L3:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST_BORROW         1 (indices_or_sections)
+                CALL                     1
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                STORE_FAST               4 (Nsections)
+
+ 784            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+                LOAD_GLOBAL              7 (list + NULL)
+                LOAD_FAST_BORROW         1 (indices_or_sections)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW         3 (Ntotal)
+                BUILD_LIST               1
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (div_points)
+
+ 796    L4:     BUILD_LIST               0
+                STORE_FAST               9 (sub_arys)
+
+ 797            LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               24 (swapaxes)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (ary, axis)
+                LOAD_SMALL_INT           0
+                CALL                     3
+                STORE_FAST              10 (sary)
+
+ 798            LOAD_GLOBAL             27 (range + NULL)
+                LOAD_FAST_BORROW         4 (Nsections)
+                CALL                     1
+                GET_ITER
+        L5:     FOR_ITER                67 (to L6)
+                STORE_FAST              11 (i)
+
+ 799            LOAD_FAST_BORROW_LOAD_FAST_BORROW 91 (div_points, i)
+                BINARY_OP               26 ([])
+                STORE_FAST              12 (st)
+
+ 800            LOAD_FAST_BORROW_LOAD_FAST_BORROW 91 (div_points, i)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                BINARY_OP               26 ([])
+                STORE_FAST              13 (end)
+
+ 801            LOAD_FAST_BORROW         9 (sub_arys)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               24 (swapaxes)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 172 (sary, st)
+                LOAD_FAST_BORROW        13 (end)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         2 (axis)
+                LOAD_SMALL_INT           0
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           69 (to L5)
+
+ 798    L6:     END_FOR
+                POP_ITER
+
+ 803            LOAD_FAST_BORROW         9 (sub_arys)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 779            LOAD_GLOBAL              2 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       15 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+ 780            LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                0 (ary)
+                CALL                     1
+                STORE_FAST               3 (Ntotal)
+        L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 179 (to L2)
+
+ 779    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     PUSH_EXC_INFO
+
+ 785            LOAD_GLOBAL              8 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      145 (to L14)
+                NOT_TAKEN
+                POP_TOP
+
+ 787            LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                1 (indices_or_sections)
+                CALL                     1
+                STORE_FAST               4 (Nsections)
+
+ 788            LOAD_FAST                4 (Nsections)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       13 (to L12)
+                NOT_TAKEN
+
+ 789            LOAD_GLOBAL             13 (ValueError + NULL)
+                LOAD_CONST               1 ('number sections must be larger than 0.')
+                CALL                     1
+                LOAD_CONST               2 (None)
+                RAISE_VARARGS            2
+
+ 790   L12:     LOAD_GLOBAL             15 (divmod + NULL)
+                LOAD_FAST_LOAD_FAST     52 (Ntotal, Nsections)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (Neach_section, extras)
+
+ 791            LOAD_SMALL_INT           0
+                BUILD_LIST               1
+
+ 792            LOAD_FAST_LOAD_FAST    118 (extras, Neach_section)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+
+ 791            BINARY_OP                0 (+)
+
+ 793            LOAD_FAST_LOAD_FAST     71 (Nsections, extras)
+                BINARY_OP               10 (-)
+                LOAD_FAST                6 (Neach_section)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+
+ 791            BINARY_OP                0 (+)
+                STORE_FAST               8 (section_sizes)
+
+ 794            LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               18 (array)
+                PUSH_NULL
+                LOAD_FAST                8 (section_sizes)
+                LOAD_GLOBAL             16 (_nx)
+                LOAD_ATTR               20 (intp)
+                LOAD_CONST               3 (('dtype',))
+                CALL_KW                  2
+                LOAD_ATTR               23 (cumsum + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (div_points)
+       L13:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 291 (to L4)
+
+ 785   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L3 to L4 -> L11 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+  L11 to L13 -> L15 [1] lasti
+  L14 to L15 -> L15 [1] lasti
+
+
+# --- Nested code: const[35] = _split_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+806           RESUME                   0
+
+807           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[36] = split (file: numpy\lib\_shape_base_impl.py) ---
+
+ 810           RESUME                   0
+
+ 878           NOP
+
+ 879   L1:     LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         1 (indices_or_sections)
+               CALL                     1
+               POP_TOP
+
+ 886   L2:     LOAD_GLOBAL              9 (array_split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_FAST_BORROW         2 (axis)
+               CALL                     3
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 880           LOAD_GLOBAL              2 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       51 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 881           LOAD_FAST                1 (indices_or_sections)
+               STORE_FAST               3 (sections)
+
+ 882           LOAD_FAST                0 (ary)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST                2 (axis)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (N)
+
+ 883           LOAD_FAST_LOAD_FAST     67 (N, sections)
+               BINARY_OP                6 (%)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       13 (to L4)
+               NOT_TAKEN
+
+ 884           LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 885           LOAD_CONST               1 ('array split does not result in an equal division')
+
+ 884           CALL                     1
+
+ 885           LOAD_CONST               2 (None)
+
+ 884           RAISE_VARARGS            2
+
+ 883   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 72 (to L2)
+
+ 880   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[37] = _hvdsplit_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+889           RESUME                   0
+
+890           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[38] = hsplit (file: numpy\lib\_shape_base_impl.py) ---
+
+893           RESUME                   0
+
+956           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (ndim)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (ary)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+957           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               1 ('hsplit only works on arrays of 1 or more dimensions')
+              CALL                     1
+              RAISE_VARARGS            1
+
+958   L1:     LOAD_FAST_BORROW         0 (ary)
+              LOAD_ATTR                2 (ndim)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       13 (to L2)
+              NOT_TAKEN
+
+959           LOAD_GLOBAL              7 (split + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              LOAD_SMALL_INT           1
+              CALL                     3
+              RETURN_VALUE
+
+961   L2:     LOAD_GLOBAL              7 (split + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+              LOAD_SMALL_INT           0
+              CALL                     3
+              RETURN_VALUE
+
+
+# --- Nested code: const[39] = vsplit (file: numpy\lib\_shape_base_impl.py) ---
+
+ 964           RESUME                   0
+
+1013           LOAD_GLOBAL              0 (_nx)
+               LOAD_ATTR                2 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (ary)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1014           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               1 ('vsplit only works on arrays of 2 or more dimensions')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1015   L1:     LOAD_GLOBAL              7 (split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[40] = dsplit (file: numpy\lib\_shape_base_impl.py) ---
+
+1018           RESUME                   0
+
+1059           LOAD_GLOBAL              0 (_nx)
+               LOAD_ATTR                2 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (ary)
+               CALL                     1
+               LOAD_SMALL_INT           3
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1060           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               1 ('dsplit only works on arrays of 3 or more dimensions')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1061   L1:     LOAD_GLOBAL              7 (split + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (ary, indices_or_sections)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[41] = get_array_wrap (file: numpy\lib\_shape_base_impl.py) ---
+
+1064           RESUME                   0
+
+1073           LOAD_GLOBAL              0 (warnings)
+               LOAD_ATTR                2 (warn)
+               PUSH_NULL
+
+1074           LOAD_CONST               1 ('`get_array_wrap` is deprecated. (deprecated in NumPy 2.0)')
+
+1076           LOAD_GLOBAL              4 (DeprecationWarning)
+
+1077           LOAD_SMALL_INT           2
+
+1073           LOAD_CONST               2 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+1080           LOAD_GLOBAL              7 (sorted + NULL)
+               LOAD_CONST               3 (<code object <genexpr> at 0x7987c98fd370, file "numpy\lib\_shape_base_impl.py", line 1080>)
+               MAKE_FUNCTION
+
+1081           LOAD_GLOBAL              9 (enumerate + NULL)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     1
+               GET_ITER
+
+1080           CALL                     0
+               CALL                     1
+               STORE_FAST               1 (wrappers)
+
+1083           LOAD_FAST_BORROW         1 (wrappers)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L1)
+               NOT_TAKEN
+
+1084           LOAD_FAST_BORROW         1 (wrappers)
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+1085   L1:     LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c98fd370, file "numpy\lib\_shape_base_impl.py", line 1080>:
+1080           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+1081   L2:     FOR_ITER                54 (to L5)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (i, x)
+
+1082           LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         2 (x)
+               LOAD_CONST               0 ('__array_wrap__')
+               CALL                     2
+               TO_BOOL
+
+1080   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           25 (to L2)
+       L4:     LOAD_GLOBAL              3 (getattr + NULL)
+               LOAD_FAST_BORROW         2 (x)
+               LOAD_CONST               1 ('__array_priority__')
+               LOAD_SMALL_INT           0
+               CALL                     3
+               LOAD_FAST_BORROW         1 (i)
+               UNARY_NEGATIVE
+
+1081           LOAD_FAST_BORROW         2 (x)
+               LOAD_ATTR                4 (__array_wrap__)
+
+1080           BUILD_TUPLE              3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           56 (to L2)
+
+1081   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+
+# --- Nested code: const[42] = _kron_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+1088           RESUME                   0
+
+1089           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+
+# --- Nested code: const[43] = kron (file: numpy\lib\_shape_base_impl.py) ---
+
+1092           RESUME                   0
+
+1171           LOAD_GLOBAL              1 (asanyarray + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               CALL                     1
+               STORE_FAST               1 (b)
+
+1172           LOAD_GLOBAL              3 (array + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (True)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR                4 (ndim)
+               LOAD_CONST               3 (('copy', 'subok', 'ndmin'))
+               CALL_KW                  4
+               STORE_FAST               0 (a)
+
+1173           LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_GLOBAL              8 (matrix)
+               CALL                     2
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        17 (to L1)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_GLOBAL              8 (matrix)
+               CALL                     2
+       L1:     STORE_FAST               2 (is_any_mat)
+
+1174           LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR                4 (ndim)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                4 (ndim)
+               STORE_FAST_STORE_FAST   67 (nda, ndb)
+
+1175           LOAD_GLOBAL             11 (max + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               CALL                     2
+               STORE_FAST               5 (nd)
+
+1177           LOAD_FAST_BORROW         4 (nda)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         8 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (ndb)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L3)
+               NOT_TAKEN
+
+1178   L2:     LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               CALL                     2
+               RETURN_VALUE
+
+1180   L3:     LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               16 (shape)
+               STORE_FAST               6 (as_)
+
+1181           LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR               16 (shape)
+               STORE_FAST               7 (bs)
+
+1182           LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               18 (flags)
+               LOAD_ATTR               20 (contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L4)
+               NOT_TAKEN
+
+1183           LOAD_GLOBAL             23 (reshape + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (a, as_)
+               CALL                     2
+               STORE_FAST               0 (a)
+
+1184   L4:     LOAD_FAST_BORROW         1 (b)
+               LOAD_ATTR               18 (flags)
+               LOAD_ATTR               20 (contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+               NOT_TAKEN
+
+1185           LOAD_GLOBAL             23 (reshape + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (b, bs)
+               CALL                     2
+               STORE_FAST               1 (b)
+
+1188   L5:     LOAD_CONST               8 ((1,))
+               LOAD_GLOBAL             11 (max + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               BINARY_OP               10 (-)
+               CALL                     2
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         6 (as_)
+               BINARY_OP                0 (+)
+               STORE_FAST               6 (as_)
+
+1189           LOAD_CONST               8 ((1,))
+               LOAD_GLOBAL             11 (max + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nda, ndb)
+               BINARY_OP               10 (-)
+               CALL                     2
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         7 (bs)
+               BINARY_OP                0 (+)
+               STORE_FAST               7 (bs)
+
+1192           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (ndb, nda)
+               BINARY_OP               10 (-)
+               CALL                     1
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               8 (a_arr)
+
+1193           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         1 (b)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nda, ndb)
+               BINARY_OP               10 (-)
+               CALL                     1
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               9 (b_arr)
+
+1196           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         8 (a_arr)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         5 (nd)
+               LOAD_SMALL_INT           2
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               8 (a_arr)
+
+1197           LOAD_GLOBAL             25 (expand_dims + NULL)
+               LOAD_FAST_BORROW         9 (b_arr)
+               LOAD_GLOBAL             27 (tuple + NULL)
+               LOAD_GLOBAL             29 (range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         5 (nd)
+               LOAD_SMALL_INT           2
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           2
+               CALL                     3
+               CALL                     1
+               LOAD_CONST               4 (('axis',))
+               CALL_KW                  2
+               STORE_FAST               9 (b_arr)
+
+1199           LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 137 (a_arr, b_arr)
+               LOAD_FAST_BORROW         2 (is_any_mat)
+               TO_BOOL
+               UNARY_NOT
+               LOAD_CONST               5 (('subok',))
+               CALL_KW                  3
+               STORE_FAST              10 (result)
+
+1202           LOAD_FAST_BORROW        10 (result)
+               LOAD_ATTR               23 (reshape + NULL|self)
+               LOAD_GLOBAL             12 (_nx)
+               LOAD_ATTR               14 (multiply)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (as_, bs)
+               CALL                     2
+               CALL                     1
+               STORE_FAST              10 (result)
+
+1204           LOAD_FAST_BORROW         2 (is_any_mat)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        10 (result)
+               RETURN_VALUE
+       L6:     LOAD_GLOBAL              9 (matrix + NULL)
+               LOAD_FAST_BORROW        10 (result)
+               LOAD_CONST               6 (False)
+               LOAD_CONST               7 (('copy',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+
+# --- Nested code: const[44] = _tile_dispatcher (file: numpy\lib\_shape_base_impl.py) ---
+
+1207           RESUME                   0
+
+1208           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (A, reps)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+
+# --- Nested code: const[45] = tile (file: numpy\lib\_shape_base_impl.py) ---
+
+1211            RESUME                   0
+
+1279            NOP
+
+1280    L1:     LOAD_GLOBAL              1 (tuple + NULL)
+                LOAD_FAST_BORROW         1 (reps)
+                CALL                     1
+                STORE_FAST               2 (tup)
+
+1283    L2:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     1
+                STORE_FAST               3 (d)
+
+1284            LOAD_GLOBAL              6 (all)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     3 (<built-in function all>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       28 (to L6)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         2 (tup)
+                GET_ITER
+                CALL                     0
+        L3:     FOR_ITER                12 (to L5)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L4)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L3)
+        L4:     POP_ITER
+                LOAD_CONST               2 (False)
+                JUMP_FORWARD            17 (to L7)
+        L5:     END_FOR
+                POP_ITER
+                LOAD_CONST               3 (True)
+                JUMP_FORWARD            13 (to L7)
+        L6:     PUSH_NULL
+                LOAD_CONST               1 (<code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         2 (tup)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+        L7:     TO_BOOL
+                POP_JUMP_IF_FALSE       59 (to L8)
+                NOT_TAKEN
+                LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               12 (ndarray)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       27 (to L8)
+                NOT_TAKEN
+
+1287            LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               14 (array)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               3 (True)
+                LOAD_FAST_BORROW         3 (d)
+                LOAD_CONST               4 (('copy', 'subok', 'ndmin'))
+                CALL_KW                  4
+                RETURN_VALUE
+
+1291    L8:     LOAD_GLOBAL             10 (_nx)
+                LOAD_ATTR               14 (array)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (A)
+                LOAD_CONST               5 (None)
+                LOAD_CONST               3 (True)
+                LOAD_FAST_BORROW         3 (d)
+                LOAD_CONST               4 (('copy', 'subok', 'ndmin'))
+                CALL_KW                  4
+                STORE_FAST               4 (c)
+
+1292            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (d, c)
+                LOAD_ATTR               16 (ndim)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       34 (to L9)
+                NOT_TAKEN
+
+1293            LOAD_CONST               7 ((1,))
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               16 (ndim)
+                LOAD_FAST_BORROW         3 (d)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_FAST_BORROW         2 (tup)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (tup)
+
+1294    L9:     LOAD_GLOBAL              0 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       40 (to L12)
+                NOT_TAKEN
+                POP_TOP
+                BUILD_LIST               0
+                LOAD_CONST               6 (<code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+                CALL                     0
+       L10:     FOR_ITER                 3 (to L11)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L10)
+       L11:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            33 (to L13)
+       L12:     PUSH_NULL
+                LOAD_CONST               6 (<code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L13:     STORE_FAST               5 (shape_out)
+
+1295            LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               22 (size)
+                STORE_FAST               6 (n)
+
+1296            LOAD_FAST_BORROW         6 (n)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       81 (to L17)
+                NOT_TAKEN
+
+1297            LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               20 (shape)
+                LOAD_FAST_BORROW         2 (tup)
+                CALL                     2
+                GET_ITER
+       L14:     FOR_ITER                54 (to L16)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (dim_in, nrep)
+
+1298            LOAD_FAST_BORROW         8 (nrep)
+                LOAD_SMALL_INT           1
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       35 (to L15)
+                NOT_TAKEN
+
+1299            LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               25 (reshape + NULL|self)
+                LOAD_CONST               8 (-1)
+                LOAD_FAST_BORROW         6 (n)
+                CALL                     2
+                LOAD_ATTR               27 (repeat + NULL|self)
+                LOAD_FAST_BORROW         8 (nrep)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST               4 (c)
+
+1300   L15:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (n, dim_in)
+                BINARY_OP               15 (//=)
+                STORE_FAST               6 (n)
+                JUMP_BACKWARD           56 (to L14)
+
+1297   L16:     END_FOR
+                POP_ITER
+
+1301   L17:     LOAD_FAST_BORROW         4 (c)
+                LOAD_ATTR               25 (reshape + NULL|self)
+                LOAD_FAST_BORROW         5 (shape_out)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+1281            LOAD_GLOBAL              2 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        8 (to L20)
+                NOT_TAKEN
+                POP_TOP
+
+1282            LOAD_FAST                1 (reps)
+                BUILD_TUPLE              1
+                STORE_FAST               2 (tup)
+       L19:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 419 (to L2)
+
+1281   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L18 [0]
+  L18 to L19 -> L21 [1] lasti
+  L20 to L21 -> L21 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9553430, file "numpy\lib\_shape_base_impl.py", line 1284>:
+1284           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (x, x)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              72 (==)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cc030, file "numpy\lib\_shape_base_impl.py", line 1294>:
+1294           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                15 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, t)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, t)
+               BINARY_OP                5 (*)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           17 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

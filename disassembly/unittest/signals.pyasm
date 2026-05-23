@@ -1,0 +1,703 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/unittest/signals.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:55:00 2026
+# Code object: <module>
+# File: unittest\signals.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('wraps',)
+#   3: True
+#   4: <code object _InterruptHandler at 0x7987c9553530, file "unittest\signals.py", line 9>
+#   5: '_InterruptHandler'
+#   6: <code object registerResult at 0x7987c94863d0, file "unittest\signals.py", line 42>
+#   7: <code object removeResult at 0x7987c942cad0, file "unittest\signals.py", line 45>
+#   8: <code object installHandler at 0x7987c98fa250, file "unittest\signals.py", line 49>
+#   9: <code object removeHandler at 0x7987c95ffb90, file "unittest\signals.py", line 57>
+#   10: (None,)
+
+# Names:
+#   0: signal
+#   1: weakref
+#   2: functools
+#   3: wraps
+#   4: __unittest
+#   5: object
+#   6: _InterruptHandler
+#   7: WeakKeyDictionary
+#   8: _results
+#   9: registerResult
+#   10: removeResult
+#   11: _interrupt_handler
+#   12: installHandler
+#   13: removeHandler
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (signal)
+              STORE_NAME               0 (signal)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (weakref)
+              STORE_NAME               1 (weakref)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('wraps',))
+              IMPORT_NAME              2 (functools)
+              IMPORT_FROM              3 (wraps)
+              STORE_NAME               3 (wraps)
+              POP_TOP
+
+  6           LOAD_CONST               3 (True)
+              STORE_NAME               4 (__unittest)
+
+  9           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object _InterruptHandler at 0x7987c9553530, file "unittest\signals.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('_InterruptHandler')
+              LOAD_NAME                5 (object)
+              CALL                     3
+              STORE_NAME               6 (_InterruptHandler)
+
+ 41           LOAD_NAME                1 (weakref)
+              LOAD_ATTR               14 (WeakKeyDictionary)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               8 (_results)
+
+ 42           LOAD_CONST               6 (<code object registerResult at 0x7987c94863d0, file "unittest\signals.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (registerResult)
+
+ 45           LOAD_CONST               7 (<code object removeResult at 0x7987c942cad0, file "unittest\signals.py", line 45>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (removeResult)
+
+ 48           LOAD_CONST               1 (None)
+              STORE_GLOBAL            11 (_interrupt_handler)
+
+ 49           LOAD_CONST               8 (<code object installHandler at 0x7987c98fa250, file "unittest\signals.py", line 49>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (installHandler)
+
+ 57           LOAD_CONST              10 ((None,))
+              LOAD_CONST               9 (<code object removeHandler at 0x7987c95ffb90, file "unittest\signals.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (removeHandler)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _InterruptHandler at 0x7987c9553530, file "unittest\signals.py", line 9>:
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_InterruptHandler')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 (<code object __init__ at 0x7987c992a4f0, file "unittest\signals.py", line 10>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+  28           LOAD_CONST               2 (<code object __call__ at 0x7987c98e6a30, file "unittest\signals.py", line 28>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__call__)
+               LOAD_CONST               3 (('called', 'default_handler', 'original_handler'))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c992a4f0, file "unittest\signals.py", line 10>:
+ 10           RESUME                   0
+
+ 11           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (called)
+
+ 12           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (default_handler, self)
+              STORE_ATTR               1 (original_handler)
+
+ 13           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              6 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       75 (to L3)
+              NOT_TAKEN
+
+ 14           LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               10 (SIG_DFL)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 16           LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               12 (default_int_handler)
+              STORE_FAST               1 (default_handler)
+              JUMP_FORWARD            36 (to L3)
+
+ 17   L1:     LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               14 (SIG_IGN)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 20           LOAD_CONST               1 (<code object default_handler at 0x7987c958edb0, file "unittest\signals.py", line 20>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (default_handler)
+              JUMP_FORWARD            11 (to L3)
+
+ 23   L2:     LOAD_GLOBAL             17 (TypeError + NULL)
+              LOAD_CONST               2 ('expected SIGINT signal handler to be signal.SIG_IGN, signal.SIG_DFL, or a callable object')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 26   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (default_handler, self)
+              STORE_ATTR               9 (default_handler)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object default_handler at 0x7987c958edb0, file "unittest\signals.py", line 20>:
+ 20           RESUME                   0
+
+ 21           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x7987c98e6a30, file "unittest\signals.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (signal)
+              LOAD_ATTR                2 (getsignal)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (signal)
+              LOAD_ATTR                4 (SIGINT)
+              CALL                     1
+              STORE_FAST               3 (installed_handler)
+
+ 30           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (installed_handler, self)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 33           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (default_handler + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (signum, frame)
+              CALL                     2
+              POP_TOP
+
+ 35   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (called)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+ 36           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (default_handler + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (signum, frame)
+              CALL                     2
+              POP_TOP
+
+ 37   L2:     LOAD_CONST               0 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (called)
+
+ 38           LOAD_GLOBAL             10 (_results)
+              LOAD_ATTR               13 (keys + NULL|self)
+              CALL                     0
+              GET_ITER
+      L3:     FOR_ITER                19 (to L4)
+              STORE_FAST               4 (result)
+
+ 39           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR               15 (stop + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L3)
+
+ 38   L4:     END_FOR
+              POP_ITER
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object registerResult at 0x7987c94863d0, file "unittest\signals.py", line 42>:
+ 42           RESUME                   0
+
+ 43           LOAD_SMALL_INT           1
+              LOAD_GLOBAL              0 (_results)
+              LOAD_FAST_BORROW         0 (result)
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object removeResult at 0x7987c942cad0, file "unittest\signals.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_GLOBAL              1 (bool + NULL)
+              LOAD_GLOBAL              2 (_results)
+              LOAD_ATTR                5 (pop + NULL|self)
+              LOAD_FAST_BORROW         0 (result)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object installHandler at 0x7987c98fa250, file "unittest\signals.py", line 49>:
+ 49           RESUME                   0
+
+ 51           LOAD_GLOBAL              0 (_interrupt_handler)
+              POP_JUMP_IF_NOT_NONE    91 (to L1)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                4 (getsignal)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                6 (SIGINT)
+              CALL                     1
+              STORE_FAST               0 (default_handler)
+
+ 53           LOAD_GLOBAL              9 (_InterruptHandler + NULL)
+              LOAD_FAST_BORROW         0 (default_handler)
+              CALL                     1
+              STORE_GLOBAL             0 (_interrupt_handler)
+
+ 54           LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                2 (signal)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                6 (SIGINT)
+              LOAD_GLOBAL              0 (_interrupt_handler)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 51   L1:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object removeHandler at 0x7987c95ffb90, file "unittest\signals.py", line 57>:
+  --           MAKE_CELL                0 (method)
+
+  57           RESUME                   0
+
+  58           LOAD_DEREF               0 (method)
+               POP_JUMP_IF_NONE        23 (to L1)
+               NOT_TAKEN
+
+  59           LOAD_GLOBAL              1 (wraps + NULL)
+               LOAD_DEREF               0 (method)
+               CALL                     1
+
+  60           LOAD_FAST_BORROW         0 (method)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object inner at 0x7987c994fc30, file "unittest\signals.py", line 59>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  59           CALL                     0
+
+  60           STORE_FAST               1 (inner)
+
+  67           LOAD_FAST_BORROW         1 (inner)
+               RETURN_VALUE
+
+  70   L1:     LOAD_GLOBAL              2 (_interrupt_handler)
+               POP_JUMP_IF_NONE        54 (to L2)
+               NOT_TAKEN
+
+  71           LOAD_GLOBAL              4 (signal)
+               LOAD_ATTR                4 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (signal)
+               LOAD_ATTR                6 (SIGINT)
+               LOAD_GLOBAL              2 (_interrupt_handler)
+               LOAD_ATTR                8 (original_handler)
+               CALL                     2
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  70   L2:     LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x7987c994fc30, file "unittest\signals.py", line 59>:
+  --           COPY_FREE_VARS           1
+
+  59           RESUME                   0
+
+  61           LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                2 (getsignal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               CALL                     1
+               STORE_FAST               2 (initial)
+
+  62           LOAD_GLOBAL              7 (removeHandler + NULL)
+               CALL                     0
+               POP_TOP
+
+  63           NOP
+
+  64   L1:     LOAD_DEREF               3 (method)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         1 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+
+  66   L2:     LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                0 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               LOAD_FAST_BORROW         2 (initial)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  66           LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                0 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               LOAD_FAST                2 (initial)
+               CALL                     2
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+
+# --- Nested code: const[4] = _InterruptHandler (file: unittest\signals.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_InterruptHandler')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 (<code object __init__ at 0x7987c992a4f0, file "unittest\signals.py", line 10>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+  28           LOAD_CONST               2 (<code object __call__ at 0x7987c98e6a30, file "unittest\signals.py", line 28>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__call__)
+               LOAD_CONST               3 (('called', 'default_handler', 'original_handler'))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c992a4f0, file "unittest\signals.py", line 10>:
+ 10           RESUME                   0
+
+ 11           LOAD_CONST               0 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               0 (called)
+
+ 12           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (default_handler, self)
+              STORE_ATTR               1 (original_handler)
+
+ 13           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              6 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       75 (to L3)
+              NOT_TAKEN
+
+ 14           LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               10 (SIG_DFL)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 16           LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               12 (default_int_handler)
+              STORE_FAST               1 (default_handler)
+              JUMP_FORWARD            36 (to L3)
+
+ 17   L1:     LOAD_FAST_BORROW         1 (default_handler)
+              LOAD_GLOBAL              8 (signal)
+              LOAD_ATTR               14 (SIG_IGN)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 20           LOAD_CONST               1 (<code object default_handler at 0x7987c958edb0, file "unittest\signals.py", line 20>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (default_handler)
+              JUMP_FORWARD            11 (to L3)
+
+ 23   L2:     LOAD_GLOBAL             17 (TypeError + NULL)
+              LOAD_CONST               2 ('expected SIGINT signal handler to be signal.SIG_IGN, signal.SIG_DFL, or a callable object')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 26   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (default_handler, self)
+              STORE_ATTR               9 (default_handler)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object default_handler at 0x7987c958edb0, file "unittest\signals.py", line 20>:
+ 20           RESUME                   0
+
+ 21           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x7987c98e6a30, file "unittest\signals.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (signal)
+              LOAD_ATTR                2 (getsignal)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (signal)
+              LOAD_ATTR                4 (SIGINT)
+              CALL                     1
+              STORE_FAST               3 (installed_handler)
+
+ 30           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (installed_handler, self)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 33           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (default_handler + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (signum, frame)
+              CALL                     2
+              POP_TOP
+
+ 35   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (called)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+ 36           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                7 (default_handler + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (signum, frame)
+              CALL                     2
+              POP_TOP
+
+ 37   L2:     LOAD_CONST               0 (True)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               4 (called)
+
+ 38           LOAD_GLOBAL             10 (_results)
+              LOAD_ATTR               13 (keys + NULL|self)
+              CALL                     0
+              GET_ITER
+      L3:     FOR_ITER                19 (to L4)
+              STORE_FAST               4 (result)
+
+ 39           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR               15 (stop + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L3)
+
+ 38   L4:     END_FOR
+              POP_ITER
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = registerResult (file: unittest\signals.py) ---
+
+ 42           RESUME                   0
+
+ 43           LOAD_SMALL_INT           1
+              LOAD_GLOBAL              0 (_results)
+              LOAD_FAST_BORROW         0 (result)
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = removeResult (file: unittest\signals.py) ---
+
+ 45           RESUME                   0
+
+ 46           LOAD_GLOBAL              1 (bool + NULL)
+              LOAD_GLOBAL              2 (_results)
+              LOAD_ATTR                5 (pop + NULL|self)
+              LOAD_FAST_BORROW         0 (result)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = installHandler (file: unittest\signals.py) ---
+
+ 49           RESUME                   0
+
+ 51           LOAD_GLOBAL              0 (_interrupt_handler)
+              POP_JUMP_IF_NOT_NONE    91 (to L1)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                4 (getsignal)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                6 (SIGINT)
+              CALL                     1
+              STORE_FAST               0 (default_handler)
+
+ 53           LOAD_GLOBAL              9 (_InterruptHandler + NULL)
+              LOAD_FAST_BORROW         0 (default_handler)
+              CALL                     1
+              STORE_GLOBAL             0 (_interrupt_handler)
+
+ 54           LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                2 (signal)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (signal)
+              LOAD_ATTR                6 (SIGINT)
+              LOAD_GLOBAL              0 (_interrupt_handler)
+              CALL                     2
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 51   L1:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = removeHandler (file: unittest\signals.py) ---
+
+  --           MAKE_CELL                0 (method)
+
+  57           RESUME                   0
+
+  58           LOAD_DEREF               0 (method)
+               POP_JUMP_IF_NONE        23 (to L1)
+               NOT_TAKEN
+
+  59           LOAD_GLOBAL              1 (wraps + NULL)
+               LOAD_DEREF               0 (method)
+               CALL                     1
+
+  60           LOAD_FAST_BORROW         0 (method)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object inner at 0x7987c994fc30, file "unittest\signals.py", line 59>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  59           CALL                     0
+
+  60           STORE_FAST               1 (inner)
+
+  67           LOAD_FAST_BORROW         1 (inner)
+               RETURN_VALUE
+
+  70   L1:     LOAD_GLOBAL              2 (_interrupt_handler)
+               POP_JUMP_IF_NONE        54 (to L2)
+               NOT_TAKEN
+
+  71           LOAD_GLOBAL              4 (signal)
+               LOAD_ATTR                4 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (signal)
+               LOAD_ATTR                6 (SIGINT)
+               LOAD_GLOBAL              2 (_interrupt_handler)
+               LOAD_ATTR                8 (original_handler)
+               CALL                     2
+               POP_TOP
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  70   L2:     LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x7987c994fc30, file "unittest\signals.py", line 59>:
+  --           COPY_FREE_VARS           1
+
+  59           RESUME                   0
+
+  61           LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                2 (getsignal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               CALL                     1
+               STORE_FAST               2 (initial)
+
+  62           LOAD_GLOBAL              7 (removeHandler + NULL)
+               CALL                     0
+               POP_TOP
+
+  63           NOP
+
+  64   L1:     LOAD_DEREF               3 (method)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (args)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         1 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+
+  66   L2:     LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                0 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               LOAD_FAST_BORROW         2 (initial)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  66           LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                0 (signal)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (signal)
+               LOAD_ATTR                4 (SIGINT)
+               LOAD_FAST                2 (initial)
+               CALL                     2
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti

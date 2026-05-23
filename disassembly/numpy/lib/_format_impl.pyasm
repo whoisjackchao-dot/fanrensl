@@ -1,0 +1,4734 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_format_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_format_impl.py
+
+# Constants:
+#   0: '\nBinary serialization\n\nNPY format\n==========\n\nA simple format for saving numpy arrays to disk with t...'
+#   1: None
+#   2: ('set_module',)
+#   3: ('drop_metadata',)
+#   4: 'numpy.lib.format'
+#   5: b'\x93NUMPY'
+#   6: 10000
+#   7: <code object _check_version at 0x7987c942d8a0, file "numpy\lib\_format_impl.py", line 199>
+#   8: <code object magic at 0x7987c997f3f0, file "numpy\lib\_format_impl.py", line 205>
+#   9: <code object read_magic at 0x7987c98fd370, file "numpy\lib\_format_impl.py", line 229>
+#   10: <code object dtype_to_descr at 0x7987c9932120, file "numpy\lib\_format_impl.py", line 250>
+#   11: <code object descr_to_dtype at 0x129268e0, file "numpy\lib\_format_impl.py", line 310>
+#   12: <code object header_data_from_array_1_0 at 0x7987c992a4f0, file "numpy\lib\_format_impl.py", line 368>
+#   13: <code object _wrap_header at 0x12899c00, file "numpy\lib\_format_impl.py", line 397>
+#   14: <code object _wrap_header_guess_version at 0x7987c994fc30, file "numpy\lib\_format_impl.py", line 421>
+#   15: <code object _write_array_header at 0x12899690, file "numpy\lib\_format_impl.py", line 445>
+#   16: <code object write_array_header_1_0 at 0x7987c9486010, file "numpy\lib\_format_impl.py", line 481>
+#   17: <code object write_array_header_2_0 at 0x7987c94866a0, file "numpy\lib\_format_impl.py", line 495>
+#   18: <code object read_array_header_1_0 at 0x7987c94863d0, file "numpy\lib\_format_impl.py", line 510>
+#   19: <code object read_array_header_2_0 at 0x7987c9485f20, file "numpy\lib\_format_impl.py", line 548>
+#   20: <code object _filter_header at 0x128d6e80, file "numpy\lib\_format_impl.py", line 586>
+#   21: <code object _read_array_header at 0x128fa040, file "numpy\lib\_format_impl.py", line 621>
+#   22: <code object write_array at 0x128dea60, file "numpy\lib\_format_impl.py", line 702>
+#   23: 'max_header_size'
+#   24: <code object read_array at 0x12913b80, file "numpy\lib\_format_impl.py", line 780>
+#   25: <code object open_memmap at 0x128e1df0, file "numpy\lib\_format_impl.py", line 890>
+#   26: <code object _read_bytes at 0x7987c98e7030, file "numpy\lib\_format_impl.py", line 998>
+#   27: <code object isfileobj at 0x7987c98fa250, file "numpy\lib\_format_impl.py", line 1026>
+#   28: frozenset({'shape', 'fortran_order', 'descr'})
+#   29: 262144
+#   30: (1, 0)
+#   31: ('<H', 'latin1')
+#   32: (2, 0)
+#   33: ('<I', 'latin1')
+#   34: (3, 0)
+#   35: ('<I', 'utf8')
+#   36: (None,)
+#   37: (None, True, None)
+#   38: (False, None)
+#   39: ('r+', None, None, False, None)
+#   40: ('ran out of data',)
+
+# Names:
+#   0: __doc__
+#   1: io
+#   2: os
+#   3: pickle
+#   4: warnings
+#   5: numpy
+#   6: numpy._utils
+#   7: set_module
+#   8: numpy.lib._utils_impl
+#   9: drop_metadata
+#   10: __all__
+#   11: __module__
+#   12: EXPECTED_KEYS
+#   13: MAGIC_PREFIX
+#   14: len
+#   15: MAGIC_LEN
+#   16: ARRAY_ALIGN
+#   17: BUFFER_SIZE
+#   18: GROWTH_AXIS_MAX_DIGITS
+#   19: _header_size_info
+#   20: _MAX_HEADER_SIZE
+#   21: _check_version
+#   22: magic
+#   23: read_magic
+#   24: dtype_to_descr
+#   25: descr_to_dtype
+#   26: header_data_from_array_1_0
+#   27: _wrap_header
+#   28: _wrap_header_guess_version
+#   29: _write_array_header
+#   30: write_array_header_1_0
+#   31: write_array_header_2_0
+#   32: read_array_header_1_0
+#   33: read_array_header_2_0
+#   34: _filter_header
+#   35: _read_array_header
+#   36: write_array
+#   37: read_array
+#   38: open_memmap
+#   39: _read_bytes
+#   40: isfileobj
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\nBinary serialization\n\nNPY format\n==========\n\nA simple format for saving numpy arrays to disk with the full\ninformation about them.\n\nThe ``.npy`` format is the standard binary file format in NumPy for\npersisting a *single* arbitrary NumPy array on disk. The format stores all\nof the shape and dtype information necessary to reconstruct the array\ncorrectly even on another machine with a different architecture.\nThe format is designed to be as simple as possible while achieving\nits limited goals.\n\nThe ``.npz`` format is the standard format for persisting *multiple* NumPy\narrays on disk. A ``.npz`` file is a zip file containing multiple ``.npy``\nfiles, one for each array.\n\nCapabilities\n------------\n\n- Can represent all NumPy arrays including nested record arrays and\n  object arrays.\n\n- Represents the data in its native binary form.\n\n- Supports Fortran-contiguous arrays directly.\n\n- Stores all of the necessary information to reconstruct the array\n  including shape and dtype on a machine of a different\n  architecture.  Both little-endian and big-endian arrays are\n  supported, and a file with little-endian numbers will yield\n  a little-endian array on any machine reading the file. The\n  types are described in terms of their actual sizes. For example,\n  if a machine with a 64-bit C "long int" writes out an array with\n  "long ints", a reading machine with 32-bit C "long ints" will yield\n  an array with 64-bit integers.\n\n- Is straightforward to reverse engineer. Datasets often live longer than\n  the programs that created them. A competent developer should be\n  able to create a solution in their preferred programming language to\n  read most ``.npy`` files that they have been given without much\n  documentation.\n\n- Allows memory-mapping of the data. See `open_memmap`.\n\n- Can be read from a filelike stream object instead of an actual file.\n\n- Stores object arrays, i.e. arrays containing elements that are arbitrary\n  Python objects. Files with object arrays are not to be mmapable, but\n  can be read and written to disk.\n\nLimitations\n-----------\n\n- Arbitrary subclasses of numpy.ndarray are not completely preserved.\n  Subclasses will be accepted for writing, but only the array data will\n  be written out. A regular numpy.ndarray object will be created\n  upon reading the file.\n\n.. warning::\n\n  Due to limitations in the interpretation of structured dtypes, dtypes\n  with fields with empty names will have the names replaced by \'f0\', \'f1\',\n  etc. Such arrays will not round-trip through the format entirely\n  accurately. The data is intact; only the field names will differ. We are\n  working on a fix for this. This fix will not require a change in the\n  file format. The arrays with such structures can still be saved and\n  restored, and the correct dtype may be restored by using the\n  ``loadedarray.view(correct_dtype)`` method.\n\nFile extensions\n---------------\n\nWe recommend using the ``.npy`` and ``.npz`` extensions for files saved\nin this format. This is by no means a requirement; applications may wish\nto use these file formats but use an extension specific to the\napplication. In the absence of an obvious alternative, however,\nwe suggest using ``.npy`` and ``.npz``.\n\nVersion numbering\n-----------------\n\nThe version numbering of these formats is independent of NumPy version\nnumbering. If the format is upgraded, the code in `numpy.io` will still\nbe able to read and write Version 1.0 files.\n\nFormat Version 1.0\n------------------\n\nThe first 6 bytes are a magic string: exactly ``\\x93NUMPY``.\n\nThe next 1 byte is an unsigned byte: the major version number of the file\nformat, e.g. ``\\x01``.\n\nThe next 1 byte is an unsigned byte: the minor version number of the file\nformat, e.g. ``\\x00``. Note: the version of the file format is not tied\nto the version of the numpy package.\n\nThe next 2 bytes form a little-endian unsigned short int: the length of\nthe header data HEADER_LEN.\n\nThe next HEADER_LEN bytes form the header data describing the array\'s\nformat. It is an ASCII string which contains a Python literal expression\nof a dictionary. It is terminated by a newline (``\\n``) and padded with\nspaces (``\\x20``) to make the total of\n``len(magic string) + 2 + len(length) + HEADER_LEN`` be evenly divisible\nby 64 for alignment purposes.\n\nThe dictionary contains three keys:\n\n    "descr" : dtype.descr\n      An object that can be passed as an argument to the `numpy.dtype`\n      constructor to create the array\'s dtype.\n    "fortran_order" : bool\n      Whether the array data is Fortran-contiguous or not. Since\n      Fortran-contiguous arrays are a common form of non-C-contiguity,\n      we allow them to be written directly to disk for efficiency.\n    "shape" : tuple of int\n      The shape of the array.\n\nFor repeatability and readability, the dictionary keys are sorted in\nalphabetic order. This is for convenience only. A writer SHOULD implement\nthis if possible. A reader MUST NOT depend on this.\n\nFollowing the header comes the array data. If the dtype contains Python\nobjects (i.e. ``dtype.hasobject is True``), then the data is a Python\npickle of the array. Otherwise the data is the contiguous (either C-\nor Fortran-, depending on ``fortran_order``) bytes of the array.\nConsumers can figure out the number of bytes by multiplying the number\nof elements given by the shape (noting that ``shape=()`` means there is\n1 element) by ``dtype.itemsize``.\n\nFormat Version 2.0\n------------------\n\nThe version 1.0 format only allowed the array header to have a total size of\n65535 bytes.  This can be exceeded by structured arrays with a large number of\ncolumns.  The version 2.0 format extends the header size to 4 GiB.\n`numpy.save` will automatically save in 2.0 format if the data requires it,\nelse it will always use the more compatible 1.0 format.\n\nThe description of the fourth element of the header therefore has become:\n"The next 4 bytes form a little-endian unsigned int: the length of the header\ndata HEADER_LEN."\n\nFormat Version 3.0\n------------------\n\nThis version replaces the ASCII string (which in practice was latin1) with\na utf8-encoded string, so supports structured types with any unicode field\nnames.\n\nNotes\n-----\nThe ``.npy`` format, including motivation for creating it and a comparison of\nalternatives, is described in the\n:doc:`"npy-format" NEP <neps:nep-0001-npy-format>`, however details have\nevolved with time and this document is more current.\n\n')
+               STORE_NAME               0 (__doc__)
+
+ 164           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (io)
+               STORE_NAME               1 (io)
+
+ 165           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (os)
+               STORE_NAME               2 (os)
+
+ 166           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              3 (pickle)
+               STORE_NAME               3 (pickle)
+
+ 167           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              4 (warnings)
+               STORE_NAME               4 (warnings)
+
+ 169           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              5 (numpy)
+               STORE_NAME               5 (numpy)
+
+ 170           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('set_module',))
+               IMPORT_NAME              6 (numpy._utils)
+               IMPORT_FROM              7 (set_module)
+               STORE_NAME               7 (set_module)
+               POP_TOP
+
+ 171           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('drop_metadata',))
+               IMPORT_NAME              8 (numpy.lib._utils_impl)
+               IMPORT_FROM              9 (drop_metadata)
+               STORE_NAME               9 (drop_metadata)
+               POP_TOP
+
+ 173           BUILD_LIST               0
+               STORE_NAME              10 (__all__)
+
+ 175           LOAD_CONST               4 ('numpy.lib.format')
+               LOAD_NAME                9 (drop_metadata)
+               STORE_ATTR              11 (__module__)
+
+ 177           BUILD_SET                0
+               LOAD_CONST              28 (frozenset({'shape', 'fortran_order', 'descr'}))
+               SET_UPDATE               1
+               STORE_NAME              12 (EXPECTED_KEYS)
+
+ 178           LOAD_CONST               5 (b'\x93NUMPY')
+               STORE_NAME              13 (MAGIC_PREFIX)
+
+ 179           LOAD_NAME               14 (len)
+               PUSH_NULL
+               LOAD_NAME               13 (MAGIC_PREFIX)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               BINARY_OP                0 (+)
+               STORE_NAME              15 (MAGIC_LEN)
+
+ 180           LOAD_SMALL_INT          64
+               STORE_NAME              16 (ARRAY_ALIGN)
+
+ 181           LOAD_CONST              29 (262144)
+               STORE_NAME              17 (BUFFER_SIZE)
+
+ 183           LOAD_SMALL_INT          21
+               STORE_NAME              18 (GROWTH_AXIS_MAX_DIGITS)
+
+ 188           LOAD_CONST              30 ((1, 0))
+               LOAD_CONST              31 (('<H', 'latin1'))
+
+ 189           LOAD_CONST              32 ((2, 0))
+               LOAD_CONST              33 (('<I', 'latin1'))
+
+ 190           LOAD_CONST              34 ((3, 0))
+               LOAD_CONST              35 (('<I', 'utf8'))
+
+ 187           BUILD_MAP                3
+               STORE_NAME              19 (_header_size_info)
+
+ 196           LOAD_CONST               6 (10000)
+               STORE_NAME              20 (_MAX_HEADER_SIZE)
+
+ 199           LOAD_CONST               7 (<code object _check_version at 0x7987c942d8a0, file "numpy\lib\_format_impl.py", line 199>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (_check_version)
+
+ 205           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 206           LOAD_CONST               8 (<code object magic at 0x7987c997f3f0, file "numpy\lib\_format_impl.py", line 205>)
+               MAKE_FUNCTION
+
+ 205           CALL                     0
+
+ 206           STORE_NAME              22 (magic)
+
+ 229           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 230           LOAD_CONST               9 (<code object read_magic at 0x7987c98fd370, file "numpy\lib\_format_impl.py", line 229>)
+               MAKE_FUNCTION
+
+ 229           CALL                     0
+
+ 230           STORE_NAME              23 (read_magic)
+
+ 250           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 251           LOAD_CONST              10 (<code object dtype_to_descr at 0x7987c9932120, file "numpy\lib\_format_impl.py", line 250>)
+               MAKE_FUNCTION
+
+ 250           CALL                     0
+
+ 251           STORE_NAME              24 (dtype_to_descr)
+
+ 310           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 311           LOAD_CONST              11 (<code object descr_to_dtype at 0x129268e0, file "numpy\lib\_format_impl.py", line 310>)
+               MAKE_FUNCTION
+
+ 310           CALL                     0
+
+ 311           STORE_NAME              25 (descr_to_dtype)
+
+ 368           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 369           LOAD_CONST              12 (<code object header_data_from_array_1_0 at 0x7987c992a4f0, file "numpy\lib\_format_impl.py", line 368>)
+               MAKE_FUNCTION
+
+ 368           CALL                     0
+
+ 369           STORE_NAME              26 (header_data_from_array_1_0)
+
+ 397           LOAD_CONST              13 (<code object _wrap_header at 0x12899c00, file "numpy\lib\_format_impl.py", line 397>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_wrap_header)
+
+ 421           LOAD_CONST              14 (<code object _wrap_header_guess_version at 0x7987c994fc30, file "numpy\lib\_format_impl.py", line 421>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (_wrap_header_guess_version)
+
+ 445           LOAD_CONST              36 ((None,))
+               LOAD_CONST              15 (<code object _write_array_header at 0x12899690, file "numpy\lib\_format_impl.py", line 445>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              29 (_write_array_header)
+
+ 481           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 482           LOAD_CONST              16 (<code object write_array_header_1_0 at 0x7987c9486010, file "numpy\lib\_format_impl.py", line 481>)
+               MAKE_FUNCTION
+
+ 481           CALL                     0
+
+ 482           STORE_NAME              30 (write_array_header_1_0)
+
+ 495           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 496           LOAD_CONST              17 (<code object write_array_header_2_0 at 0x7987c94866a0, file "numpy\lib\_format_impl.py", line 495>)
+               MAKE_FUNCTION
+
+ 495           CALL                     0
+
+ 496           STORE_NAME              31 (write_array_header_2_0)
+
+ 510           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 511           LOAD_NAME               20 (_MAX_HEADER_SIZE)
+               BUILD_TUPLE              1
+               LOAD_CONST              18 (<code object read_array_header_1_0 at 0x7987c94863d0, file "numpy\lib\_format_impl.py", line 510>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 510           CALL                     0
+
+ 511           STORE_NAME              32 (read_array_header_1_0)
+
+ 548           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 549           LOAD_NAME               20 (_MAX_HEADER_SIZE)
+               BUILD_TUPLE              1
+               LOAD_CONST              19 (<code object read_array_header_2_0 at 0x7987c9485f20, file "numpy\lib\_format_impl.py", line 548>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 548           CALL                     0
+
+ 549           STORE_NAME              33 (read_array_header_2_0)
+
+ 586           LOAD_CONST              20 (<code object _filter_header at 0x128d6e80, file "numpy\lib\_format_impl.py", line 586>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (_filter_header)
+
+ 621           LOAD_NAME               20 (_MAX_HEADER_SIZE)
+               BUILD_TUPLE              1
+               LOAD_CONST              21 (<code object _read_array_header at 0x128fa040, file "numpy\lib\_format_impl.py", line 621>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              35 (_read_array_header)
+
+ 702           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 703           LOAD_CONST              37 ((None, True, None))
+               LOAD_CONST              22 (<code object write_array at 0x128dea60, file "numpy\lib\_format_impl.py", line 702>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 702           CALL                     0
+
+ 703           STORE_NAME              36 (write_array)
+
+ 780           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 781           LOAD_CONST              38 ((False, None))
+               LOAD_CONST              23 ('max_header_size')
+
+ 782           LOAD_NAME               20 (_MAX_HEADER_SIZE)
+
+ 781           BUILD_MAP                1
+               LOAD_CONST              24 (<code object read_array at 0x12913b80, file "numpy\lib\_format_impl.py", line 780>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 780           CALL                     0
+
+ 781           STORE_NAME              37 (read_array)
+
+ 890           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+ 891           LOAD_CONST              39 (('r+', None, None, False, None))
+               LOAD_CONST              23 ('max_header_size')
+
+ 893           LOAD_NAME               20 (_MAX_HEADER_SIZE)
+
+ 891           BUILD_MAP                1
+               LOAD_CONST              25 (<code object open_memmap at 0x128e1df0, file "numpy\lib\_format_impl.py", line 890>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 890           CALL                     0
+
+ 891           STORE_NAME              38 (open_memmap)
+
+ 998           LOAD_CONST              40 (('ran out of data',))
+               LOAD_CONST              26 (<code object _read_bytes at 0x7987c98e7030, file "numpy\lib\_format_impl.py", line 998>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              39 (_read_bytes)
+
+1026           LOAD_NAME                7 (set_module)
+               PUSH_NULL
+               LOAD_CONST               4 ('numpy.lib.format')
+               CALL                     1
+
+1027           LOAD_CONST              27 (<code object isfileobj at 0x7987c98fa250, file "numpy\lib\_format_impl.py", line 1026>)
+               MAKE_FUNCTION
+
+1026           CALL                     0
+
+1027           STORE_NAME              40 (isfileobj)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _check_version at 0x7987c942d8a0, file "numpy\lib\_format_impl.py", line 199>:
+199           RESUME                   0
+
+200           LOAD_FAST_BORROW         0 (version)
+              LOAD_CONST               3 (((1, 0), (2, 0), (3, 0), None))
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       21 (to L1)
+              NOT_TAKEN
+
+201           LOAD_CONST               2 ('we only support format version (1,0), (2,0), and (3,0), not %s')
+              STORE_FAST               1 (msg)
+
+202           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (msg, version)
+              BUILD_TUPLE              1
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+200   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object magic at 0x7987c997f3f0, file "numpy\lib\_format_impl.py", line 205>:
+205           RESUME                   0
+
+222           LOAD_FAST_BORROW         0 (major)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         8 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (major)
+              LOAD_SMALL_INT         255
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+223   L1:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               1 ('major version must be 0 <= major < 256')
+              CALL                     1
+              RAISE_VARARGS            1
+
+224   L2:     LOAD_FAST_BORROW         1 (minor)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         8 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (minor)
+              LOAD_SMALL_INT         255
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L4)
+              NOT_TAKEN
+
+225   L3:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('minor version must be 0 <= minor < 256')
+              CALL                     1
+              RAISE_VARARGS            1
+
+226   L4:     LOAD_GLOBAL              2 (MAGIC_PREFIX)
+              LOAD_GLOBAL              5 (bytes + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (major, minor)
+              BUILD_LIST               2
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object read_magic at 0x7987c98fd370, file "numpy\lib\_format_impl.py", line 229>:
+229           RESUME                   0
+
+242           LOAD_GLOBAL              1 (_read_bytes + NULL)
+              LOAD_FAST_BORROW         0 (fp)
+              LOAD_GLOBAL              2 (MAGIC_LEN)
+              LOAD_CONST               1 ('magic string')
+              CALL                     3
+              STORE_FAST               1 (magic_str)
+
+243           LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               4 (-2)
+              BINARY_SLICE
+              LOAD_GLOBAL              4 (MAGIC_PREFIX)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+244           LOAD_CONST               3 ('the magic string is not correct; expected %r, got %r')
+              STORE_FAST               2 (msg)
+
+245           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_FAST_BORROW         2 (msg)
+              LOAD_GLOBAL              4 (MAGIC_PREFIX)
+              LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               4 (-2)
+              BINARY_SLICE
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+246   L1:     LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (major, minor)
+
+247           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (major, minor)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object dtype_to_descr at 0x7987c9932120, file "numpy\lib\_format_impl.py", line 250>:
+250           RESUME                   0
+
+276           LOAD_GLOBAL              1 (drop_metadata + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               1 (new_dtype)
+
+277           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (new_dtype, dtype)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+278           LOAD_GLOBAL              2 (warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+              LOAD_CONST               1 ('metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.')
+
+280           LOAD_GLOBAL              6 (UserWarning)
+              LOAD_SMALL_INT           2
+
+278           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+281   L1:     LOAD_FAST                1 (new_dtype)
+              STORE_FAST               0 (dtype)
+
+283           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (names)
+              POP_JUMP_IF_NONE        13 (to L2)
+              NOT_TAKEN
+
+288           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               10 (descr)
+              RETURN_VALUE
+
+289   L2:     LOAD_GLOBAL             13 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR               14 (_legacy)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        32 (to L3)
+              NOT_TAKEN
+
+301           LOAD_GLOBAL              2 (warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+              LOAD_CONST               3 ('Custom dtypes are saved as python objects using the pickle protocol. Loading this file requires allow_pickle=True to be set.')
+
+304           LOAD_GLOBAL              6 (UserWarning)
+              LOAD_SMALL_INT           2
+
+301           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+305           LOAD_CONST               4 ('|O')
+              RETURN_VALUE
+
+307   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               16 (str)
+              RETURN_VALUE
+
+Disassembly of <code object descr_to_dtype at 0x129268e0, file "numpy\lib\_format_impl.py", line 310>:
+310            RESUME                   0
+
+332            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L1)
+               NOT_TAKEN
+
+334            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (descr)
+               CALL                     1
+               RETURN_VALUE
+
+335    L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_GLOBAL              8 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       49 (to L2)
+               NOT_TAKEN
+
+337            LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               CALL                     1
+               STORE_FAST               1 (dt)
+
+338            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (dt, descr)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BUILD_TUPLE              2
+               CALL                     1
+               RETURN_VALUE
+
+340    L2:     BUILD_LIST               0
+               STORE_FAST               2 (titles)
+
+341            BUILD_LIST               0
+               STORE_FAST               3 (names)
+
+342            BUILD_LIST               0
+               STORE_FAST               4 (formats)
+
+343            BUILD_LIST               0
+               STORE_FAST               5 (offsets)
+
+344            LOAD_SMALL_INT           0
+               STORE_FAST               6 (offset)
+
+345            LOAD_FAST_BORROW         0 (descr)
+               GET_ITER
+       L3:     EXTENDED_ARG             1
+               FOR_ITER               261 (to L10)
+               STORE_FAST               7 (field)
+
+346            LOAD_GLOBAL             13 (len + NULL)
+               LOAD_FAST_BORROW         7 (field)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L4)
+               NOT_TAKEN
+
+347            LOAD_FAST_BORROW         7 (field)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (name, descr_str)
+
+348            LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         9 (descr_str)
+               CALL                     1
+               STORE_FAST               1 (dt)
+               JUMP_FORWARD            38 (to L5)
+
+350    L4:     LOAD_FAST_BORROW         7 (field)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  137 (name, descr_str)
+               STORE_FAST              10 (shape)
+
+351            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         9 (descr_str)
+               CALL                     1
+               LOAD_FAST_BORROW        10 (shape)
+               BUILD_TUPLE              2
+               CALL                     1
+               STORE_FAST               1 (dt)
+
+355    L5:     LOAD_FAST_BORROW         8 (name)
+               LOAD_CONST               1 ('')
+               COMPARE_OP              72 (==)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L6)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         1 (dt)
+               LOAD_ATTR               14 (type)
+               LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR               16 (void)
+               IS_OP                    0 (is)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L6)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         1 (dt)
+               LOAD_ATTR               18 (names)
+               LOAD_CONST               2 (None)
+               IS_OP                    0 (is)
+       L6:     STORE_FAST              11 (is_pad)
+
+356            LOAD_FAST_BORROW        11 (is_pad)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        99 (to L9)
+               NOT_TAKEN
+
+357            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         8 (name)
+               LOAD_GLOBAL              8 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+               LOAD_FAST                8 (name)
+               JUMP_FORWARD             3 (to L8)
+       L7:     LOAD_CONST               2 (None)
+               LOAD_FAST_BORROW         8 (name)
+               BUILD_TUPLE              2
+       L8:     UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  200 (title, name)
+
+358            LOAD_FAST_BORROW         2 (titles)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW        12 (title)
+               CALL                     1
+               POP_TOP
+
+359            LOAD_FAST_BORROW         3 (names)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         8 (name)
+               CALL                     1
+               POP_TOP
+
+360            LOAD_FAST_BORROW         4 (formats)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         1 (dt)
+               CALL                     1
+               POP_TOP
+
+361            LOAD_FAST_BORROW         5 (offsets)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         6 (offset)
+               CALL                     1
+               POP_TOP
+
+362    L9:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (offset, dt)
+               LOAD_ATTR               22 (itemsize)
+               BINARY_OP               13 (+=)
+               STORE_FAST               6 (offset)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          264 (to L3)
+
+345   L10:     END_FOR
+               POP_ITER
+
+364            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_CONST               3 ('names')
+               LOAD_FAST_BORROW         3 (names)
+               LOAD_CONST               4 ('formats')
+               LOAD_FAST_BORROW         4 (formats)
+               LOAD_CONST               5 ('titles')
+               LOAD_FAST_BORROW         2 (titles)
+
+365            LOAD_CONST               6 ('offsets')
+               LOAD_FAST_BORROW         5 (offsets)
+               LOAD_CONST               7 ('itemsize')
+               LOAD_FAST_BORROW         6 (offset)
+
+364            BUILD_MAP                5
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object header_data_from_array_1_0 at 0x7987c992a4f0, file "numpy\lib\_format_impl.py", line 368>:
+368           RESUME                   0
+
+382           LOAD_CONST               1 ('shape')
+              LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                0 (shape)
+              BUILD_MAP                1
+              STORE_FAST               1 (d)
+
+383           LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                4 (c_contiguous)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+384           LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+              JUMP_FORWARD            39 (to L3)
+
+385   L1:     LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                6 (f_contiguous)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+386           LOAD_CONST               4 (True)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+              JUMP_FORWARD             5 (to L3)
+
+391   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+
+393   L3:     LOAD_GLOBAL              9 (dtype_to_descr + NULL)
+              LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR               10 (dtype)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               5 ('descr')
+              STORE_SUBSCR
+
+394           LOAD_FAST_BORROW         1 (d)
+              RETURN_VALUE
+
+Disassembly of <code object _wrap_header at 0x12899c00, file "numpy\lib\_format_impl.py", line 397>:
+ 397           RESUME                   0
+
+ 401           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (struct)
+               STORE_FAST               2 (struct)
+
+ 402           LOAD_FAST_BORROW         1 (version)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+ 403   L1:     LOAD_GLOBAL              2 (_header_size_info)
+               LOAD_FAST_BORROW         1 (version)
+               BINARY_OP               26 ([])
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (fmt, encoding)
+
+ 404           LOAD_FAST_BORROW         0 (header)
+               LOAD_ATTR                5 (encode + NULL|self)
+               LOAD_FAST_BORROW         4 (encoding)
+               CALL                     1
+               STORE_FAST               0 (header)
+
+ 405           LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST_BORROW         0 (header)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (hlen)
+
+ 406           LOAD_GLOBAL              8 (ARRAY_ALIGN)
+               LOAD_GLOBAL             10 (MAGIC_LEN)
+               LOAD_FAST_BORROW         2 (struct)
+               LOAD_ATTR               13 (calcsize + NULL|self)
+               LOAD_FAST_BORROW         3 (fmt)
+               CALL                     1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (hlen)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              8 (ARRAY_ALIGN)
+               BINARY_OP                6 (%)
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (padlen)
+
+ 407           NOP
+
+ 408   L2:     LOAD_GLOBAL             15 (magic + NULL)
+               LOAD_FAST_BORROW         1 (version)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               LOAD_FAST_BORROW         2 (struct)
+               LOAD_ATTR               17 (pack + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (fmt, hlen)
+               LOAD_FAST_BORROW         6 (padlen)
+               BINARY_OP                0 (+)
+               CALL                     2
+               BINARY_OP                0 (+)
+               STORE_FAST               7 (header_prefix)
+
+ 418   L3:     LOAD_FAST_LOAD_FAST    112 (header_prefix, header)
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (b' ')
+               LOAD_FAST                6 (padlen)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_CONST               5 (b'\n')
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 409           LOAD_FAST                2 (struct)
+               LOAD_ATTR               18 (error)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 410           LOAD_CONST               2 ('Header length ')
+               LOAD_FAST                5 (hlen)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (' too big for version=')
+               LOAD_FAST                1 (version)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+               STORE_FAST               8 (msg)
+
+ 411           LOAD_GLOBAL             21 (ValueError + NULL)
+               LOAD_FAST                8 (msg)
+               CALL                     1
+               LOAD_CONST               1 (None)
+               RAISE_VARARGS            2
+
+ 409   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _wrap_header_guess_version at 0x7987c994fc30, file "numpy\lib\_format_impl.py", line 421>:
+ 421            RESUME                   0
+
+ 425            NOP
+
+ 426    L1:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST_BORROW         0 (header)
+                LOAD_CONST               4 ((1, 0))
+                CALL                     2
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+ 427            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L5)
+                NOT_TAKEN
+                POP_TOP
+
+ 428    L4:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L7)
+
+ 427    L5:     RERAISE                  0
+
+  --    L6:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 430    L7:     NOP
+
+ 431    L8:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST                0 (header)
+                LOAD_CONST               5 ((2, 0))
+                CALL                     2
+                STORE_FAST               1 (ret)
+
+ 435    L9:     LOAD_GLOBAL              4 (warnings)
+                LOAD_ATTR                6 (warn)
+                PUSH_NULL
+                LOAD_CONST               1 ('Stored array in format 2.0. It can only beread by NumPy >= 1.9')
+
+ 436            LOAD_GLOBAL              8 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 435            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 437            LOAD_FAST                1 (ret)
+                RETURN_VALUE
+
+  --   L10:     PUSH_EXC_INFO
+
+ 432            LOAD_GLOBAL             10 (UnicodeEncodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+                POP_TOP
+
+ 433   L11:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L14)
+
+ 432   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 439   L14:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST                0 (header)
+                LOAD_CONST               6 ((3, 0))
+                CALL                     2
+                STORE_FAST               0 (header)
+
+ 440            LOAD_GLOBAL              4 (warnings)
+                LOAD_ATTR                6 (warn)
+                PUSH_NULL
+                LOAD_CONST               3 ('Stored array in format 3.0. It can only be read by NumPy >= 1.17')
+
+ 441            LOAD_GLOBAL              8 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 440            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 442            LOAD_FAST                0 (header)
+                RETURN_VALUE
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+  L8 to L9 -> L10 [0]
+  L10 to L11 -> L13 [1] lasti
+  L12 to L13 -> L13 [1] lasti
+
+Disassembly of <code object _write_array_header at 0x12899690, file "numpy\lib\_format_impl.py", line 445>:
+445           RESUME                   0
+
+459           LOAD_CONST               1 ('{')
+              BUILD_LIST               1
+              STORE_FAST               3 (header)
+
+460           LOAD_GLOBAL              1 (sorted + NULL)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                38 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (key, value)
+
+462           LOAD_FAST_BORROW         3 (header)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               2 ("'")
+              LOAD_FAST_BORROW         4 (key)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ("': ")
+              LOAD_GLOBAL              7 (repr + NULL)
+              LOAD_FAST_BORROW         5 (value)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (', ')
+              BUILD_STRING             5
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           40 (to L1)
+
+460   L2:     END_FOR
+              POP_ITER
+
+463           LOAD_FAST_BORROW         3 (header)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               5 ('}')
+              CALL                     1
+              POP_TOP
+
+464           LOAD_CONST               6 ('')
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              STORE_FAST               3 (header)
+
+469           LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               7 ('shape')
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (shape)
+
+470           LOAD_FAST                3 (header)
+              LOAD_CONST               8 (' ')
+
+472           LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         6 (shape)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       55 (to L5)
+              NOT_TAKEN
+
+470           LOAD_GLOBAL             12 (GROWTH_AXIS_MAX_DIGITS)
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_GLOBAL              7 (repr + NULL)
+
+471           LOAD_FAST_LOAD_FAST     97 (shape, d)
+              LOAD_CONST               9 ('fortran_order')
+              BINARY_OP               26 ([])
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+              LOAD_CONST              11 (-1)
+              JUMP_FORWARD             1 (to L4)
+      L3:     LOAD_SMALL_INT           0
+      L4:     BINARY_OP               26 ([])
+
+470           CALL                     1
+              CALL                     1
+              BINARY_OP               10 (-)
+              JUMP_FORWARD             1 (to L6)
+
+472   L5:     LOAD_SMALL_INT           0
+
+470   L6:     BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (header)
+
+474           LOAD_FAST_BORROW         2 (version)
+              POP_JUMP_IF_NOT_NONE    13 (to L7)
+              NOT_TAKEN
+
+475           LOAD_GLOBAL             15 (_wrap_header_guess_version + NULL)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              STORE_FAST               3 (header)
+              JUMP_FORWARD            11 (to L8)
+
+477   L7:     LOAD_GLOBAL             17 (_wrap_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (header, version)
+              CALL                     2
+              STORE_FAST               3 (header)
+
+478   L8:     LOAD_FAST_BORROW         0 (fp)
+              LOAD_ATTR               19 (write + NULL|self)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST              10 (None)
+              RETURN_VALUE
+
+Disassembly of <code object write_array_header_1_0 at 0x7987c9486010, file "numpy\lib\_format_impl.py", line 481>:
+481           RESUME                   0
+
+492           LOAD_GLOBAL              1 (_write_array_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fp, d)
+              LOAD_CONST               2 ((1, 0))
+              CALL                     3
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object write_array_header_2_0 at 0x7987c94866a0, file "numpy\lib\_format_impl.py", line 495>:
+495           RESUME                   0
+
+507           LOAD_GLOBAL              1 (_write_array_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fp, d)
+              LOAD_CONST               2 ((2, 0))
+              CALL                     3
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object read_array_header_1_0 at 0x7987c94863d0, file "numpy\lib\_format_impl.py", line 510>:
+510           RESUME                   0
+
+544           LOAD_GLOBAL              1 (_read_array_header + NULL)
+
+545           LOAD_FAST_BORROW         0 (fp)
+              LOAD_CONST               2 ((1, 0))
+              LOAD_FAST_BORROW         1 (max_header_size)
+
+544           LOAD_CONST               1 (('version', 'max_header_size'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object read_array_header_2_0 at 0x7987c9485f20, file "numpy\lib\_format_impl.py", line 548>:
+548           RESUME                   0
+
+582           LOAD_GLOBAL              1 (_read_array_header + NULL)
+
+583           LOAD_FAST_BORROW         0 (fp)
+              LOAD_CONST               2 ((2, 0))
+              LOAD_FAST_BORROW         1 (max_header_size)
+
+582           LOAD_CONST               1 (('version', 'max_header_size'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object _filter_header at 0x128d6e80, file "numpy\lib\_format_impl.py", line 586>:
+586           RESUME                   0
+
+603           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (tokenize)
+              STORE_FAST               1 (tokenize)
+
+604           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('StringIO',))
+              IMPORT_NAME              1 (io)
+              IMPORT_FROM              2 (StringIO)
+              STORE_FAST               2 (StringIO)
+              POP_TOP
+
+606           BUILD_LIST               0
+              STORE_FAST               3 (tokens)
+
+607           LOAD_CONST               3 (False)
+              STORE_FAST               4 (last_token_was_number)
+
+608           LOAD_FAST_BORROW         1 (tokenize)
+              LOAD_ATTR                7 (generate_tokens + NULL|self)
+              LOAD_FAST_BORROW         2 (StringIO)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_ATTR                8 (readline)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                85 (to L3)
+              STORE_FAST               5 (token)
+
+609           LOAD_FAST_BORROW         5 (token)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (token_type)
+
+610           LOAD_FAST_BORROW         5 (token)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               7 (token_string)
+
+611           LOAD_FAST_BORROW         4 (last_token_was_number)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L2)
+              NOT_TAKEN
+
+612           LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (token_type, tokenize)
+              LOAD_ATTR               10 (NAME)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L2)
+              NOT_TAKEN
+
+613           LOAD_FAST_BORROW         7 (token_string)
+              LOAD_CONST               4 ('L')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+614           JUMP_BACKWARD           54 (to L1)
+
+616   L2:     LOAD_FAST_BORROW         3 (tokens)
+              LOAD_ATTR               13 (append + NULL|self)
+              LOAD_FAST_BORROW         5 (token)
+              CALL                     1
+              POP_TOP
+
+617           LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (token_type, tokenize)
+              LOAD_ATTR               14 (NUMBER)
+              COMPARE_OP              72 (==)
+              STORE_FAST               4 (last_token_was_number)
+              JUMP_BACKWARD           87 (to L1)
+
+608   L3:     END_FOR
+              POP_ITER
+
+618           LOAD_FAST_BORROW         1 (tokenize)
+              LOAD_ATTR               17 (untokenize + NULL|self)
+              LOAD_FAST_BORROW         3 (tokens)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _read_array_header at 0x128fa040, file "numpy\lib\_format_impl.py", line 621>:
+ 621            RESUME                   0
+
+ 627            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (ast)
+                STORE_FAST               3 (ast)
+
+ 628            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (struct)
+                STORE_FAST               4 (struct)
+
+ 629            LOAD_GLOBAL              4 (_header_size_info)
+                LOAD_ATTR                7 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (version)
+                CALL                     1
+                STORE_FAST               5 (hinfo)
+
+ 630            LOAD_FAST_BORROW         5 (hinfo)
+                POP_JUMP_IF_NOT_NONE    16 (to L1)
+                NOT_TAKEN
+
+ 631            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_CONST               2 ('Invalid version ')
+                LOAD_FAST_BORROW         1 (version)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 632    L1:     LOAD_FAST_BORROW         5 (hinfo)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (hlength_type, encoding)
+
+ 634            LOAD_GLOBAL             11 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (fp, struct)
+                LOAD_ATTR               13 (calcsize + NULL|self)
+                LOAD_FAST_BORROW         6 (hlength_type)
+                CALL                     1
+                LOAD_CONST               3 ('array header length')
+                CALL                     3
+                STORE_FAST               8 (hlength_str)
+
+ 635            LOAD_FAST_BORROW         4 (struct)
+                LOAD_ATTR               15 (unpack + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 104 (hlength_type, hlength_str)
+                CALL                     2
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                STORE_FAST               9 (header_length)
+
+ 636            LOAD_GLOBAL             11 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (fp, header_length)
+                LOAD_CONST               4 ('array header')
+                CALL                     3
+                STORE_FAST              10 (header)
+
+ 637            LOAD_FAST_BORROW        10 (header)
+                LOAD_ATTR               17 (decode + NULL|self)
+                LOAD_FAST_BORROW         7 (encoding)
+                CALL                     1
+                STORE_FAST              10 (header)
+
+ 638            LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                LOAD_FAST_BORROW         2 (max_header_size)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       25 (to L2)
+                NOT_TAKEN
+
+ 639            LOAD_GLOBAL              9 (ValueError + NULL)
+
+ 640            LOAD_CONST               5 ('Header info length (')
+                LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (') is large and may not be safe to load securely.\nTo allow loading, adjust `max_header_size` or fully trust the `.npy` file using `allow_pickle=True`.\nFor safety against large resource use or crashes, sandboxing may be necessary.')
+                BUILD_STRING             3
+
+ 639            CALL                     1
+                RAISE_VARARGS            1
+
+ 657    L2:     NOP
+
+ 658    L3:     LOAD_FAST_BORROW         3 (ast)
+                LOAD_ATTR               21 (literal_eval + NULL|self)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                STORE_FAST              11 (d)
+
+ 676    L4:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_GLOBAL             36 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        29 (to L5)
+                NOT_TAKEN
+
+ 677            LOAD_CONST              10 ('Header is not a dictionary: {!r}')
+                STORE_FAST              14 (msg)
+
+ 678            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 680    L5:     LOAD_GLOBAL             38 (EXPECTED_KEYS)
+                LOAD_FAST               11 (d)
+                LOAD_ATTR               41 (keys + NULL|self)
+                CALL                     0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       54 (to L6)
+                NOT_TAKEN
+
+ 681            LOAD_GLOBAL             43 (sorted + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_ATTR               41 (keys + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST              15 (keys)
+
+ 682            LOAD_CONST              11 ('Header does not contain the correct keys: {!r}')
+                STORE_FAST              14 (msg)
+
+ 683            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               15 (keys)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 686    L6:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             44 (tuple)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L12)
+                NOT_TAKEN
+
+ 687            LOAD_GLOBAL             46 (all)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     3 (<built-in function all>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       35 (to L10)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST              13 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>)
+                MAKE_FUNCTION
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                GET_ITER
+                CALL                     0
+        L7:     FOR_ITER                12 (to L9)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L8)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L7)
+        L8:     POP_ITER
+                LOAD_CONST              14 (False)
+                JUMP_FORWARD            24 (to L11)
+        L9:     END_FOR
+                POP_ITER
+                LOAD_CONST              15 (True)
+                JUMP_FORWARD            20 (to L11)
+       L10:     PUSH_NULL
+                LOAD_CONST              13 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>)
+                MAKE_FUNCTION
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L11:     TO_BOOL
+                POP_JUMP_IF_TRUE        36 (to L13)
+                NOT_TAKEN
+
+ 688   L12:     LOAD_CONST              16 ('shape is not valid: {!r}')
+                STORE_FAST              14 (msg)
+
+ 689            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 690   L13:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             48 (bool)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        36 (to L14)
+                NOT_TAKEN
+
+ 691            LOAD_CONST              18 ('fortran_order is not a valid bool: {!r}')
+                STORE_FAST              14 (msg)
+
+ 692            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 693   L14:     NOP
+
+ 694   L15:     LOAD_GLOBAL             51 (descr_to_dtype + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              19 ('descr')
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              16 (dtype)
+
+ 699   L16:     LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                LOAD_FAST               16 (dtype)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+  --   L17:     PUSH_EXC_INFO
+
+ 659            LOAD_GLOBAL             22 (SyntaxError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      154 (to L30)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 660   L18:     LOAD_FAST                1 (version)
+                LOAD_CONST              21 ((2, 0))
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE      113 (to L28)
+                NOT_TAKEN
+
+ 661            LOAD_GLOBAL             25 (_filter_header + NULL)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                STORE_FAST              10 (header)
+
+ 662   L19:     NOP
+
+ 663   L20:     LOAD_FAST                3 (ast)
+                LOAD_ATTR               21 (literal_eval + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                STORE_FAST              11 (d)
+
+ 668   L21:     LOAD_GLOBAL             26 (warnings)
+                LOAD_ATTR               28 (warn)
+                PUSH_NULL
+
+ 669            LOAD_CONST               7 ('Reading `.npy` or `.npz` file required additional header parsing as it was created on Python 2. Save the file again to speed up loading and avoid this warning.')
+
+ 672            LOAD_GLOBAL             30 (UserWarning)
+                LOAD_SMALL_INT           4
+
+ 668            LOAD_CONST               8 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+       L22:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 448 (to L4)
+
+  --   L23:     PUSH_EXC_INFO
+
+ 664            LOAD_GLOBAL             22 (SyntaxError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       35 (to L26)
+                NOT_TAKEN
+                STORE_FAST              13 (e2)
+
+ 665   L24:     LOAD_CONST               9 ('Cannot parse header: {!r}')
+                STORE_FAST              14 (msg)
+
+ 666            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               13 (e2)
+                RAISE_VARARGS            2
+
+  --   L25:     LOAD_CONST               1 (None)
+                STORE_FAST              13 (e2)
+                DELETE_FAST             13 (e2)
+                RERAISE                  1
+
+ 664   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 674   L28:     LOAD_CONST               9 ('Cannot parse header: {!r}')
+                STORE_FAST              14 (msg)
+
+ 675            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               12 (e)
+                RAISE_VARARGS            2
+
+  --   L29:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 659   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+ 695            LOAD_GLOBAL             52 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       42 (to L35)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 696   L33:     LOAD_CONST              20 ('descr is not a valid dtype descriptor: {!r}')
+                STORE_FAST              14 (msg)
+
+ 697            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              19 ('descr')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               12 (e)
+                RAISE_VARARGS            2
+
+  --   L34:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 695   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L17 [0]
+  L15 to L16 -> L32 [0]
+  L17 to L18 -> L31 [1] lasti
+  L18 to L19 -> L29 [1] lasti
+  L20 to L21 -> L23 [1]
+  L21 to L22 -> L29 [1] lasti
+  L23 to L24 -> L27 [2] lasti
+  L24 to L25 -> L25 [2] lasti
+  L25 to L27 -> L27 [2] lasti
+  L27 to L29 -> L29 [1] lasti
+  L29 to L31 -> L31 [1] lasti
+  L32 to L33 -> L36 [1] lasti
+  L33 to L34 -> L34 [1] lasti
+  L34 to L36 -> L36 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>:
+ 687           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                21 (to L3)
+               STORE_FAST               1 (x)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (x)
+               LOAD_GLOBAL              2 (int)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           23 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object write_array at 0x128dea60, file "numpy\lib\_format_impl.py", line 702>:
+702            RESUME                   0
+
+739            LOAD_GLOBAL              1 (_check_version + NULL)
+               LOAD_FAST_BORROW         2 (version)
+               CALL                     1
+               POP_TOP
+
+740            LOAD_GLOBAL              3 (_write_array_header + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               LOAD_GLOBAL              5 (header_data_from_array_1_0 + NULL)
+               LOAD_FAST_BORROW         1 (array)
+               CALL                     1
+               LOAD_FAST_BORROW         2 (version)
+               CALL                     3
+               POP_TOP
+
+742            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR                6 (itemsize)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L1)
+               NOT_TAKEN
+
+743            LOAD_SMALL_INT           0
+               STORE_FAST               5 (buffersize)
+               JUMP_FORWARD            29 (to L2)
+
+746    L1:     LOAD_GLOBAL              9 (max + NULL)
+               LOAD_CONST               8 (16777216)
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR                6 (itemsize)
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               CALL                     2
+               STORE_FAST               5 (buffersize)
+
+748    L2:     LOAD_GLOBAL             11 (type + NULL)
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               CALL                     1
+               STORE_FAST               6 (dtype_class)
+
+750            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               LOAD_ATTR               14 (hasobject)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        19 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         6 (dtype_class)
+               LOAD_ATTR               16 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE       110 (to L7)
+               NOT_TAKEN
+
+753    L3:     LOAD_FAST_BORROW         3 (allow_pickle)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        69 (to L5)
+               NOT_TAKEN
+
+754            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               LOAD_ATTR               14 (hasobject)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+755            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               1 ('Object arrays cannot be saved when allow_pickle=False')
+               CALL                     1
+               RAISE_VARARGS            1
+
+757    L4:     LOAD_FAST_BORROW         6 (dtype_class)
+               LOAD_ATTR               16 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+               NOT_TAKEN
+
+758            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               2 ('User-defined dtypes cannot be saved when allow_pickle=False')
+               CALL                     1
+               RAISE_VARARGS            1
+
+760    L5:     LOAD_FAST_BORROW         4 (pickle_kwargs)
+               POP_JUMP_IF_NOT_NONE     3 (to L6)
+               NOT_TAKEN
+
+761            BUILD_MAP                0
+               STORE_FAST               4 (pickle_kwargs)
+
+762    L6:     LOAD_GLOBAL             20 (pickle)
+               LOAD_ATTR               22 (dump)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (array, fp)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 ('protocol')
+               LOAD_SMALL_INT           4
+               BUILD_MAP                1
+               LOAD_FAST_BORROW         4 (pickle_kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+763    L7:     LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               24 (flags)
+               LOAD_ATTR               26 (f_contiguous)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      144 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               24 (flags)
+               LOAD_ATTR               28 (c_contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE       116 (to L11)
+               NOT_TAKEN
+
+764            LOAD_GLOBAL             31 (isfileobj + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L8)
+               NOT_TAKEN
+
+765            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               32 (T)
+               LOAD_ATTR               35 (tofile + NULL|self)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+767    L8:     LOAD_GLOBAL             36 (numpy)
+               LOAD_ATTR               38 (nditer)
+               PUSH_NULL
+
+768            LOAD_FAST_BORROW         1 (array)
+               BUILD_LIST               0
+               LOAD_CONST               9 (('external_loop', 'buffered', 'zerosize_ok'))
+               LIST_EXTEND              1
+
+769            LOAD_FAST_BORROW         5 (buffersize)
+               LOAD_CONST               5 ('F')
+
+767            LOAD_CONST               6 (('flags', 'buffersize', 'order'))
+               CALL_KW                  4
+               GET_ITER
+       L9:     FOR_ITER                35 (to L10)
+               STORE_FAST               7 (chunk)
+
+770            LOAD_FAST_BORROW         0 (fp)
+               LOAD_ATTR               41 (write + NULL|self)
+               LOAD_FAST_BORROW         7 (chunk)
+               LOAD_ATTR               43 (tobytes + NULL|self)
+               LOAD_CONST               7 ('C')
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           37 (to L9)
+
+767   L10:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+771   L11:     LOAD_GLOBAL             31 (isfileobj + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       20 (to L12)
+               NOT_TAKEN
+
+772            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               35 (tofile + NULL|self)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+774   L12:     LOAD_GLOBAL             36 (numpy)
+               LOAD_ATTR               38 (nditer)
+               PUSH_NULL
+
+775            LOAD_FAST_BORROW         1 (array)
+               BUILD_LIST               0
+               LOAD_CONST               9 (('external_loop', 'buffered', 'zerosize_ok'))
+               LIST_EXTEND              1
+
+776            LOAD_FAST_BORROW         5 (buffersize)
+               LOAD_CONST               7 ('C')
+
+774            LOAD_CONST               6 (('flags', 'buffersize', 'order'))
+               CALL_KW                  4
+               GET_ITER
+      L13:     FOR_ITER                35 (to L14)
+               STORE_FAST               7 (chunk)
+
+777            LOAD_FAST_BORROW         0 (fp)
+               LOAD_ATTR               41 (write + NULL|self)
+               LOAD_FAST_BORROW         7 (chunk)
+               LOAD_ATTR               43 (tobytes + NULL|self)
+               LOAD_CONST               7 ('C')
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           37 (to L13)
+
+774   L14:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object read_array at 0x12913b80, file "numpy\lib\_format_impl.py", line 780>:
+ 780            RESUME                   0
+
+ 815            LOAD_FAST_BORROW         1 (allow_pickle)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L1)
+                NOT_TAKEN
+
+ 818            LOAD_CONST              13 (18446744073709551616)
+                STORE_FAST               3 (max_header_size)
+
+ 820    L1:     LOAD_GLOBAL              1 (read_magic + NULL)
+                LOAD_FAST_BORROW         0 (fp)
+                CALL                     1
+                STORE_FAST               4 (version)
+
+ 821            LOAD_GLOBAL              3 (_check_version + NULL)
+                LOAD_FAST_BORROW         4 (version)
+                CALL                     1
+                POP_TOP
+
+ 822            LOAD_GLOBAL              5 (_read_array_header + NULL)
+
+ 823            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (fp, version)
+                LOAD_FAST_BORROW         3 (max_header_size)
+
+ 822            LOAD_CONST               1 (('max_header_size',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   86 (shape, fortran_order)
+                STORE_FAST               7 (dtype)
+
+ 824            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L2)
+                NOT_TAKEN
+
+ 825            LOAD_SMALL_INT           1
+                STORE_FAST               8 (count)
+                JUMP_FORWARD            47 (to L3)
+
+ 827    L2:     LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               10 (multiply)
+                LOAD_ATTR               13 (reduce + NULL|self)
+                LOAD_FAST_BORROW         5 (shape)
+                LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               14 (int64)
+                LOAD_CONST               2 (('dtype',))
+                CALL_KW                  2
+                STORE_FAST               8 (count)
+
+ 830    L3:     LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               16 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L8)
+                NOT_TAKEN
+
+ 832            LOAD_FAST_BORROW         1 (allow_pickle)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L4)
+                NOT_TAKEN
+
+ 833            LOAD_GLOBAL             19 (ValueError + NULL)
+                LOAD_CONST               3 ('Object arrays cannot be loaded when allow_pickle=False')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 835    L4:     LOAD_FAST_BORROW         2 (pickle_kwargs)
+                POP_JUMP_IF_NOT_NONE     3 (to L5)
+                NOT_TAKEN
+
+ 836            BUILD_MAP                0
+                STORE_FAST               2 (pickle_kwargs)
+
+ 837    L5:     NOP
+
+ 838    L6:     LOAD_GLOBAL             20 (pickle)
+                LOAD_ATTR               22 (load)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (fp)
+                BUILD_TUPLE              1
+                BUILD_MAP                0
+                LOAD_FAST_BORROW         2 (pickle_kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX
+                STORE_FAST               9 (array)
+
+ 887    L7:     LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+ 845    L8:     LOAD_GLOBAL             27 (isfileobj + NULL)
+                LOAD_FAST_BORROW         0 (fp)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L9)
+                NOT_TAKEN
+
+ 847            LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               28 (fromfile)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (fp, dtype)
+                LOAD_FAST_BORROW         8 (count)
+                LOAD_CONST               7 (('dtype', 'count'))
+                CALL_KW                  3
+                STORE_FAST               9 (array)
+                JUMP_FORWARD           185 (to L12)
+
+ 860    L9:     LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               30 (ndarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (count, dtype)
+                LOAD_CONST               2 (('dtype',))
+                CALL_KW                  2
+                STORE_FAST               9 (array)
+
+ 862            LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               32 (itemsize)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE      146 (to L12)
+                NOT_TAKEN
+
+ 864            LOAD_GLOBAL             34 (BUFFER_SIZE)
+                LOAD_GLOBAL             37 (min + NULL)
+                LOAD_GLOBAL             34 (BUFFER_SIZE)
+                LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               32 (itemsize)
+                CALL                     2
+                BINARY_OP                2 (//)
+                STORE_FAST              11 (max_read_count)
+
+ 866            LOAD_GLOBAL             39 (range + NULL)
+                LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (count, max_read_count)
+                CALL                     3
+                GET_ITER
+       L10:     FOR_ITER                92 (to L11)
+                STORE_FAST              12 (i)
+
+ 867            LOAD_GLOBAL             37 (min + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (max_read_count, count)
+                LOAD_FAST_BORROW        12 (i)
+                BINARY_OP               10 (-)
+                CALL                     2
+                STORE_FAST              13 (read_count)
+
+ 868            LOAD_GLOBAL             41 (int + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 215 (read_count, dtype)
+                LOAD_ATTR               32 (itemsize)
+                BINARY_OP                5 (*)
+                CALL                     1
+                STORE_FAST              14 (read_size)
+
+ 869            LOAD_GLOBAL             43 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 14 (fp, read_size)
+                LOAD_CONST               8 ('array data')
+                CALL                     3
+                STORE_FAST              15 (data)
+
+ 870            LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               44 (frombuffer)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 247 (data, dtype)
+
+ 871            LOAD_FAST_BORROW        13 (read_count)
+
+ 870            LOAD_CONST               7 (('dtype', 'count'))
+                CALL_KW                  3
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 156 (array, i)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 205 (i, read_count)
+                BINARY_OP                0 (+)
+                STORE_SLICE
+                JUMP_BACKWARD           94 (to L10)
+
+ 866   L11:     END_FOR
+                POP_ITER
+
+ 873   L12:     LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               46 (size)
+                LOAD_FAST_BORROW         8 (count)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L13)
+                NOT_TAKEN
+
+ 874            LOAD_GLOBAL             19 (ValueError + NULL)
+
+ 875            LOAD_CONST               9 ('Failed to read all data for array. Expected ')
+
+ 876            LOAD_FAST_BORROW         5 (shape)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (' = ')
+                LOAD_FAST_BORROW         8 (count)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (' elements, could only read ')
+
+ 877            LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               46 (size)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' elements. (file seems not fully written?)')
+
+ 875            BUILD_STRING             7
+
+ 874            CALL                     1
+                RAISE_VARARGS            1
+
+ 881   L13:     LOAD_FAST_BORROW         6 (fortran_order)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L14)
+                NOT_TAKEN
+
+ 882            LOAD_FAST_BORROW         5 (shape)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                LOAD_CONST              14 (-1)
+                BUILD_SLICE              3
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         9 (array)
+                STORE_ATTR              24 (shape)
+
+ 883            LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               51 (transpose + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (array)
+
+ 887            LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+ 885   L14:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 89 (shape, array)
+                STORE_ATTR              24 (shape)
+
+ 887            LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+  --   L15:     PUSH_EXC_INFO
+
+ 839            LOAD_GLOBAL             24 (UnicodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L18)
+                NOT_TAKEN
+                STORE_FAST              10 (err)
+
+ 841   L16:     LOAD_GLOBAL             25 (UnicodeError + NULL)
+                LOAD_CONST               5 ('Unpickling a python object failed: ')
+
+ 843            LOAD_FAST               10 (err)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('\nYou may need to pass the encoding= option to numpy.load')
+
+ 841            BUILD_STRING             3
+                CALL                     1
+
+ 843            LOAD_FAST               10 (err)
+
+ 841            RAISE_VARARGS            2
+
+  --   L17:     LOAD_CONST               4 (None)
+                STORE_FAST              10 (err)
+                DELETE_FAST             10 (err)
+                RERAISE                  1
+
+ 839   L18:     RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L15 [0]
+  L15 to L16 -> L19 [1] lasti
+  L16 to L17 -> L17 [1] lasti
+  L17 to L19 -> L19 [1] lasti
+
+Disassembly of <code object open_memmap at 0x128e1df0, file "numpy\lib\_format_impl.py", line 890>:
+ 890            RESUME                   0
+
+ 946            LOAD_GLOBAL              1 (isfileobj + NULL)
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L1)
+                NOT_TAKEN
+
+ 947            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_CONST               1 ('Filename must be a string or a path-like object.  Memmap cannot use existing file handles.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 950    L1:     LOAD_CONST               2 ('w')
+                LOAD_FAST_BORROW         1 (mode)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      167 (to L5)
+                NOT_TAKEN
+
+ 953            LOAD_GLOBAL              5 (_check_version + NULL)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     1
+                POP_TOP
+
+ 956            LOAD_GLOBAL              6 (numpy)
+                LOAD_ATTR                8 (dtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+                STORE_FAST               2 (dtype)
+
+ 957            LOAD_FAST_BORROW         2 (dtype)
+                LOAD_ATTR               10 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L2)
+                NOT_TAKEN
+
+ 958            LOAD_CONST               3 ("Array can't be memory-mapped: Python objects in dtype.")
+                STORE_FAST               7 (msg)
+
+ 959            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_FAST_BORROW         7 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 961    L2:     LOAD_CONST               4 ('descr')
+                LOAD_GLOBAL             13 (dtype_to_descr + NULL)
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+
+ 962            LOAD_CONST               5 ('fortran_order')
+                LOAD_FAST_BORROW         4 (fortran_order)
+
+ 963            LOAD_CONST               6 ('shape')
+                LOAD_FAST_BORROW         3 (shape)
+
+ 960            BUILD_MAP                3
+                STORE_FAST               8 (d)
+
+ 966            LOAD_GLOBAL             15 (open + NULL)
+                LOAD_GLOBAL             16 (os)
+                LOAD_ATTR               18 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (mode)
+                LOAD_CONST               7 ('b')
+                BINARY_OP                0 (+)
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L3:     STORE_FAST               9 (fp)
+
+ 967            LOAD_GLOBAL             21 (_write_array_header + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 152 (fp, d)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     3
+                POP_TOP
+
+ 968            LOAD_FAST_BORROW         9 (fp)
+                LOAD_ATTR               23 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              10 (offset)
+
+ 966    L4:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     3
+                POP_TOP
+                JUMP_FORWARD           134 (to L9)
+
+ 971    L5:     LOAD_GLOBAL             15 (open + NULL)
+                LOAD_GLOBAL             16 (os)
+                LOAD_ATTR               18 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                LOAD_CONST               9 ('rb')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L6:     STORE_FAST               9 (fp)
+
+ 972            LOAD_GLOBAL             25 (read_magic + NULL)
+                LOAD_FAST_BORROW         9 (fp)
+                CALL                     1
+                STORE_FAST               5 (version)
+
+ 973            LOAD_GLOBAL              5 (_check_version + NULL)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     1
+                POP_TOP
+
+ 975            LOAD_GLOBAL             27 (_read_array_header + NULL)
+
+ 976            LOAD_FAST_BORROW_LOAD_FAST_BORROW 149 (fp, version)
+                LOAD_FAST_BORROW         6 (max_header_size)
+
+ 975            LOAD_CONST              10 (('max_header_size',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   52 (shape, fortran_order)
+                STORE_FAST               2 (dtype)
+
+ 977            LOAD_FAST_BORROW         2 (dtype)
+                LOAD_ATTR               10 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L7)
+                NOT_TAKEN
+
+ 978            LOAD_CONST               3 ("Array can't be memory-mapped: Python objects in dtype.")
+                STORE_FAST               7 (msg)
+
+ 979            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_FAST_BORROW         7 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 980    L7:     LOAD_FAST_BORROW         9 (fp)
+                LOAD_ATTR               23 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              10 (offset)
+
+ 971    L8:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     3
+                POP_TOP
+
+ 982    L9:     LOAD_FAST_BORROW         4 (fortran_order)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L10)
+                NOT_TAKEN
+
+ 983            LOAD_CONST              11 ('F')
+                STORE_FAST              11 (order)
+                JUMP_FORWARD             2 (to L11)
+
+ 985   L10:     LOAD_CONST              12 ('C')
+                STORE_FAST              11 (order)
+
+ 989   L11:     LOAD_FAST_BORROW         1 (mode)
+                LOAD_CONST              13 ('w+')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L12)
+                NOT_TAKEN
+
+ 990            LOAD_CONST              14 ('r+')
+                STORE_FAST               1 (mode)
+
+ 992   L12:     LOAD_GLOBAL              6 (numpy)
+                LOAD_ATTR               28 (memmap)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (filename, dtype)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 59 (shape, order)
+
+ 993            LOAD_FAST_BORROW         1 (mode)
+                LOAD_FAST_CHECK         10 (offset)
+
+ 992            LOAD_CONST              15 (('dtype', 'shape', 'order', 'mode', 'offset'))
+                CALL_KW                  6
+                STORE_FAST              12 (marray)
+
+ 995            LOAD_FAST_BORROW        12 (marray)
+                RETURN_VALUE
+
+ 966   L13:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L14)
+                NOT_TAKEN
+                RERAISE                  2
+       L14:     POP_TOP
+       L15:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 66 (to L9)
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 971   L17:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L18)
+                NOT_TAKEN
+                RERAISE                  2
+       L18:     POP_TOP
+       L19:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 85 (to L9)
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L13 [2] lasti
+  L6 to L8 -> L17 [2] lasti
+  L13 to L15 -> L16 [4] lasti
+  L17 to L19 -> L20 [4] lasti
+
+Disassembly of <code object _read_bytes at 0x7987c98e7030, file "numpy\lib\_format_impl.py", line 998>:
+ 998            RESUME                   0
+
+1007            LOAD_CONST               1 (b'')
+                STORE_FAST               3 (data)
+
+1008    L1:     NOP
+
+1012            NOP
+
+1013    L2:     LOAD_FAST_BORROW         0 (fp)
+                LOAD_ATTR                1 (read + NULL|self)
+                LOAD_FAST_BORROW         1 (size)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                BINARY_OP               10 (-)
+                CALL                     1
+                STORE_FAST               4 (r)
+
+1014            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (data, r)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (data)
+
+1015            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         4 (r)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        17 (to L3)
+                NOT_TAKEN
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (size)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L4)
+                NOT_TAKEN
+
+1016    L3:     JUMP_FORWARD             2 (to L5)
+
+1015    L4:     JUMP_BACKWARD           78 (to L1)
+
+1019    L5:     LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (size)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L6)
+                NOT_TAKEN
+
+1020            LOAD_CONST               2 ('EOF: reading %s, expected %d bytes got %d')
+                STORE_FAST               5 (msg)
+
+1021            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (msg, error_template)
+                LOAD_FAST_BORROW         1 (size)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                BUILD_TUPLE              3
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+1023    L6:     LOAD_FAST_BORROW         3 (data)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+1017            LOAD_GLOBAL              4 (BlockingIOError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+1018    L8:     POP_EXCEPT
+                JUMP_BACKWARD          141 (to L1)
+
+1017    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object isfileobj at 0x7987c98fa250, file "numpy\lib\_format_impl.py", line 1026>:
+1026           RESUME                   0
+
+1028           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (f)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                4 (FileIO)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                6 (BufferedReader)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                8 (BufferedWriter)
+               BUILD_TUPLE              3
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L1)
+               NOT_TAKEN
+
+1029           LOAD_CONST               0 (False)
+               RETURN_VALUE
+
+1030   L1:     NOP
+
+1033   L2:     LOAD_FAST_BORROW         0 (f)
+               LOAD_ATTR               11 (fileno + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1034   L3:     LOAD_CONST               1 (True)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+1035           LOAD_GLOBAL             12 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+1036   L5:     POP_EXCEPT
+               LOAD_CONST               0 (False)
+               RETURN_VALUE
+
+1035   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+
+# --- Nested code: const[7] = _check_version (file: numpy\lib\_format_impl.py) ---
+
+199           RESUME                   0
+
+200           LOAD_FAST_BORROW         0 (version)
+              LOAD_CONST               3 (((1, 0), (2, 0), (3, 0), None))
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       21 (to L1)
+              NOT_TAKEN
+
+201           LOAD_CONST               2 ('we only support format version (1,0), (2,0), and (3,0), not %s')
+              STORE_FAST               1 (msg)
+
+202           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (msg, version)
+              BUILD_TUPLE              1
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+200   L1:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = magic (file: numpy\lib\_format_impl.py) ---
+
+205           RESUME                   0
+
+222           LOAD_FAST_BORROW         0 (major)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         8 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (major)
+              LOAD_SMALL_INT         255
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+223   L1:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               1 ('major version must be 0 <= major < 256')
+              CALL                     1
+              RAISE_VARARGS            1
+
+224   L2:     LOAD_FAST_BORROW         1 (minor)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         8 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (minor)
+              LOAD_SMALL_INT         255
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L4)
+              NOT_TAKEN
+
+225   L3:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('minor version must be 0 <= minor < 256')
+              CALL                     1
+              RAISE_VARARGS            1
+
+226   L4:     LOAD_GLOBAL              2 (MAGIC_PREFIX)
+              LOAD_GLOBAL              5 (bytes + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (major, minor)
+              BUILD_LIST               2
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = read_magic (file: numpy\lib\_format_impl.py) ---
+
+229           RESUME                   0
+
+242           LOAD_GLOBAL              1 (_read_bytes + NULL)
+              LOAD_FAST_BORROW         0 (fp)
+              LOAD_GLOBAL              2 (MAGIC_LEN)
+              LOAD_CONST               1 ('magic string')
+              CALL                     3
+              STORE_FAST               1 (magic_str)
+
+243           LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               4 (-2)
+              BINARY_SLICE
+              LOAD_GLOBAL              4 (MAGIC_PREFIX)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+244           LOAD_CONST               3 ('the magic string is not correct; expected %r, got %r')
+              STORE_FAST               2 (msg)
+
+245           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_FAST_BORROW         2 (msg)
+              LOAD_GLOBAL              4 (MAGIC_PREFIX)
+              LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               4 (-2)
+              BINARY_SLICE
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+246   L1:     LOAD_FAST_BORROW         1 (magic_str)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (major, minor)
+
+247           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (major, minor)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = dtype_to_descr (file: numpy\lib\_format_impl.py) ---
+
+250           RESUME                   0
+
+276           LOAD_GLOBAL              1 (drop_metadata + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              STORE_FAST               1 (new_dtype)
+
+277           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (new_dtype, dtype)
+              IS_OP                    1 (is not)
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+278           LOAD_GLOBAL              2 (warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+              LOAD_CONST               1 ('metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.')
+
+280           LOAD_GLOBAL              6 (UserWarning)
+              LOAD_SMALL_INT           2
+
+278           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+281   L1:     LOAD_FAST                1 (new_dtype)
+              STORE_FAST               0 (dtype)
+
+283           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR                8 (names)
+              POP_JUMP_IF_NONE        13 (to L2)
+              NOT_TAKEN
+
+288           LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               10 (descr)
+              RETURN_VALUE
+
+289   L2:     LOAD_GLOBAL             13 (type + NULL)
+              LOAD_FAST_BORROW         0 (dtype)
+              CALL                     1
+              LOAD_ATTR               14 (_legacy)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        32 (to L3)
+              NOT_TAKEN
+
+301           LOAD_GLOBAL              2 (warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+              LOAD_CONST               3 ('Custom dtypes are saved as python objects using the pickle protocol. Loading this file requires allow_pickle=True to be set.')
+
+304           LOAD_GLOBAL              6 (UserWarning)
+              LOAD_SMALL_INT           2
+
+301           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+305           LOAD_CONST               4 ('|O')
+              RETURN_VALUE
+
+307   L3:     LOAD_FAST_BORROW         0 (dtype)
+              LOAD_ATTR               16 (str)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = descr_to_dtype (file: numpy\lib\_format_impl.py) ---
+
+310            RESUME                   0
+
+332            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L1)
+               NOT_TAKEN
+
+334            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (descr)
+               CALL                     1
+               RETURN_VALUE
+
+335    L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_GLOBAL              8 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       49 (to L2)
+               NOT_TAKEN
+
+337            LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         0 (descr)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               CALL                     1
+               STORE_FAST               1 (dt)
+
+338            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (dt, descr)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BUILD_TUPLE              2
+               CALL                     1
+               RETURN_VALUE
+
+340    L2:     BUILD_LIST               0
+               STORE_FAST               2 (titles)
+
+341            BUILD_LIST               0
+               STORE_FAST               3 (names)
+
+342            BUILD_LIST               0
+               STORE_FAST               4 (formats)
+
+343            BUILD_LIST               0
+               STORE_FAST               5 (offsets)
+
+344            LOAD_SMALL_INT           0
+               STORE_FAST               6 (offset)
+
+345            LOAD_FAST_BORROW         0 (descr)
+               GET_ITER
+       L3:     EXTENDED_ARG             1
+               FOR_ITER               261 (to L10)
+               STORE_FAST               7 (field)
+
+346            LOAD_GLOBAL             13 (len + NULL)
+               LOAD_FAST_BORROW         7 (field)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L4)
+               NOT_TAKEN
+
+347            LOAD_FAST_BORROW         7 (field)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (name, descr_str)
+
+348            LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         9 (descr_str)
+               CALL                     1
+               STORE_FAST               1 (dt)
+               JUMP_FORWARD            38 (to L5)
+
+350    L4:     LOAD_FAST_BORROW         7 (field)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  137 (name, descr_str)
+               STORE_FAST              10 (shape)
+
+351            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL             11 (descr_to_dtype + NULL)
+               LOAD_FAST_BORROW         9 (descr_str)
+               CALL                     1
+               LOAD_FAST_BORROW        10 (shape)
+               BUILD_TUPLE              2
+               CALL                     1
+               STORE_FAST               1 (dt)
+
+355    L5:     LOAD_FAST_BORROW         8 (name)
+               LOAD_CONST               1 ('')
+               COMPARE_OP              72 (==)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L6)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         1 (dt)
+               LOAD_ATTR               14 (type)
+               LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR               16 (void)
+               IS_OP                    0 (is)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L6)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         1 (dt)
+               LOAD_ATTR               18 (names)
+               LOAD_CONST               2 (None)
+               IS_OP                    0 (is)
+       L6:     STORE_FAST              11 (is_pad)
+
+356            LOAD_FAST_BORROW        11 (is_pad)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        99 (to L9)
+               NOT_TAKEN
+
+357            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         8 (name)
+               LOAD_GLOBAL              8 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+               LOAD_FAST                8 (name)
+               JUMP_FORWARD             3 (to L8)
+       L7:     LOAD_CONST               2 (None)
+               LOAD_FAST_BORROW         8 (name)
+               BUILD_TUPLE              2
+       L8:     UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  200 (title, name)
+
+358            LOAD_FAST_BORROW         2 (titles)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW        12 (title)
+               CALL                     1
+               POP_TOP
+
+359            LOAD_FAST_BORROW         3 (names)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         8 (name)
+               CALL                     1
+               POP_TOP
+
+360            LOAD_FAST_BORROW         4 (formats)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         1 (dt)
+               CALL                     1
+               POP_TOP
+
+361            LOAD_FAST_BORROW         5 (offsets)
+               LOAD_ATTR               21 (append + NULL|self)
+               LOAD_FAST_BORROW         6 (offset)
+               CALL                     1
+               POP_TOP
+
+362    L9:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (offset, dt)
+               LOAD_ATTR               22 (itemsize)
+               BINARY_OP               13 (+=)
+               STORE_FAST               6 (offset)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          264 (to L3)
+
+345   L10:     END_FOR
+               POP_ITER
+
+364            LOAD_GLOBAL              4 (numpy)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_CONST               3 ('names')
+               LOAD_FAST_BORROW         3 (names)
+               LOAD_CONST               4 ('formats')
+               LOAD_FAST_BORROW         4 (formats)
+               LOAD_CONST               5 ('titles')
+               LOAD_FAST_BORROW         2 (titles)
+
+365            LOAD_CONST               6 ('offsets')
+               LOAD_FAST_BORROW         5 (offsets)
+               LOAD_CONST               7 ('itemsize')
+               LOAD_FAST_BORROW         6 (offset)
+
+364            BUILD_MAP                5
+               CALL                     1
+               RETURN_VALUE
+
+
+# --- Nested code: const[12] = header_data_from_array_1_0 (file: numpy\lib\_format_impl.py) ---
+
+368           RESUME                   0
+
+382           LOAD_CONST               1 ('shape')
+              LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                0 (shape)
+              BUILD_MAP                1
+              STORE_FAST               1 (d)
+
+383           LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                4 (c_contiguous)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+384           LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+              JUMP_FORWARD            39 (to L3)
+
+385   L1:     LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR                2 (flags)
+              LOAD_ATTR                6 (f_contiguous)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L2)
+              NOT_TAKEN
+
+386           LOAD_CONST               4 (True)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+              JUMP_FORWARD             5 (to L3)
+
+391   L2:     LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               3 ('fortran_order')
+              STORE_SUBSCR
+
+393   L3:     LOAD_GLOBAL              9 (dtype_to_descr + NULL)
+              LOAD_FAST_BORROW         0 (array)
+              LOAD_ATTR               10 (dtype)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               5 ('descr')
+              STORE_SUBSCR
+
+394           LOAD_FAST_BORROW         1 (d)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _wrap_header (file: numpy\lib\_format_impl.py) ---
+
+ 397           RESUME                   0
+
+ 401           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (struct)
+               STORE_FAST               2 (struct)
+
+ 402           LOAD_FAST_BORROW         1 (version)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+ 403   L1:     LOAD_GLOBAL              2 (_header_size_info)
+               LOAD_FAST_BORROW         1 (version)
+               BINARY_OP               26 ([])
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (fmt, encoding)
+
+ 404           LOAD_FAST_BORROW         0 (header)
+               LOAD_ATTR                5 (encode + NULL|self)
+               LOAD_FAST_BORROW         4 (encoding)
+               CALL                     1
+               STORE_FAST               0 (header)
+
+ 405           LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST_BORROW         0 (header)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (hlen)
+
+ 406           LOAD_GLOBAL              8 (ARRAY_ALIGN)
+               LOAD_GLOBAL             10 (MAGIC_LEN)
+               LOAD_FAST_BORROW         2 (struct)
+               LOAD_ATTR               13 (calcsize + NULL|self)
+               LOAD_FAST_BORROW         3 (fmt)
+               CALL                     1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (hlen)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              8 (ARRAY_ALIGN)
+               BINARY_OP                6 (%)
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (padlen)
+
+ 407           NOP
+
+ 408   L2:     LOAD_GLOBAL             15 (magic + NULL)
+               LOAD_FAST_BORROW         1 (version)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               LOAD_FAST_BORROW         2 (struct)
+               LOAD_ATTR               17 (pack + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (fmt, hlen)
+               LOAD_FAST_BORROW         6 (padlen)
+               BINARY_OP                0 (+)
+               CALL                     2
+               BINARY_OP                0 (+)
+               STORE_FAST               7 (header_prefix)
+
+ 418   L3:     LOAD_FAST_LOAD_FAST    112 (header_prefix, header)
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (b' ')
+               LOAD_FAST                6 (padlen)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_CONST               5 (b'\n')
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 409           LOAD_FAST                2 (struct)
+               LOAD_ATTR               18 (error)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 410           LOAD_CONST               2 ('Header length ')
+               LOAD_FAST                5 (hlen)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (' too big for version=')
+               LOAD_FAST                1 (version)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+               STORE_FAST               8 (msg)
+
+ 411           LOAD_GLOBAL             21 (ValueError + NULL)
+               LOAD_FAST                8 (msg)
+               CALL                     1
+               LOAD_CONST               1 (None)
+               RAISE_VARARGS            2
+
+ 409   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[14] = _wrap_header_guess_version (file: numpy\lib\_format_impl.py) ---
+
+ 421            RESUME                   0
+
+ 425            NOP
+
+ 426    L1:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST_BORROW         0 (header)
+                LOAD_CONST               4 ((1, 0))
+                CALL                     2
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+ 427            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L5)
+                NOT_TAKEN
+                POP_TOP
+
+ 428    L4:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L7)
+
+ 427    L5:     RERAISE                  0
+
+  --    L6:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 430    L7:     NOP
+
+ 431    L8:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST                0 (header)
+                LOAD_CONST               5 ((2, 0))
+                CALL                     2
+                STORE_FAST               1 (ret)
+
+ 435    L9:     LOAD_GLOBAL              4 (warnings)
+                LOAD_ATTR                6 (warn)
+                PUSH_NULL
+                LOAD_CONST               1 ('Stored array in format 2.0. It can only beread by NumPy >= 1.9')
+
+ 436            LOAD_GLOBAL              8 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 435            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 437            LOAD_FAST                1 (ret)
+                RETURN_VALUE
+
+  --   L10:     PUSH_EXC_INFO
+
+ 432            LOAD_GLOBAL             10 (UnicodeEncodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L12)
+                NOT_TAKEN
+                POP_TOP
+
+ 433   L11:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L14)
+
+ 432   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 439   L14:     LOAD_GLOBAL              1 (_wrap_header + NULL)
+                LOAD_FAST                0 (header)
+                LOAD_CONST               6 ((3, 0))
+                CALL                     2
+                STORE_FAST               0 (header)
+
+ 440            LOAD_GLOBAL              4 (warnings)
+                LOAD_ATTR                6 (warn)
+                PUSH_NULL
+                LOAD_CONST               3 ('Stored array in format 3.0. It can only be read by NumPy >= 1.17')
+
+ 441            LOAD_GLOBAL              8 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 440            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 442            LOAD_FAST                0 (header)
+                RETURN_VALUE
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+  L8 to L9 -> L10 [0]
+  L10 to L11 -> L13 [1] lasti
+  L12 to L13 -> L13 [1] lasti
+
+
+# --- Nested code: const[15] = _write_array_header (file: numpy\lib\_format_impl.py) ---
+
+445           RESUME                   0
+
+459           LOAD_CONST               1 ('{')
+              BUILD_LIST               1
+              STORE_FAST               3 (header)
+
+460           LOAD_GLOBAL              1 (sorted + NULL)
+              LOAD_FAST_BORROW         1 (d)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                38 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (key, value)
+
+462           LOAD_FAST_BORROW         3 (header)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               2 ("'")
+              LOAD_FAST_BORROW         4 (key)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ("': ")
+              LOAD_GLOBAL              7 (repr + NULL)
+              LOAD_FAST_BORROW         5 (value)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (', ')
+              BUILD_STRING             5
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           40 (to L1)
+
+460   L2:     END_FOR
+              POP_ITER
+
+463           LOAD_FAST_BORROW         3 (header)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               5 ('}')
+              CALL                     1
+              POP_TOP
+
+464           LOAD_CONST               6 ('')
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              STORE_FAST               3 (header)
+
+469           LOAD_FAST_BORROW         1 (d)
+              LOAD_CONST               7 ('shape')
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (shape)
+
+470           LOAD_FAST                3 (header)
+              LOAD_CONST               8 (' ')
+
+472           LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST_BORROW         6 (shape)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       55 (to L5)
+              NOT_TAKEN
+
+470           LOAD_GLOBAL             12 (GROWTH_AXIS_MAX_DIGITS)
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_GLOBAL              7 (repr + NULL)
+
+471           LOAD_FAST_LOAD_FAST     97 (shape, d)
+              LOAD_CONST               9 ('fortran_order')
+              BINARY_OP               26 ([])
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+              LOAD_CONST              11 (-1)
+              JUMP_FORWARD             1 (to L4)
+      L3:     LOAD_SMALL_INT           0
+      L4:     BINARY_OP               26 ([])
+
+470           CALL                     1
+              CALL                     1
+              BINARY_OP               10 (-)
+              JUMP_FORWARD             1 (to L6)
+
+472   L5:     LOAD_SMALL_INT           0
+
+470   L6:     BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (header)
+
+474           LOAD_FAST_BORROW         2 (version)
+              POP_JUMP_IF_NOT_NONE    13 (to L7)
+              NOT_TAKEN
+
+475           LOAD_GLOBAL             15 (_wrap_header_guess_version + NULL)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              STORE_FAST               3 (header)
+              JUMP_FORWARD            11 (to L8)
+
+477   L7:     LOAD_GLOBAL             17 (_wrap_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (header, version)
+              CALL                     2
+              STORE_FAST               3 (header)
+
+478   L8:     LOAD_FAST_BORROW         0 (fp)
+              LOAD_ATTR               19 (write + NULL|self)
+              LOAD_FAST_BORROW         3 (header)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST              10 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = write_array_header_1_0 (file: numpy\lib\_format_impl.py) ---
+
+481           RESUME                   0
+
+492           LOAD_GLOBAL              1 (_write_array_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fp, d)
+              LOAD_CONST               2 ((1, 0))
+              CALL                     3
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = write_array_header_2_0 (file: numpy\lib\_format_impl.py) ---
+
+495           RESUME                   0
+
+507           LOAD_GLOBAL              1 (_write_array_header + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fp, d)
+              LOAD_CONST               2 ((2, 0))
+              CALL                     3
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = read_array_header_1_0 (file: numpy\lib\_format_impl.py) ---
+
+510           RESUME                   0
+
+544           LOAD_GLOBAL              1 (_read_array_header + NULL)
+
+545           LOAD_FAST_BORROW         0 (fp)
+              LOAD_CONST               2 ((1, 0))
+              LOAD_FAST_BORROW         1 (max_header_size)
+
+544           LOAD_CONST               1 (('version', 'max_header_size'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = read_array_header_2_0 (file: numpy\lib\_format_impl.py) ---
+
+548           RESUME                   0
+
+582           LOAD_GLOBAL              1 (_read_array_header + NULL)
+
+583           LOAD_FAST_BORROW         0 (fp)
+              LOAD_CONST               2 ((2, 0))
+              LOAD_FAST_BORROW         1 (max_header_size)
+
+582           LOAD_CONST               1 (('version', 'max_header_size'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = _filter_header (file: numpy\lib\_format_impl.py) ---
+
+586           RESUME                   0
+
+603           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (tokenize)
+              STORE_FAST               1 (tokenize)
+
+604           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('StringIO',))
+              IMPORT_NAME              1 (io)
+              IMPORT_FROM              2 (StringIO)
+              STORE_FAST               2 (StringIO)
+              POP_TOP
+
+606           BUILD_LIST               0
+              STORE_FAST               3 (tokens)
+
+607           LOAD_CONST               3 (False)
+              STORE_FAST               4 (last_token_was_number)
+
+608           LOAD_FAST_BORROW         1 (tokenize)
+              LOAD_ATTR                7 (generate_tokens + NULL|self)
+              LOAD_FAST_BORROW         2 (StringIO)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_ATTR                8 (readline)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                85 (to L3)
+              STORE_FAST               5 (token)
+
+609           LOAD_FAST_BORROW         5 (token)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               6 (token_type)
+
+610           LOAD_FAST_BORROW         5 (token)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               7 (token_string)
+
+611           LOAD_FAST_BORROW         4 (last_token_was_number)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L2)
+              NOT_TAKEN
+
+612           LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (token_type, tokenize)
+              LOAD_ATTR               10 (NAME)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L2)
+              NOT_TAKEN
+
+613           LOAD_FAST_BORROW         7 (token_string)
+              LOAD_CONST               4 ('L')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+614           JUMP_BACKWARD           54 (to L1)
+
+616   L2:     LOAD_FAST_BORROW         3 (tokens)
+              LOAD_ATTR               13 (append + NULL|self)
+              LOAD_FAST_BORROW         5 (token)
+              CALL                     1
+              POP_TOP
+
+617           LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (token_type, tokenize)
+              LOAD_ATTR               14 (NUMBER)
+              COMPARE_OP              72 (==)
+              STORE_FAST               4 (last_token_was_number)
+              JUMP_BACKWARD           87 (to L1)
+
+608   L3:     END_FOR
+              POP_ITER
+
+618           LOAD_FAST_BORROW         1 (tokenize)
+              LOAD_ATTR               17 (untokenize + NULL|self)
+              LOAD_FAST_BORROW         3 (tokens)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = _read_array_header (file: numpy\lib\_format_impl.py) ---
+
+ 621            RESUME                   0
+
+ 627            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (ast)
+                STORE_FAST               3 (ast)
+
+ 628            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (struct)
+                STORE_FAST               4 (struct)
+
+ 629            LOAD_GLOBAL              4 (_header_size_info)
+                LOAD_ATTR                7 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (version)
+                CALL                     1
+                STORE_FAST               5 (hinfo)
+
+ 630            LOAD_FAST_BORROW         5 (hinfo)
+                POP_JUMP_IF_NOT_NONE    16 (to L1)
+                NOT_TAKEN
+
+ 631            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_CONST               2 ('Invalid version ')
+                LOAD_FAST_BORROW         1 (version)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 632    L1:     LOAD_FAST_BORROW         5 (hinfo)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (hlength_type, encoding)
+
+ 634            LOAD_GLOBAL             11 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (fp, struct)
+                LOAD_ATTR               13 (calcsize + NULL|self)
+                LOAD_FAST_BORROW         6 (hlength_type)
+                CALL                     1
+                LOAD_CONST               3 ('array header length')
+                CALL                     3
+                STORE_FAST               8 (hlength_str)
+
+ 635            LOAD_FAST_BORROW         4 (struct)
+                LOAD_ATTR               15 (unpack + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 104 (hlength_type, hlength_str)
+                CALL                     2
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                STORE_FAST               9 (header_length)
+
+ 636            LOAD_GLOBAL             11 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (fp, header_length)
+                LOAD_CONST               4 ('array header')
+                CALL                     3
+                STORE_FAST              10 (header)
+
+ 637            LOAD_FAST_BORROW        10 (header)
+                LOAD_ATTR               17 (decode + NULL|self)
+                LOAD_FAST_BORROW         7 (encoding)
+                CALL                     1
+                STORE_FAST              10 (header)
+
+ 638            LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                LOAD_FAST_BORROW         2 (max_header_size)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       25 (to L2)
+                NOT_TAKEN
+
+ 639            LOAD_GLOBAL              9 (ValueError + NULL)
+
+ 640            LOAD_CONST               5 ('Header info length (')
+                LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (') is large and may not be safe to load securely.\nTo allow loading, adjust `max_header_size` or fully trust the `.npy` file using `allow_pickle=True`.\nFor safety against large resource use or crashes, sandboxing may be necessary.')
+                BUILD_STRING             3
+
+ 639            CALL                     1
+                RAISE_VARARGS            1
+
+ 657    L2:     NOP
+
+ 658    L3:     LOAD_FAST_BORROW         3 (ast)
+                LOAD_ATTR               21 (literal_eval + NULL|self)
+                LOAD_FAST_BORROW        10 (header)
+                CALL                     1
+                STORE_FAST              11 (d)
+
+ 676    L4:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_GLOBAL             36 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        29 (to L5)
+                NOT_TAKEN
+
+ 677            LOAD_CONST              10 ('Header is not a dictionary: {!r}')
+                STORE_FAST              14 (msg)
+
+ 678            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 680    L5:     LOAD_GLOBAL             38 (EXPECTED_KEYS)
+                LOAD_FAST               11 (d)
+                LOAD_ATTR               41 (keys + NULL|self)
+                CALL                     0
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       54 (to L6)
+                NOT_TAKEN
+
+ 681            LOAD_GLOBAL             43 (sorted + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_ATTR               41 (keys + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST              15 (keys)
+
+ 682            LOAD_CONST              11 ('Header does not contain the correct keys: {!r}')
+                STORE_FAST              14 (msg)
+
+ 683            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               15 (keys)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 686    L6:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             44 (tuple)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L12)
+                NOT_TAKEN
+
+ 687            LOAD_GLOBAL             46 (all)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     3 (<built-in function all>)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       35 (to L10)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_CONST              13 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>)
+                MAKE_FUNCTION
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                GET_ITER
+                CALL                     0
+        L7:     FOR_ITER                12 (to L9)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L8)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L7)
+        L8:     POP_ITER
+                LOAD_CONST              14 (False)
+                JUMP_FORWARD            24 (to L11)
+        L9:     END_FOR
+                POP_ITER
+                LOAD_CONST              15 (True)
+                JUMP_FORWARD            20 (to L11)
+       L10:     PUSH_NULL
+                LOAD_CONST              13 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>)
+                MAKE_FUNCTION
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L11:     TO_BOOL
+                POP_JUMP_IF_TRUE        36 (to L13)
+                NOT_TAKEN
+
+ 688   L12:     LOAD_CONST              16 ('shape is not valid: {!r}')
+                STORE_FAST              14 (msg)
+
+ 689            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 690   L13:     LOAD_GLOBAL             35 (isinstance + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                LOAD_GLOBAL             48 (bool)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        36 (to L14)
+                NOT_TAKEN
+
+ 691            LOAD_CONST              18 ('fortran_order is not a valid bool: {!r}')
+                STORE_FAST              14 (msg)
+
+ 692            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 693   L14:     NOP
+
+ 694   L15:     LOAD_GLOBAL             51 (descr_to_dtype + NULL)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              19 ('descr')
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              16 (dtype)
+
+ 699   L16:     LOAD_FAST               11 (d)
+                LOAD_CONST              12 ('shape')
+                BINARY_OP               26 ([])
+                LOAD_FAST               11 (d)
+                LOAD_CONST              17 ('fortran_order')
+                BINARY_OP               26 ([])
+                LOAD_FAST               16 (dtype)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+  --   L17:     PUSH_EXC_INFO
+
+ 659            LOAD_GLOBAL             22 (SyntaxError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      154 (to L30)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 660   L18:     LOAD_FAST                1 (version)
+                LOAD_CONST              21 ((2, 0))
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE      113 (to L28)
+                NOT_TAKEN
+
+ 661            LOAD_GLOBAL             25 (_filter_header + NULL)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                STORE_FAST              10 (header)
+
+ 662   L19:     NOP
+
+ 663   L20:     LOAD_FAST                3 (ast)
+                LOAD_ATTR               21 (literal_eval + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                STORE_FAST              11 (d)
+
+ 668   L21:     LOAD_GLOBAL             26 (warnings)
+                LOAD_ATTR               28 (warn)
+                PUSH_NULL
+
+ 669            LOAD_CONST               7 ('Reading `.npy` or `.npz` file required additional header parsing as it was created on Python 2. Save the file again to speed up loading and avoid this warning.')
+
+ 672            LOAD_GLOBAL             30 (UserWarning)
+                LOAD_SMALL_INT           4
+
+ 668            LOAD_CONST               8 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+       L22:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 448 (to L4)
+
+  --   L23:     PUSH_EXC_INFO
+
+ 664            LOAD_GLOBAL             22 (SyntaxError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       35 (to L26)
+                NOT_TAKEN
+                STORE_FAST              13 (e2)
+
+ 665   L24:     LOAD_CONST               9 ('Cannot parse header: {!r}')
+                STORE_FAST              14 (msg)
+
+ 666            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               13 (e2)
+                RAISE_VARARGS            2
+
+  --   L25:     LOAD_CONST               1 (None)
+                STORE_FAST              13 (e2)
+                DELETE_FAST             13 (e2)
+                RERAISE                  1
+
+ 664   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 674   L28:     LOAD_CONST               9 ('Cannot parse header: {!r}')
+                STORE_FAST              14 (msg)
+
+ 675            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               10 (header)
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               12 (e)
+                RAISE_VARARGS            2
+
+  --   L29:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 659   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+ 695            LOAD_GLOBAL             52 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       42 (to L35)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 696   L33:     LOAD_CONST              20 ('descr is not a valid dtype descriptor: {!r}')
+                STORE_FAST              14 (msg)
+
+ 697            LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_FAST               14 (msg)
+                LOAD_ATTR               33 (format + NULL|self)
+                LOAD_FAST               11 (d)
+                LOAD_CONST              19 ('descr')
+                BINARY_OP               26 ([])
+                CALL                     1
+                CALL                     1
+                LOAD_FAST               12 (e)
+                RAISE_VARARGS            2
+
+  --   L34:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 695   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L17 [0]
+  L15 to L16 -> L32 [0]
+  L17 to L18 -> L31 [1] lasti
+  L18 to L19 -> L29 [1] lasti
+  L20 to L21 -> L23 [1]
+  L21 to L22 -> L29 [1] lasti
+  L23 to L24 -> L27 [2] lasti
+  L24 to L25 -> L25 [2] lasti
+  L25 to L27 -> L27 [2] lasti
+  L27 to L29 -> L29 [1] lasti
+  L29 to L31 -> L31 [1] lasti
+  L32 to L33 -> L36 [1] lasti
+  L33 to L34 -> L34 [1] lasti
+  L34 to L36 -> L36 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_format_impl.py", line 687>:
+ 687           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                21 (to L3)
+               STORE_FAST               1 (x)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (x)
+               LOAD_GLOBAL              2 (int)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           23 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[22] = write_array (file: numpy\lib\_format_impl.py) ---
+
+702            RESUME                   0
+
+739            LOAD_GLOBAL              1 (_check_version + NULL)
+               LOAD_FAST_BORROW         2 (version)
+               CALL                     1
+               POP_TOP
+
+740            LOAD_GLOBAL              3 (_write_array_header + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               LOAD_GLOBAL              5 (header_data_from_array_1_0 + NULL)
+               LOAD_FAST_BORROW         1 (array)
+               CALL                     1
+               LOAD_FAST_BORROW         2 (version)
+               CALL                     3
+               POP_TOP
+
+742            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR                6 (itemsize)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L1)
+               NOT_TAKEN
+
+743            LOAD_SMALL_INT           0
+               STORE_FAST               5 (buffersize)
+               JUMP_FORWARD            29 (to L2)
+
+746    L1:     LOAD_GLOBAL              9 (max + NULL)
+               LOAD_CONST               8 (16777216)
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR                6 (itemsize)
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               CALL                     2
+               STORE_FAST               5 (buffersize)
+
+748    L2:     LOAD_GLOBAL             11 (type + NULL)
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               CALL                     1
+               STORE_FAST               6 (dtype_class)
+
+750            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               LOAD_ATTR               14 (hasobject)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        19 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         6 (dtype_class)
+               LOAD_ATTR               16 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE       110 (to L7)
+               NOT_TAKEN
+
+753    L3:     LOAD_FAST_BORROW         3 (allow_pickle)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        69 (to L5)
+               NOT_TAKEN
+
+754            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               12 (dtype)
+               LOAD_ATTR               14 (hasobject)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+755            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               1 ('Object arrays cannot be saved when allow_pickle=False')
+               CALL                     1
+               RAISE_VARARGS            1
+
+757    L4:     LOAD_FAST_BORROW         6 (dtype_class)
+               LOAD_ATTR               16 (_legacy)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+               NOT_TAKEN
+
+758            LOAD_GLOBAL             19 (ValueError + NULL)
+               LOAD_CONST               2 ('User-defined dtypes cannot be saved when allow_pickle=False')
+               CALL                     1
+               RAISE_VARARGS            1
+
+760    L5:     LOAD_FAST_BORROW         4 (pickle_kwargs)
+               POP_JUMP_IF_NOT_NONE     3 (to L6)
+               NOT_TAKEN
+
+761            BUILD_MAP                0
+               STORE_FAST               4 (pickle_kwargs)
+
+762    L6:     LOAD_GLOBAL             20 (pickle)
+               LOAD_ATTR               22 (dump)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (array, fp)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 ('protocol')
+               LOAD_SMALL_INT           4
+               BUILD_MAP                1
+               LOAD_FAST_BORROW         4 (pickle_kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+763    L7:     LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               24 (flags)
+               LOAD_ATTR               26 (f_contiguous)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      144 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               24 (flags)
+               LOAD_ATTR               28 (c_contiguous)
+               TO_BOOL
+               POP_JUMP_IF_TRUE       116 (to L11)
+               NOT_TAKEN
+
+764            LOAD_GLOBAL             31 (isfileobj + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L8)
+               NOT_TAKEN
+
+765            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               32 (T)
+               LOAD_ATTR               35 (tofile + NULL|self)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+767    L8:     LOAD_GLOBAL             36 (numpy)
+               LOAD_ATTR               38 (nditer)
+               PUSH_NULL
+
+768            LOAD_FAST_BORROW         1 (array)
+               BUILD_LIST               0
+               LOAD_CONST               9 (('external_loop', 'buffered', 'zerosize_ok'))
+               LIST_EXTEND              1
+
+769            LOAD_FAST_BORROW         5 (buffersize)
+               LOAD_CONST               5 ('F')
+
+767            LOAD_CONST               6 (('flags', 'buffersize', 'order'))
+               CALL_KW                  4
+               GET_ITER
+       L9:     FOR_ITER                35 (to L10)
+               STORE_FAST               7 (chunk)
+
+770            LOAD_FAST_BORROW         0 (fp)
+               LOAD_ATTR               41 (write + NULL|self)
+               LOAD_FAST_BORROW         7 (chunk)
+               LOAD_ATTR               43 (tobytes + NULL|self)
+               LOAD_CONST               7 ('C')
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           37 (to L9)
+
+767   L10:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+771   L11:     LOAD_GLOBAL             31 (isfileobj + NULL)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       20 (to L12)
+               NOT_TAKEN
+
+772            LOAD_FAST_BORROW         1 (array)
+               LOAD_ATTR               35 (tofile + NULL|self)
+               LOAD_FAST_BORROW         0 (fp)
+               CALL                     1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+774   L12:     LOAD_GLOBAL             36 (numpy)
+               LOAD_ATTR               38 (nditer)
+               PUSH_NULL
+
+775            LOAD_FAST_BORROW         1 (array)
+               BUILD_LIST               0
+               LOAD_CONST               9 (('external_loop', 'buffered', 'zerosize_ok'))
+               LIST_EXTEND              1
+
+776            LOAD_FAST_BORROW         5 (buffersize)
+               LOAD_CONST               7 ('C')
+
+774            LOAD_CONST               6 (('flags', 'buffersize', 'order'))
+               CALL_KW                  4
+               GET_ITER
+      L13:     FOR_ITER                35 (to L14)
+               STORE_FAST               7 (chunk)
+
+777            LOAD_FAST_BORROW         0 (fp)
+               LOAD_ATTR               41 (write + NULL|self)
+               LOAD_FAST_BORROW         7 (chunk)
+               LOAD_ATTR               43 (tobytes + NULL|self)
+               LOAD_CONST               7 ('C')
+               CALL                     1
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           37 (to L13)
+
+774   L14:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[24] = read_array (file: numpy\lib\_format_impl.py) ---
+
+ 780            RESUME                   0
+
+ 815            LOAD_FAST_BORROW         1 (allow_pickle)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L1)
+                NOT_TAKEN
+
+ 818            LOAD_CONST              13 (18446744073709551616)
+                STORE_FAST               3 (max_header_size)
+
+ 820    L1:     LOAD_GLOBAL              1 (read_magic + NULL)
+                LOAD_FAST_BORROW         0 (fp)
+                CALL                     1
+                STORE_FAST               4 (version)
+
+ 821            LOAD_GLOBAL              3 (_check_version + NULL)
+                LOAD_FAST_BORROW         4 (version)
+                CALL                     1
+                POP_TOP
+
+ 822            LOAD_GLOBAL              5 (_read_array_header + NULL)
+
+ 823            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (fp, version)
+                LOAD_FAST_BORROW         3 (max_header_size)
+
+ 822            LOAD_CONST               1 (('max_header_size',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   86 (shape, fortran_order)
+                STORE_FAST               7 (dtype)
+
+ 824            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST_BORROW         5 (shape)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L2)
+                NOT_TAKEN
+
+ 825            LOAD_SMALL_INT           1
+                STORE_FAST               8 (count)
+                JUMP_FORWARD            47 (to L3)
+
+ 827    L2:     LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               10 (multiply)
+                LOAD_ATTR               13 (reduce + NULL|self)
+                LOAD_FAST_BORROW         5 (shape)
+                LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               14 (int64)
+                LOAD_CONST               2 (('dtype',))
+                CALL_KW                  2
+                STORE_FAST               8 (count)
+
+ 830    L3:     LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               16 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L8)
+                NOT_TAKEN
+
+ 832            LOAD_FAST_BORROW         1 (allow_pickle)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L4)
+                NOT_TAKEN
+
+ 833            LOAD_GLOBAL             19 (ValueError + NULL)
+                LOAD_CONST               3 ('Object arrays cannot be loaded when allow_pickle=False')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 835    L4:     LOAD_FAST_BORROW         2 (pickle_kwargs)
+                POP_JUMP_IF_NOT_NONE     3 (to L5)
+                NOT_TAKEN
+
+ 836            BUILD_MAP                0
+                STORE_FAST               2 (pickle_kwargs)
+
+ 837    L5:     NOP
+
+ 838    L6:     LOAD_GLOBAL             20 (pickle)
+                LOAD_ATTR               22 (load)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (fp)
+                BUILD_TUPLE              1
+                BUILD_MAP                0
+                LOAD_FAST_BORROW         2 (pickle_kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX
+                STORE_FAST               9 (array)
+
+ 887    L7:     LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+ 845    L8:     LOAD_GLOBAL             27 (isfileobj + NULL)
+                LOAD_FAST_BORROW         0 (fp)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L9)
+                NOT_TAKEN
+
+ 847            LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               28 (fromfile)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (fp, dtype)
+                LOAD_FAST_BORROW         8 (count)
+                LOAD_CONST               7 (('dtype', 'count'))
+                CALL_KW                  3
+                STORE_FAST               9 (array)
+                JUMP_FORWARD           185 (to L12)
+
+ 860    L9:     LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               30 (ndarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (count, dtype)
+                LOAD_CONST               2 (('dtype',))
+                CALL_KW                  2
+                STORE_FAST               9 (array)
+
+ 862            LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               32 (itemsize)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE      146 (to L12)
+                NOT_TAKEN
+
+ 864            LOAD_GLOBAL             34 (BUFFER_SIZE)
+                LOAD_GLOBAL             37 (min + NULL)
+                LOAD_GLOBAL             34 (BUFFER_SIZE)
+                LOAD_FAST_BORROW         7 (dtype)
+                LOAD_ATTR               32 (itemsize)
+                CALL                     2
+                BINARY_OP                2 (//)
+                STORE_FAST              11 (max_read_count)
+
+ 866            LOAD_GLOBAL             39 (range + NULL)
+                LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (count, max_read_count)
+                CALL                     3
+                GET_ITER
+       L10:     FOR_ITER                92 (to L11)
+                STORE_FAST              12 (i)
+
+ 867            LOAD_GLOBAL             37 (min + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (max_read_count, count)
+                LOAD_FAST_BORROW        12 (i)
+                BINARY_OP               10 (-)
+                CALL                     2
+                STORE_FAST              13 (read_count)
+
+ 868            LOAD_GLOBAL             41 (int + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 215 (read_count, dtype)
+                LOAD_ATTR               32 (itemsize)
+                BINARY_OP                5 (*)
+                CALL                     1
+                STORE_FAST              14 (read_size)
+
+ 869            LOAD_GLOBAL             43 (_read_bytes + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 14 (fp, read_size)
+                LOAD_CONST               8 ('array data')
+                CALL                     3
+                STORE_FAST              15 (data)
+
+ 870            LOAD_GLOBAL              8 (numpy)
+                LOAD_ATTR               44 (frombuffer)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 247 (data, dtype)
+
+ 871            LOAD_FAST_BORROW        13 (read_count)
+
+ 870            LOAD_CONST               7 (('dtype', 'count'))
+                CALL_KW                  3
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 156 (array, i)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 205 (i, read_count)
+                BINARY_OP                0 (+)
+                STORE_SLICE
+                JUMP_BACKWARD           94 (to L10)
+
+ 866   L11:     END_FOR
+                POP_ITER
+
+ 873   L12:     LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               46 (size)
+                LOAD_FAST_BORROW         8 (count)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L13)
+                NOT_TAKEN
+
+ 874            LOAD_GLOBAL             19 (ValueError + NULL)
+
+ 875            LOAD_CONST               9 ('Failed to read all data for array. Expected ')
+
+ 876            LOAD_FAST_BORROW         5 (shape)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (' = ')
+                LOAD_FAST_BORROW         8 (count)
+                FORMAT_SIMPLE
+                LOAD_CONST              11 (' elements, could only read ')
+
+ 877            LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               46 (size)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' elements. (file seems not fully written?)')
+
+ 875            BUILD_STRING             7
+
+ 874            CALL                     1
+                RAISE_VARARGS            1
+
+ 881   L13:     LOAD_FAST_BORROW         6 (fortran_order)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L14)
+                NOT_TAKEN
+
+ 882            LOAD_FAST_BORROW         5 (shape)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                LOAD_CONST              14 (-1)
+                BUILD_SLICE              3
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         9 (array)
+                STORE_ATTR              24 (shape)
+
+ 883            LOAD_FAST_BORROW         9 (array)
+                LOAD_ATTR               51 (transpose + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (array)
+
+ 887            LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+ 885   L14:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 89 (shape, array)
+                STORE_ATTR              24 (shape)
+
+ 887            LOAD_FAST_BORROW         9 (array)
+                RETURN_VALUE
+
+  --   L15:     PUSH_EXC_INFO
+
+ 839            LOAD_GLOBAL             24 (UnicodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L18)
+                NOT_TAKEN
+                STORE_FAST              10 (err)
+
+ 841   L16:     LOAD_GLOBAL             25 (UnicodeError + NULL)
+                LOAD_CONST               5 ('Unpickling a python object failed: ')
+
+ 843            LOAD_FAST               10 (err)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('\nYou may need to pass the encoding= option to numpy.load')
+
+ 841            BUILD_STRING             3
+                CALL                     1
+
+ 843            LOAD_FAST               10 (err)
+
+ 841            RAISE_VARARGS            2
+
+  --   L17:     LOAD_CONST               4 (None)
+                STORE_FAST              10 (err)
+                DELETE_FAST             10 (err)
+                RERAISE                  1
+
+ 839   L18:     RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L15 [0]
+  L15 to L16 -> L19 [1] lasti
+  L16 to L17 -> L17 [1] lasti
+  L17 to L19 -> L19 [1] lasti
+
+
+# --- Nested code: const[25] = open_memmap (file: numpy\lib\_format_impl.py) ---
+
+ 890            RESUME                   0
+
+ 946            LOAD_GLOBAL              1 (isfileobj + NULL)
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L1)
+                NOT_TAKEN
+
+ 947            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_CONST               1 ('Filename must be a string or a path-like object.  Memmap cannot use existing file handles.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 950    L1:     LOAD_CONST               2 ('w')
+                LOAD_FAST_BORROW         1 (mode)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      167 (to L5)
+                NOT_TAKEN
+
+ 953            LOAD_GLOBAL              5 (_check_version + NULL)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     1
+                POP_TOP
+
+ 956            LOAD_GLOBAL              6 (numpy)
+                LOAD_ATTR                8 (dtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+                STORE_FAST               2 (dtype)
+
+ 957            LOAD_FAST_BORROW         2 (dtype)
+                LOAD_ATTR               10 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L2)
+                NOT_TAKEN
+
+ 958            LOAD_CONST               3 ("Array can't be memory-mapped: Python objects in dtype.")
+                STORE_FAST               7 (msg)
+
+ 959            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_FAST_BORROW         7 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 961    L2:     LOAD_CONST               4 ('descr')
+                LOAD_GLOBAL             13 (dtype_to_descr + NULL)
+                LOAD_FAST_BORROW         2 (dtype)
+                CALL                     1
+
+ 962            LOAD_CONST               5 ('fortran_order')
+                LOAD_FAST_BORROW         4 (fortran_order)
+
+ 963            LOAD_CONST               6 ('shape')
+                LOAD_FAST_BORROW         3 (shape)
+
+ 960            BUILD_MAP                3
+                STORE_FAST               8 (d)
+
+ 966            LOAD_GLOBAL             15 (open + NULL)
+                LOAD_GLOBAL             16 (os)
+                LOAD_ATTR               18 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (mode)
+                LOAD_CONST               7 ('b')
+                BINARY_OP                0 (+)
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L3:     STORE_FAST               9 (fp)
+
+ 967            LOAD_GLOBAL             21 (_write_array_header + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 152 (fp, d)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     3
+                POP_TOP
+
+ 968            LOAD_FAST_BORROW         9 (fp)
+                LOAD_ATTR               23 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              10 (offset)
+
+ 966    L4:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     3
+                POP_TOP
+                JUMP_FORWARD           134 (to L9)
+
+ 971    L5:     LOAD_GLOBAL             15 (open + NULL)
+                LOAD_GLOBAL             16 (os)
+                LOAD_ATTR               18 (fspath)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (filename)
+                CALL                     1
+                LOAD_CONST               9 ('rb')
+                CALL                     2
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L6:     STORE_FAST               9 (fp)
+
+ 972            LOAD_GLOBAL             25 (read_magic + NULL)
+                LOAD_FAST_BORROW         9 (fp)
+                CALL                     1
+                STORE_FAST               5 (version)
+
+ 973            LOAD_GLOBAL              5 (_check_version + NULL)
+                LOAD_FAST_BORROW         5 (version)
+                CALL                     1
+                POP_TOP
+
+ 975            LOAD_GLOBAL             27 (_read_array_header + NULL)
+
+ 976            LOAD_FAST_BORROW_LOAD_FAST_BORROW 149 (fp, version)
+                LOAD_FAST_BORROW         6 (max_header_size)
+
+ 975            LOAD_CONST              10 (('max_header_size',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   52 (shape, fortran_order)
+                STORE_FAST               2 (dtype)
+
+ 977            LOAD_FAST_BORROW         2 (dtype)
+                LOAD_ATTR               10 (hasobject)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L7)
+                NOT_TAKEN
+
+ 978            LOAD_CONST               3 ("Array can't be memory-mapped: Python objects in dtype.")
+                STORE_FAST               7 (msg)
+
+ 979            LOAD_GLOBAL              3 (ValueError + NULL)
+                LOAD_FAST_BORROW         7 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 980    L7:     LOAD_FAST_BORROW         9 (fp)
+                LOAD_ATTR               23 (tell + NULL|self)
+                CALL                     0
+                STORE_FAST              10 (offset)
+
+ 971    L8:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     3
+                POP_TOP
+
+ 982    L9:     LOAD_FAST_BORROW         4 (fortran_order)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L10)
+                NOT_TAKEN
+
+ 983            LOAD_CONST              11 ('F')
+                STORE_FAST              11 (order)
+                JUMP_FORWARD             2 (to L11)
+
+ 985   L10:     LOAD_CONST              12 ('C')
+                STORE_FAST              11 (order)
+
+ 989   L11:     LOAD_FAST_BORROW         1 (mode)
+                LOAD_CONST              13 ('w+')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L12)
+                NOT_TAKEN
+
+ 990            LOAD_CONST              14 ('r+')
+                STORE_FAST               1 (mode)
+
+ 992   L12:     LOAD_GLOBAL              6 (numpy)
+                LOAD_ATTR               28 (memmap)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (filename, dtype)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 59 (shape, order)
+
+ 993            LOAD_FAST_BORROW         1 (mode)
+                LOAD_FAST_CHECK         10 (offset)
+
+ 992            LOAD_CONST              15 (('dtype', 'shape', 'order', 'mode', 'offset'))
+                CALL_KW                  6
+                STORE_FAST              12 (marray)
+
+ 995            LOAD_FAST_BORROW        12 (marray)
+                RETURN_VALUE
+
+ 966   L13:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L14)
+                NOT_TAKEN
+                RERAISE                  2
+       L14:     POP_TOP
+       L15:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 66 (to L9)
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 971   L17:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L18)
+                NOT_TAKEN
+                RERAISE                  2
+       L18:     POP_TOP
+       L19:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 85 (to L9)
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L13 [2] lasti
+  L6 to L8 -> L17 [2] lasti
+  L13 to L15 -> L16 [4] lasti
+  L17 to L19 -> L20 [4] lasti
+
+
+# --- Nested code: const[26] = _read_bytes (file: numpy\lib\_format_impl.py) ---
+
+ 998            RESUME                   0
+
+1007            LOAD_CONST               1 (b'')
+                STORE_FAST               3 (data)
+
+1008    L1:     NOP
+
+1012            NOP
+
+1013    L2:     LOAD_FAST_BORROW         0 (fp)
+                LOAD_ATTR                1 (read + NULL|self)
+                LOAD_FAST_BORROW         1 (size)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                BINARY_OP               10 (-)
+                CALL                     1
+                STORE_FAST               4 (r)
+
+1014            LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (data, r)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (data)
+
+1015            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         4 (r)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        17 (to L3)
+                NOT_TAKEN
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (size)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L4)
+                NOT_TAKEN
+
+1016    L3:     JUMP_FORWARD             2 (to L5)
+
+1015    L4:     JUMP_BACKWARD           78 (to L1)
+
+1019    L5:     LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                LOAD_FAST_BORROW         1 (size)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L6)
+                NOT_TAKEN
+
+1020            LOAD_CONST               2 ('EOF: reading %s, expected %d bytes got %d')
+                STORE_FAST               5 (msg)
+
+1021            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (msg, error_template)
+                LOAD_FAST_BORROW         1 (size)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST_BORROW         3 (data)
+                CALL                     1
+                BUILD_TUPLE              3
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+1023    L6:     LOAD_FAST_BORROW         3 (data)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+1017            LOAD_GLOBAL              4 (BlockingIOError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+1018    L8:     POP_EXCEPT
+                JUMP_BACKWARD          141 (to L1)
+
+1017    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+
+# --- Nested code: const[27] = isfileobj (file: numpy\lib\_format_impl.py) ---
+
+1026           RESUME                   0
+
+1028           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (f)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                4 (FileIO)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                6 (BufferedReader)
+               LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                8 (BufferedWriter)
+               BUILD_TUPLE              3
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L1)
+               NOT_TAKEN
+
+1029           LOAD_CONST               0 (False)
+               RETURN_VALUE
+
+1030   L1:     NOP
+
+1033   L2:     LOAD_FAST_BORROW         0 (f)
+               LOAD_ATTR               11 (fileno + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1034   L3:     LOAD_CONST               1 (True)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+1035           LOAD_GLOBAL             12 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+1036   L5:     POP_EXCEPT
+               LOAD_CONST               0 (False)
+               RETURN_VALUE
+
+1035   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti

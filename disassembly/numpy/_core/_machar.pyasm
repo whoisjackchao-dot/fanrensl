@@ -1,0 +1,2506 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_machar.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_machar.py
+
+# Constants:
+#   0: '\nMachine arithmetic - determine the parameters of the\nfloating-point arithmetic system\n\nAuthor: Pear...'
+#   1: 'MachAr'
+#   2: ('errstate',)
+#   3: ('any',)
+#   4: <code object MachAr at 0x7987c95771b0, file "numpy\_core\_machar.py", line 16>
+#   5: '__main__'
+#   6: None
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: _ufunc_config
+#   3: errstate
+#   4: fromnumeric
+#   5: any
+#   6: MachAr
+#   7: __name__
+#   8: print
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nMachine arithmetic - determine the parameters of the\nfloating-point arithmetic system\n\nAuthor: Pearu Peterson, September 2003\n\n')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 ('MachAr')
+              BUILD_LIST               1
+              STORE_NAME               1 (__all__)
+
+ 10           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('errstate',))
+              IMPORT_NAME              2 (_ufunc_config)
+              IMPORT_FROM              3 (errstate)
+              STORE_NAME               3 (errstate)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('any',))
+              IMPORT_NAME              4 (fromnumeric)
+              IMPORT_FROM              5 (any)
+              STORE_NAME               5 (any)
+              POP_TOP
+
+ 16           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object MachAr at 0x7987c95771b0, file "numpy\_core\_machar.py", line 16>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('MachAr')
+              CALL                     2
+              STORE_NAME               6 (MachAr)
+
+354           LOAD_NAME                7 (__name__)
+              LOAD_CONST               5 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+
+355           LOAD_NAME                8 (print)
+              PUSH_NULL
+              LOAD_NAME                6 (MachAr)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+354   L1:     LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+Disassembly of <code object MachAr at 0x7987c95771b0, file "numpy\_core\_machar.py", line 16>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  16           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MachAr')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          16
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  17           LOAD_CONST               1 ('\nDiagnosing machine parameters.\n\nAttributes\n----------\nibeta : int\n    Radix in which numbers are represented.\nit : int\n    Number of base-`ibeta` digits in the floating point mantissa M.\nmachep : int\n    Exponent of the smallest (most negative) power of `ibeta` that,\n    added to 1.0, gives something different from 1.0\neps : float\n    Floating-point number ``beta**machep`` (floating point precision)\nnegep : int\n    Exponent of the smallest power of `ibeta` that, subtracted\n    from 1.0, gives something different from 1.0.\nepsneg : float\n    Floating-point number ``beta**negep``.\niexp : int\n    Number of bits in the exponent (including its sign and bias).\nminexp : int\n    Smallest (most negative) power of `ibeta` consistent with there\n    being no leading zeros in the mantissa.\nxmin : float\n    Floating-point number ``beta**minexp`` (the smallest [in\n    magnitude] positive floating point number with full precision).\nmaxexp : int\n    Smallest (positive) power of `ibeta` that causes overflow.\nxmax : float\n    ``(1-epsneg) * beta**maxexp`` (the largest [in magnitude]\n    usable floating value).\nirnd : int\n    In ``range(6)``, information on what kind of rounding is done\n    in addition, and on how underflow is handled.\nngrd : int\n    Number of \'guard digits\' used when truncating the product\n    of two mantissas to fit the representation.\nepsilon : float\n    Same as `eps`.\ntiny : float\n    An alias for `smallest_normal`, kept for backwards compatibility.\nhuge : float\n    Same as `xmax`.\nprecision : float\n    ``- int(-log10(eps))``\nresolution : float\n    ``- 10**(-precision)``\nsmallest_normal : float\n    The smallest positive floating point number with 1 as leading bit in\n    the mantissa following IEEE-754. Same as `xmin`.\nsmallest_subnormal : float\n    The smallest positive floating point number with 0 as leading bit in\n    the mantissa following IEEE-754.\n\nParameters\n----------\nfloat_conv : function, optional\n    Function that converts an integer or integer array to a float\n    or float array. Default is `float`.\nint_conv : function, optional\n    Function that converts a float or float array to an integer or\n    integer array. Default is `int`.\nfloat_to_float : function, optional\n    Function that converts a float array to float. Default is `float`.\n    Note that this does not seem to do anything useful in the current\n    implementation.\nfloat_to_str : function, optional\n    Function that converts a single float to a string. Default is\n    ``lambda v:\'%24.16e\' %v``.\ntitle : str, optional\n    Title that is printed in the string representation of `MachAr`.\n\nSee Also\n--------\nfinfo : Machine limits for floating point types.\niinfo : Machine limits for integer types.\n\nReferences\n----------\n.. [1] Press, Teukolsky, Vetterling and Flannery,\n       "Numerical Recipes in C++," 2nd ed,\n       Cambridge University Press, 2002, p. 31.\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 103           LOAD_NAME                5 (float)
+               LOAD_NAME                6 (int)
+
+ 104           LOAD_NAME                5 (float)
+
+ 105           LOAD_CONST               2 (<code object <lambda> at 0x7987c958edb0, file "numpy\_core\_machar.py", line 105>)
+               MAKE_FUNCTION
+
+ 106           LOAD_CONST               3 ('Python floating point number')
+
+ 103           BUILD_TUPLE              5
+               LOAD_CONST               4 (<code object __init__ at 0x7987c98fd370, file "numpy\_core\_machar.py", line 103>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (__init__)
+
+ 121           LOAD_CONST               5 (<code object _do_init at 0x128f44e0, file "numpy\_core\_machar.py", line 121>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_do_init)
+
+ 338           LOAD_CONST               6 (<code object __str__ at 0x7987c9553430, file "numpy\_core\_machar.py", line 338>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__str__)
+               LOAD_CONST               7 (('_str_eps', '_str_epsneg', '_str_resolution', '_str_smallest_normal', '_str_smallest_subnormal', '_str_xmax', '_str_xmin', 'eps', 'epsilon', 'epsneg', 'huge', 'ibeta', 'iexp', 'irnd', 'it', 'machep', 'maxexp', 'minexp', 'negep', 'ngrd', 'precision', 'resolution', 'smallest_normal', 'smallest_subnormal', 'tiny', 'title', 'xmax', 'xmin'))
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               8 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c958edb0, file "numpy\_core\_machar.py", line 105>:
+105           RESUME                   0
+              LOAD_FAST_BORROW         0 (v)
+              LOAD_CONST               0 ('24.16e')
+              FORMAT_WITH_SPEC
+              RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98fd370, file "numpy\_core\_machar.py", line 103>:
+ 103           RESUME                   0
+
+ 118           LOAD_GLOBAL              1 (errstate + NULL)
+               LOAD_CONST               1 ('ignore')
+               LOAD_CONST               2 (('under',))
+               CALL_KW                  1
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     POP_TOP
+
+ 119           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                3 (_do_init + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (float_conv, int_conv)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (float_to_float, float_to_str)
+               LOAD_FAST_BORROW         5 (title)
+               CALL                     5
+               POP_TOP
+
+ 118   L2:     LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+Disassembly of <code object _do_init at 0x128f44e0, file "numpy\_core\_machar.py", line 121>:
+121            RESUME                   0
+
+122            LOAD_CONST               0 (10000)
+               STORE_FAST               6 (max_iterN)
+
+123            LOAD_CONST               1 ('Did not converge after %d tries with %s')
+               STORE_FAST               7 (msg)
+
+124            LOAD_FAST_BORROW         1 (float_conv)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               CALL                     1
+               STORE_FAST               8 (one)
+
+125            LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (one, one)
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (two)
+
+126            LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (one, one)
+               BINARY_OP               10 (-)
+               STORE_FAST              10 (zero)
+
+130            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+131            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER                55 (to L3)
+               STORE_FAST              12 (_)
+
+132            LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              11 (a)
+
+133            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (a, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+134            LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+135            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L1)
+
+136    L2:     POP_TOP
+               JUMP_FORWARD            32 (to L4)
+
+131    L3:     END_FOR
+               POP_ITER
+
+138            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW         7 (msg)
+               LOAD_FAST_CHECK         12 (_)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+139    L4:     LOAD_FAST                8 (one)
+               STORE_FAST              15 (b)
+
+140            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER                55 (to L7)
+               STORE_FAST              12 (_)
+
+141            LOAD_FAST_BORROW_LOAD_FAST_BORROW 255 (b, b)
+               BINARY_OP                0 (+)
+               STORE_FAST              15 (b)
+
+142            LOAD_FAST_BORROW_LOAD_FAST_BORROW 191 (a, b)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+143            LOAD_FAST_BORROW         2 (int_conv)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST              16 (itemp)
+
+144            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        16 (itemp)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L5)
+
+145    L6:     POP_TOP
+               JUMP_FORWARD            31 (to L8)
+
+140    L7:     END_FOR
+               POP_ITER
+
+147            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+148    L8:     LOAD_FAST               16 (itemp)
+               STORE_FAST              17 (ibeta)
+
+149            LOAD_FAST_BORROW         1 (float_conv)
+               PUSH_NULL
+               LOAD_FAST_BORROW        17 (ibeta)
+               CALL                     1
+               STORE_FAST              18 (beta)
+
+152            LOAD_CONST               4 (-1)
+               STORE_FAST              19 (it)
+
+153            LOAD_FAST                8 (one)
+               STORE_FAST              15 (b)
+
+154            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L9:     FOR_ITER                65 (to L11)
+               STORE_FAST              12 (_)
+
+155            LOAD_FAST_BORROW        19 (it)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              19 (it)
+
+156            LOAD_FAST_BORROW        15 (b)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              15 (b)
+
+157            LOAD_FAST_BORROW_LOAD_FAST_BORROW 248 (b, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+158            LOAD_FAST_BORROW_LOAD_FAST_BORROW 223 (temp, b)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+159            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L10)
+               NOT_TAKEN
+               JUMP_BACKWARD           65 (to L9)
+
+160   L10:     POP_TOP
+               JUMP_FORWARD            31 (to L12)
+
+154   L11:     END_FOR
+               POP_ITER
+
+162            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+164   L12:     LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP               11 (/)
+               STORE_FAST              20 (betah)
+
+165            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+166            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L13:     FOR_ITER                55 (to L15)
+               STORE_FAST              12 (_)
+
+167            LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              11 (a)
+
+168            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (a, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+169            LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+170            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L14)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L13)
+
+171   L14:     POP_TOP
+               JUMP_FORWARD            31 (to L16)
+
+166   L15:     END_FOR
+               POP_ITER
+
+173            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+174   L16:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        20 (betah)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+175            LOAD_SMALL_INT           0
+               STORE_FAST              21 (irnd)
+
+176            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L17)
+               NOT_TAKEN
+
+177            LOAD_SMALL_INT           1
+               STORE_FAST              21 (irnd)
+
+178   L17:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                0 (+)
+               STORE_FAST              22 (tempa)
+
+179            LOAD_FAST_BORROW        22 (tempa)
+               LOAD_FAST_BORROW        20 (betah)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+180            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L18)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        22 (tempa)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L18)
+               NOT_TAKEN
+
+181            LOAD_SMALL_INT           2
+               STORE_FAST              21 (irnd)
+
+184   L18:     LOAD_FAST_BORROW        19 (it)
+               LOAD_SMALL_INT           3
+               BINARY_OP                0 (+)
+               STORE_FAST              23 (negep)
+
+185            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP               11 (/)
+               STORE_FAST              24 (betain)
+
+186            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+187            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW        23 (negep)
+               CALL                     1
+               GET_ITER
+      L19:     FOR_ITER                12 (to L20)
+               STORE_FAST              25 (i)
+
+188            LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+               JUMP_BACKWARD           14 (to L19)
+
+187   L20:     END_FOR
+               POP_ITER
+
+189            LOAD_FAST               11 (a)
+               STORE_FAST              15 (b)
+
+190            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L21:     FOR_ITER                90 (to L24)
+               STORE_FAST              12 (_)
+
+191            LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (one, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              13 (temp)
+
+192            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L22)
+               NOT_TAKEN
+
+193            POP_TOP
+               JUMP_FORWARD            84 (to L25)
+
+194   L22:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+195            LOAD_FAST_BORROW        23 (negep)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              23 (negep)
+
+197            LOAD_FAST_BORROW        23 (negep)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         3 (to L23)
+               NOT_TAKEN
+               JUMP_BACKWARD           66 (to L21)
+
+198   L23:     LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_CONST               2 ("could not determine machine tolerance for 'negep', locals() -> %s")
+
+199            LOAD_GLOBAL              9 (locals + NULL)
+               CALL                     0
+
+198            BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+190   L24:     END_FOR
+               POP_ITER
+
+201            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+202   L25:     LOAD_FAST_BORROW        23 (negep)
+               UNARY_NEGATIVE
+               STORE_FAST              23 (negep)
+
+203            LOAD_FAST               11 (a)
+               STORE_FAST              26 (epsneg)
+
+206            LOAD_FAST_BORROW        19 (it)
+               UNARY_NEGATIVE
+               LOAD_SMALL_INT           3
+               BINARY_OP               10 (-)
+               STORE_FAST              27 (machep)
+
+207            LOAD_FAST               15 (b)
+               STORE_FAST              11 (a)
+
+209            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L26:     FOR_ITER                57 (to L28)
+               STORE_FAST              12 (_)
+
+210            LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (one, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+211            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L27)
+               NOT_TAKEN
+
+212            POP_TOP
+               JUMP_FORWARD            51 (to L29)
+
+213   L27:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+214            LOAD_FAST_BORROW        27 (machep)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              27 (machep)
+               JUMP_BACKWARD           59 (to L26)
+
+209   L28:     END_FOR
+               POP_ITER
+
+216            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+217   L29:     LOAD_FAST               11 (a)
+               STORE_FAST              28 (eps)
+
+220            LOAD_SMALL_INT           0
+               STORE_FAST              29 (ngrd)
+
+221            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        28 (eps)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+222            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       36 (to L30)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L30)
+               NOT_TAKEN
+
+223            LOAD_SMALL_INT           1
+               STORE_FAST              29 (ngrd)
+
+226   L30:     LOAD_SMALL_INT           0
+               STORE_FAST              25 (i)
+
+227            LOAD_SMALL_INT           1
+               STORE_FAST              30 (k)
+
+228            LOAD_FAST               24 (betain)
+               STORE_FAST              31 (z)
+
+229            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        28 (eps)
+               BINARY_OP                0 (+)
+               STORE_FAST              32 (t)
+
+230            LOAD_SMALL_INT           0
+               STORE_FAST              33 (nxres)
+
+231            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L31:     FOR_ITER               145 (to L35)
+               STORE_FAST              12 (_)
+
+232            LOAD_FAST               31 (z)
+               STORE_FAST              34 (y)
+
+233            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        34 (y)
+               BINARY_OP                5 (*)
+               STORE_FAST              31 (z)
+
+234            LOAD_FAST_BORROW        31 (z)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+235            LOAD_FAST_BORROW        31 (z)
+               LOAD_FAST_BORROW        32 (t)
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (temp)
+
+236            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        30 (to L32)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        31 (z)
+               CALL                     1
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             172 (>=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L33)
+               NOT_TAKEN
+
+237   L32:     POP_TOP
+               JUMP_FORWARD            89 (to L36)
+
+238   L33:     LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              14 (temp1)
+
+239            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        14 (temp1)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        31 (z)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L34)
+               NOT_TAKEN
+
+240            POP_TOP
+               JUMP_FORWARD            51 (to L36)
+
+241   L34:     LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+242            LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               STORE_FAST              30 (k)
+               JUMP_BACKWARD          147 (to L31)
+
+231   L35:     END_FOR
+               POP_ITER
+
+244            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+245   L36:     LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT          10
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       20 (to L37)
+               NOT_TAKEN
+
+246            LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+
+247            LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               STORE_FAST              36 (mx)
+               JUMP_FORWARD            47 (to L40)
+
+249   L37:     LOAD_SMALL_INT           2
+               STORE_FAST              35 (iexp)
+
+250            LOAD_FAST               17 (ibeta)
+               STORE_FAST              37 (iz)
+
+251   L38:     LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        37 (iz)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       21 (to L39)
+               NOT_TAKEN
+
+252            LOAD_FAST_BORROW        37 (iz)
+               LOAD_FAST_BORROW        17 (ibeta)
+               BINARY_OP                5 (*)
+               STORE_FAST              37 (iz)
+
+253            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+               JUMP_BACKWARD           27 (to L38)
+
+254   L39:     LOAD_FAST_BORROW        37 (iz)
+               LOAD_FAST_BORROW        37 (iz)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              36 (mx)
+
+257   L40:     LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L41:     FOR_ITER               162 (to L45)
+               STORE_FAST              12 (_)
+
+258            LOAD_FAST               34 (y)
+               STORE_FAST              38 (xmin)
+
+259            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              34 (y)
+
+260            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+261            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        32 (t)
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (temp)
+
+262            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE      105 (to L44)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        34 (y)
+               CALL                     1
+               LOAD_FAST_BORROW        38 (xmin)
+               COMPARE_OP               2 (<)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       76 (to L44)
+               NOT_TAKEN
+
+263            LOAD_FAST_BORROW        30 (k)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              30 (k)
+
+264            LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              14 (temp1)
+
+265            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        14 (temp1)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L43)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L42)
+               NOT_TAKEN
+
+266            LOAD_SMALL_INT           3
+               STORE_FAST              33 (nxres)
+
+267            LOAD_FAST               34 (y)
+               STORE_FAST              38 (xmin)
+
+268            POP_TOP
+               JUMP_FORWARD            37 (to L46)
+
+265   L42:     JUMP_BACKWARD          160 (to L41)
+      L43:     JUMP_BACKWARD          162 (to L41)
+
+270   L44:     POP_TOP
+               JUMP_FORWARD            31 (to L46)
+
+257   L45:     END_FOR
+               POP_ITER
+
+272            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+273   L46:     LOAD_FAST_BORROW        30 (k)
+               UNARY_NEGATIVE
+               STORE_FAST              39 (minexp)
+
+276            LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           3
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       26 (to L47)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT          10
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       19 (to L47)
+               NOT_TAKEN
+
+277            LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        36 (mx)
+               BINARY_OP                0 (+)
+               STORE_FAST              36 (mx)
+
+278            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+
+279   L47:     LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               STORE_FAST              40 (maxexp)
+
+280            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_FAST_BORROW        33 (nxres)
+               BINARY_OP                0 (+)
+               STORE_FAST              21 (irnd)
+
+281            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       10 (to L48)
+               NOT_TAKEN
+
+282            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+283   L48:     LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+284            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       18 (to L49)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        25 (i)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        10 (to L49)
+               NOT_TAKEN
+
+285            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+286   L49:     LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT          20
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       10 (to L50)
+               NOT_TAKEN
+
+287            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+288   L50:     LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L51)
+               NOT_TAKEN
+
+289            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+290   L51:     LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        26 (epsneg)
+               BINARY_OP               10 (-)
+               STORE_FAST              41 (xmax)
+
+291            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        41 (xmax)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L52)
+               NOT_TAKEN
+
+292            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW        26 (epsneg)
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               STORE_FAST              41 (xmax)
+
+293   L52:     LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        38 (xmin)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               BINARY_OP               11 (/)
+               STORE_FAST              41 (xmax)
+
+294            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           3
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+295            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW        25 (i)
+               CALL                     1
+               GET_ITER
+      L53:     FOR_ITER                30 (to L55)
+               STORE_FAST              42 (j)
+
+296            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       12 (to L54)
+               NOT_TAKEN
+
+297            LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        41 (xmax)
+               BINARY_OP                0 (+)
+               STORE_FAST              41 (xmax)
+               JUMP_BACKWARD           21 (to L53)
+
+299   L54:     LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              41 (xmax)
+               JUMP_BACKWARD           32 (to L53)
+
+295   L55:     END_FOR
+               POP_ITER
+
+301            LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        38 (xmin)
+               LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW        19 (it)
+               BINARY_OP                8 (**)
+               BINARY_OP               11 (/)
+               CALL                     1
+               STORE_FAST              43 (smallest_subnormal)
+
+303            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (ibeta)
+
+304            LOAD_FAST_BORROW        19 (it)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (it)
+
+305            LOAD_FAST_BORROW        23 (negep)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (negep)
+
+306            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (epsneg)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (epsneg)
+
+307            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (epsneg)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              10 (_str_epsneg)
+
+308            LOAD_FAST_BORROW        27 (machep)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              11 (machep)
+
+309            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        28 (eps)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              12 (eps)
+
+310            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        28 (eps)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              13 (_str_eps)
+
+311            LOAD_FAST_BORROW        29 (ngrd)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              14 (ngrd)
+
+312            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              15 (iexp)
+
+313            LOAD_FAST_BORROW        39 (minexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              16 (minexp)
+
+314            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        38 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              17 (xmin)
+
+315            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        38 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              18 (_str_xmin)
+
+316            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              19 (maxexp)
+
+317            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        41 (xmax)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              20 (xmax)
+
+318            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        41 (xmax)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              21 (_str_xmax)
+
+319            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              22 (irnd)
+
+321            LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (title, self)
+               STORE_ATTR              23 (title)
+
+323            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               24 (eps)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              24 (epsilon)
+
+324            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              25 (tiny)
+
+325            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               40 (xmax)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              26 (huge)
+
+326            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              27 (smallest_normal)
+
+327            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              28 (_str_smallest_normal)
+
+328            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        43 (smallest_subnormal)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              29 (smallest_subnormal)
+
+329            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        43 (smallest_subnormal)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              30 (_str_smallest_subnormal)
+
+331            LOAD_SMALL_INT           0
+               LOAD_CONST               3 (None)
+               IMPORT_NAME             31 (math)
+               STORE_FAST              44 (math)
+
+332            LOAD_GLOBAL             65 (int + NULL)
+               LOAD_FAST_BORROW        44 (math)
+               LOAD_ATTR               67 (log10 + NULL|self)
+               LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               24 (eps)
+               CALL                     1
+               CALL                     1
+               UNARY_NEGATIVE
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              34 (precision)
+
+333            LOAD_FAST_BORROW_LOAD_FAST_BORROW 153 (two, two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               STORE_FAST              45 (ten)
+
+334            LOAD_FAST_BORROW        45 (ten)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               68 (precision)
+               UNARY_NEGATIVE
+               BINARY_OP                8 (**)
+               STORE_FAST              46 (resolution)
+
+335            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        46 (resolution)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              35 (resolution)
+
+336            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        46 (resolution)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              36 (_str_resolution)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9553430, file "numpy\_core\_machar.py", line 338>:
+338           RESUME                   0
+
+340           LOAD_CONST               0 ('Machine parameters for %(title)s\n---------------------------------------------------------------------\nibeta=%(ibeta)s it=%(it)s iexp=%(iexp)s ngrd=%(ngrd)s irnd=%(irnd)s\nmachep=%(machep)s     eps=%(_str_eps)s (beta**machep == epsilon)\nnegep =%(negep)s  epsneg=%(_str_epsneg)s (beta**epsneg)\nminexp=%(minexp)s   xmin=%(_str_xmin)s (beta**minexp == tiny)\nmaxexp=%(maxexp)s    xmax=%(_str_xmax)s ((1-epsneg)*beta**maxexp == huge)\nsmallest_normal=%(smallest_normal)s    smallest_subnormal=%(smallest_subnormal)s\n---------------------------------------------------------------------\n')
+
+339           STORE_FAST               1 (fmt)
+
+351           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fmt, self)
+              LOAD_ATTR                0 (__dict__)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = MachAr (file: numpy\_core\_machar.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  16           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MachAr')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          16
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  17           LOAD_CONST               1 ('\nDiagnosing machine parameters.\n\nAttributes\n----------\nibeta : int\n    Radix in which numbers are represented.\nit : int\n    Number of base-`ibeta` digits in the floating point mantissa M.\nmachep : int\n    Exponent of the smallest (most negative) power of `ibeta` that,\n    added to 1.0, gives something different from 1.0\neps : float\n    Floating-point number ``beta**machep`` (floating point precision)\nnegep : int\n    Exponent of the smallest power of `ibeta` that, subtracted\n    from 1.0, gives something different from 1.0.\nepsneg : float\n    Floating-point number ``beta**negep``.\niexp : int\n    Number of bits in the exponent (including its sign and bias).\nminexp : int\n    Smallest (most negative) power of `ibeta` consistent with there\n    being no leading zeros in the mantissa.\nxmin : float\n    Floating-point number ``beta**minexp`` (the smallest [in\n    magnitude] positive floating point number with full precision).\nmaxexp : int\n    Smallest (positive) power of `ibeta` that causes overflow.\nxmax : float\n    ``(1-epsneg) * beta**maxexp`` (the largest [in magnitude]\n    usable floating value).\nirnd : int\n    In ``range(6)``, information on what kind of rounding is done\n    in addition, and on how underflow is handled.\nngrd : int\n    Number of \'guard digits\' used when truncating the product\n    of two mantissas to fit the representation.\nepsilon : float\n    Same as `eps`.\ntiny : float\n    An alias for `smallest_normal`, kept for backwards compatibility.\nhuge : float\n    Same as `xmax`.\nprecision : float\n    ``- int(-log10(eps))``\nresolution : float\n    ``- 10**(-precision)``\nsmallest_normal : float\n    The smallest positive floating point number with 1 as leading bit in\n    the mantissa following IEEE-754. Same as `xmin`.\nsmallest_subnormal : float\n    The smallest positive floating point number with 0 as leading bit in\n    the mantissa following IEEE-754.\n\nParameters\n----------\nfloat_conv : function, optional\n    Function that converts an integer or integer array to a float\n    or float array. Default is `float`.\nint_conv : function, optional\n    Function that converts a float or float array to an integer or\n    integer array. Default is `int`.\nfloat_to_float : function, optional\n    Function that converts a float array to float. Default is `float`.\n    Note that this does not seem to do anything useful in the current\n    implementation.\nfloat_to_str : function, optional\n    Function that converts a single float to a string. Default is\n    ``lambda v:\'%24.16e\' %v``.\ntitle : str, optional\n    Title that is printed in the string representation of `MachAr`.\n\nSee Also\n--------\nfinfo : Machine limits for floating point types.\niinfo : Machine limits for integer types.\n\nReferences\n----------\n.. [1] Press, Teukolsky, Vetterling and Flannery,\n       "Numerical Recipes in C++," 2nd ed,\n       Cambridge University Press, 2002, p. 31.\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 103           LOAD_NAME                5 (float)
+               LOAD_NAME                6 (int)
+
+ 104           LOAD_NAME                5 (float)
+
+ 105           LOAD_CONST               2 (<code object <lambda> at 0x7987c958edb0, file "numpy\_core\_machar.py", line 105>)
+               MAKE_FUNCTION
+
+ 106           LOAD_CONST               3 ('Python floating point number')
+
+ 103           BUILD_TUPLE              5
+               LOAD_CONST               4 (<code object __init__ at 0x7987c98fd370, file "numpy\_core\_machar.py", line 103>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (__init__)
+
+ 121           LOAD_CONST               5 (<code object _do_init at 0x128f44e0, file "numpy\_core\_machar.py", line 121>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_do_init)
+
+ 338           LOAD_CONST               6 (<code object __str__ at 0x7987c9553430, file "numpy\_core\_machar.py", line 338>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__str__)
+               LOAD_CONST               7 (('_str_eps', '_str_epsneg', '_str_resolution', '_str_smallest_normal', '_str_smallest_subnormal', '_str_xmax', '_str_xmin', 'eps', 'epsilon', 'epsneg', 'huge', 'ibeta', 'iexp', 'irnd', 'it', 'machep', 'maxexp', 'minexp', 'negep', 'ngrd', 'precision', 'resolution', 'smallest_normal', 'smallest_subnormal', 'tiny', 'title', 'xmax', 'xmin'))
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               8 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c958edb0, file "numpy\_core\_machar.py", line 105>:
+105           RESUME                   0
+              LOAD_FAST_BORROW         0 (v)
+              LOAD_CONST               0 ('24.16e')
+              FORMAT_WITH_SPEC
+              RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c98fd370, file "numpy\_core\_machar.py", line 103>:
+ 103           RESUME                   0
+
+ 118           LOAD_GLOBAL              1 (errstate + NULL)
+               LOAD_CONST               1 ('ignore')
+               LOAD_CONST               2 (('under',))
+               CALL_KW                  1
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     POP_TOP
+
+ 119           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                3 (_do_init + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (float_conv, int_conv)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (float_to_float, float_to_str)
+               LOAD_FAST_BORROW         5 (title)
+               CALL                     5
+               POP_TOP
+
+ 118   L2:     LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+Disassembly of <code object _do_init at 0x128f44e0, file "numpy\_core\_machar.py", line 121>:
+121            RESUME                   0
+
+122            LOAD_CONST               0 (10000)
+               STORE_FAST               6 (max_iterN)
+
+123            LOAD_CONST               1 ('Did not converge after %d tries with %s')
+               STORE_FAST               7 (msg)
+
+124            LOAD_FAST_BORROW         1 (float_conv)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               CALL                     1
+               STORE_FAST               8 (one)
+
+125            LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (one, one)
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (two)
+
+126            LOAD_FAST_BORROW_LOAD_FAST_BORROW 136 (one, one)
+               BINARY_OP               10 (-)
+               STORE_FAST              10 (zero)
+
+130            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+131            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER                55 (to L3)
+               STORE_FAST              12 (_)
+
+132            LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              11 (a)
+
+133            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (a, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+134            LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+135            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L1)
+
+136    L2:     POP_TOP
+               JUMP_FORWARD            32 (to L4)
+
+131    L3:     END_FOR
+               POP_ITER
+
+138            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW         7 (msg)
+               LOAD_FAST_CHECK         12 (_)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+139    L4:     LOAD_FAST                8 (one)
+               STORE_FAST              15 (b)
+
+140            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER                55 (to L7)
+               STORE_FAST              12 (_)
+
+141            LOAD_FAST_BORROW_LOAD_FAST_BORROW 255 (b, b)
+               BINARY_OP                0 (+)
+               STORE_FAST              15 (b)
+
+142            LOAD_FAST_BORROW_LOAD_FAST_BORROW 191 (a, b)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+143            LOAD_FAST_BORROW         2 (int_conv)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST              16 (itemp)
+
+144            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        16 (itemp)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L6)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L5)
+
+145    L6:     POP_TOP
+               JUMP_FORWARD            31 (to L8)
+
+140    L7:     END_FOR
+               POP_ITER
+
+147            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+148    L8:     LOAD_FAST               16 (itemp)
+               STORE_FAST              17 (ibeta)
+
+149            LOAD_FAST_BORROW         1 (float_conv)
+               PUSH_NULL
+               LOAD_FAST_BORROW        17 (ibeta)
+               CALL                     1
+               STORE_FAST              18 (beta)
+
+152            LOAD_CONST               4 (-1)
+               STORE_FAST              19 (it)
+
+153            LOAD_FAST                8 (one)
+               STORE_FAST              15 (b)
+
+154            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+       L9:     FOR_ITER                65 (to L11)
+               STORE_FAST              12 (_)
+
+155            LOAD_FAST_BORROW        19 (it)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              19 (it)
+
+156            LOAD_FAST_BORROW        15 (b)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              15 (b)
+
+157            LOAD_FAST_BORROW_LOAD_FAST_BORROW 248 (b, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+158            LOAD_FAST_BORROW_LOAD_FAST_BORROW 223 (temp, b)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+159            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L10)
+               NOT_TAKEN
+               JUMP_BACKWARD           65 (to L9)
+
+160   L10:     POP_TOP
+               JUMP_FORWARD            31 (to L12)
+
+154   L11:     END_FOR
+               POP_ITER
+
+162            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+164   L12:     LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP               11 (/)
+               STORE_FAST              20 (betah)
+
+165            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+166            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L13:     FOR_ITER                55 (to L15)
+               STORE_FAST              12 (_)
+
+167            LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              11 (a)
+
+168            LOAD_FAST_BORROW_LOAD_FAST_BORROW 184 (a, one)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+169            LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              14 (temp1)
+
+170            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 232 (temp1, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L14)
+               NOT_TAKEN
+               JUMP_BACKWARD           55 (to L13)
+
+171   L14:     POP_TOP
+               JUMP_FORWARD            31 (to L16)
+
+166   L15:     END_FOR
+               POP_ITER
+
+173            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+174   L16:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        20 (betah)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+175            LOAD_SMALL_INT           0
+               STORE_FAST              21 (irnd)
+
+176            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 219 (temp, a)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L17)
+               NOT_TAKEN
+
+177            LOAD_SMALL_INT           1
+               STORE_FAST              21 (irnd)
+
+178   L17:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                0 (+)
+               STORE_FAST              22 (tempa)
+
+179            LOAD_FAST_BORROW        22 (tempa)
+               LOAD_FAST_BORROW        20 (betah)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+180            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L18)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        22 (tempa)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L18)
+               NOT_TAKEN
+
+181            LOAD_SMALL_INT           2
+               STORE_FAST              21 (irnd)
+
+184   L18:     LOAD_FAST_BORROW        19 (it)
+               LOAD_SMALL_INT           3
+               BINARY_OP                0 (+)
+               STORE_FAST              23 (negep)
+
+185            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP               11 (/)
+               STORE_FAST              24 (betain)
+
+186            LOAD_FAST                8 (one)
+               STORE_FAST              11 (a)
+
+187            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW        23 (negep)
+               CALL                     1
+               GET_ITER
+      L19:     FOR_ITER                12 (to L20)
+               STORE_FAST              25 (i)
+
+188            LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+               JUMP_BACKWARD           14 (to L19)
+
+187   L20:     END_FOR
+               POP_ITER
+
+189            LOAD_FAST               11 (a)
+               STORE_FAST              15 (b)
+
+190            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L21:     FOR_ITER                90 (to L24)
+               STORE_FAST              12 (_)
+
+191            LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (one, a)
+               BINARY_OP               10 (-)
+               STORE_FAST              13 (temp)
+
+192            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L22)
+               NOT_TAKEN
+
+193            POP_TOP
+               JUMP_FORWARD            84 (to L25)
+
+194   L22:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+195            LOAD_FAST_BORROW        23 (negep)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              23 (negep)
+
+197            LOAD_FAST_BORROW        23 (negep)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         3 (to L23)
+               NOT_TAKEN
+               JUMP_BACKWARD           66 (to L21)
+
+198   L23:     LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_CONST               2 ("could not determine machine tolerance for 'negep', locals() -> %s")
+
+199            LOAD_GLOBAL              9 (locals + NULL)
+               CALL                     0
+
+198            BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+190   L24:     END_FOR
+               POP_ITER
+
+201            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+202   L25:     LOAD_FAST_BORROW        23 (negep)
+               UNARY_NEGATIVE
+               STORE_FAST              23 (negep)
+
+203            LOAD_FAST               11 (a)
+               STORE_FAST              26 (epsneg)
+
+206            LOAD_FAST_BORROW        19 (it)
+               UNARY_NEGATIVE
+               LOAD_SMALL_INT           3
+               BINARY_OP               10 (-)
+               STORE_FAST              27 (machep)
+
+207            LOAD_FAST               15 (b)
+               STORE_FAST              11 (a)
+
+209            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L26:     FOR_ITER                57 (to L28)
+               STORE_FAST              12 (_)
+
+210            LOAD_FAST_BORROW_LOAD_FAST_BORROW 139 (one, a)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+211            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L27)
+               NOT_TAKEN
+
+212            POP_TOP
+               JUMP_FORWARD            51 (to L29)
+
+213   L27:     LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+214            LOAD_FAST_BORROW        27 (machep)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              27 (machep)
+               JUMP_BACKWARD           59 (to L26)
+
+209   L28:     END_FOR
+               POP_ITER
+
+216            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+217   L29:     LOAD_FAST               11 (a)
+               STORE_FAST              28 (eps)
+
+220            LOAD_SMALL_INT           0
+               STORE_FAST              29 (ngrd)
+
+221            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        28 (eps)
+               BINARY_OP                0 (+)
+               STORE_FAST              13 (temp)
+
+222            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       36 (to L30)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 216 (temp, one)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L30)
+               NOT_TAKEN
+
+223            LOAD_SMALL_INT           1
+               STORE_FAST              29 (ngrd)
+
+226   L30:     LOAD_SMALL_INT           0
+               STORE_FAST              25 (i)
+
+227            LOAD_SMALL_INT           1
+               STORE_FAST              30 (k)
+
+228            LOAD_FAST               24 (betain)
+               STORE_FAST              31 (z)
+
+229            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        28 (eps)
+               BINARY_OP                0 (+)
+               STORE_FAST              32 (t)
+
+230            LOAD_SMALL_INT           0
+               STORE_FAST              33 (nxres)
+
+231            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L31:     FOR_ITER               145 (to L35)
+               STORE_FAST              12 (_)
+
+232            LOAD_FAST               31 (z)
+               STORE_FAST              34 (y)
+
+233            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        34 (y)
+               BINARY_OP                5 (*)
+               STORE_FAST              31 (z)
+
+234            LOAD_FAST_BORROW        31 (z)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+235            LOAD_FAST_BORROW        31 (z)
+               LOAD_FAST_BORROW        32 (t)
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (temp)
+
+236            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        30 (to L32)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        31 (z)
+               CALL                     1
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             172 (>=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L33)
+               NOT_TAKEN
+
+237   L32:     POP_TOP
+               JUMP_FORWARD            89 (to L36)
+
+238   L33:     LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              14 (temp1)
+
+239            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        14 (temp1)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        31 (z)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L34)
+               NOT_TAKEN
+
+240            POP_TOP
+               JUMP_FORWARD            51 (to L36)
+
+241   L34:     LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+242            LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               STORE_FAST              30 (k)
+               JUMP_BACKWARD          147 (to L31)
+
+231   L35:     END_FOR
+               POP_ITER
+
+244            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+245   L36:     LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT          10
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       20 (to L37)
+               NOT_TAKEN
+
+246            LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+
+247            LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               STORE_FAST              36 (mx)
+               JUMP_FORWARD            47 (to L40)
+
+249   L37:     LOAD_SMALL_INT           2
+               STORE_FAST              35 (iexp)
+
+250            LOAD_FAST               17 (ibeta)
+               STORE_FAST              37 (iz)
+
+251   L38:     LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        37 (iz)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       21 (to L39)
+               NOT_TAKEN
+
+252            LOAD_FAST_BORROW        37 (iz)
+               LOAD_FAST_BORROW        17 (ibeta)
+               BINARY_OP                5 (*)
+               STORE_FAST              37 (iz)
+
+253            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+               JUMP_BACKWARD           27 (to L38)
+
+254   L39:     LOAD_FAST_BORROW        37 (iz)
+               LOAD_FAST_BORROW        37 (iz)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              36 (mx)
+
+257   L40:     LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW         6 (max_iterN)
+               CALL                     1
+               GET_ITER
+      L41:     FOR_ITER               162 (to L45)
+               STORE_FAST              12 (_)
+
+258            LOAD_FAST               34 (y)
+               STORE_FAST              38 (xmin)
+
+259            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              34 (y)
+
+260            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (a)
+
+261            LOAD_FAST_BORROW        34 (y)
+               LOAD_FAST_BORROW        32 (t)
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (temp)
+
+262            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 187 (a, a)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW        10 (zero)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE      105 (to L44)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        34 (y)
+               CALL                     1
+               LOAD_FAST_BORROW        38 (xmin)
+               COMPARE_OP               2 (<)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       76 (to L44)
+               NOT_TAKEN
+
+263            LOAD_FAST_BORROW        30 (k)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              30 (k)
+
+264            LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        24 (betain)
+               BINARY_OP                5 (*)
+               STORE_FAST              14 (temp1)
+
+265            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        14 (temp1)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L43)
+               NOT_TAKEN
+               LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        13 (temp)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L42)
+               NOT_TAKEN
+
+266            LOAD_SMALL_INT           3
+               STORE_FAST              33 (nxres)
+
+267            LOAD_FAST               34 (y)
+               STORE_FAST              38 (xmin)
+
+268            POP_TOP
+               JUMP_FORWARD            37 (to L46)
+
+265   L42:     JUMP_BACKWARD          160 (to L41)
+      L43:     JUMP_BACKWARD          162 (to L41)
+
+270   L44:     POP_TOP
+               JUMP_FORWARD            31 (to L46)
+
+257   L45:     END_FOR
+               POP_ITER
+
+272            LOAD_GLOBAL              5 (RuntimeError + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 124 (msg, _)
+               LOAD_FAST_BORROW         8 (one)
+               LOAD_ATTR                6 (dtype)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+273   L46:     LOAD_FAST_BORROW        30 (k)
+               UNARY_NEGATIVE
+               STORE_FAST              39 (minexp)
+
+276            LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        30 (k)
+               LOAD_FAST_BORROW        30 (k)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           3
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       26 (to L47)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT          10
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       19 (to L47)
+               NOT_TAKEN
+
+277            LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        36 (mx)
+               BINARY_OP                0 (+)
+               STORE_FAST              36 (mx)
+
+278            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST              35 (iexp)
+
+279   L47:     LOAD_FAST_BORROW        36 (mx)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               STORE_FAST              40 (maxexp)
+
+280            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_FAST_BORROW        33 (nxres)
+               BINARY_OP                0 (+)
+               STORE_FAST              21 (irnd)
+
+281            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       10 (to L48)
+               NOT_TAKEN
+
+282            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+283   L48:     LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+284            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       18 (to L49)
+               NOT_TAKEN
+               LOAD_FAST_BORROW        25 (i)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        10 (to L49)
+               NOT_TAKEN
+
+285            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+286   L49:     LOAD_FAST_BORROW        25 (i)
+               LOAD_SMALL_INT          20
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       10 (to L50)
+               NOT_TAKEN
+
+287            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+288   L50:     LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        11 (a)
+               LOAD_FAST_BORROW        34 (y)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L51)
+               NOT_TAKEN
+
+289            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               STORE_FAST              40 (maxexp)
+
+290   L51:     LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        26 (epsneg)
+               BINARY_OP               10 (-)
+               STORE_FAST              41 (xmax)
+
+291            LOAD_GLOBAL              3 (any + NULL)
+               LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW         8 (one)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        41 (xmax)
+               COMPARE_OP             103 (!=)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L52)
+               NOT_TAKEN
+
+292            LOAD_FAST_BORROW         8 (one)
+               LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW        26 (epsneg)
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               STORE_FAST              41 (xmax)
+
+293   L52:     LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        38 (xmin)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               BINARY_OP               11 (/)
+               STORE_FAST              41 (xmax)
+
+294            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW        39 (minexp)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           3
+               BINARY_OP                0 (+)
+               STORE_FAST              25 (i)
+
+295            LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST_BORROW        25 (i)
+               CALL                     1
+               GET_ITER
+      L53:     FOR_ITER                30 (to L55)
+               STORE_FAST              42 (j)
+
+296            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       12 (to L54)
+               NOT_TAKEN
+
+297            LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        41 (xmax)
+               BINARY_OP                0 (+)
+               STORE_FAST              41 (xmax)
+               JUMP_BACKWARD           21 (to L53)
+
+299   L54:     LOAD_FAST_BORROW        41 (xmax)
+               LOAD_FAST_BORROW        18 (beta)
+               BINARY_OP                5 (*)
+               STORE_FAST              41 (xmax)
+               JUMP_BACKWARD           32 (to L53)
+
+295   L55:     END_FOR
+               POP_ITER
+
+301            LOAD_GLOBAL             11 (abs + NULL)
+               LOAD_FAST_BORROW        38 (xmin)
+               LOAD_FAST_BORROW        18 (beta)
+               LOAD_FAST_BORROW        19 (it)
+               BINARY_OP                8 (**)
+               BINARY_OP               11 (/)
+               CALL                     1
+               STORE_FAST              43 (smallest_subnormal)
+
+303            LOAD_FAST_BORROW        17 (ibeta)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (ibeta)
+
+304            LOAD_FAST_BORROW        19 (it)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (it)
+
+305            LOAD_FAST_BORROW        23 (negep)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (negep)
+
+306            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (epsneg)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (epsneg)
+
+307            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (epsneg)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              10 (_str_epsneg)
+
+308            LOAD_FAST_BORROW        27 (machep)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              11 (machep)
+
+309            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        28 (eps)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              12 (eps)
+
+310            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        28 (eps)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              13 (_str_eps)
+
+311            LOAD_FAST_BORROW        29 (ngrd)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              14 (ngrd)
+
+312            LOAD_FAST_BORROW        35 (iexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              15 (iexp)
+
+313            LOAD_FAST_BORROW        39 (minexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              16 (minexp)
+
+314            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        38 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              17 (xmin)
+
+315            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        38 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              18 (_str_xmin)
+
+316            LOAD_FAST_BORROW        40 (maxexp)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              19 (maxexp)
+
+317            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        41 (xmax)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              20 (xmax)
+
+318            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        41 (xmax)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              21 (_str_xmax)
+
+319            LOAD_FAST_BORROW        21 (irnd)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              22 (irnd)
+
+321            LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (title, self)
+               STORE_ATTR              23 (title)
+
+323            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               24 (eps)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              24 (epsilon)
+
+324            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              25 (tiny)
+
+325            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               40 (xmax)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              26 (huge)
+
+326            LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              27 (smallest_normal)
+
+327            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               34 (xmin)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              28 (_str_smallest_normal)
+
+328            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        43 (smallest_subnormal)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              29 (smallest_subnormal)
+
+329            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        43 (smallest_subnormal)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              30 (_str_smallest_subnormal)
+
+331            LOAD_SMALL_INT           0
+               LOAD_CONST               3 (None)
+               IMPORT_NAME             31 (math)
+               STORE_FAST              44 (math)
+
+332            LOAD_GLOBAL             65 (int + NULL)
+               LOAD_FAST_BORROW        44 (math)
+               LOAD_ATTR               67 (log10 + NULL|self)
+               LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               24 (eps)
+               CALL                     1
+               CALL                     1
+               UNARY_NEGATIVE
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              34 (precision)
+
+333            LOAD_FAST_BORROW_LOAD_FAST_BORROW 153 (two, two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         9 (two)
+               BINARY_OP                0 (+)
+               STORE_FAST              45 (ten)
+
+334            LOAD_FAST_BORROW        45 (ten)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               68 (precision)
+               UNARY_NEGATIVE
+               BINARY_OP                8 (**)
+               STORE_FAST              46 (resolution)
+
+335            LOAD_FAST_BORROW         3 (float_to_float)
+               PUSH_NULL
+               LOAD_FAST_BORROW        46 (resolution)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              35 (resolution)
+
+336            LOAD_FAST_BORROW         4 (float_to_str)
+               PUSH_NULL
+               LOAD_FAST_BORROW        46 (resolution)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              36 (_str_resolution)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9553430, file "numpy\_core\_machar.py", line 338>:
+338           RESUME                   0
+
+340           LOAD_CONST               0 ('Machine parameters for %(title)s\n---------------------------------------------------------------------\nibeta=%(ibeta)s it=%(it)s iexp=%(iexp)s ngrd=%(ngrd)s irnd=%(irnd)s\nmachep=%(machep)s     eps=%(_str_eps)s (beta**machep == epsilon)\nnegep =%(negep)s  epsneg=%(_str_epsneg)s (beta**epsneg)\nminexp=%(minexp)s   xmin=%(_str_xmin)s (beta**minexp == tiny)\nmaxexp=%(maxexp)s    xmax=%(_str_xmax)s ((1-epsneg)*beta**maxexp == huge)\nsmallest_normal=%(smallest_normal)s    smallest_subnormal=%(smallest_subnormal)s\n---------------------------------------------------------------------\n')
+
+339           STORE_FAST               1 (fmt)
+
+351           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fmt, self)
+              LOAD_ATTR                0 (__dict__)
+              BINARY_OP                6 (%)
+              RETURN_VALUE

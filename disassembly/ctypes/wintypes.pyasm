@@ -1,0 +1,1674 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/ctypes/wintypes.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: ctypes\wintypes.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: <code object VARIANT_BOOL at 0x7987c9553330, file "ctypes\wintypes.py", line 20>
+#   3: 'VARIANT_BOOL'
+#   4: <code object RECT at 0x7987c942d8a0, file "ctypes\wintypes.py", line 105>
+#   5: 'RECT'
+#   6: <code object _SMALL_RECT at 0x7987c942cad0, file "ctypes\wintypes.py", line 112>
+#   7: '_SMALL_RECT'
+#   8: <code object _COORD at 0x7987c9553130, file "ctypes\wintypes.py", line 119>
+#   9: '_COORD'
+#   10: <code object POINT at 0x7987c9551b30, file "ctypes\wintypes.py", line 123>
+#   11: 'POINT'
+#   12: <code object SIZE at 0x7987c9553630, file "ctypes\wintypes.py", line 128>
+#   13: 'SIZE'
+#   14: <code object RGB at 0x7987c95cc030, file "ctypes\wintypes.py", line 133>
+#   15: <code object FILETIME at 0x7987c9553530, file "ctypes\wintypes.py", line 136>
+#   16: 'FILETIME'
+#   17: <code object MSG at 0x7987c95cf330, file "ctypes\wintypes.py", line 141>
+#   18: 'MSG'
+#   19: 260
+#   20: <code object WIN32_FIND_DATAA at 0x7987c9595290, file "ctypes\wintypes.py", line 151>
+#   21: 'WIN32_FIND_DATAA'
+#   22: <code object WIN32_FIND_DATAW at 0x7987c9594d50, file "ctypes\wintypes.py", line 163>
+#   23: 'WIN32_FIND_DATAW'
+
+# Names:
+#   0: ctypes
+#   1: c_ubyte
+#   2: BYTE
+#   3: c_ushort
+#   4: WORD
+#   5: c_ulong
+#   6: DWORD
+#   7: c_char
+#   8: CHAR
+#   9: c_wchar
+#   10: WCHAR
+#   11: c_uint
+#   12: UINT
+#   13: c_int
+#   14: INT
+#   15: c_double
+#   16: DOUBLE
+#   17: c_float
+#   18: FLOAT
+#   19: BOOLEAN
+#   20: c_long
+#   21: BOOL
+#   22: _SimpleCData
+#   23: VARIANT_BOOL
+#   24: ULONG
+#   25: LONG
+#   26: USHORT
+#   27: c_short
+#   28: SHORT
+#   29: c_longlong
+#   30: _LARGE_INTEGER
+#   31: LARGE_INTEGER
+#   32: c_ulonglong
+#   33: _ULARGE_INTEGER
+#   34: ULARGE_INTEGER
+#   35: c_wchar_p
+#   36: LPCOLESTR
+#   37: LPOLESTR
+#   38: OLESTR
+#   39: LPCWSTR
+#   40: LPWSTR
+#   41: c_char_p
+#   42: LPCSTR
+#   43: LPSTR
+#   44: c_void_p
+#   45: LPCVOID
+#   46: LPVOID
+#   47: sizeof
+#   48: WPARAM
+#   49: LPARAM
+#   50: ATOM
+#   51: LANGID
+#   52: COLORREF
+#   53: LGRPID
+#   54: LCTYPE
+#   55: LCID
+#   56: HANDLE
+#   57: HACCEL
+#   58: HBITMAP
+#   59: HBRUSH
+#   60: HCOLORSPACE
+#   61: HCONV
+#   62: HCONVLIST
+#   63: HCURSOR
+#   64: HDC
+#   65: HDDEDATA
+#   66: HDESK
+#   67: HDROP
+#   68: HDWP
+#   69: HENHMETAFILE
+#   70: HFILE
+#   71: HFONT
+#   72: HGDIOBJ
+#   73: HGLOBAL
+#   74: HHOOK
+#   75: HICON
+#   76: HINSTANCE
+#   77: HKEY
+#   78: HKL
+#   79: HLOCAL
+#   80: HMENU
+#   81: HMETAFILE
+#   82: HMODULE
+#   83: HMONITOR
+#   84: HPALETTE
+#   85: HPEN
+#   86: HRESULT
+#   87: HRGN
+#   88: HRSRC
+#   89: HSTR
+#   90: HSZ
+#   91: HTASK
+#   92: HWINSTA
+#   93: HWND
+#   94: SC_HANDLE
+#   95: SERVICE_STATUS_HANDLE
+#   96: Structure
+#   97: RECT
+#   98: tagRECT
+#   99: _RECTL
+#   100: RECTL
+#   101: _SMALL_RECT
+#   102: SMALL_RECT
+#   103: _COORD
+#   104: POINT
+#   105: tagPOINT
+#   106: _POINTL
+#   107: POINTL
+#   108: SIZE
+#   109: tagSIZE
+#   110: SIZEL
+#   111: RGB
+#   112: FILETIME
+#   113: _FILETIME
+#   114: MSG
+#   115: tagMSG
+#   116: MAX_PATH
+#   117: WIN32_FIND_DATAA
+#   118: WIN32_FIND_DATAW
+#   119: POINTER
+#   120: LPBOOL
+#   121: PBOOL
+#   122: PBOOLEAN
+#   123: LPBYTE
+#   124: PBYTE
+#   125: PCHAR
+#   126: LPCOLORREF
+#   127: LPDWORD
+#   128: PDWORD
+#   129: LPFILETIME
+#   130: PFILETIME
+#   131: PFLOAT
+#   132: LPHANDLE
+#   133: PHANDLE
+#   134: PHKEY
+#   135: LPHKL
+#   136: LPINT
+#   137: PINT
+#   138: PLARGE_INTEGER
+#   139: PLCID
+#   140: LPLONG
+#   141: PLONG
+#   142: LPMSG
+#   143: PMSG
+#   144: LPPOINT
+#   145: PPOINT
+#   146: PPOINTL
+#   147: LPRECT
+#   148: PRECT
+#   149: LPRECTL
+#   150: PRECTL
+#   151: LPSC_HANDLE
+#   152: PSHORT
+#   153: LPSIZE
+#   154: PSIZE
+#   155: LPSIZEL
+#   156: PSIZEL
+#   157: PSMALL_RECT
+#   158: LPUINT
+#   159: PUINT
+#   160: PULARGE_INTEGER
+#   161: PULONG
+#   162: PUSHORT
+#   163: PWCHAR
+#   164: LPWIN32_FIND_DATAA
+#   165: PWIN32_FIND_DATAA
+#   166: LPWIN32_FIND_DATAW
+#   167: PWIN32_FIND_DATAW
+#   168: LPWORD
+#   169: PWORD
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (ctypes)
+              STORE_NAME               0 (ctypes)
+
+  4           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR                2 (c_ubyte)
+              STORE_NAME               2 (BYTE)
+
+  5           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR                6 (c_ushort)
+              STORE_NAME               4 (WORD)
+
+  6           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               10 (c_ulong)
+              STORE_NAME               6 (DWORD)
+
+  9           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               14 (c_char)
+              STORE_NAME               8 (CHAR)
+
+ 10           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               18 (c_wchar)
+              STORE_NAME              10 (WCHAR)
+
+ 11           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               22 (c_uint)
+              STORE_NAME              12 (UINT)
+
+ 12           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               26 (c_int)
+              STORE_NAME              14 (INT)
+
+ 14           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               30 (c_double)
+              STORE_NAME              16 (DOUBLE)
+
+ 15           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               34 (c_float)
+              STORE_NAME              18 (FLOAT)
+
+ 17           LOAD_NAME                2 (BYTE)
+              STORE_NAME              19 (BOOLEAN)
+
+ 18           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               40 (c_long)
+              STORE_NAME              21 (BOOL)
+
+ 20           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               2 (<code object VARIANT_BOOL at 0x7987c9553330, file "ctypes\wintypes.py", line 20>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('VARIANT_BOOL')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               44 (_SimpleCData)
+              CALL                     3
+              STORE_NAME              23 (VARIANT_BOOL)
+
+ 25           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               10 (c_ulong)
+              STORE_NAME              24 (ULONG)
+
+ 26           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               40 (c_long)
+              STORE_NAME              25 (LONG)
+
+ 28           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR                6 (c_ushort)
+              STORE_NAME              26 (USHORT)
+
+ 29           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               54 (c_short)
+              STORE_NAME              28 (SHORT)
+
+ 32           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               58 (c_longlong)
+              COPY                     1
+              STORE_NAME              30 (_LARGE_INTEGER)
+              STORE_NAME              31 (LARGE_INTEGER)
+
+ 33           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               64 (c_ulonglong)
+              COPY                     1
+              STORE_NAME              33 (_ULARGE_INTEGER)
+              STORE_NAME              34 (ULARGE_INTEGER)
+
+ 35           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               70 (c_wchar_p)
+              COPY                     1
+              STORE_NAME              36 (LPCOLESTR)
+              COPY                     1
+              STORE_NAME              37 (LPOLESTR)
+              STORE_NAME              38 (OLESTR)
+
+ 36           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               70 (c_wchar_p)
+              COPY                     1
+              STORE_NAME              39 (LPCWSTR)
+              STORE_NAME              40 (LPWSTR)
+
+ 37           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               82 (c_char_p)
+              COPY                     1
+              STORE_NAME              42 (LPCSTR)
+              STORE_NAME              43 (LPSTR)
+
+ 38           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               88 (c_void_p)
+              COPY                     1
+              STORE_NAME              45 (LPCVOID)
+              STORE_NAME              46 (LPVOID)
+
+ 42           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               94 (sizeof)
+              PUSH_NULL
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               40 (c_long)
+              CALL                     1
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               94 (sizeof)
+              PUSH_NULL
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               88 (c_void_p)
+              CALL                     1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       26 (to L1)
+              NOT_TAKEN
+
+ 43           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               10 (c_ulong)
+              STORE_NAME              48 (WPARAM)
+
+ 44           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               40 (c_long)
+              STORE_NAME              49 (LPARAM)
+              JUMP_FORWARD            83 (to L2)
+
+ 45   L1:     LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               94 (sizeof)
+              PUSH_NULL
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               58 (c_longlong)
+              CALL                     1
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               94 (sizeof)
+              PUSH_NULL
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               88 (c_void_p)
+              CALL                     1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       25 (to L2)
+              NOT_TAKEN
+
+ 46           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               64 (c_ulonglong)
+              STORE_NAME              48 (WPARAM)
+
+ 47           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               58 (c_longlong)
+              STORE_NAME              49 (LPARAM)
+
+ 49   L2:     LOAD_NAME                4 (WORD)
+              STORE_NAME              50 (ATOM)
+
+ 50           LOAD_NAME                4 (WORD)
+              STORE_NAME              51 (LANGID)
+
+ 52           LOAD_NAME                6 (DWORD)
+              STORE_NAME              52 (COLORREF)
+
+ 53           LOAD_NAME                6 (DWORD)
+              STORE_NAME              53 (LGRPID)
+
+ 54           LOAD_NAME                6 (DWORD)
+              STORE_NAME              54 (LCTYPE)
+
+ 56           LOAD_NAME                6 (DWORD)
+              STORE_NAME              55 (LCID)
+
+ 60           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR               88 (c_void_p)
+              STORE_NAME              56 (HANDLE)
+
+ 62           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              57 (HACCEL)
+
+ 63           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              58 (HBITMAP)
+
+ 64           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              59 (HBRUSH)
+
+ 65           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              60 (HCOLORSPACE)
+
+ 66           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              61 (HCONV)
+
+ 67           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              62 (HCONVLIST)
+
+ 68           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              63 (HCURSOR)
+
+ 69           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              64 (HDC)
+
+ 70           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              65 (HDDEDATA)
+
+ 71           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              66 (HDESK)
+
+ 72           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              67 (HDROP)
+
+ 73           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              68 (HDWP)
+
+ 74           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              69 (HENHMETAFILE)
+
+ 75           LOAD_NAME               14 (INT)
+              STORE_NAME              70 (HFILE)
+
+ 76           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              71 (HFONT)
+
+ 77           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              72 (HGDIOBJ)
+
+ 78           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              73 (HGLOBAL)
+
+ 79           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              74 (HHOOK)
+
+ 80           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              75 (HICON)
+
+ 81           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              76 (HINSTANCE)
+
+ 82           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              77 (HKEY)
+
+ 83           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              78 (HKL)
+
+ 84           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              79 (HLOCAL)
+
+ 85           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              80 (HMENU)
+
+ 86           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              81 (HMETAFILE)
+
+ 87           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              82 (HMODULE)
+
+ 88           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              83 (HMONITOR)
+
+ 89           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              84 (HPALETTE)
+
+ 90           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              85 (HPEN)
+
+ 91           LOAD_NAME               25 (LONG)
+              STORE_NAME              86 (HRESULT)
+
+ 92           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              87 (HRGN)
+
+ 93           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              88 (HRSRC)
+
+ 94           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              89 (HSTR)
+
+ 95           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              90 (HSZ)
+
+ 96           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              91 (HTASK)
+
+ 97           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              92 (HWINSTA)
+
+ 98           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              93 (HWND)
+
+ 99           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              94 (SC_HANDLE)
+
+100           LOAD_NAME               56 (HANDLE)
+              STORE_NAME              95 (SERVICE_STATUS_HANDLE)
+
+105           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object RECT at 0x7987c942d8a0, file "ctypes\wintypes.py", line 105>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('RECT')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME              97 (RECT)
+
+110           LOAD_NAME               97 (RECT)
+              COPY                     1
+              STORE_NAME              98 (tagRECT)
+              COPY                     1
+              STORE_NAME              99 (_RECTL)
+              STORE_NAME             100 (RECTL)
+
+112           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object _SMALL_RECT at 0x7987c942cad0, file "ctypes\wintypes.py", line 112>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('_SMALL_RECT')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             101 (_SMALL_RECT)
+
+117           LOAD_NAME              101 (_SMALL_RECT)
+              STORE_NAME             102 (SMALL_RECT)
+
+119           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object _COORD at 0x7987c9553130, file "ctypes\wintypes.py", line 119>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('_COORD')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             103 (_COORD)
+
+123           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object POINT at 0x7987c9551b30, file "ctypes\wintypes.py", line 123>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('POINT')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             104 (POINT)
+
+126           LOAD_NAME              104 (POINT)
+              COPY                     1
+              STORE_NAME             105 (tagPOINT)
+              COPY                     1
+              STORE_NAME             106 (_POINTL)
+              STORE_NAME             107 (POINTL)
+
+128           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object SIZE at 0x7987c9553630, file "ctypes\wintypes.py", line 128>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('SIZE')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             108 (SIZE)
+
+131           LOAD_NAME              108 (SIZE)
+              COPY                     1
+              STORE_NAME             109 (tagSIZE)
+              STORE_NAME             110 (SIZEL)
+
+133           LOAD_CONST              14 (<code object RGB at 0x7987c95cc030, file "ctypes\wintypes.py", line 133>)
+              MAKE_FUNCTION
+              STORE_NAME             111 (RGB)
+
+136           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object FILETIME at 0x7987c9553530, file "ctypes\wintypes.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('FILETIME')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             112 (FILETIME)
+
+139           LOAD_NAME              112 (FILETIME)
+              STORE_NAME             113 (_FILETIME)
+
+141           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              17 (<code object MSG at 0x7987c95cf330, file "ctypes\wintypes.py", line 141>)
+              MAKE_FUNCTION
+              LOAD_CONST              18 ('MSG')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             114 (MSG)
+
+148           LOAD_NAME              114 (MSG)
+              STORE_NAME             115 (tagMSG)
+
+149           LOAD_CONST              19 (260)
+              STORE_NAME             116 (MAX_PATH)
+
+151           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              20 (<code object WIN32_FIND_DATAA at 0x7987c9595290, file "ctypes\wintypes.py", line 151>)
+              MAKE_FUNCTION
+              LOAD_CONST              21 ('WIN32_FIND_DATAA')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             117 (WIN32_FIND_DATAA)
+
+163           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              22 (<code object WIN32_FIND_DATAW at 0x7987c9594d50, file "ctypes\wintypes.py", line 163>)
+              MAKE_FUNCTION
+              LOAD_CONST              23 ('WIN32_FIND_DATAW')
+              LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              192 (Structure)
+              CALL                     3
+              STORE_NAME             118 (WIN32_FIND_DATAW)
+
+178           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               21 (BOOL)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             120 (LPBOOL)
+              STORE_NAME             121 (PBOOL)
+
+179           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               19 (BOOLEAN)
+              CALL                     1
+              STORE_NAME             122 (PBOOLEAN)
+
+180           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME                2 (BYTE)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             123 (LPBYTE)
+              STORE_NAME             124 (PBYTE)
+
+181           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME                8 (CHAR)
+              CALL                     1
+              STORE_NAME             125 (PCHAR)
+
+182           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               52 (COLORREF)
+              CALL                     1
+              STORE_NAME             126 (LPCOLORREF)
+
+183           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME                6 (DWORD)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             127 (LPDWORD)
+              STORE_NAME             128 (PDWORD)
+
+184           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              112 (FILETIME)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             129 (LPFILETIME)
+              STORE_NAME             130 (PFILETIME)
+
+185           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               18 (FLOAT)
+              CALL                     1
+              STORE_NAME             131 (PFLOAT)
+
+186           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               56 (HANDLE)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             132 (LPHANDLE)
+              STORE_NAME             133 (PHANDLE)
+
+187           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               77 (HKEY)
+              CALL                     1
+              STORE_NAME             134 (PHKEY)
+
+188           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               78 (HKL)
+              CALL                     1
+              STORE_NAME             135 (LPHKL)
+
+189           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               14 (INT)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             136 (LPINT)
+              STORE_NAME             137 (PINT)
+
+190           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               31 (LARGE_INTEGER)
+              CALL                     1
+              STORE_NAME             138 (PLARGE_INTEGER)
+
+191           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               55 (LCID)
+              CALL                     1
+              STORE_NAME             139 (PLCID)
+
+192           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               25 (LONG)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             140 (LPLONG)
+              STORE_NAME             141 (PLONG)
+
+193           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              114 (MSG)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             142 (LPMSG)
+              STORE_NAME             143 (PMSG)
+
+194           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              104 (POINT)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             144 (LPPOINT)
+              STORE_NAME             145 (PPOINT)
+
+195           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              107 (POINTL)
+              CALL                     1
+              STORE_NAME             146 (PPOINTL)
+
+196           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               97 (RECT)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             147 (LPRECT)
+              STORE_NAME             148 (PRECT)
+
+197           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              100 (RECTL)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             149 (LPRECTL)
+              STORE_NAME             150 (PRECTL)
+
+198           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               94 (SC_HANDLE)
+              CALL                     1
+              STORE_NAME             151 (LPSC_HANDLE)
+
+199           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               28 (SHORT)
+              CALL                     1
+              STORE_NAME             152 (PSHORT)
+
+200           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              108 (SIZE)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             153 (LPSIZE)
+              STORE_NAME             154 (PSIZE)
+
+201           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              110 (SIZEL)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             155 (LPSIZEL)
+              STORE_NAME             156 (PSIZEL)
+
+202           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              102 (SMALL_RECT)
+              CALL                     1
+              STORE_NAME             157 (PSMALL_RECT)
+
+203           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               12 (UINT)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             158 (LPUINT)
+              STORE_NAME             159 (PUINT)
+
+204           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               34 (ULARGE_INTEGER)
+              CALL                     1
+              STORE_NAME             160 (PULARGE_INTEGER)
+
+205           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               24 (ULONG)
+              CALL                     1
+              STORE_NAME             161 (PULONG)
+
+206           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               26 (USHORT)
+              CALL                     1
+              STORE_NAME             162 (PUSHORT)
+
+207           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME               10 (WCHAR)
+              CALL                     1
+              STORE_NAME             163 (PWCHAR)
+
+208           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              117 (WIN32_FIND_DATAA)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             164 (LPWIN32_FIND_DATAA)
+              STORE_NAME             165 (PWIN32_FIND_DATAA)
+
+209           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME              118 (WIN32_FIND_DATAW)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             166 (LPWIN32_FIND_DATAW)
+              STORE_NAME             167 (PWIN32_FIND_DATAW)
+
+210           LOAD_NAME                0 (ctypes)
+              LOAD_ATTR              238 (POINTER)
+              PUSH_NULL
+              LOAD_NAME                4 (WORD)
+              CALL                     1
+              COPY                     1
+              STORE_NAME             168 (LPWORD)
+              STORE_NAME             169 (PWORD)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object VARIANT_BOOL at 0x7987c9553330, file "ctypes\wintypes.py", line 20>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  20           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('VARIANT_BOOL')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          20
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  21           LOAD_CONST               1 ('v')
+               STORE_NAME               4 (_type_)
+
+  22           LOAD_CONST               2 (<code object __repr__ at 0x7987c997bcc0, file "ctypes\wintypes.py", line 22>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__repr__)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c997bcc0, file "ctypes\wintypes.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (value)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+Disassembly of <code object RECT at 0x7987c942d8a0, file "ctypes\wintypes.py", line 105>:
+105           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('RECT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         105
+              STORE_NAME               3 (__firstlineno__)
+
+106           LOAD_CONST               1 ('left')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+107           LOAD_CONST               2 ('top')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+108           LOAD_CONST               3 ('right')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+109           LOAD_CONST               4 ('bottom')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+106           BUILD_LIST               4
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               5 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _SMALL_RECT at 0x7987c942cad0, file "ctypes\wintypes.py", line 112>:
+112           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_SMALL_RECT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         112
+              STORE_NAME               3 (__firstlineno__)
+
+113           LOAD_CONST               1 ('Left')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+114           LOAD_CONST               2 ('Top')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+115           LOAD_CONST               3 ('Right')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+116           LOAD_CONST               4 ('Bottom')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+113           BUILD_LIST               4
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               5 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _COORD at 0x7987c9553130, file "ctypes\wintypes.py", line 119>:
+119           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_COORD')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         119
+              STORE_NAME               3 (__firstlineno__)
+
+120           LOAD_CONST               1 ('X')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+121           LOAD_CONST               2 ('Y')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+120           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object POINT at 0x7987c9551b30, file "ctypes\wintypes.py", line 123>:
+123           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('POINT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         123
+              STORE_NAME               3 (__firstlineno__)
+
+124           LOAD_CONST               1 ('x')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+125           LOAD_CONST               2 ('y')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+124           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object SIZE at 0x7987c9553630, file "ctypes\wintypes.py", line 128>:
+128           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('SIZE')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         128
+              STORE_NAME               3 (__firstlineno__)
+
+129           LOAD_CONST               1 ('cx')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+130           LOAD_CONST               2 ('cy')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+129           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object RGB at 0x7987c95cc030, file "ctypes\wintypes.py", line 133>:
+133           RESUME                   0
+
+134           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (red, green)
+              LOAD_SMALL_INT           8
+              BINARY_OP                3 (<<)
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         2 (blue)
+              LOAD_SMALL_INT          16
+              BINARY_OP                3 (<<)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object FILETIME at 0x7987c9553530, file "ctypes\wintypes.py", line 136>:
+136           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FILETIME')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         136
+              STORE_NAME               3 (__firstlineno__)
+
+137           LOAD_CONST               1 ('dwLowDateTime')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+138           LOAD_CONST               2 ('dwHighDateTime')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+137           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object MSG at 0x7987c95cf330, file "ctypes\wintypes.py", line 141>:
+141           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('MSG')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         141
+              STORE_NAME               3 (__firstlineno__)
+
+142           LOAD_CONST               1 ('hWnd')
+              LOAD_NAME                4 (HWND)
+              BUILD_TUPLE              2
+
+143           LOAD_CONST               2 ('message')
+              LOAD_NAME                5 (UINT)
+              BUILD_TUPLE              2
+
+144           LOAD_CONST               3 ('wParam')
+              LOAD_NAME                6 (WPARAM)
+              BUILD_TUPLE              2
+
+145           LOAD_CONST               4 ('lParam')
+              LOAD_NAME                7 (LPARAM)
+              BUILD_TUPLE              2
+
+146           LOAD_CONST               5 ('time')
+              LOAD_NAME                8 (DWORD)
+              BUILD_TUPLE              2
+
+147           LOAD_CONST               6 ('pt')
+              LOAD_NAME                9 (POINT)
+              BUILD_TUPLE              2
+
+142           BUILD_LIST               6
+              STORE_NAME              10 (_fields_)
+              LOAD_CONST               7 (())
+              STORE_NAME              11 (__static_attributes__)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+Disassembly of <code object WIN32_FIND_DATAA at 0x7987c9595290, file "ctypes\wintypes.py", line 151>:
+151           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WIN32_FIND_DATAA')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         151
+              STORE_NAME               3 (__firstlineno__)
+
+152           LOAD_CONST               1 ('dwFileAttributes')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+153           LOAD_CONST               2 ('ftCreationTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+154           LOAD_CONST               3 ('ftLastAccessTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+155           LOAD_CONST               4 ('ftLastWriteTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+156           LOAD_CONST               5 ('nFileSizeHigh')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+157           LOAD_CONST               6 ('nFileSizeLow')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+158           LOAD_CONST               7 ('dwReserved0')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+159           LOAD_CONST               8 ('dwReserved1')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+160           LOAD_CONST               9 ('cFileName')
+              LOAD_NAME                6 (CHAR)
+              LOAD_NAME                7 (MAX_PATH)
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+161           LOAD_CONST              10 ('cAlternateFileName')
+              LOAD_NAME                6 (CHAR)
+              LOAD_SMALL_INT          14
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+152           BUILD_LIST              10
+              STORE_NAME               8 (_fields_)
+              LOAD_CONST              11 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE
+
+Disassembly of <code object WIN32_FIND_DATAW at 0x7987c9594d50, file "ctypes\wintypes.py", line 163>:
+163           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WIN32_FIND_DATAW')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         163
+              STORE_NAME               3 (__firstlineno__)
+
+164           LOAD_CONST               1 ('dwFileAttributes')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+165           LOAD_CONST               2 ('ftCreationTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+166           LOAD_CONST               3 ('ftLastAccessTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+167           LOAD_CONST               4 ('ftLastWriteTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+168           LOAD_CONST               5 ('nFileSizeHigh')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+169           LOAD_CONST               6 ('nFileSizeLow')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+170           LOAD_CONST               7 ('dwReserved0')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+171           LOAD_CONST               8 ('dwReserved1')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+172           LOAD_CONST               9 ('cFileName')
+              LOAD_NAME                6 (WCHAR)
+              LOAD_NAME                7 (MAX_PATH)
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+173           LOAD_CONST              10 ('cAlternateFileName')
+              LOAD_NAME                6 (WCHAR)
+              LOAD_SMALL_INT          14
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+164           BUILD_LIST              10
+              STORE_NAME               8 (_fields_)
+              LOAD_CONST              11 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[2] = VARIANT_BOOL (file: ctypes\wintypes.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  20           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('VARIANT_BOOL')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          20
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  21           LOAD_CONST               1 ('v')
+               STORE_NAME               4 (_type_)
+
+  22           LOAD_CONST               2 (<code object __repr__ at 0x7987c997bcc0, file "ctypes\wintypes.py", line 22>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__repr__)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c997bcc0, file "ctypes\wintypes.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('(')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (value)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = RECT (file: ctypes\wintypes.py) ---
+
+105           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('RECT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         105
+              STORE_NAME               3 (__firstlineno__)
+
+106           LOAD_CONST               1 ('left')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+107           LOAD_CONST               2 ('top')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+108           LOAD_CONST               3 ('right')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+109           LOAD_CONST               4 ('bottom')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+106           BUILD_LIST               4
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               5 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _SMALL_RECT (file: ctypes\wintypes.py) ---
+
+112           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_SMALL_RECT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         112
+              STORE_NAME               3 (__firstlineno__)
+
+113           LOAD_CONST               1 ('Left')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+114           LOAD_CONST               2 ('Top')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+115           LOAD_CONST               3 ('Right')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+116           LOAD_CONST               4 ('Bottom')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+113           BUILD_LIST               4
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               5 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               6 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _COORD (file: ctypes\wintypes.py) ---
+
+119           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_COORD')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         119
+              STORE_NAME               3 (__firstlineno__)
+
+120           LOAD_CONST               1 ('X')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+121           LOAD_CONST               2 ('Y')
+              LOAD_NAME                4 (SHORT)
+              BUILD_TUPLE              2
+
+120           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = POINT (file: ctypes\wintypes.py) ---
+
+123           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('POINT')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         123
+              STORE_NAME               3 (__firstlineno__)
+
+124           LOAD_CONST               1 ('x')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+125           LOAD_CONST               2 ('y')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+124           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = SIZE (file: ctypes\wintypes.py) ---
+
+128           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('SIZE')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         128
+              STORE_NAME               3 (__firstlineno__)
+
+129           LOAD_CONST               1 ('cx')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+130           LOAD_CONST               2 ('cy')
+              LOAD_NAME                4 (LONG)
+              BUILD_TUPLE              2
+
+129           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = RGB (file: ctypes\wintypes.py) ---
+
+133           RESUME                   0
+
+134           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (red, green)
+              LOAD_SMALL_INT           8
+              BINARY_OP                3 (<<)
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         2 (blue)
+              LOAD_SMALL_INT          16
+              BINARY_OP                3 (<<)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = FILETIME (file: ctypes\wintypes.py) ---
+
+136           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FILETIME')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         136
+              STORE_NAME               3 (__firstlineno__)
+
+137           LOAD_CONST               1 ('dwLowDateTime')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+138           LOAD_CONST               2 ('dwHighDateTime')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+137           BUILD_LIST               2
+              STORE_NAME               5 (_fields_)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = MSG (file: ctypes\wintypes.py) ---
+
+141           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('MSG')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         141
+              STORE_NAME               3 (__firstlineno__)
+
+142           LOAD_CONST               1 ('hWnd')
+              LOAD_NAME                4 (HWND)
+              BUILD_TUPLE              2
+
+143           LOAD_CONST               2 ('message')
+              LOAD_NAME                5 (UINT)
+              BUILD_TUPLE              2
+
+144           LOAD_CONST               3 ('wParam')
+              LOAD_NAME                6 (WPARAM)
+              BUILD_TUPLE              2
+
+145           LOAD_CONST               4 ('lParam')
+              LOAD_NAME                7 (LPARAM)
+              BUILD_TUPLE              2
+
+146           LOAD_CONST               5 ('time')
+              LOAD_NAME                8 (DWORD)
+              BUILD_TUPLE              2
+
+147           LOAD_CONST               6 ('pt')
+              LOAD_NAME                9 (POINT)
+              BUILD_TUPLE              2
+
+142           BUILD_LIST               6
+              STORE_NAME              10 (_fields_)
+              LOAD_CONST               7 (())
+              STORE_NAME              11 (__static_attributes__)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = WIN32_FIND_DATAA (file: ctypes\wintypes.py) ---
+
+151           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WIN32_FIND_DATAA')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         151
+              STORE_NAME               3 (__firstlineno__)
+
+152           LOAD_CONST               1 ('dwFileAttributes')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+153           LOAD_CONST               2 ('ftCreationTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+154           LOAD_CONST               3 ('ftLastAccessTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+155           LOAD_CONST               4 ('ftLastWriteTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+156           LOAD_CONST               5 ('nFileSizeHigh')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+157           LOAD_CONST               6 ('nFileSizeLow')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+158           LOAD_CONST               7 ('dwReserved0')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+159           LOAD_CONST               8 ('dwReserved1')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+160           LOAD_CONST               9 ('cFileName')
+              LOAD_NAME                6 (CHAR)
+              LOAD_NAME                7 (MAX_PATH)
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+161           LOAD_CONST              10 ('cAlternateFileName')
+              LOAD_NAME                6 (CHAR)
+              LOAD_SMALL_INT          14
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+152           BUILD_LIST              10
+              STORE_NAME               8 (_fields_)
+              LOAD_CONST              11 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = WIN32_FIND_DATAW (file: ctypes\wintypes.py) ---
+
+163           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WIN32_FIND_DATAW')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT         163
+              STORE_NAME               3 (__firstlineno__)
+
+164           LOAD_CONST               1 ('dwFileAttributes')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+165           LOAD_CONST               2 ('ftCreationTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+166           LOAD_CONST               3 ('ftLastAccessTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+167           LOAD_CONST               4 ('ftLastWriteTime')
+              LOAD_NAME                5 (FILETIME)
+              BUILD_TUPLE              2
+
+168           LOAD_CONST               5 ('nFileSizeHigh')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+169           LOAD_CONST               6 ('nFileSizeLow')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+170           LOAD_CONST               7 ('dwReserved0')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+171           LOAD_CONST               8 ('dwReserved1')
+              LOAD_NAME                4 (DWORD)
+              BUILD_TUPLE              2
+
+172           LOAD_CONST               9 ('cFileName')
+              LOAD_NAME                6 (WCHAR)
+              LOAD_NAME                7 (MAX_PATH)
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+173           LOAD_CONST              10 ('cAlternateFileName')
+              LOAD_NAME                6 (WCHAR)
+              LOAD_SMALL_INT          14
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+
+164           BUILD_LIST              10
+              STORE_NAME               8 (_fields_)
+              LOAD_CONST              11 (())
+              STORE_NAME               9 (__static_attributes__)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE

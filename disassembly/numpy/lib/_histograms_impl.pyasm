@@ -1,0 +1,4931 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_histograms_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\lib\_histograms_impl.py
+
+# Constants:
+#   0: '\nHistogram-related functions\n'
+#   1: None
+#   2: ('overrides',)
+#   3: 'numpy'
+#   4: ('module',)
+#   5: <code object _ptp at 0x7987c997bcc0, file "numpy\lib\_histograms_impl.py", line 22>
+#   6: <code object _hist_bin_sqrt at 0x7987c95816b0, file "numpy\lib\_histograms_impl.py", line 32>
+#   7: <code object _hist_bin_sturges at 0x7987c9595290, file "numpy\lib\_histograms_impl.py", line 53>
+#   8: <code object _hist_bin_rice at 0x7987c95da630, file "numpy\lib\_histograms_impl.py", line 76>
+#   9: <code object _hist_bin_scott at 0x7987c9942a30, file "numpy\lib\_histograms_impl.py", line 100>
+#   10: <code object _hist_bin_stone at 0x128ead90, file "numpy\lib\_histograms_impl.py", line 122>
+#   11: <code object _hist_bin_doane at 0x12929990, file "numpy\lib\_histograms_impl.py", line 165>
+#   12: <code object _hist_bin_fd at 0x7987c997f3f0, file "numpy\lib\_histograms_impl.py", line 200>
+#   13: <code object _hist_bin_auto at 0x7987c9596e20, file "numpy\lib\_histograms_impl.py", line 230>
+#   14: 'stone'
+#   15: 'auto'
+#   16: 'doane'
+#   17: 'fd'
+#   18: 'rice'
+#   19: 'scott'
+#   20: 'sqrt'
+#   21: 'sturges'
+#   22: <code object _ravel_and_check_weights at 0x12899690, file "numpy\lib\_histograms_impl.py", line 278>
+#   23: <code object _get_outer_edges at 0x1280e260, file "numpy\lib\_histograms_impl.py", line 298>
+#   24: <code object _unsigned_subtract at 0x128dded0, file "numpy\lib\_histograms_impl.py", line 328>
+#   25: <code object _get_bin_edges at 0x12909500, file "numpy\lib\_histograms_impl.py", line 356>
+#   26: <code object _search_sorted_inclusive at 0x7987c9594ea0, file "numpy\lib\_histograms_impl.py", line 457>
+#   27: <code object _histogram_bin_edges_dispatcher at 0x7987c941d1b0, file "numpy\lib\_histograms_impl.py", line 469>
+#   28: <code object histogram_bin_edges at 0x7987c942cad0, file "numpy\lib\_histograms_impl.py", line 473>
+#   29: <code object _histogram_dispatcher at 0x7987c941cff0, file "numpy\lib\_histograms_impl.py", line 680>
+#   30: <code object histogram at 0x12907dd0, file "numpy\lib\_histograms_impl.py", line 685>
+#   31: <code object _histogramdd_dispatcher at 0x7987c949c8f0, file "numpy\lib\_histograms_impl.py", line 902>
+#   32: <code object histogramdd at 0x1292a650, file "numpy\lib\_histograms_impl.py", line 913>
+#   33: ('histogram', 'histogramdd', 'histogram_bin_edges')
+#   34: (None, None, None)
+#   35: (10, None, None)
+#   36: (None, None, None, None)
+#   37: (10, None, None, None)
+
+# Names:
+#   0: __doc__
+#   1: contextlib
+#   2: functools
+#   3: operator
+#   4: warnings
+#   5: numpy
+#   6: np
+#   7: numpy._core
+#   8: overrides
+#   9: __all__
+#   10: partial
+#   11: array_function_dispatch
+#   12: range
+#   13: _range
+#   14: _ptp
+#   15: _hist_bin_sqrt
+#   16: _hist_bin_sturges
+#   17: _hist_bin_rice
+#   18: _hist_bin_scott
+#   19: _hist_bin_stone
+#   20: _hist_bin_doane
+#   21: _hist_bin_fd
+#   22: _hist_bin_auto
+#   23: _hist_bin_selectors
+#   24: _ravel_and_check_weights
+#   25: _get_outer_edges
+#   26: _unsigned_subtract
+#   27: _get_bin_edges
+#   28: _search_sorted_inclusive
+#   29: _histogram_bin_edges_dispatcher
+#   30: histogram_bin_edges
+#   31: _histogram_dispatcher
+#   32: histogram
+#   33: _histogramdd_dispatcher
+#   34: histogramdd
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nHistogram-related functions\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (contextlib)
+              STORE_NAME               1 (contextlib)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (functools)
+              STORE_NAME               2 (functools)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (operator)
+              STORE_NAME               3 (operator)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (warnings)
+              STORE_NAME               4 (warnings)
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (numpy)
+              STORE_NAME               6 (np)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('overrides',))
+              IMPORT_NAME              7 (numpy._core)
+              IMPORT_FROM              8 (overrides)
+              STORE_NAME               8 (overrides)
+              POP_TOP
+
+ 12           BUILD_LIST               0
+              LOAD_CONST              33 (('histogram', 'histogramdd', 'histogram_bin_edges'))
+              LIST_EXTEND              1
+              STORE_NAME               9 (__all__)
+
+ 14           LOAD_NAME                2 (functools)
+              LOAD_ATTR               20 (partial)
+              PUSH_NULL
+
+ 15           LOAD_NAME                8 (overrides)
+              LOAD_ATTR               22 (array_function_dispatch)
+              LOAD_CONST               3 ('numpy')
+
+ 14           LOAD_CONST               4 (('module',))
+              CALL_KW                  2
+              STORE_NAME              11 (array_function_dispatch)
+
+ 19           LOAD_NAME               12 (range)
+              STORE_NAME              13 (_range)
+
+ 22           LOAD_CONST               5 (<code object _ptp at 0x7987c997bcc0, file "numpy\lib\_histograms_impl.py", line 22>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_ptp)
+
+ 32           LOAD_CONST               6 (<code object _hist_bin_sqrt at 0x7987c95816b0, file "numpy\lib\_histograms_impl.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_hist_bin_sqrt)
+
+ 53           LOAD_CONST               7 (<code object _hist_bin_sturges at 0x7987c9595290, file "numpy\lib\_histograms_impl.py", line 53>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_hist_bin_sturges)
+
+ 76           LOAD_CONST               8 (<code object _hist_bin_rice at 0x7987c95da630, file "numpy\lib\_histograms_impl.py", line 76>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_hist_bin_rice)
+
+100           LOAD_CONST               9 (<code object _hist_bin_scott at 0x7987c9942a30, file "numpy\lib\_histograms_impl.py", line 100>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_hist_bin_scott)
+
+122           LOAD_CONST              10 (<code object _hist_bin_stone at 0x128ead90, file "numpy\lib\_histograms_impl.py", line 122>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_hist_bin_stone)
+
+165           LOAD_CONST              11 (<code object _hist_bin_doane at 0x12929990, file "numpy\lib\_histograms_impl.py", line 165>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_hist_bin_doane)
+
+200           LOAD_CONST              12 (<code object _hist_bin_fd at 0x7987c997f3f0, file "numpy\lib\_histograms_impl.py", line 200>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (_hist_bin_fd)
+
+230           LOAD_CONST              13 (<code object _hist_bin_auto at 0x7987c9596e20, file "numpy\lib\_histograms_impl.py", line 230>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (_hist_bin_auto)
+
+268           LOAD_CONST              14 ('stone')
+              LOAD_NAME               19 (_hist_bin_stone)
+
+269           LOAD_CONST              15 ('auto')
+              LOAD_NAME               22 (_hist_bin_auto)
+
+270           LOAD_CONST              16 ('doane')
+              LOAD_NAME               20 (_hist_bin_doane)
+
+271           LOAD_CONST              17 ('fd')
+              LOAD_NAME               21 (_hist_bin_fd)
+
+272           LOAD_CONST              18 ('rice')
+              LOAD_NAME               17 (_hist_bin_rice)
+
+273           LOAD_CONST              19 ('scott')
+              LOAD_NAME               18 (_hist_bin_scott)
+
+274           LOAD_CONST              20 ('sqrt')
+              LOAD_NAME               15 (_hist_bin_sqrt)
+
+275           LOAD_CONST              21 ('sturges')
+              LOAD_NAME               16 (_hist_bin_sturges)
+
+268           BUILD_MAP                8
+              STORE_NAME              23 (_hist_bin_selectors)
+
+278           LOAD_CONST              22 (<code object _ravel_and_check_weights at 0x12899690, file "numpy\lib\_histograms_impl.py", line 278>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (_ravel_and_check_weights)
+
+298           LOAD_CONST              23 (<code object _get_outer_edges at 0x1280e260, file "numpy\lib\_histograms_impl.py", line 298>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (_get_outer_edges)
+
+328           LOAD_CONST              24 (<code object _unsigned_subtract at 0x128dded0, file "numpy\lib\_histograms_impl.py", line 328>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (_unsigned_subtract)
+
+356           LOAD_CONST              25 (<code object _get_bin_edges at 0x12909500, file "numpy\lib\_histograms_impl.py", line 356>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (_get_bin_edges)
+
+457           LOAD_CONST              26 (<code object _search_sorted_inclusive at 0x7987c9594ea0, file "numpy\lib\_histograms_impl.py", line 457>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_search_sorted_inclusive)
+
+469           LOAD_CONST              34 ((None, None, None))
+              LOAD_CONST              27 (<code object _histogram_bin_edges_dispatcher at 0x7987c941d1b0, file "numpy\lib\_histograms_impl.py", line 469>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              29 (_histogram_bin_edges_dispatcher)
+
+473           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               29 (_histogram_bin_edges_dispatcher)
+              CALL                     1
+
+474           LOAD_CONST              35 ((10, None, None))
+              LOAD_CONST              28 (<code object histogram_bin_edges at 0x7987c942cad0, file "numpy\lib\_histograms_impl.py", line 473>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+473           CALL                     0
+
+474           STORE_NAME              30 (histogram_bin_edges)
+
+680           LOAD_CONST              36 ((None, None, None, None))
+              LOAD_CONST              29 (<code object _histogram_dispatcher at 0x7987c941cff0, file "numpy\lib\_histograms_impl.py", line 680>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              31 (_histogram_dispatcher)
+
+685           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               31 (_histogram_dispatcher)
+              CALL                     1
+
+686           LOAD_CONST              37 ((10, None, None, None))
+              LOAD_CONST              30 (<code object histogram at 0x12907dd0, file "numpy\lib\_histograms_impl.py", line 685>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+685           CALL                     0
+
+686           STORE_NAME              32 (histogram)
+
+902           LOAD_CONST              36 ((None, None, None, None))
+              LOAD_CONST              31 (<code object _histogramdd_dispatcher at 0x7987c949c8f0, file "numpy\lib\_histograms_impl.py", line 902>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              33 (_histogramdd_dispatcher)
+
+913           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               33 (_histogramdd_dispatcher)
+              CALL                     1
+
+914           LOAD_CONST              37 ((10, None, None, None))
+              LOAD_CONST              32 (<code object histogramdd at 0x1292a650, file "numpy\lib\_histograms_impl.py", line 913>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+913           CALL                     0
+
+914           STORE_NAME              34 (histogramdd)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _ptp at 0x7987c997bcc0, file "numpy\lib\_histograms_impl.py", line 22>:
+ 22           RESUME                   0
+
+ 29           LOAD_GLOBAL              1 (_unsigned_subtract + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                3 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                5 (min + NULL|self)
+              CALL                     0
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_sqrt at 0x7987c95816b0, file "numpy\lib\_histograms_impl.py", line 32>:
+ 32           RESUME                   0
+
+ 49           DELETE_FAST              1 (range)
+
+ 50           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_sturges at 0x7987c9595290, file "numpy\lib\_histograms_impl.py", line 53>:
+ 53           RESUME                   0
+
+ 72           DELETE_FAST              1 (range)
+
+ 73           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              CALL                     1
+              LOAD_CONST               1 (1.0)
+              BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_rice at 0x7987c95da630, file "numpy\lib\_histograms_impl.py", line 76>:
+ 76           RESUME                   0
+
+ 96           DELETE_FAST              1 (range)
+
+ 97           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_CONST               1 (2.0)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                2 (size)
+              LOAD_CONST               2 (0.3333333333333333)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_scott at 0x7987c9942a30, file "numpy\lib\_histograms_impl.py", line 100>:
+100           RESUME                   0
+
+118           DELETE_FAST              1 (range)
+
+119           LOAD_CONST               1 (24.0)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (pi)
+              LOAD_CONST               2 (0.5)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                4 (size)
+              BINARY_OP               11 (/)
+              LOAD_CONST               3 (0.3333333333333333)
+              BINARY_OP                8 (**)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (std)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_stone at 0x128ead90, file "numpy\lib\_histograms_impl.py", line 122>:
+  --           MAKE_CELL                0 (x)
+               MAKE_CELL                1 (range)
+               MAKE_CELL                5 (n)
+               MAKE_CELL                6 (ptp_x)
+
+ 122           RESUME                   0
+
+ 147           LOAD_DEREF               0 (x)
+               LOAD_ATTR                0 (size)
+               STORE_DEREF              5 (n)
+
+ 148           LOAD_GLOBAL              3 (_ptp + NULL)
+               LOAD_DEREF               0 (x)
+               CALL                     1
+               STORE_DEREF              6 (ptp_x)
+
+ 149           LOAD_DEREF               5 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         8 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (ptp_x)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 150   L1:     LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 152   L2:     LOAD_FAST_BORROW         5 (n)
+               LOAD_FAST_BORROW         6 (ptp_x)
+               LOAD_FAST_BORROW         1 (range)
+               LOAD_FAST_BORROW         0 (x)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object jhat at 0x7987c95fed80, file "numpy\lib\_histograms_impl.py", line 152>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (jhat)
+
+ 157           LOAD_GLOBAL              5 (max + NULL)
+               LOAD_SMALL_INT         100
+               LOAD_GLOBAL              7 (int + NULL)
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (sqrt)
+               PUSH_NULL
+               LOAD_DEREF               5 (n)
+               CALL                     1
+               CALL                     1
+               CALL                     2
+               STORE_FAST               3 (nbins_upper_bound)
+
+ 158           LOAD_GLOBAL             13 (min + NULL)
+               LOAD_GLOBAL             15 (_range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         3 (nbins_upper_bound)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               LOAD_FAST_BORROW         2 (jhat)
+               LOAD_CONST               2 (('key',))
+               CALL_KW                  2
+               STORE_FAST               4 (nbins)
+
+ 159           LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nbins, nbins_upper_bound)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L3)
+               NOT_TAKEN
+
+ 160           LOAD_GLOBAL             16 (warnings)
+               LOAD_ATTR               18 (warn)
+               PUSH_NULL
+               LOAD_CONST               3 ('The number of bins estimated may be suboptimal.')
+
+ 161           LOAD_GLOBAL             20 (RuntimeWarning)
+               LOAD_SMALL_INT           3
+
+ 160           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+ 162   L3:     LOAD_DEREF               6 (ptp_x)
+               LOAD_FAST_BORROW         4 (nbins)
+               BINARY_OP               11 (/)
+               RETURN_VALUE
+
+Disassembly of <code object jhat at 0x7987c95fed80, file "numpy\lib\_histograms_impl.py", line 152>:
+  --           COPY_FREE_VARS           4
+
+ 152           RESUME                   0
+
+ 153           LOAD_DEREF               4 (ptp_x)
+               LOAD_FAST_BORROW         0 (nbins)
+               BINARY_OP               11 (/)
+               STORE_FAST               1 (hh)
+
+ 154           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (histogram)
+               PUSH_NULL
+               LOAD_DEREF               6 (x)
+               LOAD_FAST_BORROW         0 (nbins)
+               LOAD_DEREF               5 (range)
+               LOAD_CONST               0 (('bins', 'range'))
+               CALL_KW                  3
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               3 (n)
+               BINARY_OP               11 (/)
+               STORE_FAST               2 (p_k)
+
+ 155           LOAD_SMALL_INT           2
+               LOAD_DEREF               3 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         2 (p_k)
+               LOAD_ATTR                5 (dot + NULL|self)
+               LOAD_FAST_BORROW         2 (p_k)
+               CALL                     1
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         1 (hh)
+               BINARY_OP               11 (/)
+               RETURN_VALUE
+
+Disassembly of <code object _hist_bin_doane at 0x12929990, file "numpy\lib\_histograms_impl.py", line 165>:
+165           RESUME                   0
+
+183           DELETE_FAST              1 (range)
+
+184           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             148 (bool(>))
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      338 (to L1)
+              NOT_TAKEN
+
+185           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_CONST               1 (6.0)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_CONST               2 (1.0)
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           3
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              CALL                     1
+              STORE_FAST               2 (sg1)
+
+186           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (std)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               3 (sigma)
+
+187           LOAD_FAST_BORROW         3 (sigma)
+              LOAD_CONST               3 (0.0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      215 (to L1)
+              NOT_TAKEN
+
+191           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (mean)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (temp)
+
+192           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               10 (true_divide)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (temp, sigma)
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     3
+              POP_TOP
+
+193           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               12 (power)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (temp)
+              LOAD_SMALL_INT           3
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     3
+              POP_TOP
+
+194           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (mean)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     1
+              STORE_FAST               5 (g1)
+
+195           LOAD_GLOBAL             15 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_CONST               2 (1.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              CALL                     1
+              BINARY_OP                0 (+)
+
+196           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (log2)
+              PUSH_NULL
+              LOAD_CONST               2 (1.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               18 (absolute)
+              PUSH_NULL
+              LOAD_FAST_BORROW         5 (g1)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (sg1)
+              BINARY_OP               11 (/)
+              BINARY_OP                0 (+)
+              CALL                     1
+
+195           BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+197   L1:     LOAD_CONST               3 (0.0)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_fd at 0x7987c997f3f0, file "numpy\lib\_histograms_impl.py", line 200>:
+200           RESUME                   0
+
+225           DELETE_FAST              1 (range)
+
+226           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (subtract)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (percentile)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT          75
+              LOAD_SMALL_INT          25
+              BUILD_LIST               2
+              CALL                     2
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               2 (iqr)
+
+227           LOAD_CONST               1 (2.0)
+              LOAD_FAST_BORROW         2 (iqr)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              LOAD_CONST               2 (-0.3333333333333333)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object _hist_bin_auto at 0x7987c9596e20, file "numpy\lib\_histograms_impl.py", line 230>:
+230           RESUME                   0
+
+259           LOAD_GLOBAL              1 (_hist_bin_fd + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               2 (fd_bw)
+
+260           LOAD_GLOBAL              3 (_hist_bin_sturges + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               3 (sturges_bw)
+
+261           LOAD_GLOBAL              5 (_hist_bin_sqrt + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               4 (sqrt_bw)
+
+263           LOAD_GLOBAL              7 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (fd_bw, sqrt_bw)
+              LOAD_SMALL_INT           2
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               5 (fd_bw_corrected)
+
+264           LOAD_GLOBAL              9 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 83 (fd_bw_corrected, sturges_bw)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _ravel_and_check_weights at 0x12899690, file "numpy\lib\_histograms_impl.py", line 278>:
+278           RESUME                   0
+
+280           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+283           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                4 (dtype)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (bool)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       94 (to L1)
+              NOT_TAKEN
+
+284           LOAD_CONST               1 ('Converting input from ')
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                4 (dtype)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' to ')
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (uint8)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' for compatibility.')
+              BUILD_STRING             5
+              STORE_FAST               2 (msg)
+
+285           LOAD_GLOBAL             10 (warnings)
+              LOAD_ATTR               12 (warn)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (msg)
+              LOAD_GLOBAL             14 (RuntimeWarning)
+              LOAD_SMALL_INT           3
+              LOAD_CONST               4 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+286           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               17 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (uint8)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+288   L1:     LOAD_FAST_BORROW         1 (weights)
+              POP_JUMP_IF_NONE        77 (to L3)
+              NOT_TAKEN
+
+289           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (weights)
+              CALL                     1
+              STORE_FAST               1 (weights)
+
+290           LOAD_FAST_BORROW         1 (weights)
+              LOAD_ATTR               18 (shape)
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               18 (shape)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+291           LOAD_GLOBAL             21 (ValueError + NULL)
+
+292           LOAD_CONST               5 ('weights should have the same shape as a.')
+
+291           CALL                     1
+              RAISE_VARARGS            1
+
+293   L2:     LOAD_FAST_BORROW         1 (weights)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (weights)
+
+294   L3:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+295           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, weights)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _get_outer_edges at 0x1280e260, file "numpy\lib\_histograms_impl.py", line 298>:
+298           RESUME                   0
+
+303           LOAD_FAST_BORROW         1 (range)
+              POP_JUMP_IF_NONE        97 (to L4)
+              NOT_TAKEN
+
+304           LOAD_FAST_BORROW         1 (range)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (first_edge, last_edge)
+
+305           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+306           LOAD_GLOBAL              1 (ValueError + NULL)
+
+307           LOAD_CONST               1 ('max must be larger than min in range parameter.')
+
+306           CALL                     1
+              RAISE_VARARGS            1
+
+308   L1:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (first_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (last_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+              NOT_TAKEN
+
+309   L2:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+310           LOAD_CONST               2 ('supplied range of [')
+              LOAD_FAST_BORROW         2 (first_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         3 (last_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('] is not finite')
+              BUILD_STRING             5
+
+309           CALL                     1
+              RAISE_VARARGS            1
+
+308   L3:     JUMP_FORWARD           126 (to L7)
+
+311   L4:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                6 (size)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L5)
+              NOT_TAKEN
+
+313           LOAD_SMALL_INT           0
+              LOAD_SMALL_INT           1
+              STORE_FAST_STORE_FAST   50 (last_edge, first_edge)
+              JUMP_FORWARD           105 (to L7)
+
+315   L5:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                9 (min + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               11 (max + NULL|self)
+              CALL                     0
+              STORE_FAST_STORE_FAST   50 (last_edge, first_edge)
+
+316           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (first_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L6)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (last_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L7)
+              NOT_TAKEN
+
+317   L6:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+318           LOAD_CONST               5 ('autodetected range of [')
+              LOAD_FAST_BORROW         2 (first_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         3 (last_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('] is not finite')
+              BUILD_STRING             5
+
+317           CALL                     1
+              RAISE_VARARGS            1
+
+321   L7:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       19 (to L8)
+              NOT_TAKEN
+
+322           LOAD_FAST_BORROW         2 (first_edge)
+              LOAD_CONST               6 (0.5)
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (first_edge)
+
+323           LOAD_FAST_BORROW         3 (last_edge)
+              LOAD_CONST               6 (0.5)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (last_edge)
+
+325   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _unsigned_subtract at 0x128dded0, file "numpy\lib\_histograms_impl.py", line 328>:
+ 328           RESUME                   0
+
+ 337           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (byte)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                4 (ubyte)
+
+ 338           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                6 (short)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                8 (ushort)
+
+ 339           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (intc)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               12 (uintc)
+
+ 340           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               14 (int_)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               16 (uint)
+
+ 341           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (longlong)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               20 (ulonglong)
+
+ 336           BUILD_MAP                5
+               STORE_FAST               2 (signed_to_unsigned)
+
+ 343           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (result_type)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               CALL                     2
+               STORE_FAST               3 (dt)
+
+ 344           NOP
+
+ 345   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (signed_to_unsigned, dt)
+               LOAD_ATTR               24 (type)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (unsigned_dt)
+
+ 352   L2:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (subtract)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (asarray)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (a, dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (asarray)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (b, dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+
+ 353           LOAD_CONST               2 ('unsafe')
+               LOAD_FAST_BORROW         4 (unsigned_dt)
+
+ 352           LOAD_CONST               3 (('casting', 'dtype'))
+               CALL_KW                  4
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 346           LOAD_GLOBAL             30 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       28 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 347           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (subtract)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (a, b)
+               LOAD_FAST                3 (dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  3
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 346   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _get_bin_edges at 0x12909500, file "numpy\lib\_histograms_impl.py", line 356>:
+ 356            RESUME                   0
+
+ 378            LOAD_CONST               1 (None)
+                STORE_FAST               4 (n_equal_bins)
+
+ 379            LOAD_CONST               1 (None)
+                STORE_FAST               5 (bin_edges)
+
+ 381            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         1 (bins)
+                LOAD_GLOBAL              2 (str)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      285 (to L7)
+                NOT_TAKEN
+
+ 382            LOAD_FAST                1 (bins)
+                STORE_FAST               6 (bin_name)
+
+ 385            LOAD_FAST_BORROW         6 (bin_name)
+                LOAD_GLOBAL              4 (_hist_bin_selectors)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       16 (to L1)
+                NOT_TAKEN
+
+ 386            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 387            LOAD_FAST_BORROW         6 (bin_name)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (' is not a valid estimator for `bins`')
+                BUILD_STRING             2
+
+ 386            CALL                     1
+                RAISE_VARARGS            1
+
+ 388    L1:     LOAD_FAST_BORROW         3 (weights)
+                POP_JUMP_IF_NONE        12 (to L2)
+                NOT_TAKEN
+
+ 389            LOAD_GLOBAL              9 (TypeError + NULL)
+                LOAD_CONST               3 ('Automated estimation of the number of bins is not supported for weighted data')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 392    L2:     LOAD_GLOBAL             11 (_get_outer_edges + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (a, range)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (first_edge, last_edge)
+
+ 395            LOAD_FAST_BORROW         2 (range)
+                POP_JUMP_IF_NONE        61 (to L3)
+                NOT_TAKEN
+
+ 396            LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (a, first_edge)
+                COMPARE_OP             172 (>=)
+                STORE_FAST               9 (keep)
+
+ 397            LOAD_FAST_BORROW_LOAD_FAST_BORROW 144 (keep, a)
+                LOAD_FAST_BORROW         8 (last_edge)
+                COMPARE_OP              42 (<=)
+                BINARY_OP               14 (&=)
+                STORE_FAST               9 (keep)
+
+ 398            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               14 (logical_and)
+                LOAD_ATTR               17 (reduce + NULL|self)
+                LOAD_FAST_BORROW         9 (keep)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         9 (to L3)
+                NOT_TAKEN
+
+ 399            LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (a, keep)
+                BINARY_OP               26 ([])
+                STORE_FAST               0 (a)
+
+ 401    L3:     LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               18 (size)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L4)
+                NOT_TAKEN
+
+ 402            LOAD_SMALL_INT           1
+                STORE_FAST               4 (n_equal_bins)
+                EXTENDED_ARG             1
+                JUMP_FORWARD           338 (to L14)
+
+ 405    L4:     LOAD_GLOBAL              4 (_hist_bin_selectors)
+                LOAD_FAST_BORROW         6 (bin_name)
+                BINARY_OP               26 ([])
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (a, first_edge)
+                LOAD_FAST_BORROW         8 (last_edge)
+                BUILD_TUPLE              2
+                CALL                     2
+                STORE_FAST              10 (width)
+
+ 406            LOAD_FAST_BORROW        10 (width)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      112 (to L6)
+                NOT_TAKEN
+
+ 407            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               20 (issubdtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               22 (dtype)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               24 (integer)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L5)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        10 (width)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+
+ 408            LOAD_SMALL_INT           1
+                STORE_FAST              10 (width)
+
+ 409    L5:     LOAD_GLOBAL             27 (_unsigned_subtract + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (last_edge, first_edge)
+                CALL                     2
+                STORE_FAST              11 (delta)
+
+ 410            LOAD_GLOBAL             29 (int + NULL)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               30 (ceil)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (delta, width)
+                BINARY_OP               11 (/)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               4 (n_equal_bins)
+                JUMP_FORWARD           198 (to L14)
+
+ 414    L6:     LOAD_SMALL_INT           1
+                STORE_FAST               4 (n_equal_bins)
+                JUMP_FORWARD           195 (to L14)
+
+ 416    L7:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               32 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       56 (to L11)
+                NOT_TAKEN
+
+ 417            NOP
+
+ 418    L8:     LOAD_GLOBAL             34 (operator)
+                LOAD_ATTR               36 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               4 (n_equal_bins)
+
+ 422    L9:     LOAD_FAST                4 (n_equal_bins)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       12 (to L10)
+                NOT_TAKEN
+
+ 423            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               5 ('`bins` must be positive, when an integer')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 425   L10:     LOAD_GLOBAL             11 (_get_outer_edges + NULL)
+                LOAD_FAST_LOAD_FAST      2 (a, range)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (first_edge, last_edge)
+                JUMP_FORWARD           113 (to L14)
+
+ 427   L11:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               32 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       76 (to L13)
+                NOT_TAKEN
+
+ 428            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               38 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               5 (bin_edges)
+
+ 429            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               40 (any)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                LOAD_CONST              13 (-1)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               6 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             132 (>)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L12)
+                NOT_TAKEN
+
+ 430            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 431            LOAD_CONST               7 ('`bins` must increase monotonically, when an array')
+
+ 430            CALL                     1
+                RAISE_VARARGS            1
+
+ 429   L12:     JUMP_FORWARD            11 (to L14)
+
+ 434   L13:     LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               8 ('`bins` must be 1d, when an array')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 436   L14:     LOAD_FAST_BORROW         4 (n_equal_bins)
+                POP_JUMP_IF_NONE       189 (to L17)
+                NOT_TAKEN
+
+ 440            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               42 (result_type)
+                PUSH_NULL
+                LOAD_FAST_CHECK          7 (first_edge)
+                LOAD_FAST_CHECK          8 (last_edge)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     3
+                STORE_FAST              13 (bin_type)
+
+ 441            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               20 (issubdtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW        13 (bin_type)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               24 (integer)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       28 (to L15)
+                NOT_TAKEN
+
+ 442            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               42 (result_type)
+                PUSH_NULL
+                LOAD_FAST_BORROW        13 (bin_type)
+                LOAD_GLOBAL             44 (float)
+                CALL                     2
+                STORE_FAST              13 (bin_type)
+
+ 445   L15:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               46 (linspace)
+                PUSH_NULL
+
+ 446            LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (first_edge, last_edge)
+                LOAD_FAST_BORROW         4 (n_equal_bins)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+
+ 447            LOAD_CONST               9 (True)
+                LOAD_FAST_BORROW        13 (bin_type)
+
+ 445            LOAD_CONST              10 (('endpoint', 'dtype'))
+                CALL_KW                  5
+                STORE_FAST               5 (bin_edges)
+
+ 448            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               40 (any)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                LOAD_CONST              13 (-1)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               6 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             172 (>=)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L16)
+                NOT_TAKEN
+
+ 449            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 450            LOAD_CONST              11 ('Too many bins for data range. Cannot create ')
+                LOAD_FAST_BORROW         4 (n_equal_bins)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' finite-sized bins.')
+                BUILD_STRING             3
+
+ 449            CALL                     1
+                RAISE_VARARGS            1
+
+ 452   L16:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (bin_edges, first_edge)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (last_edge, n_equal_bins)
+                BUILD_TUPLE              3
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 454   L17:     LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+ 419            LOAD_GLOBAL              8 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L21)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 420   L19:     LOAD_GLOBAL              9 (TypeError + NULL)
+
+ 421            LOAD_CONST               4 ('`bins` must be an integer, a string, or an array')
+
+ 420            CALL                     1
+
+ 421            LOAD_FAST               12 (e)
+
+ 420            RAISE_VARARGS            2
+
+  --   L20:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 419   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L8 to L9 -> L18 [0]
+  L18 to L19 -> L22 [1] lasti
+  L19 to L20 -> L20 [1] lasti
+  L20 to L22 -> L22 [1] lasti
+
+Disassembly of <code object _search_sorted_inclusive at 0x7987c9594ea0, file "numpy\lib\_histograms_impl.py", line 457>:
+457           RESUME                   0
+
+463           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (concatenate)
+              PUSH_NULL
+
+464           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                5 (searchsorted + NULL|self)
+              LOAD_FAST_BORROW         1 (v)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               4 (-1)
+              BINARY_SLICE
+              LOAD_CONST               2 ('left')
+              CALL                     2
+
+465           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                5 (searchsorted + NULL|self)
+              LOAD_FAST_BORROW         1 (v)
+              LOAD_CONST               4 (-1)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              LOAD_CONST               3 ('right')
+              CALL                     2
+
+463           BUILD_TUPLE              2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _histogram_bin_edges_dispatcher at 0x7987c941d1b0, file "numpy\lib\_histograms_impl.py", line 469>:
+469           RESUME                   0
+
+470           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW         3 (weights)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object histogram_bin_edges at 0x7987c942cad0, file "numpy\lib\_histograms_impl.py", line 473>:
+473           RESUME                   0
+
+675           LOAD_GLOBAL              1 (_ravel_and_check_weights + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (a, weights)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    3 (a, weights)
+
+676           LOAD_GLOBAL              3 (_get_bin_edges + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (range, weights)
+              CALL                     4
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (bin_edges, _)
+
+677           LOAD_FAST_BORROW         4 (bin_edges)
+              RETURN_VALUE
+
+Disassembly of <code object _histogram_dispatcher at 0x7987c941cff0, file "numpy\lib\_histograms_impl.py", line 680>:
+680           RESUME                   0
+
+682           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW         4 (weights)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object histogram at 0x12907dd0, file "numpy\lib\_histograms_impl.py", line 685>:
+685            RESUME                   0
+
+790            LOAD_GLOBAL              1 (_ravel_and_check_weights + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, weights)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST    4 (a, weights)
+
+792            LOAD_GLOBAL              3 (_get_bin_edges + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (range, weights)
+               CALL                     4
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (bin_edges, uniform_bins)
+
+795            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE    38 (to L1)
+               NOT_TAKEN
+
+796            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (intp)
+               CALL                     1
+               STORE_FAST               7 (ntype)
+               JUMP_FORWARD            12 (to L2)
+
+798    L1:     LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               STORE_FAST               7 (ntype)
+
+802    L2:     LOAD_CONST               2 (65536)
+               STORE_FAST               8 (BLOCK)
+
+807            LOAD_FAST_BORROW         4 (weights)
+               LOAD_CONST               1 (None)
+               IS_OP                    0 (is)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        93 (to L3)
+               NOT_TAKEN
+               POP_TOP
+
+808            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (can_cast)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               12 (double)
+               CALL                     2
+
+807            COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        38 (to L3)
+               NOT_TAKEN
+               POP_TOP
+
+809            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (can_cast)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               LOAD_GLOBAL             14 (complex)
+               CALL                     2
+
+806    L3:     STORE_FAST               9 (simple_weights)
+
+812            LOAD_FAST_BORROW         6 (uniform_bins)
+               EXTENDED_ARG             2
+               POP_JUMP_IF_NONE       573 (to L10)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         9 (simple_weights)
+               TO_BOOL
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      564 (to L10)
+               NOT_TAKEN
+
+816            LOAD_FAST_BORROW         6 (uniform_bins)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  171 (first_edge, last_edge)
+               STORE_FAST              12 (n_equal_bins)
+
+819            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 199 (n_equal_bins, ntype)
+               CALL                     2
+               STORE_FAST              13 (n)
+
+822            LOAD_FAST               12 (n_equal_bins)
+               STORE_FAST              14 (norm_numerator)
+
+823            LOAD_GLOBAL             19 (_unsigned_subtract + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (last_edge, first_edge)
+               CALL                     2
+               STORE_FAST              15 (norm_denom)
+
+829            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+       L4:     EXTENDED_ARG             1
+               FOR_ITER               494 (to L9)
+               STORE_FAST              16 (i)
+
+830            LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              17 (tmp_a)
+
+831            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE     4 (to L5)
+               NOT_TAKEN
+
+832            LOAD_CONST               1 (None)
+               STORE_FAST              18 (tmp_w)
+               JUMP_FORWARD            12 (to L6)
+
+834    L5:     LOAD_FAST_BORROW         4 (weights)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              18 (tmp_w)
+
+837    L6:     LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        10 (first_edge)
+               COMPARE_OP             172 (>=)
+               STORE_FAST              19 (keep)
+
+838            LOAD_FAST_BORROW        19 (keep)
+               LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        11 (last_edge)
+               COMPARE_OP              42 (<=)
+               BINARY_OP               14 (&=)
+               STORE_FAST              19 (keep)
+
+839            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               24 (logical_and)
+               LOAD_ATTR               27 (reduce + NULL|self)
+               LOAD_FAST_BORROW        19 (keep)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        23 (to L7)
+               NOT_TAKEN
+
+840            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        19 (keep)
+               BINARY_OP               26 ([])
+               STORE_FAST              17 (tmp_a)
+
+841            LOAD_FAST_BORROW        18 (tmp_w)
+               POP_JUMP_IF_NONE        10 (to L7)
+               NOT_TAKEN
+
+842            LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_FAST_BORROW        19 (keep)
+               BINARY_OP               26 ([])
+               STORE_FAST              18 (tmp_w)
+
+847    L7:     LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_ATTR                6 (dtype)
+               LOAD_CONST               3 (False)
+               LOAD_CONST               4 (('copy',))
+               CALL_KW                  2
+               STORE_FAST              17 (tmp_a)
+
+851            LOAD_GLOBAL             19 (_unsigned_subtract + NULL)
+               LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        10 (first_edge)
+               CALL                     2
+               LOAD_FAST_BORROW        15 (norm_denom)
+               BINARY_OP               11 (/)
+
+852            LOAD_FAST_BORROW        14 (norm_numerator)
+
+851            BINARY_OP                5 (*)
+               STORE_FAST              20 (f_indices)
+
+853            LOAD_FAST_BORROW        20 (f_indices)
+               LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (intp)
+               CALL                     1
+               STORE_FAST              21 (indices)
+
+854            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        12 (n_equal_bins)
+               COMPARE_OP              72 (==)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+858            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_FAST_BORROW        21 (indices)
+               BINARY_OP               26 ([])
+               COMPARE_OP               2 (<)
+               STORE_FAST              22 (decrement)
+
+859            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        22 (decrement)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+861            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               26 ([])
+               COMPARE_OP             172 (>=)
+
+862            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        12 (n_equal_bins)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               COMPARE_OP             103 (!=)
+
+861            BINARY_OP                1 (&)
+               STORE_FAST              23 (increment)
+
+863            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        23 (increment)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+866            LOAD_FAST_BORROW         7 (ntype)
+               LOAD_ATTR               30 (kind)
+               LOAD_CONST               5 ('c')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      120 (to L8)
+               NOT_TAKEN
+
+867            LOAD_FAST_BORROW        13 (n)
+               COPY                     1
+               LOAD_ATTR               32 (real)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_ATTR               32 (real)
+
+868            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+867            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR              16 (real)
+
+869            LOAD_FAST_BORROW        13 (n)
+               COPY                     1
+               LOAD_ATTR               36 (imag)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_ATTR               36 (imag)
+
+870            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+869            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR              18 (imag)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          447 (to L4)
+
+872    L8:     LOAD_FAST_BORROW        13 (n)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+
+873            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+872            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+
+873            LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_FAST_BORROW         7 (ntype)
+               CALL                     1
+
+872            BINARY_OP               13 (+=)
+               STORE_FAST              13 (n)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          497 (to L4)
+
+829    L9:     END_FOR
+               POP_ITER
+               EXTENDED_ARG             1
+               JUMP_FORWARD           323 (to L17)
+
+876   L10:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_ATTR               38 (shape)
+               LOAD_FAST_BORROW         7 (ntype)
+               CALL                     2
+               STORE_FAST              24 (cum_n)
+
+877            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE    82 (to L13)
+               NOT_TAKEN
+
+878            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+      L11:     FOR_ITER                54 (to L12)
+               STORE_FAST              16 (i)
+
+879            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               40 (sort)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST              25 (sa)
+
+880            LOAD_FAST_BORROW        24 (cum_n)
+               LOAD_GLOBAL             43 (_search_sorted_inclusive + NULL)
+               LOAD_FAST_BORROW        25 (sa)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     2
+               BINARY_OP               13 (+=)
+               STORE_FAST              24 (cum_n)
+               JUMP_BACKWARD           56 (to L11)
+
+878   L12:     END_FOR
+               POP_ITER
+               JUMP_FORWARD           183 (to L16)
+
+882   L13:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         7 (ntype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              26 (zero)
+
+883            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+      L14:     FOR_ITER               133 (to L15)
+               STORE_FAST              16 (i)
+
+884            LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              17 (tmp_a)
+
+885            LOAD_FAST_BORROW         4 (weights)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              18 (tmp_w)
+
+886            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               44 (argsort)
+               PUSH_NULL
+               LOAD_FAST_BORROW        17 (tmp_a)
+               CALL                     1
+               STORE_FAST              27 (sorting_index)
+
+887            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        27 (sorting_index)
+               BINARY_OP               26 ([])
+               STORE_FAST              25 (sa)
+
+888            LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_FAST_BORROW        27 (sorting_index)
+               BINARY_OP               26 ([])
+               STORE_FAST              28 (sw)
+
+889            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               46 (concatenate)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (zero)
+               LOAD_FAST_BORROW        28 (sw)
+               LOAD_ATTR               49 (cumsum + NULL|self)
+               CALL                     0
+               BUILD_TUPLE              2
+               CALL                     1
+               STORE_FAST              29 (cw)
+
+890            LOAD_GLOBAL             43 (_search_sorted_inclusive + NULL)
+               LOAD_FAST_BORROW        25 (sa)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     2
+               STORE_FAST              30 (bin_index)
+
+891            LOAD_FAST_BORROW        24 (cum_n)
+               LOAD_FAST_BORROW        29 (cw)
+               LOAD_FAST_BORROW        30 (bin_index)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               STORE_FAST              24 (cum_n)
+               JUMP_BACKWARD          135 (to L14)
+
+883   L15:     END_FOR
+               POP_ITER
+
+893   L16:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               50 (diff)
+               PUSH_NULL
+               LOAD_FAST_BORROW        24 (cum_n)
+               CALL                     1
+               STORE_FAST              13 (n)
+
+895   L17:     LOAD_FAST_BORROW         3 (density)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       80 (to L18)
+               NOT_TAKEN
+
+896            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               52 (array)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               50 (diff)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     1
+               LOAD_GLOBAL             54 (float)
+               CALL                     2
+               STORE_FAST              31 (db)
+
+897            LOAD_FAST_BORROW        13 (n)
+               LOAD_FAST_BORROW        31 (db)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW        13 (n)
+               LOAD_ATTR               57 (sum + NULL|self)
+               CALL                     0
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+899   L18:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 213 (n, bin_edges)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object _histogramdd_dispatcher at 0x7987c949c8f0, file "numpy\lib\_histograms_impl.py", line 902>:
+ 902            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 904            LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_FAST_BORROW         0 (sample)
+                LOAD_CONST               0 ('shape')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L2)
+                NOT_TAKEN
+
+ 905            LOAD_FAST_BORROW         0 (sample)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD            10 (to L7)
+
+ 907    L2:     LOAD_FAST                0 (sample)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+
+ 908    L7:     LOAD_GLOBAL              2 (contextlib)
+                LOAD_ATTR                4 (suppress)
+                PUSH_NULL
+                LOAD_GLOBAL              6 (TypeError)
+                CALL                     1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     POP_TOP
+
+ 909            LOAD_FAST                1 (bins)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L9:     SEND                     3 (to L12)
+       L10:     YIELD_VALUE              1
+       L11:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L9)
+       L12:     END_SEND
+                POP_TOP
+
+ 908   L13:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     3
+                POP_TOP
+
+ 910   L14:     LOAD_FAST_BORROW         4 (weights)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 907   L15:     CLEANUP_THROW
+       L16:     JUMP_BACKWARD_NO_INTERRUPT 63 (to L6)
+
+ 909   L17:     CLEANUP_THROW
+       L18:     JUMP_BACKWARD_NO_INTERRUPT 20 (to L12)
+
+ 908   L19:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L20)
+                NOT_TAKEN
+                RERAISE                  2
+       L20:     POP_TOP
+       L21:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 26 (to L14)
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L23:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L23 [0] lasti
+  L4 to L5 -> L15 [2]
+  L5 to L8 -> L23 [0] lasti
+  L8 to L10 -> L19 [2] lasti
+  L10 to L11 -> L17 [4]
+  L11 to L13 -> L19 [2] lasti
+  L13 to L16 -> L23 [0] lasti
+  L17 to L18 -> L19 [2] lasti
+  L19 to L21 -> L22 [4] lasti
+  L21 to L23 -> L23 [0] lasti
+
+Disassembly of <code object histogramdd at 0x1292a650, file "numpy\lib\_histograms_impl.py", line 913>:
+  --            MAKE_CELL                0 (sample)
+                MAKE_CELL               22 (edges)
+
+ 913            RESUME                   0
+
+ 981            NOP
+
+ 983    L1:     LOAD_DEREF               0 (sample)
+                LOAD_ATTR                0 (shape)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (N, D)
+
+ 989    L2:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               12 (empty)
+                PUSH_NULL
+                LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               14 (intp)
+                CALL                     2
+                STORE_FAST               7 (nbin)
+
+ 990            LOAD_FAST_BORROW         6 (D)
+                LOAD_CONST               1 (None)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_DEREF             22 (edges)
+
+ 991            LOAD_FAST_BORROW         6 (D)
+                LOAD_CONST               1 (None)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_FAST               8 (dedges)
+
+ 992            LOAD_FAST_BORROW         4 (weights)
+                POP_JUMP_IF_NONE        23 (to L3)
+                NOT_TAKEN
+
+ 993            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               16 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         4 (weights)
+                CALL                     1
+                STORE_FAST               4 (weights)
+
+ 995    L3:     NOP
+
+ 996    L4:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               9 (M)
+
+ 997            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (M, D)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L5)
+                NOT_TAKEN
+
+ 998            LOAD_GLOBAL              5 (ValueError + NULL)
+
+ 999            LOAD_CONST               2 ('The dimension of bins must be equal to the dimension of the sample x.')
+
+ 998            CALL                     1
+                RAISE_VARARGS            1
+
+ 997    L5:     NOP
+
+1006    L6:     LOAD_FAST_BORROW         2 (range)
+                POP_JUMP_IF_NOT_NONE    11 (to L7)
+                NOT_TAKEN
+
+1007            LOAD_CONST              16 ((None,))
+                LOAD_FAST_BORROW         6 (D)
+                BINARY_OP                5 (*)
+                STORE_FAST               2 (range)
+                JUMP_FORWARD            27 (to L8)
+
+1008    L7:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW         2 (range)
+                CALL                     1
+                LOAD_FAST_BORROW         6 (D)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L8)
+                NOT_TAKEN
+
+1009            LOAD_GLOBAL              5 (ValueError + NULL)
+                LOAD_CONST               3 ('range argument must have one entry per dimension')
+                CALL                     1
+                RAISE_VARARGS            1
+
+1012    L8:     LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+        L9:     EXTENDED_ARG             1
+                FOR_ITER               365 (to L17)
+                STORE_FAST              10 (i)
+
+1013            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               24 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      121 (to L13)
+                NOT_TAKEN
+
+1014            LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       16 (to L10)
+                NOT_TAKEN
+
+1015            LOAD_GLOBAL              5 (ValueError + NULL)
+
+1016            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (']` must be positive, when an integer')
+                BUILD_STRING             3
+
+1015            CALL                     1
+                RAISE_VARARGS            1
+
+1017   L10:     LOAD_GLOBAL             27 (_get_outer_edges + NULL)
+                LOAD_DEREF               0 (sample)
+                LOAD_CONST               6 (slice(None, None, None))
+                LOAD_FAST_BORROW        10 (i)
+                BUILD_TUPLE              2
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 42 (range, i)
+                BINARY_OP               26 ([])
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (smin, smax)
+
+1018            NOP
+
+1019   L11:     LOAD_GLOBAL             28 (operator)
+                LOAD_ATTR               30 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              13 (n)
+
+1026   L12:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               32 (linspace)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    188 (smin, smax)
+                LOAD_FAST               13 (n)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                CALL                     3
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST               10 (i)
+                STORE_SUBSCR
+                JUMP_FORWARD           150 (to L16)
+
+1027   L13:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               24 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      103 (to L15)
+                NOT_TAKEN
+
+1028            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               16 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                STORE_SUBSCR
+
+1029            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               34 (any)
+                PUSH_NULL
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (None)
+                LOAD_CONST              17 (-1)
+                BINARY_SLICE
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST               8 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             132 (>)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L14)
+                NOT_TAKEN
+
+1030            LOAD_GLOBAL              5 (ValueError + NULL)
+
+1031            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (']` must be monotonically increasing, when an array')
+                BUILD_STRING             3
+
+1030            CALL                     1
+                RAISE_VARARGS            1
+
+1029   L14:     JUMP_FORWARD            15 (to L16)
+
+1033   L15:     LOAD_GLOBAL              5 (ValueError + NULL)
+
+1034            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (']` must be a scalar or 1d array')
+                BUILD_STRING             3
+
+1033            CALL                     1
+                RAISE_VARARGS            1
+
+1036   L16:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (nbin, i)
+                STORE_SUBSCR
+
+1037            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               36 (diff)
+                PUSH_NULL
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (dedges, i)
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          368 (to L9)
+
+1012   L17:     END_FOR
+                POP_ITER
+
+1040            LOAD_GLOBAL             38 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       33 (to L20)
+                NOT_TAKEN
+                POP_TOP
+                BUILD_LIST               0
+                LOAD_FAST_BORROW        22 (edges)
+                LOAD_FAST_BORROW         0 (sample)
+                BUILD_TUPLE              2
+                LOAD_CONST              11 (<code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1043            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+
+1040            CALL                     0
+       L18:     FOR_ITER                 3 (to L19)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L18)
+       L19:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            26 (to L21)
+       L20:     PUSH_NULL
+                LOAD_FAST_BORROW        22 (edges)
+                LOAD_FAST_BORROW         0 (sample)
+                BUILD_TUPLE              2
+                LOAD_CONST              11 (<code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1043            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+
+1040            CALL                     0
+                CALL                     1
+       L21:     STORE_FAST              15 (Ncount)
+
+1049            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+       L22:     FOR_ITER                58 (to L23)
+                STORE_FAST              10 (i)
+
+1051            LOAD_DEREF               0 (sample)
+                LOAD_CONST               6 (slice(None, None, None))
+                LOAD_FAST_BORROW        10 (i)
+                BUILD_TUPLE              2
+                BINARY_OP               26 ([])
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST              17 (-1)
+                BINARY_OP               26 ([])
+                COMPARE_OP              72 (==)
+                STORE_FAST              16 (on_edge)
+
+1053            LOAD_FAST_BORROW_LOAD_FAST_BORROW 250 (Ncount, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW        16 (on_edge)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               23 (-=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD           60 (to L22)
+
+1049   L23:     END_FOR
+                POP_ITER
+
+1057            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               40 (ravel_multi_index)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 247 (Ncount, nbin)
+                CALL                     2
+                STORE_FAST              17 (xy)
+
+1061            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               42 (bincount)
+                PUSH_NULL
+                LOAD_FAST_BORROW        17 (xy)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 71 (weights, nbin)
+                LOAD_ATTR               45 (prod + NULL|self)
+                CALL                     0
+                LOAD_CONST              12 (('minlength',))
+                CALL_KW                  3
+                STORE_FAST              18 (hist)
+
+1064            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               47 (reshape + NULL|self)
+                LOAD_FAST_BORROW         7 (nbin)
+                CALL                     1
+                STORE_FAST              18 (hist)
+
+1067            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               49 (astype + NULL|self)
+                LOAD_GLOBAL             50 (float)
+                LOAD_CONST              13 ('safe')
+                LOAD_CONST              14 (('casting',))
+                CALL_KW                  2
+                STORE_FAST              18 (hist)
+
+1070            LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL             53 (slice + NULL)
+                LOAD_SMALL_INT           1
+                LOAD_CONST              17 (-1)
+                CALL                     2
+                BUILD_TUPLE              1
+                BINARY_OP                5 (*)
+                STORE_FAST              19 (core)
+
+1071            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW        19 (core)
+                BINARY_OP               26 ([])
+                STORE_FAST              18 (hist)
+
+1073            LOAD_FAST_BORROW         3 (density)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      119 (to L26)
+                NOT_TAKEN
+
+1075            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               55 (sum + NULL|self)
+                CALL                     0
+                STORE_FAST              20 (s)
+
+1076            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+       L24:     FOR_ITER                78 (to L25)
+                STORE_FAST              10 (i)
+
+1077            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               56 (ones)
+                PUSH_NULL
+                LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL             58 (int)
+                CALL                     2
+                STORE_FAST              21 (shape)
+
+1078            LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (nbin, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           2
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        21 (shape)
+                LOAD_FAST_BORROW        10 (i)
+                STORE_SUBSCR
+
+1079            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (dedges, i)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               47 (reshape + NULL|self)
+                LOAD_FAST_BORROW        21 (shape)
+                CALL                     1
+                BINARY_OP               11 (/)
+                STORE_FAST              18 (hist)
+                JUMP_BACKWARD           80 (to L24)
+
+1076   L25:     END_FOR
+                POP_ITER
+
+1080            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW        20 (s)
+                BINARY_OP               24 (/=)
+                STORE_FAST              18 (hist)
+
+1082   L26:     LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         7 (nbin)
+                LOAD_SMALL_INT           2
+                BINARY_OP               10 (-)
+                COMPARE_OP             103 (!=)
+                LOAD_ATTR               35 (any + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L27)
+                NOT_TAKEN
+
+1083            LOAD_GLOBAL             61 (RuntimeError + NULL)
+
+1084            LOAD_CONST              15 ('Internal Shape Error')
+
+1083            CALL                     1
+                RAISE_VARARGS            1
+
+1085   L27:     LOAD_FAST_BORROW        18 (hist)
+                LOAD_DEREF              22 (edges)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L28:     PUSH_EXC_INFO
+
+ 984            LOAD_GLOBAL              2 (AttributeError)
+                LOAD_GLOBAL              4 (ValueError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       51 (to L30)
+                NOT_TAKEN
+                POP_TOP
+
+ 986            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR                8 (atleast_2d)
+                PUSH_NULL
+                LOAD_DEREF               0 (sample)
+                CALL                     1
+                LOAD_ATTR               10 (T)
+                STORE_DEREF              0 (sample)
+
+ 987            LOAD_DEREF               0 (sample)
+                LOAD_ATTR                0 (shape)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (N, D)
+       L29:     POP_EXCEPT
+                EXTENDED_ARG             4
+                JUMP_BACKWARD_NO_INTERRUPT 1056 (to L2)
+
+ 984   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+1001            LOAD_GLOBAL             20 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       14 (to L34)
+                NOT_TAKEN
+                POP_TOP
+
+1003            LOAD_FAST_LOAD_FAST     97 (D, bins)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_FAST               1 (bins)
+       L33:     POP_EXCEPT
+                EXTENDED_ARG             3
+                JUMP_BACKWARD_NO_INTERRUPT 970 (to L6)
+
+1001   L34:     RERAISE                  0
+
+  --   L35:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L36:     PUSH_EXC_INFO
+
+1021            LOAD_GLOBAL             20 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       22 (to L39)
+                NOT_TAKEN
+                STORE_FAST              14 (e)
+
+1022   L37:     LOAD_GLOBAL             21 (TypeError + NULL)
+
+1023            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST               10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (']` must be an integer, when a scalar')
+                BUILD_STRING             3
+
+1022            CALL                     1
+
+1024            LOAD_FAST               14 (e)
+
+1022            RAISE_VARARGS            2
+
+  --   L38:     LOAD_CONST               1 (None)
+                STORE_FAST              14 (e)
+                DELETE_FAST             14 (e)
+                RERAISE                  1
+
+1021   L39:     RERAISE                  0
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L28 [0]
+  L4 to L5 -> L32 [0]
+  L11 to L12 -> L36 [1]
+  L28 to L29 -> L31 [1] lasti
+  L30 to L31 -> L31 [1] lasti
+  L32 to L33 -> L35 [1] lasti
+  L34 to L35 -> L35 [1] lasti
+  L36 to L37 -> L40 [2] lasti
+  L37 to L38 -> L38 [2] lasti
+  L38 to L40 -> L40 [2] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>:
+  --           COPY_FREE_VARS           2
+
+1040           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+1043   L2:     FOR_ITER                46 (to L3)
+               STORE_FAST               1 (i)
+
+1042           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (searchsorted)
+               PUSH_NULL
+               LOAD_DEREF               2 (edges)
+               LOAD_FAST_BORROW         1 (i)
+               BINARY_OP               26 ([])
+               LOAD_DEREF               3 (sample)
+               LOAD_CONST               0 (slice(None, None, None))
+               LOAD_FAST_BORROW         1 (i)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               LOAD_CONST               1 ('right')
+               LOAD_CONST               2 (('side',))
+               CALL_KW                  3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           48 (to L2)
+
+1043   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[5] = _ptp (file: numpy\lib\_histograms_impl.py) ---
+
+ 22           RESUME                   0
+
+ 29           LOAD_GLOBAL              1 (_unsigned_subtract + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                3 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                5 (min + NULL|self)
+              CALL                     0
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _hist_bin_sqrt (file: numpy\lib\_histograms_impl.py) ---
+
+ 32           RESUME                   0
+
+ 49           DELETE_FAST              1 (range)
+
+ 50           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _hist_bin_sturges (file: numpy\lib\_histograms_impl.py) ---
+
+ 53           RESUME                   0
+
+ 72           DELETE_FAST              1 (range)
+
+ 73           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              CALL                     1
+              LOAD_CONST               1 (1.0)
+              BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _hist_bin_rice (file: numpy\lib\_histograms_impl.py) ---
+
+ 76           RESUME                   0
+
+ 96           DELETE_FAST              1 (range)
+
+ 97           LOAD_GLOBAL              1 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_CONST               1 (2.0)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                2 (size)
+              LOAD_CONST               2 (0.3333333333333333)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = _hist_bin_scott (file: numpy\lib\_histograms_impl.py) ---
+
+100           RESUME                   0
+
+118           DELETE_FAST              1 (range)
+
+119           LOAD_CONST               1 (24.0)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (pi)
+              LOAD_CONST               2 (0.5)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                4 (size)
+              BINARY_OP               11 (/)
+              LOAD_CONST               3 (0.3333333333333333)
+              BINARY_OP                8 (**)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (std)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = _hist_bin_stone (file: numpy\lib\_histograms_impl.py) ---
+
+  --           MAKE_CELL                0 (x)
+               MAKE_CELL                1 (range)
+               MAKE_CELL                5 (n)
+               MAKE_CELL                6 (ptp_x)
+
+ 122           RESUME                   0
+
+ 147           LOAD_DEREF               0 (x)
+               LOAD_ATTR                0 (size)
+               STORE_DEREF              5 (n)
+
+ 148           LOAD_GLOBAL              3 (_ptp + NULL)
+               LOAD_DEREF               0 (x)
+               CALL                     1
+               STORE_DEREF              6 (ptp_x)
+
+ 149           LOAD_DEREF               5 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         8 (to L1)
+               NOT_TAKEN
+               LOAD_DEREF               6 (ptp_x)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 150   L1:     LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 152   L2:     LOAD_FAST_BORROW         5 (n)
+               LOAD_FAST_BORROW         6 (ptp_x)
+               LOAD_FAST_BORROW         1 (range)
+               LOAD_FAST_BORROW         0 (x)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object jhat at 0x7987c95fed80, file "numpy\lib\_histograms_impl.py", line 152>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (jhat)
+
+ 157           LOAD_GLOBAL              5 (max + NULL)
+               LOAD_SMALL_INT         100
+               LOAD_GLOBAL              7 (int + NULL)
+               LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (sqrt)
+               PUSH_NULL
+               LOAD_DEREF               5 (n)
+               CALL                     1
+               CALL                     1
+               CALL                     2
+               STORE_FAST               3 (nbins_upper_bound)
+
+ 158           LOAD_GLOBAL             13 (min + NULL)
+               LOAD_GLOBAL             15 (_range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         3 (nbins_upper_bound)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               LOAD_FAST_BORROW         2 (jhat)
+               LOAD_CONST               2 (('key',))
+               CALL_KW                  2
+               STORE_FAST               4 (nbins)
+
+ 159           LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (nbins, nbins_upper_bound)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L3)
+               NOT_TAKEN
+
+ 160           LOAD_GLOBAL             16 (warnings)
+               LOAD_ATTR               18 (warn)
+               PUSH_NULL
+               LOAD_CONST               3 ('The number of bins estimated may be suboptimal.')
+
+ 161           LOAD_GLOBAL             20 (RuntimeWarning)
+               LOAD_SMALL_INT           3
+
+ 160           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+ 162   L3:     LOAD_DEREF               6 (ptp_x)
+               LOAD_FAST_BORROW         4 (nbins)
+               BINARY_OP               11 (/)
+               RETURN_VALUE
+
+Disassembly of <code object jhat at 0x7987c95fed80, file "numpy\lib\_histograms_impl.py", line 152>:
+  --           COPY_FREE_VARS           4
+
+ 152           RESUME                   0
+
+ 153           LOAD_DEREF               4 (ptp_x)
+               LOAD_FAST_BORROW         0 (nbins)
+               BINARY_OP               11 (/)
+               STORE_FAST               1 (hh)
+
+ 154           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (histogram)
+               PUSH_NULL
+               LOAD_DEREF               6 (x)
+               LOAD_FAST_BORROW         0 (nbins)
+               LOAD_DEREF               5 (range)
+               LOAD_CONST               0 (('bins', 'range'))
+               CALL_KW                  3
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               3 (n)
+               BINARY_OP               11 (/)
+               STORE_FAST               2 (p_k)
+
+ 155           LOAD_SMALL_INT           2
+               LOAD_DEREF               3 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         2 (p_k)
+               LOAD_ATTR                5 (dot + NULL|self)
+               LOAD_FAST_BORROW         2 (p_k)
+               CALL                     1
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         1 (hh)
+               BINARY_OP               11 (/)
+               RETURN_VALUE
+
+
+# --- Nested code: const[11] = _hist_bin_doane (file: numpy\lib\_histograms_impl.py) ---
+
+165           RESUME                   0
+
+183           DELETE_FAST              1 (range)
+
+184           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             148 (bool(>))
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      338 (to L1)
+              NOT_TAKEN
+
+185           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_CONST               1 (6.0)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_CONST               2 (1.0)
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           3
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              CALL                     1
+              STORE_FAST               2 (sg1)
+
+186           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (std)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               3 (sigma)
+
+187           LOAD_FAST_BORROW         3 (sigma)
+              LOAD_CONST               3 (0.0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      215 (to L1)
+              NOT_TAKEN
+
+191           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (mean)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (temp)
+
+192           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               10 (true_divide)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (temp, sigma)
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     3
+              POP_TOP
+
+193           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               12 (power)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (temp)
+              LOAD_SMALL_INT           3
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     3
+              POP_TOP
+
+194           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (mean)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (temp)
+              CALL                     1
+              STORE_FAST               5 (g1)
+
+195           LOAD_GLOBAL             15 (_ptp + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_CONST               2 (1.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                0 (size)
+              CALL                     1
+              BINARY_OP                0 (+)
+
+196           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (log2)
+              PUSH_NULL
+              LOAD_CONST               2 (1.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               18 (absolute)
+              PUSH_NULL
+              LOAD_FAST_BORROW         5 (g1)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (sg1)
+              BINARY_OP               11 (/)
+              BINARY_OP                0 (+)
+              CALL                     1
+
+195           BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+197   L1:     LOAD_CONST               3 (0.0)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = _hist_bin_fd (file: numpy\lib\_histograms_impl.py) ---
+
+200           RESUME                   0
+
+225           DELETE_FAST              1 (range)
+
+226           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (subtract)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (percentile)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT          75
+              LOAD_SMALL_INT          25
+              BUILD_LIST               2
+              CALL                     2
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               2 (iqr)
+
+227           LOAD_CONST               1 (2.0)
+              LOAD_FAST_BORROW         2 (iqr)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                6 (size)
+              LOAD_CONST               2 (-0.3333333333333333)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _hist_bin_auto (file: numpy\lib\_histograms_impl.py) ---
+
+230           RESUME                   0
+
+259           LOAD_GLOBAL              1 (_hist_bin_fd + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               2 (fd_bw)
+
+260           LOAD_GLOBAL              3 (_hist_bin_sturges + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               3 (sturges_bw)
+
+261           LOAD_GLOBAL              5 (_hist_bin_sqrt + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, range)
+              CALL                     2
+              STORE_FAST               4 (sqrt_bw)
+
+263           LOAD_GLOBAL              7 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (fd_bw, sqrt_bw)
+              LOAD_SMALL_INT           2
+              BINARY_OP               11 (/)
+              CALL                     2
+              STORE_FAST               5 (fd_bw_corrected)
+
+264           LOAD_GLOBAL              9 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 83 (fd_bw_corrected, sturges_bw)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = _ravel_and_check_weights (file: numpy\lib\_histograms_impl.py) ---
+
+278           RESUME                   0
+
+280           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+283           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                4 (dtype)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (bool)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       94 (to L1)
+              NOT_TAKEN
+
+284           LOAD_CONST               1 ('Converting input from ')
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                4 (dtype)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' to ')
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (uint8)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' for compatibility.')
+              BUILD_STRING             5
+              STORE_FAST               2 (msg)
+
+285           LOAD_GLOBAL             10 (warnings)
+              LOAD_ATTR               12 (warn)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (msg)
+              LOAD_GLOBAL             14 (RuntimeWarning)
+              LOAD_SMALL_INT           3
+              LOAD_CONST               4 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+286           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               17 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (uint8)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+288   L1:     LOAD_FAST_BORROW         1 (weights)
+              POP_JUMP_IF_NONE        77 (to L3)
+              NOT_TAKEN
+
+289           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (weights)
+              CALL                     1
+              STORE_FAST               1 (weights)
+
+290           LOAD_FAST_BORROW         1 (weights)
+              LOAD_ATTR               18 (shape)
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               18 (shape)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+291           LOAD_GLOBAL             21 (ValueError + NULL)
+
+292           LOAD_CONST               5 ('weights should have the same shape as a.')
+
+291           CALL                     1
+              RAISE_VARARGS            1
+
+293   L2:     LOAD_FAST_BORROW         1 (weights)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (weights)
+
+294   L3:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+295           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, weights)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = _get_outer_edges (file: numpy\lib\_histograms_impl.py) ---
+
+298           RESUME                   0
+
+303           LOAD_FAST_BORROW         1 (range)
+              POP_JUMP_IF_NONE        97 (to L4)
+              NOT_TAKEN
+
+304           LOAD_FAST_BORROW         1 (range)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (first_edge, last_edge)
+
+305           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+306           LOAD_GLOBAL              1 (ValueError + NULL)
+
+307           LOAD_CONST               1 ('max must be larger than min in range parameter.')
+
+306           CALL                     1
+              RAISE_VARARGS            1
+
+308   L1:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (first_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (last_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+              NOT_TAKEN
+
+309   L2:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+310           LOAD_CONST               2 ('supplied range of [')
+              LOAD_FAST_BORROW         2 (first_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         3 (last_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('] is not finite')
+              BUILD_STRING             5
+
+309           CALL                     1
+              RAISE_VARARGS            1
+
+308   L3:     JUMP_FORWARD           126 (to L7)
+
+311   L4:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                6 (size)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L5)
+              NOT_TAKEN
+
+313           LOAD_SMALL_INT           0
+              LOAD_SMALL_INT           1
+              STORE_FAST_STORE_FAST   50 (last_edge, first_edge)
+              JUMP_FORWARD           105 (to L7)
+
+315   L5:     LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                9 (min + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               11 (max + NULL|self)
+              CALL                     0
+              STORE_FAST_STORE_FAST   50 (last_edge, first_edge)
+
+316           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (first_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L6)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isfinite)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (last_edge)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L7)
+              NOT_TAKEN
+
+317   L6:     LOAD_GLOBAL              1 (ValueError + NULL)
+
+318           LOAD_CONST               5 ('autodetected range of [')
+              LOAD_FAST_BORROW         2 (first_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST_BORROW         3 (last_edge)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('] is not finite')
+              BUILD_STRING             5
+
+317           CALL                     1
+              RAISE_VARARGS            1
+
+321   L7:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       19 (to L8)
+              NOT_TAKEN
+
+322           LOAD_FAST_BORROW         2 (first_edge)
+              LOAD_CONST               6 (0.5)
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (first_edge)
+
+323           LOAD_FAST_BORROW         3 (last_edge)
+              LOAD_CONST               6 (0.5)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (last_edge)
+
+325   L8:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (first_edge, last_edge)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[24] = _unsigned_subtract (file: numpy\lib\_histograms_impl.py) ---
+
+ 328           RESUME                   0
+
+ 337           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (byte)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                4 (ubyte)
+
+ 338           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                6 (short)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                8 (ushort)
+
+ 339           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               10 (intc)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               12 (uintc)
+
+ 340           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               14 (int_)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               16 (uint)
+
+ 341           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (longlong)
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               20 (ulonglong)
+
+ 336           BUILD_MAP                5
+               STORE_FAST               2 (signed_to_unsigned)
+
+ 343           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               22 (result_type)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+               CALL                     2
+               STORE_FAST               3 (dt)
+
+ 344           NOP
+
+ 345   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (signed_to_unsigned, dt)
+               LOAD_ATTR               24 (type)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (unsigned_dt)
+
+ 352   L2:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (subtract)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (asarray)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (a, dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (asarray)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (b, dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+
+ 353           LOAD_CONST               2 ('unsafe')
+               LOAD_FAST_BORROW         4 (unsigned_dt)
+
+ 352           LOAD_CONST               3 (('casting', 'dtype'))
+               CALL_KW                  4
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 346           LOAD_GLOBAL             30 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       28 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 347           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               26 (subtract)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (a, b)
+               LOAD_FAST                3 (dt)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  3
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 346   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[25] = _get_bin_edges (file: numpy\lib\_histograms_impl.py) ---
+
+ 356            RESUME                   0
+
+ 378            LOAD_CONST               1 (None)
+                STORE_FAST               4 (n_equal_bins)
+
+ 379            LOAD_CONST               1 (None)
+                STORE_FAST               5 (bin_edges)
+
+ 381            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST_BORROW         1 (bins)
+                LOAD_GLOBAL              2 (str)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      285 (to L7)
+                NOT_TAKEN
+
+ 382            LOAD_FAST                1 (bins)
+                STORE_FAST               6 (bin_name)
+
+ 385            LOAD_FAST_BORROW         6 (bin_name)
+                LOAD_GLOBAL              4 (_hist_bin_selectors)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       16 (to L1)
+                NOT_TAKEN
+
+ 386            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 387            LOAD_FAST_BORROW         6 (bin_name)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (' is not a valid estimator for `bins`')
+                BUILD_STRING             2
+
+ 386            CALL                     1
+                RAISE_VARARGS            1
+
+ 388    L1:     LOAD_FAST_BORROW         3 (weights)
+                POP_JUMP_IF_NONE        12 (to L2)
+                NOT_TAKEN
+
+ 389            LOAD_GLOBAL              9 (TypeError + NULL)
+                LOAD_CONST               3 ('Automated estimation of the number of bins is not supported for weighted data')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 392    L2:     LOAD_GLOBAL             11 (_get_outer_edges + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (a, range)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (first_edge, last_edge)
+
+ 395            LOAD_FAST_BORROW         2 (range)
+                POP_JUMP_IF_NONE        61 (to L3)
+                NOT_TAKEN
+
+ 396            LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (a, first_edge)
+                COMPARE_OP             172 (>=)
+                STORE_FAST               9 (keep)
+
+ 397            LOAD_FAST_BORROW_LOAD_FAST_BORROW 144 (keep, a)
+                LOAD_FAST_BORROW         8 (last_edge)
+                COMPARE_OP              42 (<=)
+                BINARY_OP               14 (&=)
+                STORE_FAST               9 (keep)
+
+ 398            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               14 (logical_and)
+                LOAD_ATTR               17 (reduce + NULL|self)
+                LOAD_FAST_BORROW         9 (keep)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         9 (to L3)
+                NOT_TAKEN
+
+ 399            LOAD_FAST_BORROW_LOAD_FAST_BORROW 9 (a, keep)
+                BINARY_OP               26 ([])
+                STORE_FAST               0 (a)
+
+ 401    L3:     LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               18 (size)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L4)
+                NOT_TAKEN
+
+ 402            LOAD_SMALL_INT           1
+                STORE_FAST               4 (n_equal_bins)
+                EXTENDED_ARG             1
+                JUMP_FORWARD           338 (to L14)
+
+ 405    L4:     LOAD_GLOBAL              4 (_hist_bin_selectors)
+                LOAD_FAST_BORROW         6 (bin_name)
+                BINARY_OP               26 ([])
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (a, first_edge)
+                LOAD_FAST_BORROW         8 (last_edge)
+                BUILD_TUPLE              2
+                CALL                     2
+                STORE_FAST              10 (width)
+
+ 406            LOAD_FAST_BORROW        10 (width)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      112 (to L6)
+                NOT_TAKEN
+
+ 407            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               20 (issubdtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR               22 (dtype)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               24 (integer)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L5)
+                NOT_TAKEN
+                LOAD_FAST_BORROW        10 (width)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L5)
+                NOT_TAKEN
+
+ 408            LOAD_SMALL_INT           1
+                STORE_FAST              10 (width)
+
+ 409    L5:     LOAD_GLOBAL             27 (_unsigned_subtract + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (last_edge, first_edge)
+                CALL                     2
+                STORE_FAST              11 (delta)
+
+ 410            LOAD_GLOBAL             29 (int + NULL)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               30 (ceil)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (delta, width)
+                BINARY_OP               11 (/)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               4 (n_equal_bins)
+                JUMP_FORWARD           198 (to L14)
+
+ 414    L6:     LOAD_SMALL_INT           1
+                STORE_FAST               4 (n_equal_bins)
+                JUMP_FORWARD           195 (to L14)
+
+ 416    L7:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               32 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       56 (to L11)
+                NOT_TAKEN
+
+ 417            NOP
+
+ 418    L8:     LOAD_GLOBAL             34 (operator)
+                LOAD_ATTR               36 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               4 (n_equal_bins)
+
+ 422    L9:     LOAD_FAST                4 (n_equal_bins)
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       12 (to L10)
+                NOT_TAKEN
+
+ 423            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               5 ('`bins` must be positive, when an integer')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 425   L10:     LOAD_GLOBAL             11 (_get_outer_edges + NULL)
+                LOAD_FAST_LOAD_FAST      2 (a, range)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (first_edge, last_edge)
+                JUMP_FORWARD           113 (to L14)
+
+ 427   L11:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               32 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       76 (to L13)
+                NOT_TAKEN
+
+ 428            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               38 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               5 (bin_edges)
+
+ 429            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               40 (any)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                LOAD_CONST              13 (-1)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               6 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             132 (>)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L12)
+                NOT_TAKEN
+
+ 430            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 431            LOAD_CONST               7 ('`bins` must increase monotonically, when an array')
+
+ 430            CALL                     1
+                RAISE_VARARGS            1
+
+ 429   L12:     JUMP_FORWARD            11 (to L14)
+
+ 434   L13:     LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               8 ('`bins` must be 1d, when an array')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 436   L14:     LOAD_FAST_BORROW         4 (n_equal_bins)
+                POP_JUMP_IF_NONE       189 (to L17)
+                NOT_TAKEN
+
+ 440            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               42 (result_type)
+                PUSH_NULL
+                LOAD_FAST_CHECK          7 (first_edge)
+                LOAD_FAST_CHECK          8 (last_edge)
+                LOAD_FAST_BORROW         0 (a)
+                CALL                     3
+                STORE_FAST              13 (bin_type)
+
+ 441            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               20 (issubdtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW        13 (bin_type)
+                LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               24 (integer)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       28 (to L15)
+                NOT_TAKEN
+
+ 442            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               42 (result_type)
+                PUSH_NULL
+                LOAD_FAST_BORROW        13 (bin_type)
+                LOAD_GLOBAL             44 (float)
+                CALL                     2
+                STORE_FAST              13 (bin_type)
+
+ 445   L15:     LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               46 (linspace)
+                PUSH_NULL
+
+ 446            LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (first_edge, last_edge)
+                LOAD_FAST_BORROW         4 (n_equal_bins)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+
+ 447            LOAD_CONST               9 (True)
+                LOAD_FAST_BORROW        13 (bin_type)
+
+ 445            LOAD_CONST              10 (('endpoint', 'dtype'))
+                CALL_KW                  5
+                STORE_FAST               5 (bin_edges)
+
+ 448            LOAD_GLOBAL             12 (np)
+                LOAD_ATTR               40 (any)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                LOAD_CONST              13 (-1)
+                BINARY_SLICE
+                LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               6 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             172 (>=)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L16)
+                NOT_TAKEN
+
+ 449            LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 450            LOAD_CONST              11 ('Too many bins for data range. Cannot create ')
+                LOAD_FAST_BORROW         4 (n_equal_bins)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' finite-sized bins.')
+                BUILD_STRING             3
+
+ 449            CALL                     1
+                RAISE_VARARGS            1
+
+ 452   L16:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (bin_edges, first_edge)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (last_edge, n_equal_bins)
+                BUILD_TUPLE              3
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 454   L17:     LOAD_FAST_BORROW         5 (bin_edges)
+                LOAD_CONST               1 (None)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+ 419            LOAD_GLOBAL              8 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L21)
+                NOT_TAKEN
+                STORE_FAST              12 (e)
+
+ 420   L19:     LOAD_GLOBAL              9 (TypeError + NULL)
+
+ 421            LOAD_CONST               4 ('`bins` must be an integer, a string, or an array')
+
+ 420            CALL                     1
+
+ 421            LOAD_FAST               12 (e)
+
+ 420            RAISE_VARARGS            2
+
+  --   L20:     LOAD_CONST               1 (None)
+                STORE_FAST              12 (e)
+                DELETE_FAST             12 (e)
+                RERAISE                  1
+
+ 419   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L8 to L9 -> L18 [0]
+  L18 to L19 -> L22 [1] lasti
+  L19 to L20 -> L20 [1] lasti
+  L20 to L22 -> L22 [1] lasti
+
+
+# --- Nested code: const[26] = _search_sorted_inclusive (file: numpy\lib\_histograms_impl.py) ---
+
+457           RESUME                   0
+
+463           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (concatenate)
+              PUSH_NULL
+
+464           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                5 (searchsorted + NULL|self)
+              LOAD_FAST_BORROW         1 (v)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               4 (-1)
+              BINARY_SLICE
+              LOAD_CONST               2 ('left')
+              CALL                     2
+
+465           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                5 (searchsorted + NULL|self)
+              LOAD_FAST_BORROW         1 (v)
+              LOAD_CONST               4 (-1)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              LOAD_CONST               3 ('right')
+              CALL                     2
+
+463           BUILD_TUPLE              2
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[27] = _histogram_bin_edges_dispatcher (file: numpy\lib\_histograms_impl.py) ---
+
+469           RESUME                   0
+
+470           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW         3 (weights)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+
+# --- Nested code: const[28] = histogram_bin_edges (file: numpy\lib\_histograms_impl.py) ---
+
+473           RESUME                   0
+
+675           LOAD_GLOBAL              1 (_ravel_and_check_weights + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (a, weights)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    3 (a, weights)
+
+676           LOAD_GLOBAL              3 (_get_bin_edges + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (range, weights)
+              CALL                     4
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (bin_edges, _)
+
+677           LOAD_FAST_BORROW         4 (bin_edges)
+              RETURN_VALUE
+
+
+# --- Nested code: const[29] = _histogram_dispatcher (file: numpy\lib\_histograms_impl.py) ---
+
+680           RESUME                   0
+
+682           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+              LOAD_FAST_BORROW         4 (weights)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+
+# --- Nested code: const[30] = histogram (file: numpy\lib\_histograms_impl.py) ---
+
+685            RESUME                   0
+
+790            LOAD_GLOBAL              1 (_ravel_and_check_weights + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, weights)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST    4 (a, weights)
+
+792            LOAD_GLOBAL              3 (_get_bin_edges + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, bins)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (range, weights)
+               CALL                     4
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (bin_edges, uniform_bins)
+
+795            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE    38 (to L1)
+               NOT_TAKEN
+
+796            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (intp)
+               CALL                     1
+               STORE_FAST               7 (ntype)
+               JUMP_FORWARD            12 (to L2)
+
+798    L1:     LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               STORE_FAST               7 (ntype)
+
+802    L2:     LOAD_CONST               2 (65536)
+               STORE_FAST               8 (BLOCK)
+
+807            LOAD_FAST_BORROW         4 (weights)
+               LOAD_CONST               1 (None)
+               IS_OP                    0 (is)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        93 (to L3)
+               NOT_TAKEN
+               POP_TOP
+
+808            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (can_cast)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               12 (double)
+               CALL                     2
+
+807            COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        38 (to L3)
+               NOT_TAKEN
+               POP_TOP
+
+809            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (can_cast)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (weights)
+               LOAD_ATTR                6 (dtype)
+               LOAD_GLOBAL             14 (complex)
+               CALL                     2
+
+806    L3:     STORE_FAST               9 (simple_weights)
+
+812            LOAD_FAST_BORROW         6 (uniform_bins)
+               EXTENDED_ARG             2
+               POP_JUMP_IF_NONE       573 (to L10)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         9 (simple_weights)
+               TO_BOOL
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      564 (to L10)
+               NOT_TAKEN
+
+816            LOAD_FAST_BORROW         6 (uniform_bins)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  171 (first_edge, last_edge)
+               STORE_FAST              12 (n_equal_bins)
+
+819            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 199 (n_equal_bins, ntype)
+               CALL                     2
+               STORE_FAST              13 (n)
+
+822            LOAD_FAST               12 (n_equal_bins)
+               STORE_FAST              14 (norm_numerator)
+
+823            LOAD_GLOBAL             19 (_unsigned_subtract + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (last_edge, first_edge)
+               CALL                     2
+               STORE_FAST              15 (norm_denom)
+
+829            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+       L4:     EXTENDED_ARG             1
+               FOR_ITER               494 (to L9)
+               STORE_FAST              16 (i)
+
+830            LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              17 (tmp_a)
+
+831            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE     4 (to L5)
+               NOT_TAKEN
+
+832            LOAD_CONST               1 (None)
+               STORE_FAST              18 (tmp_w)
+               JUMP_FORWARD            12 (to L6)
+
+834    L5:     LOAD_FAST_BORROW         4 (weights)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              18 (tmp_w)
+
+837    L6:     LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        10 (first_edge)
+               COMPARE_OP             172 (>=)
+               STORE_FAST              19 (keep)
+
+838            LOAD_FAST_BORROW        19 (keep)
+               LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        11 (last_edge)
+               COMPARE_OP              42 (<=)
+               BINARY_OP               14 (&=)
+               STORE_FAST              19 (keep)
+
+839            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               24 (logical_and)
+               LOAD_ATTR               27 (reduce + NULL|self)
+               LOAD_FAST_BORROW        19 (keep)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        23 (to L7)
+               NOT_TAKEN
+
+840            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        19 (keep)
+               BINARY_OP               26 ([])
+               STORE_FAST              17 (tmp_a)
+
+841            LOAD_FAST_BORROW        18 (tmp_w)
+               POP_JUMP_IF_NONE        10 (to L7)
+               NOT_TAKEN
+
+842            LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_FAST_BORROW        19 (keep)
+               BINARY_OP               26 ([])
+               STORE_FAST              18 (tmp_w)
+
+847    L7:     LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_ATTR                6 (dtype)
+               LOAD_CONST               3 (False)
+               LOAD_CONST               4 (('copy',))
+               CALL_KW                  2
+               STORE_FAST              17 (tmp_a)
+
+851            LOAD_GLOBAL             19 (_unsigned_subtract + NULL)
+               LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        10 (first_edge)
+               CALL                     2
+               LOAD_FAST_BORROW        15 (norm_denom)
+               BINARY_OP               11 (/)
+
+852            LOAD_FAST_BORROW        14 (norm_numerator)
+
+851            BINARY_OP                5 (*)
+               STORE_FAST              20 (f_indices)
+
+853            LOAD_FAST_BORROW        20 (f_indices)
+               LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                8 (intp)
+               CALL                     1
+               STORE_FAST              21 (indices)
+
+854            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        12 (n_equal_bins)
+               COMPARE_OP              72 (==)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+858            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_FAST_BORROW        21 (indices)
+               BINARY_OP               26 ([])
+               COMPARE_OP               2 (<)
+               STORE_FAST              22 (decrement)
+
+859            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        22 (decrement)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+861            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               26 ([])
+               COMPARE_OP             172 (>=)
+
+862            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        12 (n_equal_bins)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               COMPARE_OP             103 (!=)
+
+861            BINARY_OP                1 (&)
+               STORE_FAST              23 (increment)
+
+863            LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        23 (increment)
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+866            LOAD_FAST_BORROW         7 (ntype)
+               LOAD_ATTR               30 (kind)
+               LOAD_CONST               5 ('c')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      120 (to L8)
+               NOT_TAKEN
+
+867            LOAD_FAST_BORROW        13 (n)
+               COPY                     1
+               LOAD_ATTR               32 (real)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_ATTR               32 (real)
+
+868            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+867            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR              16 (real)
+
+869            LOAD_FAST_BORROW        13 (n)
+               COPY                     1
+               LOAD_ATTR               36 (imag)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_ATTR               36 (imag)
+
+870            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+869            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR              18 (imag)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          447 (to L4)
+
+872    L8:     LOAD_FAST_BORROW        13 (n)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               34 (bincount)
+               PUSH_NULL
+               LOAD_FAST_BORROW        21 (indices)
+               LOAD_FAST_BORROW        18 (tmp_w)
+
+873            LOAD_FAST_BORROW        12 (n_equal_bins)
+
+872            LOAD_CONST               6 (('weights', 'minlength'))
+               CALL_KW                  3
+
+873            LOAD_ATTR               29 (astype + NULL|self)
+               LOAD_FAST_BORROW         7 (ntype)
+               CALL                     1
+
+872            BINARY_OP               13 (+=)
+               STORE_FAST              13 (n)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          497 (to L4)
+
+829    L9:     END_FOR
+               POP_ITER
+               EXTENDED_ARG             1
+               JUMP_FORWARD           323 (to L17)
+
+876   L10:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (bin_edges)
+               LOAD_ATTR               38 (shape)
+               LOAD_FAST_BORROW         7 (ntype)
+               CALL                     2
+               STORE_FAST              24 (cum_n)
+
+877            LOAD_FAST_BORROW         4 (weights)
+               POP_JUMP_IF_NOT_NONE    82 (to L13)
+               NOT_TAKEN
+
+878            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+      L11:     FOR_ITER                54 (to L12)
+               STORE_FAST              16 (i)
+
+879            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               40 (sort)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST              25 (sa)
+
+880            LOAD_FAST_BORROW        24 (cum_n)
+               LOAD_GLOBAL             43 (_search_sorted_inclusive + NULL)
+               LOAD_FAST_BORROW        25 (sa)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     2
+               BINARY_OP               13 (+=)
+               STORE_FAST              24 (cum_n)
+               JUMP_BACKWARD           56 (to L11)
+
+878   L12:     END_FOR
+               POP_ITER
+               JUMP_FORWARD           183 (to L16)
+
+882   L13:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (zeros)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         7 (ntype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              26 (zero)
+
+883            LOAD_GLOBAL             21 (_range + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               LOAD_FAST_BORROW         8 (BLOCK)
+               CALL                     3
+               GET_ITER
+      L14:     FOR_ITER               133 (to L15)
+               STORE_FAST              16 (i)
+
+884            LOAD_FAST_BORROW         0 (a)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              17 (tmp_a)
+
+885            LOAD_FAST_BORROW         4 (weights)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW        16 (i)
+               LOAD_FAST_BORROW         8 (BLOCK)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST              18 (tmp_w)
+
+886            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               44 (argsort)
+               PUSH_NULL
+               LOAD_FAST_BORROW        17 (tmp_a)
+               CALL                     1
+               STORE_FAST              27 (sorting_index)
+
+887            LOAD_FAST_BORROW        17 (tmp_a)
+               LOAD_FAST_BORROW        27 (sorting_index)
+               BINARY_OP               26 ([])
+               STORE_FAST              25 (sa)
+
+888            LOAD_FAST_BORROW        18 (tmp_w)
+               LOAD_FAST_BORROW        27 (sorting_index)
+               BINARY_OP               26 ([])
+               STORE_FAST              28 (sw)
+
+889            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               46 (concatenate)
+               PUSH_NULL
+               LOAD_FAST_BORROW        26 (zero)
+               LOAD_FAST_BORROW        28 (sw)
+               LOAD_ATTR               49 (cumsum + NULL|self)
+               CALL                     0
+               BUILD_TUPLE              2
+               CALL                     1
+               STORE_FAST              29 (cw)
+
+890            LOAD_GLOBAL             43 (_search_sorted_inclusive + NULL)
+               LOAD_FAST_BORROW        25 (sa)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     2
+               STORE_FAST              30 (bin_index)
+
+891            LOAD_FAST_BORROW        24 (cum_n)
+               LOAD_FAST_BORROW        29 (cw)
+               LOAD_FAST_BORROW        30 (bin_index)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               STORE_FAST              24 (cum_n)
+               JUMP_BACKWARD          135 (to L14)
+
+883   L15:     END_FOR
+               POP_ITER
+
+893   L16:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               50 (diff)
+               PUSH_NULL
+               LOAD_FAST_BORROW        24 (cum_n)
+               CALL                     1
+               STORE_FAST              13 (n)
+
+895   L17:     LOAD_FAST_BORROW         3 (density)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       80 (to L18)
+               NOT_TAKEN
+
+896            LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               52 (array)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               50 (diff)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (bin_edges)
+               CALL                     1
+               LOAD_GLOBAL             54 (float)
+               CALL                     2
+               STORE_FAST              31 (db)
+
+897            LOAD_FAST_BORROW        13 (n)
+               LOAD_FAST_BORROW        31 (db)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW        13 (n)
+               LOAD_ATTR               57 (sum + NULL|self)
+               CALL                     0
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW         5 (bin_edges)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+899   L18:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 213 (n, bin_edges)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+
+# --- Nested code: const[31] = _histogramdd_dispatcher (file: numpy\lib\_histograms_impl.py) ---
+
+ 902            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 904            LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_FAST_BORROW         0 (sample)
+                LOAD_CONST               0 ('shape')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L2)
+                NOT_TAKEN
+
+ 905            LOAD_FAST_BORROW         0 (sample)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD            10 (to L7)
+
+ 907    L2:     LOAD_FAST                0 (sample)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+
+ 908    L7:     LOAD_GLOBAL              2 (contextlib)
+                LOAD_ATTR                4 (suppress)
+                PUSH_NULL
+                LOAD_GLOBAL              6 (TypeError)
+                CALL                     1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L8:     POP_TOP
+
+ 909            LOAD_FAST                1 (bins)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L9:     SEND                     3 (to L12)
+       L10:     YIELD_VALUE              1
+       L11:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L9)
+       L12:     END_SEND
+                POP_TOP
+
+ 908   L13:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     3
+                POP_TOP
+
+ 910   L14:     LOAD_FAST_BORROW         4 (weights)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 907   L15:     CLEANUP_THROW
+       L16:     JUMP_BACKWARD_NO_INTERRUPT 63 (to L6)
+
+ 909   L17:     CLEANUP_THROW
+       L18:     JUMP_BACKWARD_NO_INTERRUPT 20 (to L12)
+
+ 908   L19:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L20)
+                NOT_TAKEN
+                RERAISE                  2
+       L20:     POP_TOP
+       L21:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 26 (to L14)
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L23:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L23 [0] lasti
+  L4 to L5 -> L15 [2]
+  L5 to L8 -> L23 [0] lasti
+  L8 to L10 -> L19 [2] lasti
+  L10 to L11 -> L17 [4]
+  L11 to L13 -> L19 [2] lasti
+  L13 to L16 -> L23 [0] lasti
+  L17 to L18 -> L19 [2] lasti
+  L19 to L21 -> L22 [4] lasti
+  L21 to L23 -> L23 [0] lasti
+
+
+# --- Nested code: const[32] = histogramdd (file: numpy\lib\_histograms_impl.py) ---
+
+  --            MAKE_CELL                0 (sample)
+                MAKE_CELL               22 (edges)
+
+ 913            RESUME                   0
+
+ 981            NOP
+
+ 983    L1:     LOAD_DEREF               0 (sample)
+                LOAD_ATTR                0 (shape)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (N, D)
+
+ 989    L2:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               12 (empty)
+                PUSH_NULL
+                LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               14 (intp)
+                CALL                     2
+                STORE_FAST               7 (nbin)
+
+ 990            LOAD_FAST_BORROW         6 (D)
+                LOAD_CONST               1 (None)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_DEREF             22 (edges)
+
+ 991            LOAD_FAST_BORROW         6 (D)
+                LOAD_CONST               1 (None)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_FAST               8 (dedges)
+
+ 992            LOAD_FAST_BORROW         4 (weights)
+                POP_JUMP_IF_NONE        23 (to L3)
+                NOT_TAKEN
+
+ 993            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               16 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         4 (weights)
+                CALL                     1
+                STORE_FAST               4 (weights)
+
+ 995    L3:     NOP
+
+ 996    L4:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW         1 (bins)
+                CALL                     1
+                STORE_FAST               9 (M)
+
+ 997            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (M, D)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L5)
+                NOT_TAKEN
+
+ 998            LOAD_GLOBAL              5 (ValueError + NULL)
+
+ 999            LOAD_CONST               2 ('The dimension of bins must be equal to the dimension of the sample x.')
+
+ 998            CALL                     1
+                RAISE_VARARGS            1
+
+ 997    L5:     NOP
+
+1006    L6:     LOAD_FAST_BORROW         2 (range)
+                POP_JUMP_IF_NOT_NONE    11 (to L7)
+                NOT_TAKEN
+
+1007            LOAD_CONST              16 ((None,))
+                LOAD_FAST_BORROW         6 (D)
+                BINARY_OP                5 (*)
+                STORE_FAST               2 (range)
+                JUMP_FORWARD            27 (to L8)
+
+1008    L7:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_FAST_BORROW         2 (range)
+                CALL                     1
+                LOAD_FAST_BORROW         6 (D)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L8)
+                NOT_TAKEN
+
+1009            LOAD_GLOBAL              5 (ValueError + NULL)
+                LOAD_CONST               3 ('range argument must have one entry per dimension')
+                CALL                     1
+                RAISE_VARARGS            1
+
+1012    L8:     LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+        L9:     EXTENDED_ARG             1
+                FOR_ITER               365 (to L17)
+                STORE_FAST              10 (i)
+
+1013            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               24 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      121 (to L13)
+                NOT_TAKEN
+
+1014            LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       16 (to L10)
+                NOT_TAKEN
+
+1015            LOAD_GLOBAL              5 (ValueError + NULL)
+
+1016            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (']` must be positive, when an integer')
+                BUILD_STRING             3
+
+1015            CALL                     1
+                RAISE_VARARGS            1
+
+1017   L10:     LOAD_GLOBAL             27 (_get_outer_edges + NULL)
+                LOAD_DEREF               0 (sample)
+                LOAD_CONST               6 (slice(None, None, None))
+                LOAD_FAST_BORROW        10 (i)
+                BUILD_TUPLE              2
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 42 (range, i)
+                BINARY_OP               26 ([])
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (smin, smax)
+
+1018            NOP
+
+1019   L11:     LOAD_GLOBAL             28 (operator)
+                LOAD_ATTR               30 (index)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              13 (n)
+
+1026   L12:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               32 (linspace)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    188 (smin, smax)
+                LOAD_FAST               13 (n)
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                CALL                     3
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST               10 (i)
+                STORE_SUBSCR
+                JUMP_FORWARD           150 (to L16)
+
+1027   L13:     LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               24 (ndim)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      103 (to L15)
+                NOT_TAKEN
+
+1028            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               16 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 26 (bins, i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                STORE_SUBSCR
+
+1029            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               34 (any)
+                PUSH_NULL
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST               1 (None)
+                LOAD_CONST              17 (-1)
+                BINARY_SLICE
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST               8 (slice(1, None, None))
+                BINARY_OP               26 ([])
+                COMPARE_OP             132 (>)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L14)
+                NOT_TAKEN
+
+1030            LOAD_GLOBAL              5 (ValueError + NULL)
+
+1031            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (']` must be monotonically increasing, when an array')
+                BUILD_STRING             3
+
+1030            CALL                     1
+                RAISE_VARARGS            1
+
+1029   L14:     JUMP_FORWARD            15 (to L16)
+
+1033   L15:     LOAD_GLOBAL              5 (ValueError + NULL)
+
+1034            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST_BORROW        10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (']` must be a scalar or 1d array')
+                BUILD_STRING             3
+
+1033            CALL                     1
+                RAISE_VARARGS            1
+
+1036   L16:     LOAD_GLOBAL             19 (len + NULL)
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (nbin, i)
+                STORE_SUBSCR
+
+1037            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               36 (diff)
+                PUSH_NULL
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (dedges, i)
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          368 (to L9)
+
+1012   L17:     END_FOR
+                POP_ITER
+
+1040            LOAD_GLOBAL             38 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       33 (to L20)
+                NOT_TAKEN
+                POP_TOP
+                BUILD_LIST               0
+                LOAD_FAST_BORROW        22 (edges)
+                LOAD_FAST_BORROW         0 (sample)
+                BUILD_TUPLE              2
+                LOAD_CONST              11 (<code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1043            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+
+1040            CALL                     0
+       L18:     FOR_ITER                 3 (to L19)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L18)
+       L19:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            26 (to L21)
+       L20:     PUSH_NULL
+                LOAD_FAST_BORROW        22 (edges)
+                LOAD_FAST_BORROW         0 (sample)
+                BUILD_TUPLE              2
+                LOAD_CONST              11 (<code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1043            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+
+1040            CALL                     0
+                CALL                     1
+       L21:     STORE_FAST              15 (Ncount)
+
+1049            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+       L22:     FOR_ITER                58 (to L23)
+                STORE_FAST              10 (i)
+
+1051            LOAD_DEREF               0 (sample)
+                LOAD_CONST               6 (slice(None, None, None))
+                LOAD_FAST_BORROW        10 (i)
+                BUILD_TUPLE              2
+                BINARY_OP               26 ([])
+                LOAD_DEREF              22 (edges)
+                LOAD_FAST_BORROW        10 (i)
+                BINARY_OP               26 ([])
+                LOAD_CONST              17 (-1)
+                BINARY_OP               26 ([])
+                COMPARE_OP              72 (==)
+                STORE_FAST              16 (on_edge)
+
+1053            LOAD_FAST_BORROW_LOAD_FAST_BORROW 250 (Ncount, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW        16 (on_edge)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               23 (-=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD           60 (to L22)
+
+1049   L23:     END_FOR
+                POP_ITER
+
+1057            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               40 (ravel_multi_index)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 247 (Ncount, nbin)
+                CALL                     2
+                STORE_FAST              17 (xy)
+
+1061            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               42 (bincount)
+                PUSH_NULL
+                LOAD_FAST_BORROW        17 (xy)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 71 (weights, nbin)
+                LOAD_ATTR               45 (prod + NULL|self)
+                CALL                     0
+                LOAD_CONST              12 (('minlength',))
+                CALL_KW                  3
+                STORE_FAST              18 (hist)
+
+1064            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               47 (reshape + NULL|self)
+                LOAD_FAST_BORROW         7 (nbin)
+                CALL                     1
+                STORE_FAST              18 (hist)
+
+1067            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               49 (astype + NULL|self)
+                LOAD_GLOBAL             50 (float)
+                LOAD_CONST              13 ('safe')
+                LOAD_CONST              14 (('casting',))
+                CALL_KW                  2
+                STORE_FAST              18 (hist)
+
+1070            LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL             53 (slice + NULL)
+                LOAD_SMALL_INT           1
+                LOAD_CONST              17 (-1)
+                CALL                     2
+                BUILD_TUPLE              1
+                BINARY_OP                5 (*)
+                STORE_FAST              19 (core)
+
+1071            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW        19 (core)
+                BINARY_OP               26 ([])
+                STORE_FAST              18 (hist)
+
+1073            LOAD_FAST_BORROW         3 (density)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      119 (to L26)
+                NOT_TAKEN
+
+1075            LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR               55 (sum + NULL|self)
+                CALL                     0
+                STORE_FAST              20 (s)
+
+1076            LOAD_GLOBAL             23 (_range + NULL)
+                LOAD_FAST_BORROW         6 (D)
+                CALL                     1
+                GET_ITER
+       L24:     FOR_ITER                78 (to L25)
+                STORE_FAST              10 (i)
+
+1077            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR               56 (ones)
+                PUSH_NULL
+                LOAD_FAST_BORROW         6 (D)
+                LOAD_GLOBAL             58 (int)
+                CALL                     2
+                STORE_FAST              21 (shape)
+
+1078            LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (nbin, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           2
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        21 (shape)
+                LOAD_FAST_BORROW        10 (i)
+                STORE_SUBSCR
+
+1079            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (dedges, i)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               47 (reshape + NULL|self)
+                LOAD_FAST_BORROW        21 (shape)
+                CALL                     1
+                BINARY_OP               11 (/)
+                STORE_FAST              18 (hist)
+                JUMP_BACKWARD           80 (to L24)
+
+1076   L25:     END_FOR
+                POP_ITER
+
+1080            LOAD_FAST_BORROW        18 (hist)
+                LOAD_FAST_BORROW        20 (s)
+                BINARY_OP               24 (/=)
+                STORE_FAST              18 (hist)
+
+1082   L26:     LOAD_FAST_BORROW        18 (hist)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         7 (nbin)
+                LOAD_SMALL_INT           2
+                BINARY_OP               10 (-)
+                COMPARE_OP             103 (!=)
+                LOAD_ATTR               35 (any + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L27)
+                NOT_TAKEN
+
+1083            LOAD_GLOBAL             61 (RuntimeError + NULL)
+
+1084            LOAD_CONST              15 ('Internal Shape Error')
+
+1083            CALL                     1
+                RAISE_VARARGS            1
+
+1085   L27:     LOAD_FAST_BORROW        18 (hist)
+                LOAD_DEREF              22 (edges)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L28:     PUSH_EXC_INFO
+
+ 984            LOAD_GLOBAL              2 (AttributeError)
+                LOAD_GLOBAL              4 (ValueError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       51 (to L30)
+                NOT_TAKEN
+                POP_TOP
+
+ 986            LOAD_GLOBAL              6 (np)
+                LOAD_ATTR                8 (atleast_2d)
+                PUSH_NULL
+                LOAD_DEREF               0 (sample)
+                CALL                     1
+                LOAD_ATTR               10 (T)
+                STORE_DEREF              0 (sample)
+
+ 987            LOAD_DEREF               0 (sample)
+                LOAD_ATTR                0 (shape)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (N, D)
+       L29:     POP_EXCEPT
+                EXTENDED_ARG             4
+                JUMP_BACKWARD_NO_INTERRUPT 1056 (to L2)
+
+ 984   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+1001            LOAD_GLOBAL             20 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       14 (to L34)
+                NOT_TAKEN
+                POP_TOP
+
+1003            LOAD_FAST_LOAD_FAST     97 (D, bins)
+                BUILD_LIST               1
+                BINARY_OP                5 (*)
+                STORE_FAST               1 (bins)
+       L33:     POP_EXCEPT
+                EXTENDED_ARG             3
+                JUMP_BACKWARD_NO_INTERRUPT 970 (to L6)
+
+1001   L34:     RERAISE                  0
+
+  --   L35:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L36:     PUSH_EXC_INFO
+
+1021            LOAD_GLOBAL             20 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       22 (to L39)
+                NOT_TAKEN
+                STORE_FAST              14 (e)
+
+1022   L37:     LOAD_GLOBAL             21 (TypeError + NULL)
+
+1023            LOAD_CONST               4 ('`bins[')
+                LOAD_FAST               10 (i)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (']` must be an integer, when a scalar')
+                BUILD_STRING             3
+
+1022            CALL                     1
+
+1024            LOAD_FAST               14 (e)
+
+1022            RAISE_VARARGS            2
+
+  --   L38:     LOAD_CONST               1 (None)
+                STORE_FAST              14 (e)
+                DELETE_FAST             14 (e)
+                RERAISE                  1
+
+1021   L39:     RERAISE                  0
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L28 [0]
+  L4 to L5 -> L32 [0]
+  L11 to L12 -> L36 [1]
+  L28 to L29 -> L31 [1] lasti
+  L30 to L31 -> L31 [1] lasti
+  L32 to L33 -> L35 [1] lasti
+  L34 to L35 -> L35 [1] lasti
+  L36 to L37 -> L40 [2] lasti
+  L37 to L38 -> L38 [2] lasti
+  L38 to L40 -> L40 [2] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9594d50, file "numpy\lib\_histograms_impl.py", line 1040>:
+  --           COPY_FREE_VARS           2
+
+1040           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+1043   L2:     FOR_ITER                46 (to L3)
+               STORE_FAST               1 (i)
+
+1042           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (searchsorted)
+               PUSH_NULL
+               LOAD_DEREF               2 (edges)
+               LOAD_FAST_BORROW         1 (i)
+               BINARY_OP               26 ([])
+               LOAD_DEREF               3 (sample)
+               LOAD_CONST               0 (slice(None, None, None))
+               LOAD_FAST_BORROW         1 (i)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+               LOAD_CONST               1 ('right')
+               LOAD_CONST               2 (('side',))
+               CALL_KW                  3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           48 (to L2)
+
+1043   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

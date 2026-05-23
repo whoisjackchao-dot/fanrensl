@@ -1,0 +1,4524 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/getlimits.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\getlimits.py
+
+# Constants:
+#   0: 'Machine limits for Float32 and Float64 and (long double) if available...\n\n'
+#   1: 'finfo'
+#   2: 'iinfo'
+#   3: None
+#   4: ('set_module',)
+#   5: ('numeric',)
+#   6: ('numerictypes',)
+#   7: ('MachAr',)
+#   8: ('array', 'inf', 'nan')
+#   9: ('exp2', 'isnan', 'log10', 'nextafter')
+#   10: <code object _fr0 at 0x7987c997bcc0, file "numpy\_core\getlimits.py", line 18>
+#   11: <code object _fr1 at 0x7987c95da040, file "numpy\_core\getlimits.py", line 26>
+#   12: <code object MachArLike at 0x7987c95811b0, file "numpy\_core\getlimits.py", line 34>
+#   13: 'MachArLike'
+#   14: 'numpy {} precision floating point number'
+#   15: 'itype'
+#   16: 'fmt'
+#   17: '%24.16e'
+#   18: 'title'
+#   19: 'double'
+#   20: '%15.7e'
+#   21: 'single'
+#   22: '%s'
+#   23: 'long double'
+#   24: '%12.5e'
+#   25: 'half'
+#   26: <code object _register_type at 0x7987c94866a0, file "numpy\_core\getlimits.py", line 161>
+#   27: <code object _register_known_types at 0x128eb2b0, file "numpy\_core\getlimits.py", line 168>
+#   28: <code object _get_machar at 0x128e8aa0, file "numpy\_core\getlimits.py", line 313>
+#   29: <code object _discovered_machar at 0x7987c95834b0, file "numpy\_core\getlimits.py", line 371>
+#   30: 'numpy'
+#   31: <code object finfo at 0x7987c98fd370, file "numpy\_core\getlimits.py", line 385>
+#   32: <code object iinfo at 0x7987c98fdbb0, file "numpy\_core\getlimits.py", line 640>
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: types
+#   3: warnings
+#   4: numpy._utils
+#   5: set_module
+#   6: 
+#   7: numeric
+#   8: numerictypes
+#   9: ntypes
+#   10: _machar
+#   11: MachAr
+#   12: array
+#   13: inf
+#   14: nan
+#   15: umath
+#   16: exp2
+#   17: isnan
+#   18: log10
+#   19: nextafter
+#   20: _fr0
+#   21: _fr1
+#   22: MachArLike
+#   23: csingle
+#   24: single
+#   25: complex128
+#   26: float64
+#   27: clongdouble
+#   28: longdouble
+#   29: _convert_to_float
+#   30: _title_fmt
+#   31: double
+#   32: int64
+#   33: format
+#   34: int32
+#   35: longlong
+#   36: half
+#   37: int16
+#   38: _MACHAR_PARAMS
+#   39: _KNOWN_TYPES
+#   40: _register_type
+#   41: _float_ma
+#   42: _register_known_types
+#   43: _get_machar
+#   44: _discovered_machar
+#   45: finfo
+#   46: iinfo
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Machine limits for Float32 and Float64 and (long double) if available...\n\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_CONST               1 ('finfo')
+              LOAD_CONST               2 ('iinfo')
+              BUILD_LIST               2
+              STORE_NAME               1 (__all__)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (types)
+              STORE_NAME               2 (types)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (warnings)
+              STORE_NAME               3 (warnings)
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('set_module',))
+              IMPORT_NAME              4 (numpy._utils)
+              IMPORT_FROM              5 (set_module)
+              STORE_NAME               5 (set_module)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('numeric',))
+              IMPORT_NAME              6
+              IMPORT_FROM              7 (numeric)
+              STORE_NAME               7 (numeric)
+              POP_TOP
+
+ 12           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('numerictypes',))
+              IMPORT_NAME              6
+              IMPORT_FROM              8 (numerictypes)
+              STORE_NAME               9 (ntypes)
+              POP_TOP
+
+ 13           LOAD_SMALL_INT           1
+              LOAD_CONST               7 (('MachAr',))
+              IMPORT_NAME             10 (_machar)
+              IMPORT_FROM             11 (MachAr)
+              STORE_NAME              11 (MachAr)
+              POP_TOP
+
+ 14           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('array', 'inf', 'nan'))
+              IMPORT_NAME              7 (numeric)
+              IMPORT_FROM             12 (array)
+              STORE_NAME              12 (array)
+              IMPORT_FROM             13 (inf)
+              STORE_NAME              13 (inf)
+              IMPORT_FROM             14 (nan)
+              STORE_NAME              14 (nan)
+              POP_TOP
+
+ 15           LOAD_SMALL_INT           1
+              LOAD_CONST               9 (('exp2', 'isnan', 'log10', 'nextafter'))
+              IMPORT_NAME             15 (umath)
+              IMPORT_FROM             16 (exp2)
+              STORE_NAME              16 (exp2)
+              IMPORT_FROM             17 (isnan)
+              STORE_NAME              17 (isnan)
+              IMPORT_FROM             18 (log10)
+              STORE_NAME              18 (log10)
+              IMPORT_FROM             19 (nextafter)
+              STORE_NAME              19 (nextafter)
+              POP_TOP
+
+ 18           LOAD_CONST              10 (<code object _fr0 at 0x7987c997bcc0, file "numpy\_core\getlimits.py", line 18>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_fr0)
+
+ 26           LOAD_CONST              11 (<code object _fr1 at 0x7987c95da040, file "numpy\_core\getlimits.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (_fr1)
+
+ 34           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object MachArLike at 0x7987c95811b0, file "numpy\_core\getlimits.py", line 34>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('MachArLike')
+              CALL                     2
+              STORE_NAME              22 (MachArLike)
+
+125           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               46 (csingle)
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               48 (single)
+
+126           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               50 (complex128)
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               52 (float64)
+
+127           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               54 (clongdouble)
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               56 (longdouble)
+
+124           BUILD_MAP                3
+              STORE_NAME              29 (_convert_to_float)
+
+131           LOAD_CONST              14 ('numpy {} precision floating point number')
+              STORE_NAME              30 (_title_fmt)
+
+133           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               62 (double)
+
+134           LOAD_CONST              15 ('itype')
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               64 (int64)
+
+135           LOAD_CONST              16 ('fmt')
+              LOAD_CONST              17 ('%24.16e')
+
+136           LOAD_CONST              18 ('title')
+              LOAD_NAME               30 (_title_fmt)
+              LOAD_ATTR               67 (format + NULL|self)
+              LOAD_CONST              19 ('double')
+              CALL                     1
+
+133           BUILD_MAP                3
+
+137           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               48 (single)
+
+138           LOAD_CONST              15 ('itype')
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               68 (int32)
+
+139           LOAD_CONST              16 ('fmt')
+              LOAD_CONST              20 ('%15.7e')
+
+140           LOAD_CONST              18 ('title')
+              LOAD_NAME               30 (_title_fmt)
+              LOAD_ATTR               67 (format + NULL|self)
+              LOAD_CONST              21 ('single')
+              CALL                     1
+
+137           BUILD_MAP                3
+
+141           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               56 (longdouble)
+
+142           LOAD_CONST              15 ('itype')
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               70 (longlong)
+
+143           LOAD_CONST              16 ('fmt')
+              LOAD_CONST              22 ('%s')
+
+144           LOAD_CONST              18 ('title')
+              LOAD_NAME               30 (_title_fmt)
+              LOAD_ATTR               67 (format + NULL|self)
+              LOAD_CONST              23 ('long double')
+              CALL                     1
+
+141           BUILD_MAP                3
+
+145           LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               72 (half)
+
+146           LOAD_CONST              15 ('itype')
+              LOAD_NAME                9 (ntypes)
+              LOAD_ATTR               74 (int16)
+
+147           LOAD_CONST              16 ('fmt')
+              LOAD_CONST              24 ('%12.5e')
+
+148           LOAD_CONST              18 ('title')
+              LOAD_NAME               30 (_title_fmt)
+              LOAD_ATTR               67 (format + NULL|self)
+              LOAD_CONST              25 ('half')
+              CALL                     1
+
+145           BUILD_MAP                3
+
+132           BUILD_MAP                4
+              STORE_NAME              38 (_MACHAR_PARAMS)
+
+160           BUILD_MAP                0
+              STORE_NAME              39 (_KNOWN_TYPES)
+
+161           LOAD_CONST              26 (<code object _register_type at 0x7987c94866a0, file "numpy\_core\getlimits.py", line 161>)
+              MAKE_FUNCTION
+              STORE_NAME              40 (_register_type)
+
+165           BUILD_MAP                0
+              STORE_NAME              41 (_float_ma)
+
+168           LOAD_CONST              27 (<code object _register_known_types at 0x128eb2b0, file "numpy\_core\getlimits.py", line 168>)
+              MAKE_FUNCTION
+              STORE_NAME              42 (_register_known_types)
+
+313           LOAD_CONST              28 (<code object _get_machar at 0x128e8aa0, file "numpy\_core\getlimits.py", line 313>)
+              MAKE_FUNCTION
+              STORE_NAME              43 (_get_machar)
+
+371           LOAD_CONST              29 (<code object _discovered_machar at 0x7987c95834b0, file "numpy\_core\getlimits.py", line 371>)
+              MAKE_FUNCTION
+              STORE_NAME              44 (_discovered_machar)
+
+385           LOAD_NAME                5 (set_module)
+              PUSH_NULL
+              LOAD_CONST              30 ('numpy')
+              CALL                     1
+
+386           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              31 (<code object finfo at 0x7987c98fd370, file "numpy\_core\getlimits.py", line 385>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('finfo')
+              CALL                     2
+
+385           CALL                     0
+
+386           STORE_NAME              45 (finfo)
+
+640           LOAD_NAME                5 (set_module)
+              PUSH_NULL
+              LOAD_CONST              30 ('numpy')
+              CALL                     1
+
+641           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              32 (<code object iinfo at 0x7987c98fdbb0, file "numpy\_core\getlimits.py", line 640>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('iinfo')
+              CALL                     2
+
+640           CALL                     0
+
+641           STORE_NAME              46 (iinfo)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _fr0 at 0x7987c997bcc0, file "numpy\_core\getlimits.py", line 18>:
+ 18           RESUME                   0
+
+ 20           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+ 21           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                3 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+ 22           LOAD_CONST               1 ((1,))
+              LOAD_FAST_BORROW         0 (a)
+              STORE_ATTR               2 (shape)
+
+ 23   L1:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+Disassembly of <code object _fr1 at 0x7987c95da040, file "numpy\_core\getlimits.py", line 26>:
+ 26           RESUME                   0
+
+ 28           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+ 29           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                3 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+ 30           LOAD_CONST               1 (())
+              LOAD_FAST_BORROW         0 (a)
+              STORE_ATTR               2 (shape)
+
+ 31   L1:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+Disassembly of <code object MachArLike at 0x7987c95811b0, file "numpy\_core\getlimits.py", line 34>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  34           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MachArLike')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          34
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  35           LOAD_CONST               1 ('Object to simulate MachAr instance ')
+               STORE_NAME               4 (__doc__)
+
+  36           LOAD_CONST               2 ('smallest_subnormal')
+
+  37           LOAD_CONST               3 (None)
+
+  36           BUILD_MAP                1
+               LOAD_CONST               4 (<code object __init__ at 0x128dea60, file "numpy\_core\getlimits.py", line 36>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               5 (__init__)
+
+  64           LOAD_NAME                6 (property)
+
+  65           LOAD_CONST               5 (<code object smallest_subnormal at 0x7987c95ffb90, file "numpy\_core\getlimits.py", line 64>)
+               MAKE_FUNCTION
+
+  64           CALL                     0
+
+  65           STORE_NAME               7 (smallest_subnormal)
+
+  88           LOAD_NAME                6 (property)
+
+  89           LOAD_CONST               6 (<code object _str_smallest_subnormal at 0x7987c942cad0, file "numpy\_core\getlimits.py", line 88>)
+               MAKE_FUNCTION
+
+  88           CALL                     0
+
+  89           STORE_NAME               8 (_str_smallest_subnormal)
+
+  93           LOAD_CONST               7 (<code object _float_to_float at 0x7987c95cfaa0, file "numpy\_core\getlimits.py", line 93>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (_float_to_float)
+
+ 103           LOAD_CONST               8 (<code object _float_conv at 0x7987c9553430, file "numpy\_core\getlimits.py", line 103>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (_float_conv)
+
+ 113           LOAD_CONST               9 (<code object _float_to_str at 0x7987c9595290, file "numpy\_core\getlimits.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_float_to_str)
+               LOAD_CONST              10 (('_smallest_subnormal', '_str_eps', '_str_epsneg', '_str_resolution', '_str_smallest_normal', '_str_xmax', '_str_xmin', 'eps', 'epsilon', 'epsneg', 'ftype', 'huge', 'ibeta', 'params', 'precision', 'resolution', 'smallest_normal', 'tiny', 'title', 'xmax', 'xmin'))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128dea60, file "numpy\_core\getlimits.py", line 36>:
+ 36           RESUME                   0
+
+ 38           LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+              LOAD_FAST_BORROW         1 (ftype)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (params)
+
+ 39           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (ftype, self)
+              STORE_ATTR               2 (ftype)
+
+ 40           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (params)
+              LOAD_CONST               0 ('title')
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (title)
+
+ 42           LOAD_FAST_BORROW         7 (smallest_subnormal)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        61 (to L1)
+              NOT_TAKEN
+
+ 43           LOAD_GLOBAL              9 (nextafter + NULL)
+
+ 44           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (ftype + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (ftype + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (ftype)
+
+ 43           LOAD_CONST               1 (('dtype',))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_smallest_subnormal)
+              JUMP_FORWARD             6 (to L2)
+
+ 46   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (smallest_subnormal, self)
+              STORE_ATTR               5 (_smallest_subnormal)
+
+ 47   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         2 (eps)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (epsilon)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (eps)
+
+ 48           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         3 (epsneg)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (epsneg)
+
+ 49           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         4 (huge)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (xmax)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (huge)
+
+ 50           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         5 (tiny)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (xmin)
+
+ 51           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         5 (tiny)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              13 (smallest_normal)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              14 (tiny)
+
+ 52           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (params)
+              LOAD_CONST               2 ('itype')
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (ibeta)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (ibeta)
+
+ 53           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               32 (__dict__)
+              LOAD_ATTR               35 (update + NULL|self)
+              LOAD_FAST_BORROW         8 (kwargs)
+              CALL                     1
+              POP_TOP
+
+ 54           LOAD_GLOBAL             37 (int + NULL)
+              LOAD_GLOBAL             39 (log10 + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (eps)
+              CALL                     1
+              UNARY_NEGATIVE
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              20 (precision)
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+
+ 56           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               43 (_float_conv + NULL|self)
+              LOAD_SMALL_INT          10
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (precision)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+ 55           CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              22 (resolution)
+
+ 57           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (eps)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              24 (_str_eps)
+
+ 58           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (epsneg)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              25 (_str_epsneg)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (xmin)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              26 (_str_xmin)
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (xmax)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              27 (_str_xmax)
+
+ 61           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               44 (resolution)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              28 (_str_resolution)
+
+ 62           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (xmin)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              29 (_str_smallest_normal)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object smallest_subnormal at 0x7987c95ffb90, file "numpy\_core\getlimits.py", line 64>:
+ 64           RESUME                   0
+
+ 80           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_smallest_subnormal)
+              STORE_FAST               1 (value)
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (ftype + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              LOAD_FAST_BORROW         1 (value)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       44 (to L1)
+              NOT_TAKEN
+
+ 82           LOAD_GLOBAL              4 (warnings)
+              LOAD_ATTR                6 (warn)
+              PUSH_NULL
+
+ 83           LOAD_CONST               1 ('The value of the smallest subnormal for ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ftype)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' type is zero.')
+              BUILD_STRING             3
+
+ 84           LOAD_GLOBAL              8 (UserWarning)
+              LOAD_SMALL_INT           2
+
+ 82           LOAD_CONST               3 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 86   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _str_smallest_subnormal at 0x7987c942cad0, file "numpy\_core\getlimits.py", line 88>:
+ 88           RESUME                   0
+
+ 91           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (smallest_subnormal)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _float_to_float at 0x7987c95cfaa0, file "numpy\_core\getlimits.py", line 93>:
+ 93           RESUME                   0
+
+101           LOAD_GLOBAL              1 (_fr1 + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_float_conv + NULL|self)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _float_conv at 0x7987c9553430, file "numpy\_core\getlimits.py", line 103>:
+103           RESUME                   0
+
+111           LOAD_GLOBAL              1 (array + NULL)
+              LOAD_FAST_BORROW         1 (value)
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ftype)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _float_to_str at 0x7987c9595290, file "numpy\_core\getlimits.py", line 113>:
+113           RESUME                   0
+
+121           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (params)
+              LOAD_CONST               1 ('fmt')
+              BINARY_OP               26 ([])
+              LOAD_GLOBAL              3 (array + NULL)
+              LOAD_GLOBAL              5 (_fr0 + NULL)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ftype)
+              CALL                     2
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object _register_type at 0x7987c94866a0, file "numpy\_core\getlimits.py", line 161>:
+161           RESUME                   0
+
+162           LOAD_FAST_BORROW         0 (machar)
+              LOAD_GLOBAL              0 (_KNOWN_TYPES)
+              LOAD_FAST_BORROW         1 (bytepat)
+              STORE_SUBSCR
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _register_known_types at 0x128eb2b0, file "numpy\_core\getlimits.py", line 168>:
+ 168            RESUME                   0
+
+ 171            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR                2 (float16)
+                STORE_FAST               0 (f16)
+
+ 172            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+
+ 173            LOAD_CONST              20 (-10)
+
+ 174            LOAD_CONST              21 (-11)
+
+ 175            LOAD_CONST              22 (-14)
+
+ 176            LOAD_SMALL_INT          16
+
+ 177            LOAD_SMALL_INT          10
+
+ 178            LOAD_SMALL_INT           5
+
+ 179            LOAD_SMALL_INT           2
+
+ 180            LOAD_SMALL_INT           5
+
+ 181            LOAD_SMALL_INT           0
+
+ 182            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              20 (-10)
+                CALL                     1
+                CALL                     1
+
+ 183            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              21 (-11)
+                CALL                     1
+                CALL                     1
+
+ 184            LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST               1 (65504)
+                CALL                     1
+
+ 185            LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              23 (6.103515625e-05)
+                CALL                     1
+
+ 172            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               1 (float16_ma)
+
+ 186            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         1 (float16_ma)
+                LOAD_CONST               3 (b'f\xae')
+                CALL                     2
+                POP_TOP
+
+ 187            LOAD_FAST_BORROW         1 (float16_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          16
+                STORE_SUBSCR
+
+ 190            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               12 (float32)
+                STORE_FAST               2 (f32)
+
+ 191            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+
+ 192            LOAD_CONST              24 (-23)
+
+ 193            LOAD_CONST              25 (-24)
+
+ 194            LOAD_CONST              26 (-126)
+
+ 195            LOAD_SMALL_INT         128
+
+ 196            LOAD_SMALL_INT          23
+
+ 197            LOAD_SMALL_INT           8
+
+ 198            LOAD_SMALL_INT           2
+
+ 199            LOAD_SMALL_INT           5
+
+ 200            LOAD_SMALL_INT           0
+
+ 201            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              24 (-23)
+                CALL                     1
+                CALL                     1
+
+ 202            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              25 (-24)
+                CALL                     1
+                CALL                     1
+
+ 203            LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              27 (0.9999999403953552)
+                LOAD_SMALL_INT           2
+                LOAD_SMALL_INT         128
+                BINARY_OP                8 (**)
+                BINARY_OP                5 (*)
+                CALL                     1
+
+ 204            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              26 (-126)
+                CALL                     1
+                CALL                     1
+
+ 191            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               3 (float32_ma)
+
+ 205            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         3 (float32_ma)
+                LOAD_CONST               4 (b'\xcd\xcc\xcc\xbd')
+                CALL                     2
+                POP_TOP
+
+ 206            LOAD_FAST_BORROW         3 (float32_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          32
+                STORE_SUBSCR
+
+ 209            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               14 (float64)
+                STORE_FAST               4 (f64)
+
+ 210            LOAD_CONST              28 (1.1102230246251565e-16)
+                STORE_FAST               5 (epsneg_f64)
+
+ 211            LOAD_CONST              29 (2.2250738585072014e-308)
+                STORE_FAST               6 (tiny_f64)
+
+ 212            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         4 (f64)
+
+ 213            LOAD_CONST              30 (-52)
+
+ 214            LOAD_CONST              31 (-53)
+
+ 215            LOAD_CONST              32 (-1022)
+
+ 216            LOAD_CONST               5 (1024)
+
+ 217            LOAD_SMALL_INT          52
+
+ 218            LOAD_SMALL_INT          11
+
+ 219            LOAD_SMALL_INT           2
+
+ 220            LOAD_SMALL_INT           5
+
+ 221            LOAD_SMALL_INT           0
+
+ 222            LOAD_CONST              33 (2.220446049250313e-16)
+
+ 223            LOAD_FAST_BORROW         5 (epsneg_f64)
+
+ 224            LOAD_CONST               6 (1.0)
+                LOAD_FAST_BORROW         5 (epsneg_f64)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW         6 (tiny_f64)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         4 (f64)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+
+ 225            LOAD_FAST_BORROW         6 (tiny_f64)
+
+ 212            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               7 (float64_ma)
+
+ 226            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         7 (float64_ma)
+                LOAD_CONST               7 (b'\x9a\x99\x99\x99\x99\x99\xb9\xbf')
+                CALL                     2
+                POP_TOP
+
+ 227            LOAD_FAST_BORROW         7 (float64_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          64
+                STORE_SUBSCR
+
+ 230            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               16 (longdouble)
+                STORE_FAST               8 (ld)
+
+ 231            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              34 (-113)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               9 (epsneg_f128)
+
+ 232            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              35 (-16382)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              10 (tiny_f128)
+
+ 234            LOAD_GLOBAL             18 (numeric)
+                LOAD_ATTR               20 (errstate)
+                PUSH_NULL
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               9 (('all',))
+                CALL_KW                  1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L1:     POP_TOP
+
+ 235            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                LOAD_FAST_BORROW         9 (epsneg_f128)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        10 (tiny_f128)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+                STORE_FAST              11 (huge_f128)
+
+ 234    L2:     LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                CALL                     3
+                POP_TOP
+
+ 236    L3:     LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 237            LOAD_CONST              36 (-112)
+
+ 238            LOAD_CONST              34 (-113)
+
+ 239            LOAD_CONST              35 (-16382)
+
+ 240            LOAD_CONST              11 (16384)
+
+ 241            LOAD_SMALL_INT         112
+
+ 242            LOAD_SMALL_INT          15
+
+ 243            LOAD_SMALL_INT           2
+
+ 244            LOAD_SMALL_INT           5
+
+ 245            LOAD_SMALL_INT           0
+
+ 246            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              36 (-112)
+                CALL                     1
+                CALL                     1
+
+ 247            LOAD_FAST_BORROW         9 (epsneg_f128)
+
+ 248            LOAD_FAST_CHECK         11 (huge_f128)
+
+ 249            LOAD_FAST_BORROW        10 (tiny_f128)
+
+ 236            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST              12 (float128_ma)
+
+ 251            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        12 (float128_ma)
+
+ 252            LOAD_CONST              12 (b'\x9a\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\xfb\xbf')
+
+ 251            CALL                     2
+                POP_TOP
+
+ 253            LOAD_FAST_BORROW        12 (float128_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT         128
+                STORE_SUBSCR
+
+ 256            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              37 (-64)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              13 (epsneg_f80)
+
+ 257            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              35 (-16382)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              14 (tiny_f80)
+
+ 259            LOAD_GLOBAL             18 (numeric)
+                LOAD_ATTR               20 (errstate)
+                PUSH_NULL
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               9 (('all',))
+                CALL_KW                  1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L4:     POP_TOP
+
+ 260            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                LOAD_FAST_BORROW        13 (epsneg_f80)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        14 (tiny_f80)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+                STORE_FAST              15 (huge_f80)
+
+ 259    L5:     LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                CALL                     3
+                POP_TOP
+
+ 261    L6:     LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 262            LOAD_CONST              38 (-63)
+
+ 263            LOAD_CONST              37 (-64)
+
+ 264            LOAD_CONST              35 (-16382)
+
+ 265            LOAD_CONST              11 (16384)
+
+ 266            LOAD_SMALL_INT          63
+
+ 267            LOAD_SMALL_INT          15
+
+ 268            LOAD_SMALL_INT           2
+
+ 269            LOAD_SMALL_INT           5
+
+ 270            LOAD_SMALL_INT           0
+
+ 271            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              38 (-63)
+                CALL                     1
+                CALL                     1
+
+ 272            LOAD_FAST_BORROW        13 (epsneg_f80)
+
+ 273            LOAD_FAST_CHECK         15 (huge_f80)
+
+ 274            LOAD_FAST_BORROW        14 (tiny_f80)
+
+ 261            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST              16 (float80_ma)
+
+ 276            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        16 (float80_ma)
+                LOAD_CONST              13 (b'\xcd\xcc\xcc\xcc\xcc\xcc\xcc\xcc\xfb\xbf')
+                CALL                     2
+                POP_TOP
+
+ 277            LOAD_FAST_BORROW        16 (float80_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          80
+                STORE_SUBSCR
+
+ 283            LOAD_GLOBAL             23 (nextafter + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_GLOBAL             24 (inf)
+                CALL                     1
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           0
+                CALL                     1
+                LOAD_FAST_BORROW         8 (ld)
+                LOAD_CONST              14 (('dtype',))
+                CALL_KW                  3
+                STORE_FAST              17 (huge_dd)
+
+ 286            LOAD_GLOBAL             26 (nan)
+                STORE_FAST              18 (smallest_normal_dd)
+
+ 288            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_GLOBAL             23 (nextafter + NULL)
+                LOAD_CONST              15 (0.0)
+                LOAD_CONST               6 (1.0)
+                CALL                     2
+                CALL                     1
+                STORE_FAST              19 (smallest_subnormal_dd)
+
+ 289            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 290            LOAD_CONST              39 (-105)
+
+ 291            LOAD_CONST              40 (-106)
+
+ 292            LOAD_CONST              32 (-1022)
+
+ 293            LOAD_CONST               5 (1024)
+
+ 294            LOAD_SMALL_INT         105
+
+ 295            LOAD_SMALL_INT          11
+
+ 296            LOAD_SMALL_INT           2
+
+ 297            LOAD_SMALL_INT           5
+
+ 298            LOAD_SMALL_INT           0
+
+ 299            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              39 (-105)
+                CALL                     1
+                CALL                     1
+
+ 300            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              40 (-106)
+                CALL                     1
+                CALL                     1
+
+ 301            LOAD_FAST_BORROW        17 (huge_dd)
+
+ 302            LOAD_FAST_BORROW        18 (smallest_normal_dd)
+
+ 303            LOAD_FAST_BORROW        19 (smallest_subnormal_dd)
+
+ 289            LOAD_CONST              16 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny', 'smallest_subnormal'))
+                CALL_KW                 15
+                STORE_FAST              20 (float_dd_ma)
+
+ 305            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        20 (float_dd_ma)
+
+ 306            LOAD_CONST              17 (b'\x9a\x99\x99\x99\x99\x99Y<\x9a\x99\x99\x99\x99\x99\xb9\xbf')
+
+ 305            CALL                     2
+                POP_TOP
+
+ 308            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        20 (float_dd_ma)
+
+ 309            LOAD_CONST              18 (b'\x9a\x99\x99\x99\x99\x99\xb9\xbf\x9a\x99\x99\x99\x99\x99Y<')
+
+ 308            CALL                     2
+                POP_TOP
+
+ 310            LOAD_FAST_BORROW        20 (float_dd_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_CONST              19 ('dd')
+                STORE_SUBSCR
+                LOAD_CONST              10 (None)
+                RETURN_VALUE
+
+ 234    L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L8)
+                NOT_TAKEN
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 393 (to L3)
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 259   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L12)
+                NOT_TAKEN
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 242 (to L6)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [2] lasti
+  L4 to L5 -> L11 [2] lasti
+  L7 to L9 -> L10 [4] lasti
+  L11 to L13 -> L14 [4] lasti
+
+Disassembly of <code object _get_machar at 0x128e8aa0, file "numpy\_core\getlimits.py", line 313>:
+ 313            RESUME                   0
+
+ 336            LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                STORE_FAST               1 (params)
+
+ 337            LOAD_FAST_BORROW         1 (params)
+                POP_JUMP_IF_NOT_NONE    21 (to L1)
+                NOT_TAKEN
+
+ 338            LOAD_GLOBAL              5 (ValueError + NULL)
+                LOAD_GLOBAL              7 (repr + NULL)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 342    L1:     LOAD_FAST_BORROW         0 (ftype)
+                PUSH_NULL
+                LOAD_CONST               9 (-1.0)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (ftype)
+                PUSH_NULL
+                LOAD_CONST               2 (10.0)
+                CALL                     1
+                BINARY_OP               11 (/)
+                STORE_FAST               2 (key)
+
+ 343            LOAD_FAST_BORROW         2 (key)
+                LOAD_ATTR                9 (view + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_ATTR               10 (dtype)
+                LOAD_ATTR               13 (newbyteorder + NULL|self)
+                LOAD_CONST               3 ('<')
+                CALL                     1
+                CALL                     1
+                LOAD_ATTR               15 (tobytes + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (key)
+
+ 344            LOAD_CONST               1 (None)
+                STORE_FAST               3 (ma_like)
+
+ 345            LOAD_FAST_BORROW         0 (ftype)
+                LOAD_GLOBAL             16 (ntypes)
+                LOAD_ATTR               18 (longdouble)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       29 (to L2)
+                NOT_TAKEN
+
+ 350            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 351    L2:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NOT_NONE    22 (to L3)
+                NOT_TAKEN
+
+ 353            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 354    L3:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NOT_NONE   106 (to L10)
+                NOT_TAKEN
+                LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         2 (key)
+                CALL                     1
+                LOAD_SMALL_INT          16
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       90 (to L10)
+                NOT_TAKEN
+
+ 358            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR               25 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (k)
+                LOAD_FAST_AND_CLEAR      5 (v)
+                SWAP                     3
+        L4:     BUILD_MAP                0
+                SWAP                     2
+        L5:     FOR_ITER                33 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (k, v)
+                LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         4 (k)
+                CALL                     1
+                LOAD_SMALL_INT          16
+                COMPARE_OP              88 (bool(==))
+        L6:     POP_JUMP_IF_TRUE         3 (to L7)
+                NOT_TAKEN
+                JUMP_BACKWARD           23 (to L5)
+        L7:     LOAD_FAST_BORROW         4 (k)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         5 (v)
+                MAP_ADD                  2
+                JUMP_BACKWARD           35 (to L5)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST               6 (_kt)
+                STORE_FAST               4 (k)
+                STORE_FAST               5 (v)
+
+ 359            LOAD_FAST_BORROW         6 (_kt)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 360   L10:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NONE         3 (to L11)
+                NOT_TAKEN
+
+ 361            LOAD_FAST_BORROW         3 (ma_like)
+                RETURN_VALUE
+
+ 363   L11:     LOAD_GLOBAL             26 (warnings)
+                LOAD_ATTR               28 (warn)
+                PUSH_NULL
+
+ 364            LOAD_CONST               5 ('Signature ')
+                LOAD_FAST_BORROW         2 (key)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (' for ')
+                LOAD_FAST_BORROW         0 (ftype)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (' does not match any known type: falling back to type probe function.\nThis warnings indicates broken support for the dtype!')
+                BUILD_STRING             5
+
+ 367            LOAD_GLOBAL             30 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 363            LOAD_CONST               8 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 368            LOAD_GLOBAL             33 (_discovered_machar + NULL)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L12:     SWAP                     2
+                POP_TOP
+
+ 358            SWAP                     3
+                STORE_FAST               5 (v)
+                STORE_FAST               4 (k)
+                RERAISE                  0
+ExceptionTable:
+  L4 to L6 -> L12 [3]
+  L7 to L9 -> L12 [3]
+
+Disassembly of <code object _discovered_machar at 0x7987c95834b0, file "numpy\_core\getlimits.py", line 371>:
+  --           MAKE_CELL                0 (ftype)
+               MAKE_CELL                1 (params)
+
+ 371           RESUME                   0
+
+ 377           LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+               LOAD_DEREF               0 (ftype)
+               BINARY_OP               26 ([])
+               STORE_DEREF              1 (params)
+
+ 378           LOAD_GLOBAL              3 (MachAr + NULL)
+               LOAD_FAST_BORROW         0 (ftype)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object <lambda> at 0x7987c94863d0, file "numpy\_core\getlimits.py", line 378>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 379           LOAD_FAST_BORROW         1 (params)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <lambda> at 0x7987c95da630, file "numpy\_core\getlimits.py", line 379>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 380           LOAD_FAST_BORROW         0 (ftype)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object <lambda> at 0x7987c95cc030, file "numpy\_core\getlimits.py", line 380>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 381           LOAD_FAST_BORROW         0 (ftype)
+               LOAD_FAST_BORROW         1 (params)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 (<code object <lambda> at 0x7987c95d9f10, file "numpy\_core\getlimits.py", line 381>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 382           LOAD_DEREF               1 (params)
+               LOAD_CONST               5 ('title')
+               BINARY_OP               26 ([])
+
+ 378           CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c94863d0, file "numpy\_core\getlimits.py", line 378>:
+  --           COPY_FREE_VARS           1
+
+ 378           RESUME                   0
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               BUILD_LIST               1
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95da630, file "numpy\_core\getlimits.py", line 379>:
+  --           COPY_FREE_VARS           1
+
+ 379           RESUME                   0
+               LOAD_GLOBAL              1 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               LOAD_ATTR                3 (astype + NULL|self)
+               LOAD_DEREF               1 (params)
+               LOAD_CONST               0 ('itype')
+               BINARY_OP               26 ([])
+               CALL                     1
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95cc030, file "numpy\_core\getlimits.py", line 380>:
+  --           COPY_FREE_VARS           1
+
+ 380           RESUME                   0
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_GLOBAL              3 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95d9f10, file "numpy\_core\getlimits.py", line 381>:
+  --           COPY_FREE_VARS           2
+
+ 381           RESUME                   0
+               LOAD_DEREF               2 (params)
+               LOAD_CONST               0 ('fmt')
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_GLOBAL              3 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+Disassembly of <code object finfo at 0x7987c98fd370, file "numpy\_core\getlimits.py", line 385>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 385           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('finfo')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (385)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 387           LOAD_CONST               2 ('\nfinfo(dtype)\n\nMachine limits for floating point types.\n\nAttributes\n----------\nbits : int\n    The number of bits occupied by the type.\ndtype : dtype\n    Returns the dtype for which `finfo` returns information. For complex\n    input, the returned dtype is the associated ``float*`` dtype for its\n    real and complex components.\neps : float\n    The difference between 1.0 and the next smallest representable float\n    larger than 1.0. For example, for 64-bit binary floats in the IEEE-754\n    standard, ``eps = 2**-52``, approximately 2.22e-16.\nepsneg : float\n    The difference between 1.0 and the next smallest representable float\n    less than 1.0. For example, for 64-bit binary floats in the IEEE-754\n    standard, ``epsneg = 2**-53``, approximately 1.11e-16.\niexp : int\n    The number of bits in the exponent portion of the floating point\n    representation.\nmachep : int\n    The exponent that yields `eps`.\nmax : floating point number of the appropriate type\n    The largest representable number.\nmaxexp : int\n    The smallest positive power of the base (2) that causes overflow.\nmin : floating point number of the appropriate type\n    The smallest representable number, typically ``-max``.\nminexp : int\n    The most negative power of the base (2) consistent with there\n    being no leading 0\'s in the mantissa.\nnegep : int\n    The exponent that yields `epsneg`.\nnexp : int\n    The number of bits in the exponent including its sign and bias.\nnmant : int\n    The number of bits in the mantissa.\nprecision : int\n    The approximate number of decimal digits to which this kind of\n    float is precise.\nresolution : floating point number of the appropriate type\n    The approximate decimal resolution of this type, i.e.,\n    ``10**-precision``.\ntiny : float\n    An alias for `smallest_normal`, kept for backwards compatibility.\nsmallest_normal : float\n    The smallest positive floating point number with 1 as leading bit in\n    the mantissa following IEEE-754 (see Notes).\nsmallest_subnormal : float\n    The smallest positive floating point number with 0 as leading bit in\n    the mantissa following IEEE-754.\n\nParameters\n----------\ndtype : float, dtype, or instance\n    Kind of floating point or complex floating point\n    data-type about which to get information.\n\nSee Also\n--------\niinfo : The equivalent for integer data types.\nspacing : The distance between a value and the nearest adjacent number\nnextafter : The next floating point value after x1 towards x2\n\nNotes\n-----\nFor developers of NumPy: do not instantiate this at the module level.\nThe initial calculation of these parameters is expensive and negatively\nimpacts import times.  These objects are cached, so calling ``finfo()``\nrepeatedly inside your functions is not a problem.\n\nNote that ``smallest_normal`` is not actually the smallest positive\nrepresentable value in a NumPy floating point type. As in the IEEE-754\nstandard [1]_, NumPy floating point types make use of subnormal numbers to\nfill the gap between 0 and ``smallest_normal``. However, subnormal numbers\nmay have significantly reduced precision [2]_.\n\nThis function can also be used for complex data types as well. If used,\nthe output will be the same as the corresponding real float type\n(e.g. numpy.finfo(numpy.csingle) is the same as numpy.finfo(numpy.single)).\nHowever, the output is true for the real and imaginary components.\n\nReferences\n----------\n.. [1] IEEE Standard for Floating-Point Arithmetic, IEEE Std 754-2008,\n       pp.1-70, 2008, https://doi.org/10.1109/IEEESTD.2008.4610935\n.. [2] Wikipedia, "Denormal Numbers",\n       https://en.wikipedia.org/wiki/Denormal_number\n\nExamples\n--------\n>>> import numpy as np\n>>> np.finfo(np.float64).dtype\ndtype(\'float64\')\n>>> np.finfo(np.complex64).dtype\ndtype(\'float32\')\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 490           BUILD_MAP                0
+               STORE_NAME               5 (_finfo_cache)
+
+ 492           LOAD_NAME                6 (classmethod)
+               PUSH_NULL
+               LOAD_NAME                7 (types)
+               LOAD_ATTR               16 (GenericAlias)
+               CALL                     1
+               STORE_NAME               9 (__class_getitem__)
+
+ 494           LOAD_CONST               3 (<code object __new__ at 0x12913b80, file "numpy\_core\getlimits.py", line 494>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__new__)
+
+ 550           LOAD_CONST               4 (<code object _init at 0x12912af0, file "numpy\_core\getlimits.py", line 550>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_init)
+
+ 576           LOAD_CONST               5 (<code object __str__ at 0x7987c9553630, file "numpy\_core\getlimits.py", line 576>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__str__)
+
+ 592           LOAD_CONST               6 (<code object __repr__ at 0x7987c9596e20, file "numpy\_core\getlimits.py", line 592>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (__repr__)
+
+ 599           LOAD_NAME               14 (property)
+
+ 600           LOAD_CONST               7 (<code object smallest_normal at 0x7987c98dbc00, file "numpy\_core\getlimits.py", line 599>)
+               MAKE_FUNCTION
+
+ 599           CALL                     0
+
+ 600           STORE_NAME              15 (smallest_normal)
+
+ 622           LOAD_NAME               14 (property)
+
+ 623           LOAD_CONST               8 (<code object tiny at 0x7987c9485f20, file "numpy\_core\getlimits.py", line 622>)
+               MAKE_FUNCTION
+
+ 622           CALL                     0
+
+ 623           STORE_NAME              16 (tiny)
+               LOAD_CONST               9 (('_machar', '_str_eps', '_str_epsneg', '_str_max', '_str_resolution', '_str_smallest_normal', '_str_smallest_subnormal', '_str_tiny', 'bits', 'dtype', 'eps', 'max', 'min', 'nexp', 'nmant'))
+               STORE_NAME              17 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              18 (__classdictcell__)
+               LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x12913b80, file "numpy\_core\getlimits.py", line 494>:
+ 494            RESUME                   0
+
+ 495            NOP
+
+ 496    L1:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 497            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L3)
+                NOT_TAKEN
+
+ 498            LOAD_FAST_BORROW         2 (obj)
+        L2:     RETURN_VALUE
+
+ 497    L3:     NOP
+
+ 502    L4:     LOAD_FAST_BORROW         1 (dtype)
+                POP_JUMP_IF_NOT_NONE    30 (to L5)
+                NOT_TAKEN
+
+ 504            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+
+ 505            LOAD_CONST               1 ('finfo() dtype cannot be None. This behavior will raise an error in the future. (Deprecated in NumPy 1.25)')
+
+ 507            LOAD_GLOBAL             10 (DeprecationWarning)
+
+ 508            LOAD_SMALL_INT           2
+
+ 504            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 511    L5:     NOP
+
+ 512    L6:     LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               14 (dtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               1 (dtype)
+
+ 517    L7:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 518            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L8)
+                NOT_TAKEN
+
+ 519            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 520    L8:     LOAD_FAST_BORROW         1 (dtype)
+                BUILD_LIST               1
+                STORE_FAST               3 (dtypes)
+
+ 521            LOAD_GLOBAL             18 (ntypes)
+                LOAD_ATTR               20 (obj2sctype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               4 (newdtype)
+
+ 522            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (newdtype, dtype)
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       20 (to L9)
+                NOT_TAKEN
+
+ 523            LOAD_FAST_BORROW         3 (dtypes)
+                LOAD_ATTR               23 (append + NULL|self)
+                LOAD_FAST_BORROW         4 (newdtype)
+                CALL                     1
+                POP_TOP
+
+ 524            LOAD_FAST                4 (newdtype)
+                STORE_FAST               1 (dtype)
+
+ 525    L9:     LOAD_GLOBAL             25 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               26 (inexact)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        17 (to L10)
+                NOT_TAKEN
+
+ 526            LOAD_GLOBAL             29 (ValueError + NULL)
+                LOAD_CONST               3 ('data type ')
+                LOAD_FAST_BORROW         1 (dtype)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 (' not inexact')
+                BUILD_STRING             3
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 527   L10:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 528            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L11)
+                NOT_TAKEN
+
+ 529            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 530   L11:     LOAD_GLOBAL             25 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               30 (floating)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        95 (to L14)
+                NOT_TAKEN
+
+ 531            LOAD_GLOBAL             32 (_convert_to_float)
+                LOAD_FAST_BORROW         1 (dtype)
+                BINARY_OP               26 ([])
+                STORE_FAST               4 (newdtype)
+
+ 532            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (newdtype, dtype)
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       77 (to L14)
+                NOT_TAKEN
+
+ 534            LOAD_FAST_BORROW         3 (dtypes)
+                LOAD_ATTR               23 (append + NULL|self)
+                LOAD_FAST_BORROW         4 (newdtype)
+                CALL                     1
+                POP_TOP
+
+ 535            LOAD_FAST                4 (newdtype)
+                STORE_FAST               1 (dtype)
+
+ 537            LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                STORE_FAST               2 (obj)
+
+ 538            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE        26 (to L14)
+                NOT_TAKEN
+
+ 542            LOAD_FAST_BORROW         3 (dtypes)
+                GET_ITER
+       L12:     FOR_ITER                17 (to L13)
+                STORE_FAST               5 (dt)
+
+ 543            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (obj, cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_FAST_BORROW         5 (dt)
+                STORE_SUBSCR
+                JUMP_BACKWARD           19 (to L12)
+
+ 542   L13:     END_FOR
+                POP_ITER
+
+ 544            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 545   L14:     LOAD_GLOBAL             34 (object)
+                LOAD_ATTR               37 (__new__ + NULL|self)
+                LOAD_FAST_BORROW         0 (cls)
+                CALL                     1
+                LOAD_ATTR               39 (_init + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 546            LOAD_FAST_BORROW         3 (dtypes)
+                GET_ITER
+       L15:     FOR_ITER                17 (to L16)
+                STORE_FAST               5 (dt)
+
+ 547            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (obj, cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_FAST_BORROW         5 (dt)
+                STORE_SUBSCR
+                JUMP_BACKWARD           19 (to L15)
+
+ 546   L16:     END_FOR
+                POP_ITER
+
+ 548            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+  --   L17:     PUSH_EXC_INFO
+
+ 499            LOAD_GLOBAL              4 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 500   L18:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 420 (to L4)
+
+ 499   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 513            LOAD_GLOBAL              4 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       36 (to L23)
+                NOT_TAKEN
+                POP_TOP
+
+ 515            LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               14 (dtype)
+                PUSH_NULL
+                LOAD_GLOBAL             17 (type + NULL)
+                LOAD_FAST                1 (dtype)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               1 (dtype)
+       L22:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 413 (to L7)
+
+ 513   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L17 [0]
+  L6 to L7 -> L21 [0]
+  L17 to L18 -> L20 [1] lasti
+  L19 to L20 -> L20 [1] lasti
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+
+Disassembly of <code object _init at 0x12912af0, file "numpy\_core\getlimits.py", line 550>:
+550           RESUME                   0
+
+551           LOAD_GLOBAL              0 (numeric)
+              LOAD_ATTR                2 (dtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (dtype)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (dtype)
+
+552           LOAD_GLOBAL              5 (_get_machar + NULL)
+              LOAD_FAST_BORROW         1 (dtype)
+              CALL                     1
+              STORE_FAST               2 (machar)
+
+554           LOAD_CONST               1 (('precision', 'iexp', 'maxexp', 'minexp', 'negep', 'machep'))
+              GET_ITER
+      L1:     FOR_ITER                24 (to L2)
+              STORE_FAST               3 (word)
+
+557           LOAD_GLOBAL              7 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (self, word)
+              LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (machar, word)
+              CALL                     2
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           26 (to L1)
+
+554   L2:     END_FOR
+              POP_ITER
+
+558           LOAD_CONST               2 (('resolution', 'epsneg', 'smallest_subnormal'))
+              GET_ITER
+      L3:     FOR_ITER                41 (to L4)
+              STORE_FAST               3 (word)
+
+559           LOAD_GLOBAL              7 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (self, word)
+              LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (machar, word)
+              CALL                     2
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           43 (to L3)
+
+558   L4:     END_FOR
+              POP_ITER
+
+560           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR               12 (itemsize)
+              LOAD_SMALL_INT           8
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (bits)
+
+561           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               16 (huge)
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (max)
+
+562           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (max)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (min)
+
+563           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               22 (eps)
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (eps)
+
+564           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               24 (iexp)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              13 (nexp)
+
+565           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               28 (it)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (nmant)
+
+566           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (machar, self)
+              STORE_ATTR              16 (_machar)
+
+567           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               34 (_str_xmin)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              19 (_str_tiny)
+
+568           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               40 (_str_xmax)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              21 (_str_max)
+
+569           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               44 (_str_epsneg)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              22 (_str_epsneg)
+
+570           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               46 (_str_eps)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              23 (_str_eps)
+
+571           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               48 (_str_resolution)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              24 (_str_resolution)
+
+572           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               50 (_str_smallest_normal)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              25 (_str_smallest_normal)
+
+573           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               52 (_str_smallest_subnormal)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              26 (_str_smallest_subnormal)
+
+574           LOAD_FAST_BORROW         0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9553630, file "numpy\_core\getlimits.py", line 576>:
+576           RESUME                   0
+
+578           LOAD_CONST               0 ('Machine parameters for %(dtype)s\n---------------------------------------------------------------\nprecision = %(precision)3s   resolution = %(_str_resolution)s\nmachep = %(machep)6s   eps =        %(_str_eps)s\nnegep =  %(negep)6s   epsneg =     %(_str_epsneg)s\nminexp = %(minexp)6s   tiny =       %(_str_tiny)s\nmaxexp = %(maxexp)6s   max =        %(_str_max)s\nnexp =   %(nexp)6s   min =        -max\nsmallest_normal = %(_str_smallest_normal)s   smallest_subnormal = %(_str_smallest_subnormal)s\n---------------------------------------------------------------\n')
+
+577           STORE_FAST               1 (fmt)
+
+590           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fmt, self)
+              LOAD_ATTR                0 (__dict__)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c9596e20, file "numpy\_core\getlimits.py", line 592>:
+592           RESUME                   0
+
+593           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              STORE_FAST               1 (c)
+
+594           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__dict__)
+              LOAD_ATTR                7 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (d)
+
+595           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (c, d)
+              LOAD_CONST               0 ('klass')
+              STORE_SUBSCR
+
+596           LOAD_CONST               1 ('%(klass)s(resolution=%(resolution)s, min=-%(_str_max)s, max=%(_str_max)s, dtype=%(dtype)s)')
+
+597           LOAD_FAST_BORROW         2 (d)
+
+596           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object smallest_normal at 0x7987c98dbc00, file "numpy\_core\getlimits.py", line 599>:
+599           RESUME                   0
+
+616           LOAD_GLOBAL              1 (isnan + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_machar)
+              LOAD_ATTR                4 (smallest_normal)
+              LOAD_ATTR                6 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+617           LOAD_GLOBAL              8 (warnings)
+              LOAD_ATTR               10 (warn)
+              PUSH_NULL
+
+618           LOAD_CONST               1 ('The value of smallest normal is undefined for double double')
+
+619           LOAD_GLOBAL             12 (UserWarning)
+              LOAD_SMALL_INT           2
+
+617           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+620   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_machar)
+              LOAD_ATTR                4 (smallest_normal)
+              LOAD_ATTR                6 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object tiny at 0x7987c9485f20, file "numpy\_core\getlimits.py", line 622>:
+622           RESUME                   0
+
+637           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (smallest_normal)
+              RETURN_VALUE
+
+Disassembly of <code object iinfo at 0x7987c98fdbb0, file "numpy\_core\getlimits.py", line 640>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 640           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('iinfo')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (640)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 642           LOAD_CONST               2 ('\niinfo(type)\n\nMachine limits for integer types.\n\nAttributes\n----------\nbits : int\n    The number of bits occupied by the type.\ndtype : dtype\n    Returns the dtype for which `iinfo` returns information.\nmin : int\n    The smallest integer expressible by the type.\nmax : int\n    The largest integer expressible by the type.\n\nParameters\n----------\nint_type : integer type, dtype, or instance\n    The kind of integer data type to get information about.\n\nSee Also\n--------\nfinfo : The equivalent for floating point data types.\n\nExamples\n--------\nWith types:\n\n>>> import numpy as np\n>>> ii16 = np.iinfo(np.int16)\n>>> ii16.min\n-32768\n>>> ii16.max\n32767\n>>> ii32 = np.iinfo(np.int32)\n>>> ii32.min\n-2147483648\n>>> ii32.max\n2147483647\n\nWith instances:\n\n>>> ii32 = np.iinfo(np.int32(10))\n>>> ii32.min\n-2147483648\n>>> ii32.max\n2147483647\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 693           BUILD_MAP                0
+               STORE_NAME               5 (_min_vals)
+
+ 694           BUILD_MAP                0
+               STORE_NAME               6 (_max_vals)
+
+ 696           LOAD_NAME                7 (classmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (types)
+               LOAD_ATTR               18 (GenericAlias)
+               CALL                     1
+               STORE_NAME              10 (__class_getitem__)
+
+ 698           LOAD_CONST               3 (<code object __init__ at 0x12759350, file "numpy\_core\getlimits.py", line 698>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__init__)
+
+ 709           LOAD_NAME               12 (property)
+
+ 710           LOAD_CONST               4 (<code object min at 0x7987c99328e0, file "numpy\_core\getlimits.py", line 709>)
+               MAKE_FUNCTION
+
+ 709           CALL                     0
+
+ 710           STORE_NAME              13 (min)
+
+ 722           LOAD_NAME               12 (property)
+
+ 723           LOAD_CONST               5 (<code object max at 0x128c1a50, file "numpy\_core\getlimits.py", line 722>)
+               MAKE_FUNCTION
+
+ 722           CALL                     0
+
+ 723           STORE_NAME              14 (max)
+
+ 735           LOAD_CONST               6 (<code object __str__ at 0x7987c95dba60, file "numpy\_core\getlimits.py", line 735>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (__str__)
+
+ 746           LOAD_CONST               7 (<code object __repr__ at 0x7987c98ff470, file "numpy\_core\getlimits.py", line 746>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (__repr__)
+               LOAD_CONST               8 (('bits', 'dtype', 'key', 'kind'))
+               STORE_NAME              17 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              18 (__classdictcell__)
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x12759350, file "numpy\_core\getlimits.py", line 698>:
+ 698           RESUME                   0
+
+ 699           NOP
+
+ 700   L1:     LOAD_GLOBAL              0 (numeric)
+               LOAD_ATTR                2 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (int_type)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               1 (dtype)
+
+ 703   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (dtype)
+               LOAD_ATTR                8 (kind)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (kind)
+
+ 704           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (dtype)
+               LOAD_ATTR               10 (itemsize)
+               LOAD_SMALL_INT           8
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (bits)
+
+ 705           LOAD_CONST               1 ('%s%d')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               12 (bits)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (key)
+
+ 706           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_CONST               2 ('iu')
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       27 (to L3)
+               NOT_TAKEN
+
+ 707           LOAD_GLOBAL             17 (ValueError + NULL)
+               LOAD_CONST               3 ('Invalid integer data type ')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('.')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 706   L3:     LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 701           LOAD_GLOBAL              4 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       40 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+ 702           LOAD_GLOBAL              0 (numeric)
+               LOAD_ATTR                2 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                1 (int_type)
+               CALL                     1
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               1 (dtype)
+       L5:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 191 (to L2)
+
+ 701   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object min at 0x7987c99328e0, file "numpy\_core\getlimits.py", line 709>:
+ 709           RESUME                   0
+
+ 712           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (kind)
+               LOAD_CONST               1 ('u')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+ 713           LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 715   L1:     NOP
+
+ 716   L2:     LOAD_GLOBAL              2 (iinfo)
+               LOAD_ATTR                4 (_min_vals)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (key)
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (val)
+
+ 720   L3:     LOAD_FAST_BORROW         1 (val)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 717           LOAD_GLOBAL              8 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       70 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+ 718           LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                3 (<<)
+               UNARY_NEGATIVE
+               CALL                     1
+               STORE_FAST               1 (val)
+
+ 719           LOAD_FAST                1 (val)
+               LOAD_GLOBAL              2 (iinfo)
+               LOAD_ATTR                4 (_min_vals)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (key)
+               STORE_SUBSCR
+       L5:     POP_EXCEPT
+
+ 720           LOAD_FAST                1 (val)
+               RETURN_VALUE
+
+ 717   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object max at 0x128c1a50, file "numpy\_core\getlimits.py", line 722>:
+ 722           RESUME                   0
+
+ 725           NOP
+
+ 726   L1:     LOAD_GLOBAL              0 (iinfo)
+               LOAD_ATTR                2 (_max_vals)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (key)
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (val)
+
+ 733   L2:     LOAD_FAST_BORROW         1 (val)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 727           LOAD_GLOBAL              6 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE      129 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+ 728           LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_CONST               1 ('u')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+ 729           LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               BINARY_OP                3 (<<)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               1 (val)
+               JUMP_FORWARD            42 (to L5)
+
+ 731   L4:     LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                3 (<<)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               1 (val)
+
+ 732   L5:     LOAD_FAST                1 (val)
+               LOAD_GLOBAL              0 (iinfo)
+               LOAD_ATTR                2 (_max_vals)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (key)
+               STORE_SUBSCR
+       L6:     POP_EXCEPT
+
+ 733           LOAD_FAST                1 (val)
+               RETURN_VALUE
+
+ 727   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object __str__ at 0x7987c95dba60, file "numpy\_core\getlimits.py", line 735>:
+735           RESUME                   0
+
+738           LOAD_CONST               1 ('Machine parameters for %(dtype)s\n---------------------------------------------------------------\nmin = %(min)s\nmax = %(max)s\n---------------------------------------------------------------\n')
+
+737           STORE_FAST               1 (fmt)
+
+744           LOAD_FAST_BORROW         1 (fmt)
+              LOAD_CONST               2 ('dtype')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (dtype)
+              LOAD_CONST               3 ('min')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (min)
+              LOAD_CONST               4 ('max')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (max)
+              BUILD_MAP                3
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c98ff470, file "numpy\_core\getlimits.py", line 746>:
+746           RESUME                   0
+
+747           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('(min=')
+
+748           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (min)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', max=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (max)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', dtype=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (dtype)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+
+747           BUILD_STRING             8
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = _fr0 (file: numpy\_core\getlimits.py) ---
+
+ 18           RESUME                   0
+
+ 20           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                0 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+ 21           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                3 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+ 22           LOAD_CONST               1 ((1,))
+              LOAD_FAST_BORROW         0 (a)
+              STORE_ATTR               2 (shape)
+
+ 23   L1:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _fr1 (file: numpy\_core\getlimits.py) ---
+
+ 26           RESUME                   0
+
+ 28           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                0 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+ 29           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                3 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (a)
+
+ 30           LOAD_CONST               1 (())
+              LOAD_FAST_BORROW         0 (a)
+              STORE_ATTR               2 (shape)
+
+ 31   L1:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = MachArLike (file: numpy\_core\getlimits.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  34           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MachArLike')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          34
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  35           LOAD_CONST               1 ('Object to simulate MachAr instance ')
+               STORE_NAME               4 (__doc__)
+
+  36           LOAD_CONST               2 ('smallest_subnormal')
+
+  37           LOAD_CONST               3 (None)
+
+  36           BUILD_MAP                1
+               LOAD_CONST               4 (<code object __init__ at 0x128dea60, file "numpy\_core\getlimits.py", line 36>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               5 (__init__)
+
+  64           LOAD_NAME                6 (property)
+
+  65           LOAD_CONST               5 (<code object smallest_subnormal at 0x7987c95ffb90, file "numpy\_core\getlimits.py", line 64>)
+               MAKE_FUNCTION
+
+  64           CALL                     0
+
+  65           STORE_NAME               7 (smallest_subnormal)
+
+  88           LOAD_NAME                6 (property)
+
+  89           LOAD_CONST               6 (<code object _str_smallest_subnormal at 0x7987c942cad0, file "numpy\_core\getlimits.py", line 88>)
+               MAKE_FUNCTION
+
+  88           CALL                     0
+
+  89           STORE_NAME               8 (_str_smallest_subnormal)
+
+  93           LOAD_CONST               7 (<code object _float_to_float at 0x7987c95cfaa0, file "numpy\_core\getlimits.py", line 93>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (_float_to_float)
+
+ 103           LOAD_CONST               8 (<code object _float_conv at 0x7987c9553430, file "numpy\_core\getlimits.py", line 103>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (_float_conv)
+
+ 113           LOAD_CONST               9 (<code object _float_to_str at 0x7987c9595290, file "numpy\_core\getlimits.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_float_to_str)
+               LOAD_CONST              10 (('_smallest_subnormal', '_str_eps', '_str_epsneg', '_str_resolution', '_str_smallest_normal', '_str_xmax', '_str_xmin', 'eps', 'epsilon', 'epsneg', 'ftype', 'huge', 'ibeta', 'params', 'precision', 'resolution', 'smallest_normal', 'tiny', 'title', 'xmax', 'xmin'))
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128dea60, file "numpy\_core\getlimits.py", line 36>:
+ 36           RESUME                   0
+
+ 38           LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+              LOAD_FAST_BORROW         1 (ftype)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (params)
+
+ 39           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (ftype, self)
+              STORE_ATTR               2 (ftype)
+
+ 40           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (params)
+              LOAD_CONST               0 ('title')
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               3 (title)
+
+ 42           LOAD_FAST_BORROW         7 (smallest_subnormal)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        61 (to L1)
+              NOT_TAKEN
+
+ 43           LOAD_GLOBAL              9 (nextafter + NULL)
+
+ 44           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (ftype + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                5 (ftype + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (ftype)
+
+ 43           LOAD_CONST               1 (('dtype',))
+              CALL_KW                  3
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_smallest_subnormal)
+              JUMP_FORWARD             6 (to L2)
+
+ 46   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 112 (smallest_subnormal, self)
+              STORE_ATTR               5 (_smallest_subnormal)
+
+ 47   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         2 (eps)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (epsilon)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (eps)
+
+ 48           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         3 (epsneg)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (epsneg)
+
+ 49           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         4 (huge)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (xmax)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (huge)
+
+ 50           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         5 (tiny)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              12 (xmin)
+
+ 51           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         5 (tiny)
+              CALL                     1
+              COPY                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              13 (smallest_normal)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              14 (tiny)
+
+ 52           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (params)
+              LOAD_CONST               2 ('itype')
+              BINARY_OP               26 ([])
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (ibeta)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (ibeta)
+
+ 53           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               32 (__dict__)
+              LOAD_ATTR               35 (update + NULL|self)
+              LOAD_FAST_BORROW         8 (kwargs)
+              CALL                     1
+              POP_TOP
+
+ 54           LOAD_GLOBAL             37 (int + NULL)
+              LOAD_GLOBAL             39 (log10 + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (eps)
+              CALL                     1
+              UNARY_NEGATIVE
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              20 (precision)
+
+ 55           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               13 (_float_to_float + NULL|self)
+
+ 56           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               43 (_float_conv + NULL|self)
+              LOAD_SMALL_INT          10
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               40 (precision)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+ 55           CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              22 (resolution)
+
+ 57           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               16 (eps)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              24 (_str_eps)
+
+ 58           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (epsneg)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              25 (_str_epsneg)
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (xmin)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              26 (_str_xmin)
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               20 (xmax)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              27 (_str_xmax)
+
+ 61           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               44 (resolution)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              28 (_str_resolution)
+
+ 62           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               47 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               24 (xmin)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              29 (_str_smallest_normal)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object smallest_subnormal at 0x7987c95ffb90, file "numpy\_core\getlimits.py", line 64>:
+ 64           RESUME                   0
+
+ 80           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_smallest_subnormal)
+              STORE_FAST               1 (value)
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (ftype + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              LOAD_FAST_BORROW         1 (value)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       44 (to L1)
+              NOT_TAKEN
+
+ 82           LOAD_GLOBAL              4 (warnings)
+              LOAD_ATTR                6 (warn)
+              PUSH_NULL
+
+ 83           LOAD_CONST               1 ('The value of the smallest subnormal for ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ftype)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' type is zero.')
+              BUILD_STRING             3
+
+ 84           LOAD_GLOBAL              8 (UserWarning)
+              LOAD_SMALL_INT           2
+
+ 82           LOAD_CONST               3 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 86   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_float_to_float + NULL|self)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _str_smallest_subnormal at 0x7987c942cad0, file "numpy\_core\getlimits.py", line 88>:
+ 88           RESUME                   0
+
+ 91           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_float_to_str + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (smallest_subnormal)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _float_to_float at 0x7987c95cfaa0, file "numpy\_core\getlimits.py", line 93>:
+ 93           RESUME                   0
+
+101           LOAD_GLOBAL              1 (_fr1 + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                3 (_float_conv + NULL|self)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _float_conv at 0x7987c9553430, file "numpy\_core\getlimits.py", line 103>:
+103           RESUME                   0
+
+111           LOAD_GLOBAL              1 (array + NULL)
+              LOAD_FAST_BORROW         1 (value)
+              BUILD_LIST               1
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ftype)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _float_to_str at 0x7987c9595290, file "numpy\_core\getlimits.py", line 113>:
+113           RESUME                   0
+
+121           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (params)
+              LOAD_CONST               1 ('fmt')
+              BINARY_OP               26 ([])
+              LOAD_GLOBAL              3 (array + NULL)
+              LOAD_GLOBAL              5 (_fr0 + NULL)
+              LOAD_FAST_BORROW         1 (value)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (ftype)
+              CALL                     2
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+
+# --- Nested code: const[26] = _register_type (file: numpy\_core\getlimits.py) ---
+
+161           RESUME                   0
+
+162           LOAD_FAST_BORROW         0 (machar)
+              LOAD_GLOBAL              0 (_KNOWN_TYPES)
+              LOAD_FAST_BORROW         1 (bytepat)
+              STORE_SUBSCR
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[27] = _register_known_types (file: numpy\_core\getlimits.py) ---
+
+ 168            RESUME                   0
+
+ 171            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR                2 (float16)
+                STORE_FAST               0 (f16)
+
+ 172            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+
+ 173            LOAD_CONST              20 (-10)
+
+ 174            LOAD_CONST              21 (-11)
+
+ 175            LOAD_CONST              22 (-14)
+
+ 176            LOAD_SMALL_INT          16
+
+ 177            LOAD_SMALL_INT          10
+
+ 178            LOAD_SMALL_INT           5
+
+ 179            LOAD_SMALL_INT           2
+
+ 180            LOAD_SMALL_INT           5
+
+ 181            LOAD_SMALL_INT           0
+
+ 182            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              20 (-10)
+                CALL                     1
+                CALL                     1
+
+ 183            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              21 (-11)
+                CALL                     1
+                CALL                     1
+
+ 184            LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST               1 (65504)
+                CALL                     1
+
+ 185            LOAD_FAST_BORROW         0 (f16)
+                PUSH_NULL
+                LOAD_CONST              23 (6.103515625e-05)
+                CALL                     1
+
+ 172            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               1 (float16_ma)
+
+ 186            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         1 (float16_ma)
+                LOAD_CONST               3 (b'f\xae')
+                CALL                     2
+                POP_TOP
+
+ 187            LOAD_FAST_BORROW         1 (float16_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          16
+                STORE_SUBSCR
+
+ 190            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               12 (float32)
+                STORE_FAST               2 (f32)
+
+ 191            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+
+ 192            LOAD_CONST              24 (-23)
+
+ 193            LOAD_CONST              25 (-24)
+
+ 194            LOAD_CONST              26 (-126)
+
+ 195            LOAD_SMALL_INT         128
+
+ 196            LOAD_SMALL_INT          23
+
+ 197            LOAD_SMALL_INT           8
+
+ 198            LOAD_SMALL_INT           2
+
+ 199            LOAD_SMALL_INT           5
+
+ 200            LOAD_SMALL_INT           0
+
+ 201            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              24 (-23)
+                CALL                     1
+                CALL                     1
+
+ 202            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              25 (-24)
+                CALL                     1
+                CALL                     1
+
+ 203            LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              27 (0.9999999403953552)
+                LOAD_SMALL_INT           2
+                LOAD_SMALL_INT         128
+                BINARY_OP                8 (**)
+                BINARY_OP                5 (*)
+                CALL                     1
+
+ 204            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         2 (f32)
+                PUSH_NULL
+                LOAD_CONST              26 (-126)
+                CALL                     1
+                CALL                     1
+
+ 191            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               3 (float32_ma)
+
+ 205            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         3 (float32_ma)
+                LOAD_CONST               4 (b'\xcd\xcc\xcc\xbd')
+                CALL                     2
+                POP_TOP
+
+ 206            LOAD_FAST_BORROW         3 (float32_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          32
+                STORE_SUBSCR
+
+ 209            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               14 (float64)
+                STORE_FAST               4 (f64)
+
+ 210            LOAD_CONST              28 (1.1102230246251565e-16)
+                STORE_FAST               5 (epsneg_f64)
+
+ 211            LOAD_CONST              29 (2.2250738585072014e-308)
+                STORE_FAST               6 (tiny_f64)
+
+ 212            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         4 (f64)
+
+ 213            LOAD_CONST              30 (-52)
+
+ 214            LOAD_CONST              31 (-53)
+
+ 215            LOAD_CONST              32 (-1022)
+
+ 216            LOAD_CONST               5 (1024)
+
+ 217            LOAD_SMALL_INT          52
+
+ 218            LOAD_SMALL_INT          11
+
+ 219            LOAD_SMALL_INT           2
+
+ 220            LOAD_SMALL_INT           5
+
+ 221            LOAD_SMALL_INT           0
+
+ 222            LOAD_CONST              33 (2.220446049250313e-16)
+
+ 223            LOAD_FAST_BORROW         5 (epsneg_f64)
+
+ 224            LOAD_CONST               6 (1.0)
+                LOAD_FAST_BORROW         5 (epsneg_f64)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW         6 (tiny_f64)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         4 (f64)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+
+ 225            LOAD_FAST_BORROW         6 (tiny_f64)
+
+ 212            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST               7 (float64_ma)
+
+ 226            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW         7 (float64_ma)
+                LOAD_CONST               7 (b'\x9a\x99\x99\x99\x99\x99\xb9\xbf')
+                CALL                     2
+                POP_TOP
+
+ 227            LOAD_FAST_BORROW         7 (float64_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          64
+                STORE_SUBSCR
+
+ 230            LOAD_GLOBAL              0 (ntypes)
+                LOAD_ATTR               16 (longdouble)
+                STORE_FAST               8 (ld)
+
+ 231            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              34 (-113)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               9 (epsneg_f128)
+
+ 232            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              35 (-16382)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              10 (tiny_f128)
+
+ 234            LOAD_GLOBAL             18 (numeric)
+                LOAD_ATTR               20 (errstate)
+                PUSH_NULL
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               9 (('all',))
+                CALL_KW                  1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L1:     POP_TOP
+
+ 235            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                LOAD_FAST_BORROW         9 (epsneg_f128)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        10 (tiny_f128)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+                STORE_FAST              11 (huge_f128)
+
+ 234    L2:     LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                CALL                     3
+                POP_TOP
+
+ 236    L3:     LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 237            LOAD_CONST              36 (-112)
+
+ 238            LOAD_CONST              34 (-113)
+
+ 239            LOAD_CONST              35 (-16382)
+
+ 240            LOAD_CONST              11 (16384)
+
+ 241            LOAD_SMALL_INT         112
+
+ 242            LOAD_SMALL_INT          15
+
+ 243            LOAD_SMALL_INT           2
+
+ 244            LOAD_SMALL_INT           5
+
+ 245            LOAD_SMALL_INT           0
+
+ 246            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              36 (-112)
+                CALL                     1
+                CALL                     1
+
+ 247            LOAD_FAST_BORROW         9 (epsneg_f128)
+
+ 248            LOAD_FAST_CHECK         11 (huge_f128)
+
+ 249            LOAD_FAST_BORROW        10 (tiny_f128)
+
+ 236            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST              12 (float128_ma)
+
+ 251            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        12 (float128_ma)
+
+ 252            LOAD_CONST              12 (b'\x9a\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\x99\xfb\xbf')
+
+ 251            CALL                     2
+                POP_TOP
+
+ 253            LOAD_FAST_BORROW        12 (float128_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT         128
+                STORE_SUBSCR
+
+ 256            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              37 (-64)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              13 (epsneg_f80)
+
+ 257            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              35 (-16382)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              14 (tiny_f80)
+
+ 259            LOAD_GLOBAL             18 (numeric)
+                LOAD_ATTR               20 (errstate)
+                PUSH_NULL
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               9 (('all',))
+                CALL_KW                  1
+                COPY                     1
+                LOAD_SPECIAL             1 (__exit__)
+                SWAP                     2
+                SWAP                     3
+                LOAD_SPECIAL             0 (__enter__)
+                CALL                     0
+        L4:     POP_TOP
+
+ 260            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           1
+                CALL                     1
+                LOAD_FAST_BORROW        13 (epsneg_f80)
+                BINARY_OP               10 (-)
+                LOAD_FAST_BORROW        14 (tiny_f80)
+                BINARY_OP               11 (/)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           4
+                CALL                     1
+                BINARY_OP                5 (*)
+                STORE_FAST              15 (huge_f80)
+
+ 259    L5:     LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                LOAD_CONST              10 (None)
+                CALL                     3
+                POP_TOP
+
+ 261    L6:     LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 262            LOAD_CONST              38 (-63)
+
+ 263            LOAD_CONST              37 (-64)
+
+ 264            LOAD_CONST              35 (-16382)
+
+ 265            LOAD_CONST              11 (16384)
+
+ 266            LOAD_SMALL_INT          63
+
+ 267            LOAD_SMALL_INT          15
+
+ 268            LOAD_SMALL_INT           2
+
+ 269            LOAD_SMALL_INT           5
+
+ 270            LOAD_SMALL_INT           0
+
+ 271            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              38 (-63)
+                CALL                     1
+                CALL                     1
+
+ 272            LOAD_FAST_BORROW        13 (epsneg_f80)
+
+ 273            LOAD_FAST_CHECK         15 (huge_f80)
+
+ 274            LOAD_FAST_BORROW        14 (tiny_f80)
+
+ 261            LOAD_CONST               2 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny'))
+                CALL_KW                 14
+                STORE_FAST              16 (float80_ma)
+
+ 276            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        16 (float80_ma)
+                LOAD_CONST              13 (b'\xcd\xcc\xcc\xcc\xcc\xcc\xcc\xcc\xfb\xbf')
+                CALL                     2
+                POP_TOP
+
+ 277            LOAD_FAST_BORROW        16 (float80_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_SMALL_INT          80
+                STORE_SUBSCR
+
+ 283            LOAD_GLOBAL             23 (nextafter + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_GLOBAL             24 (inf)
+                CALL                     1
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_SMALL_INT           0
+                CALL                     1
+                LOAD_FAST_BORROW         8 (ld)
+                LOAD_CONST              14 (('dtype',))
+                CALL_KW                  3
+                STORE_FAST              17 (huge_dd)
+
+ 286            LOAD_GLOBAL             26 (nan)
+                STORE_FAST              18 (smallest_normal_dd)
+
+ 288            LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_GLOBAL             23 (nextafter + NULL)
+                LOAD_CONST              15 (0.0)
+                LOAD_CONST               6 (1.0)
+                CALL                     2
+                CALL                     1
+                STORE_FAST              19 (smallest_subnormal_dd)
+
+ 289            LOAD_GLOBAL              5 (MachArLike + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+
+ 290            LOAD_CONST              39 (-105)
+
+ 291            LOAD_CONST              40 (-106)
+
+ 292            LOAD_CONST              32 (-1022)
+
+ 293            LOAD_CONST               5 (1024)
+
+ 294            LOAD_SMALL_INT         105
+
+ 295            LOAD_SMALL_INT          11
+
+ 296            LOAD_SMALL_INT           2
+
+ 297            LOAD_SMALL_INT           5
+
+ 298            LOAD_SMALL_INT           0
+
+ 299            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              39 (-105)
+                CALL                     1
+                CALL                     1
+
+ 300            LOAD_GLOBAL              7 (exp2 + NULL)
+                LOAD_FAST_BORROW         8 (ld)
+                PUSH_NULL
+                LOAD_CONST              40 (-106)
+                CALL                     1
+                CALL                     1
+
+ 301            LOAD_FAST_BORROW        17 (huge_dd)
+
+ 302            LOAD_FAST_BORROW        18 (smallest_normal_dd)
+
+ 303            LOAD_FAST_BORROW        19 (smallest_subnormal_dd)
+
+ 289            LOAD_CONST              16 (('machep', 'negep', 'minexp', 'maxexp', 'it', 'iexp', 'ibeta', 'irnd', 'ngrd', 'eps', 'epsneg', 'huge', 'tiny', 'smallest_subnormal'))
+                CALL_KW                 15
+                STORE_FAST              20 (float_dd_ma)
+
+ 305            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        20 (float_dd_ma)
+
+ 306            LOAD_CONST              17 (b'\x9a\x99\x99\x99\x99\x99Y<\x9a\x99\x99\x99\x99\x99\xb9\xbf')
+
+ 305            CALL                     2
+                POP_TOP
+
+ 308            LOAD_GLOBAL              9 (_register_type + NULL)
+                LOAD_FAST_BORROW        20 (float_dd_ma)
+
+ 309            LOAD_CONST              18 (b'\x9a\x99\x99\x99\x99\x99\xb9\xbf\x9a\x99\x99\x99\x99\x99Y<')
+
+ 308            CALL                     2
+                POP_TOP
+
+ 310            LOAD_FAST_BORROW        20 (float_dd_ma)
+                LOAD_GLOBAL             10 (_float_ma)
+                LOAD_CONST              19 ('dd')
+                STORE_SUBSCR
+                LOAD_CONST              10 (None)
+                RETURN_VALUE
+
+ 234    L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L8)
+                NOT_TAKEN
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 393 (to L3)
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 259   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L12)
+                NOT_TAKEN
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 242 (to L6)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [2] lasti
+  L4 to L5 -> L11 [2] lasti
+  L7 to L9 -> L10 [4] lasti
+  L11 to L13 -> L14 [4] lasti
+
+
+# --- Nested code: const[28] = _get_machar (file: numpy\_core\getlimits.py) ---
+
+ 313            RESUME                   0
+
+ 336            LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                STORE_FAST               1 (params)
+
+ 337            LOAD_FAST_BORROW         1 (params)
+                POP_JUMP_IF_NOT_NONE    21 (to L1)
+                NOT_TAKEN
+
+ 338            LOAD_GLOBAL              5 (ValueError + NULL)
+                LOAD_GLOBAL              7 (repr + NULL)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 342    L1:     LOAD_FAST_BORROW         0 (ftype)
+                PUSH_NULL
+                LOAD_CONST               9 (-1.0)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (ftype)
+                PUSH_NULL
+                LOAD_CONST               2 (10.0)
+                CALL                     1
+                BINARY_OP               11 (/)
+                STORE_FAST               2 (key)
+
+ 343            LOAD_FAST_BORROW         2 (key)
+                LOAD_ATTR                9 (view + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_ATTR               10 (dtype)
+                LOAD_ATTR               13 (newbyteorder + NULL|self)
+                LOAD_CONST               3 ('<')
+                CALL                     1
+                CALL                     1
+                LOAD_ATTR               15 (tobytes + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (key)
+
+ 344            LOAD_CONST               1 (None)
+                STORE_FAST               3 (ma_like)
+
+ 345            LOAD_FAST_BORROW         0 (ftype)
+                LOAD_GLOBAL             16 (ntypes)
+                LOAD_ATTR               18 (longdouble)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       29 (to L2)
+                NOT_TAKEN
+
+ 350            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 351    L2:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NOT_NONE    22 (to L3)
+                NOT_TAKEN
+
+ 353            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 354    L3:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NOT_NONE   106 (to L10)
+                NOT_TAKEN
+                LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         2 (key)
+                CALL                     1
+                LOAD_SMALL_INT          16
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       90 (to L10)
+                NOT_TAKEN
+
+ 358            LOAD_GLOBAL             20 (_KNOWN_TYPES)
+                LOAD_ATTR               25 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (k)
+                LOAD_FAST_AND_CLEAR      5 (v)
+                SWAP                     3
+        L4:     BUILD_MAP                0
+                SWAP                     2
+        L5:     FOR_ITER                33 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (k, v)
+                LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         4 (k)
+                CALL                     1
+                LOAD_SMALL_INT          16
+                COMPARE_OP              88 (bool(==))
+        L6:     POP_JUMP_IF_TRUE         3 (to L7)
+                NOT_TAKEN
+                JUMP_BACKWARD           23 (to L5)
+        L7:     LOAD_FAST_BORROW         4 (k)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         5 (v)
+                MAP_ADD                  2
+                JUMP_BACKWARD           35 (to L5)
+        L8:     END_FOR
+                POP_ITER
+        L9:     STORE_FAST               6 (_kt)
+                STORE_FAST               4 (k)
+                STORE_FAST               5 (v)
+
+ 359            LOAD_FAST_BORROW         6 (_kt)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         2 (key)
+                LOAD_CONST               4 (slice(None, 10, None))
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST               3 (ma_like)
+
+ 360   L10:     LOAD_FAST_BORROW         3 (ma_like)
+                POP_JUMP_IF_NONE         3 (to L11)
+                NOT_TAKEN
+
+ 361            LOAD_FAST_BORROW         3 (ma_like)
+                RETURN_VALUE
+
+ 363   L11:     LOAD_GLOBAL             26 (warnings)
+                LOAD_ATTR               28 (warn)
+                PUSH_NULL
+
+ 364            LOAD_CONST               5 ('Signature ')
+                LOAD_FAST_BORROW         2 (key)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (' for ')
+                LOAD_FAST_BORROW         0 (ftype)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 (' does not match any known type: falling back to type probe function.\nThis warnings indicates broken support for the dtype!')
+                BUILD_STRING             5
+
+ 367            LOAD_GLOBAL             30 (UserWarning)
+                LOAD_SMALL_INT           2
+
+ 363            LOAD_CONST               8 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 368            LOAD_GLOBAL             33 (_discovered_machar + NULL)
+                LOAD_FAST_BORROW         0 (ftype)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L12:     SWAP                     2
+                POP_TOP
+
+ 358            SWAP                     3
+                STORE_FAST               5 (v)
+                STORE_FAST               4 (k)
+                RERAISE                  0
+ExceptionTable:
+  L4 to L6 -> L12 [3]
+  L7 to L9 -> L12 [3]
+
+
+# --- Nested code: const[29] = _discovered_machar (file: numpy\_core\getlimits.py) ---
+
+  --           MAKE_CELL                0 (ftype)
+               MAKE_CELL                1 (params)
+
+ 371           RESUME                   0
+
+ 377           LOAD_GLOBAL              0 (_MACHAR_PARAMS)
+               LOAD_DEREF               0 (ftype)
+               BINARY_OP               26 ([])
+               STORE_DEREF              1 (params)
+
+ 378           LOAD_GLOBAL              3 (MachAr + NULL)
+               LOAD_FAST_BORROW         0 (ftype)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object <lambda> at 0x7987c94863d0, file "numpy\_core\getlimits.py", line 378>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 379           LOAD_FAST_BORROW         1 (params)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <lambda> at 0x7987c95da630, file "numpy\_core\getlimits.py", line 379>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 380           LOAD_FAST_BORROW         0 (ftype)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object <lambda> at 0x7987c95cc030, file "numpy\_core\getlimits.py", line 380>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 381           LOAD_FAST_BORROW         0 (ftype)
+               LOAD_FAST_BORROW         1 (params)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 (<code object <lambda> at 0x7987c95d9f10, file "numpy\_core\getlimits.py", line 381>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 382           LOAD_DEREF               1 (params)
+               LOAD_CONST               5 ('title')
+               BINARY_OP               26 ([])
+
+ 378           CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c94863d0, file "numpy\_core\getlimits.py", line 378>:
+  --           COPY_FREE_VARS           1
+
+ 378           RESUME                   0
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               BUILD_LIST               1
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95da630, file "numpy\_core\getlimits.py", line 379>:
+  --           COPY_FREE_VARS           1
+
+ 379           RESUME                   0
+               LOAD_GLOBAL              1 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               LOAD_ATTR                3 (astype + NULL|self)
+               LOAD_DEREF               1 (params)
+               LOAD_CONST               0 ('itype')
+               BINARY_OP               26 ([])
+               CALL                     1
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95cc030, file "numpy\_core\getlimits.py", line 380>:
+  --           COPY_FREE_VARS           1
+
+ 380           RESUME                   0
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_GLOBAL              3 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c95d9f10, file "numpy\_core\getlimits.py", line 381>:
+  --           COPY_FREE_VARS           2
+
+ 381           RESUME                   0
+               LOAD_DEREF               2 (params)
+               LOAD_CONST               0 ('fmt')
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL              1 (array + NULL)
+               LOAD_GLOBAL              3 (_fr0 + NULL)
+               LOAD_FAST_BORROW         0 (v)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_DEREF               1 (ftype)
+               CALL                     2
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+
+# --- Nested code: const[31] = finfo (file: numpy\_core\getlimits.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 385           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('finfo')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (385)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 387           LOAD_CONST               2 ('\nfinfo(dtype)\n\nMachine limits for floating point types.\n\nAttributes\n----------\nbits : int\n    The number of bits occupied by the type.\ndtype : dtype\n    Returns the dtype for which `finfo` returns information. For complex\n    input, the returned dtype is the associated ``float*`` dtype for its\n    real and complex components.\neps : float\n    The difference between 1.0 and the next smallest representable float\n    larger than 1.0. For example, for 64-bit binary floats in the IEEE-754\n    standard, ``eps = 2**-52``, approximately 2.22e-16.\nepsneg : float\n    The difference between 1.0 and the next smallest representable float\n    less than 1.0. For example, for 64-bit binary floats in the IEEE-754\n    standard, ``epsneg = 2**-53``, approximately 1.11e-16.\niexp : int\n    The number of bits in the exponent portion of the floating point\n    representation.\nmachep : int\n    The exponent that yields `eps`.\nmax : floating point number of the appropriate type\n    The largest representable number.\nmaxexp : int\n    The smallest positive power of the base (2) that causes overflow.\nmin : floating point number of the appropriate type\n    The smallest representable number, typically ``-max``.\nminexp : int\n    The most negative power of the base (2) consistent with there\n    being no leading 0\'s in the mantissa.\nnegep : int\n    The exponent that yields `epsneg`.\nnexp : int\n    The number of bits in the exponent including its sign and bias.\nnmant : int\n    The number of bits in the mantissa.\nprecision : int\n    The approximate number of decimal digits to which this kind of\n    float is precise.\nresolution : floating point number of the appropriate type\n    The approximate decimal resolution of this type, i.e.,\n    ``10**-precision``.\ntiny : float\n    An alias for `smallest_normal`, kept for backwards compatibility.\nsmallest_normal : float\n    The smallest positive floating point number with 1 as leading bit in\n    the mantissa following IEEE-754 (see Notes).\nsmallest_subnormal : float\n    The smallest positive floating point number with 0 as leading bit in\n    the mantissa following IEEE-754.\n\nParameters\n----------\ndtype : float, dtype, or instance\n    Kind of floating point or complex floating point\n    data-type about which to get information.\n\nSee Also\n--------\niinfo : The equivalent for integer data types.\nspacing : The distance between a value and the nearest adjacent number\nnextafter : The next floating point value after x1 towards x2\n\nNotes\n-----\nFor developers of NumPy: do not instantiate this at the module level.\nThe initial calculation of these parameters is expensive and negatively\nimpacts import times.  These objects are cached, so calling ``finfo()``\nrepeatedly inside your functions is not a problem.\n\nNote that ``smallest_normal`` is not actually the smallest positive\nrepresentable value in a NumPy floating point type. As in the IEEE-754\nstandard [1]_, NumPy floating point types make use of subnormal numbers to\nfill the gap between 0 and ``smallest_normal``. However, subnormal numbers\nmay have significantly reduced precision [2]_.\n\nThis function can also be used for complex data types as well. If used,\nthe output will be the same as the corresponding real float type\n(e.g. numpy.finfo(numpy.csingle) is the same as numpy.finfo(numpy.single)).\nHowever, the output is true for the real and imaginary components.\n\nReferences\n----------\n.. [1] IEEE Standard for Floating-Point Arithmetic, IEEE Std 754-2008,\n       pp.1-70, 2008, https://doi.org/10.1109/IEEESTD.2008.4610935\n.. [2] Wikipedia, "Denormal Numbers",\n       https://en.wikipedia.org/wiki/Denormal_number\n\nExamples\n--------\n>>> import numpy as np\n>>> np.finfo(np.float64).dtype\ndtype(\'float64\')\n>>> np.finfo(np.complex64).dtype\ndtype(\'float32\')\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 490           BUILD_MAP                0
+               STORE_NAME               5 (_finfo_cache)
+
+ 492           LOAD_NAME                6 (classmethod)
+               PUSH_NULL
+               LOAD_NAME                7 (types)
+               LOAD_ATTR               16 (GenericAlias)
+               CALL                     1
+               STORE_NAME               9 (__class_getitem__)
+
+ 494           LOAD_CONST               3 (<code object __new__ at 0x12913b80, file "numpy\_core\getlimits.py", line 494>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__new__)
+
+ 550           LOAD_CONST               4 (<code object _init at 0x12912af0, file "numpy\_core\getlimits.py", line 550>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_init)
+
+ 576           LOAD_CONST               5 (<code object __str__ at 0x7987c9553630, file "numpy\_core\getlimits.py", line 576>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__str__)
+
+ 592           LOAD_CONST               6 (<code object __repr__ at 0x7987c9596e20, file "numpy\_core\getlimits.py", line 592>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (__repr__)
+
+ 599           LOAD_NAME               14 (property)
+
+ 600           LOAD_CONST               7 (<code object smallest_normal at 0x7987c98dbc00, file "numpy\_core\getlimits.py", line 599>)
+               MAKE_FUNCTION
+
+ 599           CALL                     0
+
+ 600           STORE_NAME              15 (smallest_normal)
+
+ 622           LOAD_NAME               14 (property)
+
+ 623           LOAD_CONST               8 (<code object tiny at 0x7987c9485f20, file "numpy\_core\getlimits.py", line 622>)
+               MAKE_FUNCTION
+
+ 622           CALL                     0
+
+ 623           STORE_NAME              16 (tiny)
+               LOAD_CONST               9 (('_machar', '_str_eps', '_str_epsneg', '_str_max', '_str_resolution', '_str_smallest_normal', '_str_smallest_subnormal', '_str_tiny', 'bits', 'dtype', 'eps', 'max', 'min', 'nexp', 'nmant'))
+               STORE_NAME              17 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              18 (__classdictcell__)
+               LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x12913b80, file "numpy\_core\getlimits.py", line 494>:
+ 494            RESUME                   0
+
+ 495            NOP
+
+ 496    L1:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 497            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L3)
+                NOT_TAKEN
+
+ 498            LOAD_FAST_BORROW         2 (obj)
+        L2:     RETURN_VALUE
+
+ 497    L3:     NOP
+
+ 502    L4:     LOAD_FAST_BORROW         1 (dtype)
+                POP_JUMP_IF_NOT_NONE    30 (to L5)
+                NOT_TAKEN
+
+ 504            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+
+ 505            LOAD_CONST               1 ('finfo() dtype cannot be None. This behavior will raise an error in the future. (Deprecated in NumPy 1.25)')
+
+ 507            LOAD_GLOBAL             10 (DeprecationWarning)
+
+ 508            LOAD_SMALL_INT           2
+
+ 504            LOAD_CONST               2 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 511    L5:     NOP
+
+ 512    L6:     LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               14 (dtype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               1 (dtype)
+
+ 517    L7:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 518            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L8)
+                NOT_TAKEN
+
+ 519            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 520    L8:     LOAD_FAST_BORROW         1 (dtype)
+                BUILD_LIST               1
+                STORE_FAST               3 (dtypes)
+
+ 521            LOAD_GLOBAL             18 (ntypes)
+                LOAD_ATTR               20 (obj2sctype)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               4 (newdtype)
+
+ 522            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (newdtype, dtype)
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       20 (to L9)
+                NOT_TAKEN
+
+ 523            LOAD_FAST_BORROW         3 (dtypes)
+                LOAD_ATTR               23 (append + NULL|self)
+                LOAD_FAST_BORROW         4 (newdtype)
+                CALL                     1
+                POP_TOP
+
+ 524            LOAD_FAST                4 (newdtype)
+                STORE_FAST               1 (dtype)
+
+ 525    L9:     LOAD_GLOBAL             25 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               26 (inexact)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        17 (to L10)
+                NOT_TAKEN
+
+ 526            LOAD_GLOBAL             29 (ValueError + NULL)
+                LOAD_CONST               3 ('data type ')
+                LOAD_FAST_BORROW         1 (dtype)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 (' not inexact')
+                BUILD_STRING             3
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 527   L10:     LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 528            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE         3 (to L11)
+                NOT_TAKEN
+
+ 529            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 530   L11:     LOAD_GLOBAL             25 (issubclass + NULL)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               30 (floating)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        95 (to L14)
+                NOT_TAKEN
+
+ 531            LOAD_GLOBAL             32 (_convert_to_float)
+                LOAD_FAST_BORROW         1 (dtype)
+                BINARY_OP               26 ([])
+                STORE_FAST               4 (newdtype)
+
+ 532            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (newdtype, dtype)
+                IS_OP                    1 (is not)
+                POP_JUMP_IF_FALSE       77 (to L14)
+                NOT_TAKEN
+
+ 534            LOAD_FAST_BORROW         3 (dtypes)
+                LOAD_ATTR               23 (append + NULL|self)
+                LOAD_FAST_BORROW         4 (newdtype)
+                CALL                     1
+                POP_TOP
+
+ 535            LOAD_FAST                4 (newdtype)
+                STORE_FAST               1 (dtype)
+
+ 537            LOAD_FAST_BORROW         0 (cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_ATTR                3 (get + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                STORE_FAST               2 (obj)
+
+ 538            LOAD_FAST_BORROW         2 (obj)
+                POP_JUMP_IF_NONE        26 (to L14)
+                NOT_TAKEN
+
+ 542            LOAD_FAST_BORROW         3 (dtypes)
+                GET_ITER
+       L12:     FOR_ITER                17 (to L13)
+                STORE_FAST               5 (dt)
+
+ 543            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (obj, cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_FAST_BORROW         5 (dt)
+                STORE_SUBSCR
+                JUMP_BACKWARD           19 (to L12)
+
+ 542   L13:     END_FOR
+                POP_ITER
+
+ 544            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+ 545   L14:     LOAD_GLOBAL             34 (object)
+                LOAD_ATTR               37 (__new__ + NULL|self)
+                LOAD_FAST_BORROW         0 (cls)
+                CALL                     1
+                LOAD_ATTR               39 (_init + NULL|self)
+                LOAD_FAST_BORROW         1 (dtype)
+                CALL                     1
+                STORE_FAST               2 (obj)
+
+ 546            LOAD_FAST_BORROW         3 (dtypes)
+                GET_ITER
+       L15:     FOR_ITER                17 (to L16)
+                STORE_FAST               5 (dt)
+
+ 547            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (obj, cls)
+                LOAD_ATTR                0 (_finfo_cache)
+                LOAD_FAST_BORROW         5 (dt)
+                STORE_SUBSCR
+                JUMP_BACKWARD           19 (to L15)
+
+ 546   L16:     END_FOR
+                POP_ITER
+
+ 548            LOAD_FAST_BORROW         2 (obj)
+                RETURN_VALUE
+
+  --   L17:     PUSH_EXC_INFO
+
+ 499            LOAD_GLOBAL              4 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 500   L18:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 420 (to L4)
+
+ 499   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 513            LOAD_GLOBAL              4 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       36 (to L23)
+                NOT_TAKEN
+                POP_TOP
+
+ 515            LOAD_GLOBAL             12 (numeric)
+                LOAD_ATTR               14 (dtype)
+                PUSH_NULL
+                LOAD_GLOBAL             17 (type + NULL)
+                LOAD_FAST                1 (dtype)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               1 (dtype)
+       L22:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 413 (to L7)
+
+ 513   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L17 [0]
+  L6 to L7 -> L21 [0]
+  L17 to L18 -> L20 [1] lasti
+  L19 to L20 -> L20 [1] lasti
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+
+Disassembly of <code object _init at 0x12912af0, file "numpy\_core\getlimits.py", line 550>:
+550           RESUME                   0
+
+551           LOAD_GLOBAL              0 (numeric)
+              LOAD_ATTR                2 (dtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (dtype)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               1 (dtype)
+
+552           LOAD_GLOBAL              5 (_get_machar + NULL)
+              LOAD_FAST_BORROW         1 (dtype)
+              CALL                     1
+              STORE_FAST               2 (machar)
+
+554           LOAD_CONST               1 (('precision', 'iexp', 'maxexp', 'minexp', 'negep', 'machep'))
+              GET_ITER
+      L1:     FOR_ITER                24 (to L2)
+              STORE_FAST               3 (word)
+
+557           LOAD_GLOBAL              7 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (self, word)
+              LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (machar, word)
+              CALL                     2
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           26 (to L1)
+
+554   L2:     END_FOR
+              POP_ITER
+
+558           LOAD_CONST               2 (('resolution', 'epsneg', 'smallest_subnormal'))
+              GET_ITER
+      L3:     FOR_ITER                41 (to L4)
+              STORE_FAST               3 (word)
+
+559           LOAD_GLOBAL              7 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (self, word)
+              LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (machar, word)
+              CALL                     2
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           43 (to L3)
+
+558   L4:     END_FOR
+              POP_ITER
+
+560           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR               12 (itemsize)
+              LOAD_SMALL_INT           8
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (bits)
+
+561           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               16 (huge)
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               9 (max)
+
+562           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               18 (max)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              10 (min)
+
+563           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               22 (eps)
+              LOAD_ATTR               10 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              11 (eps)
+
+564           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               24 (iexp)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              13 (nexp)
+
+565           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               28 (it)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              15 (nmant)
+
+566           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (machar, self)
+              STORE_ATTR              16 (_machar)
+
+567           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               34 (_str_xmin)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              19 (_str_tiny)
+
+568           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               40 (_str_xmax)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              21 (_str_max)
+
+569           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               44 (_str_epsneg)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              22 (_str_epsneg)
+
+570           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               46 (_str_eps)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              23 (_str_eps)
+
+571           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               48 (_str_resolution)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              24 (_str_resolution)
+
+572           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               50 (_str_smallest_normal)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              25 (_str_smallest_normal)
+
+573           LOAD_FAST_BORROW         2 (machar)
+              LOAD_ATTR               52 (_str_smallest_subnormal)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR              26 (_str_smallest_subnormal)
+
+574           LOAD_FAST_BORROW         0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9553630, file "numpy\_core\getlimits.py", line 576>:
+576           RESUME                   0
+
+578           LOAD_CONST               0 ('Machine parameters for %(dtype)s\n---------------------------------------------------------------\nprecision = %(precision)3s   resolution = %(_str_resolution)s\nmachep = %(machep)6s   eps =        %(_str_eps)s\nnegep =  %(negep)6s   epsneg =     %(_str_epsneg)s\nminexp = %(minexp)6s   tiny =       %(_str_tiny)s\nmaxexp = %(maxexp)6s   max =        %(_str_max)s\nnexp =   %(nexp)6s   min =        -max\nsmallest_normal = %(_str_smallest_normal)s   smallest_subnormal = %(_str_smallest_subnormal)s\n---------------------------------------------------------------\n')
+
+577           STORE_FAST               1 (fmt)
+
+590           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (fmt, self)
+              LOAD_ATTR                0 (__dict__)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c9596e20, file "numpy\_core\getlimits.py", line 592>:
+592           RESUME                   0
+
+593           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              STORE_FAST               1 (c)
+
+594           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (__dict__)
+              LOAD_ATTR                7 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (d)
+
+595           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (c, d)
+              LOAD_CONST               0 ('klass')
+              STORE_SUBSCR
+
+596           LOAD_CONST               1 ('%(klass)s(resolution=%(resolution)s, min=-%(_str_max)s, max=%(_str_max)s, dtype=%(dtype)s)')
+
+597           LOAD_FAST_BORROW         2 (d)
+
+596           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object smallest_normal at 0x7987c98dbc00, file "numpy\_core\getlimits.py", line 599>:
+599           RESUME                   0
+
+616           LOAD_GLOBAL              1 (isnan + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_machar)
+              LOAD_ATTR                4 (smallest_normal)
+              LOAD_ATTR                6 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L1)
+              NOT_TAKEN
+
+617           LOAD_GLOBAL              8 (warnings)
+              LOAD_ATTR               10 (warn)
+              PUSH_NULL
+
+618           LOAD_CONST               1 ('The value of smallest normal is undefined for double double')
+
+619           LOAD_GLOBAL             12 (UserWarning)
+              LOAD_SMALL_INT           2
+
+617           LOAD_CONST               2 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+620   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_machar)
+              LOAD_ATTR                4 (smallest_normal)
+              LOAD_ATTR                6 (flat)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object tiny at 0x7987c9485f20, file "numpy\_core\getlimits.py", line 622>:
+622           RESUME                   0
+
+637           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (smallest_normal)
+              RETURN_VALUE
+
+
+# --- Nested code: const[32] = iinfo (file: numpy\_core\getlimits.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 640           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('iinfo')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (640)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 642           LOAD_CONST               2 ('\niinfo(type)\n\nMachine limits for integer types.\n\nAttributes\n----------\nbits : int\n    The number of bits occupied by the type.\ndtype : dtype\n    Returns the dtype for which `iinfo` returns information.\nmin : int\n    The smallest integer expressible by the type.\nmax : int\n    The largest integer expressible by the type.\n\nParameters\n----------\nint_type : integer type, dtype, or instance\n    The kind of integer data type to get information about.\n\nSee Also\n--------\nfinfo : The equivalent for floating point data types.\n\nExamples\n--------\nWith types:\n\n>>> import numpy as np\n>>> ii16 = np.iinfo(np.int16)\n>>> ii16.min\n-32768\n>>> ii16.max\n32767\n>>> ii32 = np.iinfo(np.int32)\n>>> ii32.min\n-2147483648\n>>> ii32.max\n2147483647\n\nWith instances:\n\n>>> ii32 = np.iinfo(np.int32(10))\n>>> ii32.min\n-2147483648\n>>> ii32.max\n2147483647\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 693           BUILD_MAP                0
+               STORE_NAME               5 (_min_vals)
+
+ 694           BUILD_MAP                0
+               STORE_NAME               6 (_max_vals)
+
+ 696           LOAD_NAME                7 (classmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (types)
+               LOAD_ATTR               18 (GenericAlias)
+               CALL                     1
+               STORE_NAME              10 (__class_getitem__)
+
+ 698           LOAD_CONST               3 (<code object __init__ at 0x12759350, file "numpy\_core\getlimits.py", line 698>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__init__)
+
+ 709           LOAD_NAME               12 (property)
+
+ 710           LOAD_CONST               4 (<code object min at 0x7987c99328e0, file "numpy\_core\getlimits.py", line 709>)
+               MAKE_FUNCTION
+
+ 709           CALL                     0
+
+ 710           STORE_NAME              13 (min)
+
+ 722           LOAD_NAME               12 (property)
+
+ 723           LOAD_CONST               5 (<code object max at 0x128c1a50, file "numpy\_core\getlimits.py", line 722>)
+               MAKE_FUNCTION
+
+ 722           CALL                     0
+
+ 723           STORE_NAME              14 (max)
+
+ 735           LOAD_CONST               6 (<code object __str__ at 0x7987c95dba60, file "numpy\_core\getlimits.py", line 735>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (__str__)
+
+ 746           LOAD_CONST               7 (<code object __repr__ at 0x7987c98ff470, file "numpy\_core\getlimits.py", line 746>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (__repr__)
+               LOAD_CONST               8 (('bits', 'dtype', 'key', 'kind'))
+               STORE_NAME              17 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              18 (__classdictcell__)
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x12759350, file "numpy\_core\getlimits.py", line 698>:
+ 698           RESUME                   0
+
+ 699           NOP
+
+ 700   L1:     LOAD_GLOBAL              0 (numeric)
+               LOAD_ATTR                2 (dtype)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (int_type)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               1 (dtype)
+
+ 703   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (dtype)
+               LOAD_ATTR                8 (kind)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               4 (kind)
+
+ 704           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                2 (dtype)
+               LOAD_ATTR               10 (itemsize)
+               LOAD_SMALL_INT           8
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               6 (bits)
+
+ 705           LOAD_CONST               1 ('%s%d')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               12 (bits)
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               7 (key)
+
+ 706           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_CONST               2 ('iu')
+               CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       27 (to L3)
+               NOT_TAKEN
+
+ 707           LOAD_GLOBAL             17 (ValueError + NULL)
+               LOAD_CONST               3 ('Invalid integer data type ')
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                8 (kind)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('.')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 706   L3:     LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 701           LOAD_GLOBAL              4 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       40 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+ 702           LOAD_GLOBAL              0 (numeric)
+               LOAD_ATTR                2 (dtype)
+               PUSH_NULL
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                1 (int_type)
+               CALL                     1
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               1 (dtype)
+       L5:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 191 (to L2)
+
+ 701   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object min at 0x7987c99328e0, file "numpy\_core\getlimits.py", line 709>:
+ 709           RESUME                   0
+
+ 712           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (kind)
+               LOAD_CONST               1 ('u')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+ 713           LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 715   L1:     NOP
+
+ 716   L2:     LOAD_GLOBAL              2 (iinfo)
+               LOAD_ATTR                4 (_min_vals)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (key)
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (val)
+
+ 720   L3:     LOAD_FAST_BORROW         1 (val)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 717           LOAD_GLOBAL              8 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       70 (to L6)
+               NOT_TAKEN
+               POP_TOP
+
+ 718           LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                3 (<<)
+               UNARY_NEGATIVE
+               CALL                     1
+               STORE_FAST               1 (val)
+
+ 719           LOAD_FAST                1 (val)
+               LOAD_GLOBAL              2 (iinfo)
+               LOAD_ATTR                4 (_min_vals)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (key)
+               STORE_SUBSCR
+       L5:     POP_EXCEPT
+
+ 720           LOAD_FAST                1 (val)
+               RETURN_VALUE
+
+ 717   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object max at 0x128c1a50, file "numpy\_core\getlimits.py", line 722>:
+ 722           RESUME                   0
+
+ 725           NOP
+
+ 726   L1:     LOAD_GLOBAL              0 (iinfo)
+               LOAD_ATTR                2 (_max_vals)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (key)
+               BINARY_OP               26 ([])
+               STORE_FAST               1 (val)
+
+ 733   L2:     LOAD_FAST_BORROW         1 (val)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 727           LOAD_GLOBAL              6 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE      129 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+ 728           LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (kind)
+               LOAD_CONST               1 ('u')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+ 729           LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               BINARY_OP                3 (<<)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               1 (val)
+               JUMP_FORWARD            42 (to L5)
+
+ 731   L4:     LOAD_GLOBAL             11 (int + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (bits)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP                3 (<<)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               1 (val)
+
+ 732   L5:     LOAD_FAST                1 (val)
+               LOAD_GLOBAL              0 (iinfo)
+               LOAD_ATTR                2 (_max_vals)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (key)
+               STORE_SUBSCR
+       L6:     POP_EXCEPT
+
+ 733           LOAD_FAST                1 (val)
+               RETURN_VALUE
+
+ 727   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object __str__ at 0x7987c95dba60, file "numpy\_core\getlimits.py", line 735>:
+735           RESUME                   0
+
+738           LOAD_CONST               1 ('Machine parameters for %(dtype)s\n---------------------------------------------------------------\nmin = %(min)s\nmax = %(max)s\n---------------------------------------------------------------\n')
+
+737           STORE_FAST               1 (fmt)
+
+744           LOAD_FAST_BORROW         1 (fmt)
+              LOAD_CONST               2 ('dtype')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (dtype)
+              LOAD_CONST               3 ('min')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (min)
+              LOAD_CONST               4 ('max')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (max)
+              BUILD_MAP                3
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c98ff470, file "numpy\_core\getlimits.py", line 746>:
+746           RESUME                   0
+
+747           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('(min=')
+
+748           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (min)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (', max=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (max)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', dtype=')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (dtype)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+
+747           BUILD_STRING             8
+              RETURN_VALUE

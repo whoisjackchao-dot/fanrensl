@@ -1,0 +1,3994 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_arraypad_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_arraypad_impl.py
+
+# Constants:
+#   0: '\nThe arraypad module contains a group of functions to pad values onto the edges\nof an n-dimensional ...'
+#   1: None
+#   2: ('array_function_dispatch',)
+#   3: ('ndindex',)
+#   4: 'pad'
+#   5: <code object _round_if_needed at 0x7987c98fd370, file "numpy\lib\_arraypad_impl.py", line 17>
+#   6: <code object _slice_at_axis at 0x7987c9920930, file "numpy\lib\_arraypad_impl.py", line 32>
+#   7: <code object _view_roi at 0x7987c997bcc0, file "numpy\lib\_arraypad_impl.py", line 57>
+#   8: <code object _pad_simple at 0x12911a30, file "numpy\lib\_arraypad_impl.py", line 85>
+#   9: <code object _set_pad_area at 0x7987c99828b0, file "numpy\lib\_arraypad_impl.py", line 128>
+#   10: <code object _get_edges at 0x7987c992a4f0, file "numpy\lib\_arraypad_impl.py", line 153>
+#   11: <code object _get_linear_ramps at 0x7987c997f9b0, file "numpy\lib\_arraypad_impl.py", line 185>
+#   12: <code object _get_stats at 0x128efb90, file "numpy\lib\_arraypad_impl.py", line 229>
+#   13: <code object _set_reflect_both at 0x128eb2b0, file "numpy\lib\_arraypad_impl.py", line 295>
+#   14: <code object _set_wrap_both at 0x128eba50, file "numpy\lib\_arraypad_impl.py", line 392>
+#   15: <code object _as_pairs at 0x128f51e0, file "numpy\lib\_arraypad_impl.py", line 469>
+#   16: <code object _pad_dispatcher at 0x7987c958edb0, file "numpy\lib\_arraypad_impl.py", line 536>
+#   17: 'numpy'
+#   18: ('module',)
+#   19: <code object pad at 0x1291f010, file "numpy\lib\_arraypad_impl.py", line 544>
+#   20: (None,)
+#   21: (False,)
+#   22: ('constant',)
+
+# Names:
+#   0: __doc__
+#   1: numpy
+#   2: np
+#   3: numpy._core.overrides
+#   4: array_function_dispatch
+#   5: numpy.lib._index_tricks_impl
+#   6: ndindex
+#   7: __all__
+#   8: _round_if_needed
+#   9: _slice_at_axis
+#   10: _view_roi
+#   11: _pad_simple
+#   12: _set_pad_area
+#   13: _get_edges
+#   14: _get_linear_ramps
+#   15: _get_stats
+#   16: _set_reflect_both
+#   17: _set_wrap_both
+#   18: _as_pairs
+#   19: _pad_dispatcher
+#   20: pad
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nThe arraypad module contains a group of functions to pad values onto the edges\nof an n-dimensional array.\n\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (numpy)
+              STORE_NAME               2 (np)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('array_function_dispatch',))
+              IMPORT_NAME              3 (numpy._core.overrides)
+              IMPORT_FROM              4 (array_function_dispatch)
+              STORE_NAME               4 (array_function_dispatch)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('ndindex',))
+              IMPORT_NAME              5 (numpy.lib._index_tricks_impl)
+              IMPORT_FROM              6 (ndindex)
+              STORE_NAME               6 (ndindex)
+              POP_TOP
+
+ 10           LOAD_CONST               4 ('pad')
+              BUILD_LIST               1
+              STORE_NAME               7 (__all__)
+
+ 17           LOAD_CONST               5 (<code object _round_if_needed at 0x7987c98fd370, file "numpy\lib\_arraypad_impl.py", line 17>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_round_if_needed)
+
+ 32           LOAD_CONST               6 (<code object _slice_at_axis at 0x7987c9920930, file "numpy\lib\_arraypad_impl.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_slice_at_axis)
+
+ 57           LOAD_CONST               7 (<code object _view_roi at 0x7987c997bcc0, file "numpy\lib\_arraypad_impl.py", line 57>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_view_roi)
+
+ 85           LOAD_CONST              20 ((None,))
+              LOAD_CONST               8 (<code object _pad_simple at 0x12911a30, file "numpy\lib\_arraypad_impl.py", line 85>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (_pad_simple)
+
+128           LOAD_CONST               9 (<code object _set_pad_area at 0x7987c99828b0, file "numpy\lib\_arraypad_impl.py", line 128>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (_set_pad_area)
+
+153           LOAD_CONST              10 (<code object _get_edges at 0x7987c992a4f0, file "numpy\lib\_arraypad_impl.py", line 153>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_get_edges)
+
+185           LOAD_CONST              11 (<code object _get_linear_ramps at 0x7987c997f9b0, file "numpy\lib\_arraypad_impl.py", line 185>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_get_linear_ramps)
+
+229           LOAD_CONST              12 (<code object _get_stats at 0x128efb90, file "numpy\lib\_arraypad_impl.py", line 229>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_get_stats)
+
+295           LOAD_CONST              21 ((False,))
+              LOAD_CONST              13 (<code object _set_reflect_both at 0x128eb2b0, file "numpy\lib\_arraypad_impl.py", line 295>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (_set_reflect_both)
+
+392           LOAD_CONST              14 (<code object _set_wrap_both at 0x128eba50, file "numpy\lib\_arraypad_impl.py", line 392>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_set_wrap_both)
+
+469           LOAD_CONST              21 ((False,))
+              LOAD_CONST              15 (<code object _as_pairs at 0x128f51e0, file "numpy\lib\_arraypad_impl.py", line 469>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (_as_pairs)
+
+536           LOAD_CONST              20 ((None,))
+              LOAD_CONST              16 (<code object _pad_dispatcher at 0x7987c958edb0, file "numpy\lib\_arraypad_impl.py", line 536>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (_pad_dispatcher)
+
+544           LOAD_NAME                4 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               19 (_pad_dispatcher)
+              LOAD_CONST              17 ('numpy')
+              LOAD_CONST              18 (('module',))
+              CALL_KW                  2
+
+545           LOAD_CONST              22 (('constant',))
+              LOAD_CONST              19 (<code object pad at 0x1291f010, file "numpy\lib\_arraypad_impl.py", line 544>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+544           CALL                     0
+
+545           STORE_NAME              20 (pad)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _round_if_needed at 0x7987c98fd370, file "numpy\lib\_arraypad_impl.py", line 17>:
+ 17           RESUME                   0
+
+ 28           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (dtype)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L1)
+              NOT_TAKEN
+
+ 29           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                7 (round + NULL|self)
+              LOAD_FAST_BORROW         0 (arr)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 28   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _slice_at_axis at 0x7987c9920930, file "numpy\lib\_arraypad_impl.py", line 32>:
+ 32           RESUME                   0
+
+ 54           LOAD_GLOBAL              1 (slice + NULL)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (sl)
+              BUILD_TUPLE              1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 ((Ellipsis,))
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object _view_roi at 0x7987c997bcc0, file "numpy\lib\_arraypad_impl.py", line 57>:
+ 57           RESUME                   0
+
+ 80           LOAD_FAST_BORROW         2 (axis)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (axis)
+
+ 81           LOAD_GLOBAL              1 (slice + NULL)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (original_area_slice, axis)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (sl)
+
+ 82           LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (array, sl)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object _pad_simple at 0x12911a30, file "numpy\lib\_arraypad_impl.py", line 85>:
+ 85            RESUME                   0
+
+108            LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       40 (to L3)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>)
+               MAKE_FUNCTION
+
+110            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+108            CALL                     0
+       L1:     FOR_ITER                 3 (to L2)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L1)
+       L2:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               JUMP_FORWARD            33 (to L4)
+       L3:     PUSH_NULL
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>)
+               MAKE_FUNCTION
+
+110            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+108            CALL                     0
+               CALL                     1
+       L4:     STORE_FAST               3 (new_shape)
+
+112            LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                6 (flags)
+               LOAD_ATTR                8 (fnc)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L5)
+               NOT_TAKEN
+               LOAD_CONST               2 ('F')
+               JUMP_FORWARD             1 (to L6)
+       L5:     LOAD_CONST               3 ('C')
+       L6:     STORE_FAST               4 (order)
+
+113            LOAD_GLOBAL             10 (np)
+               LOAD_ATTR               12 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (new_shape, array)
+               LOAD_ATTR               14 (dtype)
+               LOAD_FAST_BORROW         4 (order)
+               LOAD_CONST               4 (('dtype', 'order'))
+               CALL_KW                  3
+               STORE_FAST               5 (padded)
+
+115            LOAD_FAST_BORROW         2 (fill_value)
+               POP_JUMP_IF_NONE        18 (to L7)
+               NOT_TAKEN
+
+116            LOAD_FAST_BORROW         5 (padded)
+               LOAD_ATTR               17 (fill + NULL|self)
+               LOAD_FAST_BORROW         2 (fill_value)
+               CALL                     1
+               POP_TOP
+
+119    L7:     LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       40 (to L10)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_CONST               5 (<code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>)
+               MAKE_FUNCTION
+
+121            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+119            CALL                     0
+       L8:     FOR_ITER                 3 (to L9)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L8)
+       L9:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               JUMP_FORWARD            33 (to L11)
+      L10:     PUSH_NULL
+               LOAD_CONST               5 (<code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>)
+               MAKE_FUNCTION
+
+121            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+119            CALL                     0
+               CALL                     1
+      L11:     STORE_FAST               6 (original_area_slice)
+
+123            LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (array, padded)
+               LOAD_FAST_BORROW         6 (original_area_slice)
+               STORE_SUBSCR
+
+125            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (padded, original_area_slice)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>:
+ 108           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 110   L2:     FOR_ITER                25 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               1 (size)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (left, right)
+
+ 109           LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (left, size)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         3 (right)
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+
+ 110   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>:
+ 119           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 121   L2:     FOR_ITER                28 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               1 (size)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (left, right)
+
+ 120           LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 34 (left, left)
+               LOAD_FAST_BORROW         1 (size)
+               BINARY_OP                0 (+)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           30 (to L2)
+
+ 121   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _set_pad_area at 0x7987c99828b0, file "numpy\lib\_arraypad_impl.py", line 128>:
+128           RESUME                   0
+
+145           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               4 (left_slice)
+
+146           LOAD_FAST_BORROW         3 (value_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (padded, left_slice)
+              STORE_SUBSCR
+
+148           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+
+149           LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                4 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (None)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+148           CALL                     2
+              STORE_FAST               5 (right_slice)
+
+150           LOAD_FAST_BORROW         3 (value_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (padded, right_slice)
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _get_edges at 0x7987c992a4f0, file "numpy\lib\_arraypad_impl.py", line 153>:
+153           RESUME                   0
+
+174           LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (left_index)
+
+175           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (left_index, left_index)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               4 (left_slice)
+
+176           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (left_edge)
+
+178           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                4 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (right_index)
+
+179           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW         6 (right_index)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (right_index)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               7 (right_slice)
+
+180           LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST               8 (right_edge)
+
+182           LOAD_FAST_BORROW_LOAD_FAST_BORROW 88 (left_edge, right_edge)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _get_linear_ramps at 0x7987c997f9b0, file "numpy\lib\_arraypad_impl.py", line 185>:
+  --           MAKE_CELL                0 (padded)
+               MAKE_CELL                1 (axis)
+
+ 185           RESUME                   0
+
+ 207           LOAD_GLOBAL              1 (_get_edges + NULL)
+               LOAD_DEREF               0 (padded)
+               LOAD_DEREF               1 (axis)
+               LOAD_FAST_BORROW         2 (width_pair)
+               CALL                     3
+               STORE_FAST               4 (edge_pair)
+
+ 209           LOAD_FAST_BORROW         1 (axis)
+               LOAD_FAST_BORROW         0 (padded)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c997f3f0, file "numpy\lib\_arraypad_impl.py", line 209>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 218           LOAD_GLOBAL              3 (zip + NULL)
+
+ 219           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (end_value_pair, edge_pair)
+               LOAD_FAST_BORROW         2 (width_pair)
+
+ 218           CALL                     3
+               GET_ITER
+
+ 209           CALL                     0
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (left_ramp, right_ramp)
+
+ 224           LOAD_FAST_BORROW         6 (right_ramp)
+               LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+               LOAD_GLOBAL              7 (slice + NULL)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               CALL                     3
+               LOAD_DEREF               1 (axis)
+               CALL                     2
+               BINARY_OP               26 ([])
+               STORE_FAST               6 (right_ramp)
+
+ 226           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (left_ramp, right_ramp)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c997f3f0, file "numpy\lib\_arraypad_impl.py", line 209>:
+  --           COPY_FREE_VARS           2
+
+ 209           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 218   L2:     FOR_ITER                61 (to L3)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (end_value, edge)
+               STORE_FAST               3 (width)
+
+ 210           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (linspace)
+               PUSH_NULL
+
+ 211           LOAD_FAST_BORROW         1 (end_value)
+
+ 212           LOAD_FAST_BORROW         2 (edge)
+               LOAD_ATTR                5 (squeeze + NULL|self)
+               LOAD_DEREF               4 (axis)
+               CALL                     1
+
+ 213           LOAD_FAST_BORROW         3 (width)
+
+ 214           LOAD_CONST               0 (False)
+
+ 215           LOAD_DEREF               5 (padded)
+               LOAD_ATTR                6 (dtype)
+
+ 216           LOAD_DEREF               4 (axis)
+
+ 210           LOAD_CONST               1 (('start', 'stop', 'num', 'endpoint', 'dtype', 'axis'))
+               CALL_KW                  6
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           63 (to L2)
+
+ 218   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _get_stats at 0x128efb90, file "numpy\lib\_arraypad_impl.py", line 229>:
+229           RESUME                   0
+
+256           LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (left_index)
+
+257           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (right_index)
+
+259           LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (right_index, left_index)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (max_length)
+
+262           LOAD_FAST_BORROW         3 (length_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  137 (left_length, right_length)
+
+263           LOAD_FAST_BORROW         8 (left_length)
+              POP_JUMP_IF_NONE         7 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (max_length, left_length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+264   L1:     LOAD_FAST                7 (max_length)
+              STORE_FAST               8 (left_length)
+
+265   L2:     LOAD_FAST_BORROW         9 (right_length)
+              POP_JUMP_IF_NONE         7 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 121 (max_length, right_length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+266   L3:     LOAD_FAST                7 (max_length)
+              STORE_FAST               9 (right_length)
+
+268   L4:     LOAD_FAST_BORROW         8 (left_length)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         8 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         9 (right_length)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       49 (to L6)
+              NOT_TAKEN
+
+269   L5:     LOAD_FAST_BORROW         4 (stat_func)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (amax)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (amin)
+              BUILD_SET                2
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+
+272           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               1 ('stat_length of 0 yields no value for padding')
+              CALL                     1
+              RAISE_VARARGS            1
+
+275   L6:     LOAD_GLOBAL             11 (_slice_at_axis + NULL)
+
+276           LOAD_GLOBAL             13 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 85 (left_index, left_index)
+              LOAD_FAST_BORROW         8 (left_length)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+275           CALL                     2
+              STORE_FAST              10 (left_slice)
+
+277           LOAD_FAST_BORROW_LOAD_FAST_BORROW 10 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              11 (left_chunk)
+
+278           LOAD_FAST_BORROW         4 (stat_func)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (left_chunk, axis)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('axis', 'keepdims'))
+              CALL_KW                  3
+              STORE_FAST              12 (left_stat)
+
+279           LOAD_GLOBAL             15 (_round_if_needed + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 192 (left_stat, padded)
+              LOAD_ATTR               16 (dtype)
+              CALL                     2
+              POP_TOP
+
+281           LOAD_FAST_LOAD_FAST    137 (left_length, right_length)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         7 (max_length)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        6 (to L8)
+              NOT_TAKEN
+              NOP
+
+283           LOAD_FAST_BORROW_LOAD_FAST_BORROW 204 (left_stat, left_stat)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+281   L7:     POP_TOP
+
+286   L8:     LOAD_GLOBAL             11 (_slice_at_axis + NULL)
+
+287           LOAD_GLOBAL             13 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 105 (right_index, right_length)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (right_index)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+286           CALL                     2
+              STORE_FAST              13 (right_slice)
+
+288           LOAD_FAST_BORROW_LOAD_FAST_BORROW 13 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              14 (right_chunk)
+
+289           LOAD_FAST_BORROW         4 (stat_func)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 225 (right_chunk, axis)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('axis', 'keepdims'))
+              CALL_KW                  3
+              STORE_FAST              15 (right_stat)
+
+290           LOAD_GLOBAL             15 (_round_if_needed + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 240 (right_stat, padded)
+              LOAD_ATTR               16 (dtype)
+              CALL                     2
+              POP_TOP
+
+292           LOAD_FAST_BORROW_LOAD_FAST_BORROW 207 (left_stat, right_stat)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _set_reflect_both at 0x128eb2b0, file "numpy\lib\_arraypad_impl.py", line 295>:
+295           RESUME                   0
+
+323           LOAD_FAST_BORROW         2 (width_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (left_pad, right_pad)
+
+324           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         7 (right_pad)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (left_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (old_length)
+
+326           LOAD_FAST_BORROW         5 (include_edge)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L1)
+              NOT_TAKEN
+
+330           LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (old_length, original_period)
+              BINARY_OP                2 (//)
+              LOAD_FAST_BORROW         4 (original_period)
+              BINARY_OP                5 (*)
+              STORE_FAST               8 (old_length)
+
+332           LOAD_SMALL_INT           1
+              STORE_FAST               9 (edge_offset)
+              JUMP_FORWARD            55 (to L2)
+
+337   L1:     LOAD_FAST_BORROW         8 (old_length)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (original_period)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                2 (//)
+
+338           LOAD_FAST_BORROW         4 (original_period)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+
+337           BINARY_OP                5 (*)
+
+338           LOAD_SMALL_INT           1
+
+337           BINARY_OP                0 (+)
+              STORE_FAST               8 (old_length)
+
+339           LOAD_SMALL_INT           0
+              STORE_FAST               9 (edge_offset)
+
+340           LOAD_FAST_BORROW         8 (old_length)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               8 (old_length)
+
+342   L2:     LOAD_FAST_BORROW         6 (left_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      158 (to L4)
+              NOT_TAKEN
+
+345           LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (old_length, left_pad)
+              CALL                     2
+              STORE_FAST              10 (chunk_length)
+
+347           LOAD_FAST_BORROW_LOAD_FAST_BORROW 105 (left_pad, edge_offset)
+              BINARY_OP               10 (-)
+              STORE_FAST              11 (stop)
+
+348           LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (stop, chunk_length)
+              BINARY_OP                0 (+)
+              STORE_FAST              12 (start)
+
+349           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (left_slice)
+
+350           LOAD_FAST_BORROW_LOAD_FAST_BORROW 13 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              14 (left_chunk)
+
+352           LOAD_FAST_BORROW         3 (method)
+              LOAD_CONST               1 ('odd')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       51 (to L3)
+              NOT_TAKEN
+
+354           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 102 (left_pad, left_pad)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              15 (edge_slice)
+
+355           LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 15 (padded, edge_slice)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW        14 (left_chunk)
+              BINARY_OP               10 (-)
+              STORE_FAST              14 (left_chunk)
+
+358   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 106 (left_pad, chunk_length)
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+359           LOAD_FAST                6 (left_pad)
+              STORE_FAST              11 (stop)
+
+360           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              16 (pad_area)
+
+361           LOAD_FAST_BORROW_LOAD_FAST_BORROW 224 (left_chunk, padded)
+              LOAD_FAST_BORROW        16 (pad_area)
+              STORE_SUBSCR
+
+363           LOAD_FAST_BORROW_LOAD_FAST_BORROW 106 (left_pad, chunk_length)
+              BINARY_OP               23 (-=)
+              STORE_FAST               6 (left_pad)
+
+365   L4:     LOAD_FAST_BORROW         7 (right_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      196 (to L6)
+              NOT_TAKEN
+
+368           LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (old_length, right_pad)
+              CALL                     2
+              STORE_FAST              10 (chunk_length)
+
+370           LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         9 (edge_offset)
+              BINARY_OP                0 (+)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+371           LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (start, chunk_length)
+              BINARY_OP               10 (-)
+              STORE_FAST              11 (stop)
+
+372           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              17 (right_slice)
+
+373           LOAD_FAST_BORROW         0 (padded)
+              LOAD_FAST_BORROW        17 (right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              18 (right_chunk)
+
+375           LOAD_FAST_BORROW         3 (method)
+              LOAD_CONST               1 ('odd')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       54 (to L5)
+              NOT_TAKEN
+
+377           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+
+378           LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+377           CALL                     2
+              STORE_FAST              15 (edge_slice)
+
+379           LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 15 (padded, edge_slice)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW        18 (right_chunk)
+              BINARY_OP               10 (-)
+              STORE_FAST              18 (right_chunk)
+
+382   L5:     LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         7 (right_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+383           LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (start, chunk_length)
+              BINARY_OP                0 (+)
+              STORE_FAST              11 (stop)
+
+384           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              16 (pad_area)
+
+385           LOAD_FAST_BORROW        18 (right_chunk)
+              LOAD_FAST_BORROW         0 (padded)
+              LOAD_FAST_BORROW        16 (pad_area)
+              STORE_SUBSCR
+
+387           LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (right_pad, chunk_length)
+              BINARY_OP               23 (-=)
+              STORE_FAST               7 (right_pad)
+
+389   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (left_pad, right_pad)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _set_wrap_both at 0x128eba50, file "numpy\lib\_arraypad_impl.py", line 392>:
+392           RESUME                   0
+
+414           LOAD_FAST_BORROW         2 (width_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (left_pad, right_pad)
+
+415           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         5 (right_pad)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (left_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (period)
+
+418           LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (period, original_period)
+              BINARY_OP                2 (//)
+              LOAD_FAST_BORROW         3 (original_period)
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (period)
+
+424           LOAD_SMALL_INT           0
+              STORE_FAST               7 (new_left_pad)
+
+425           LOAD_SMALL_INT           0
+              STORE_FAST               8 (new_right_pad)
+
+427           LOAD_FAST_BORROW         4 (left_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      125 (to L3)
+              NOT_TAKEN
+
+432           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (slice_end)
+
+433           LOAD_FAST_BORROW         9 (slice_end)
+              LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 100 (period, left_pad)
+              CALL                     2
+              BINARY_OP               10 (-)
+              STORE_FAST              10 (slice_start)
+
+434           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 169 (slice_start, slice_end)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              11 (right_slice)
+
+435           LOAD_FAST_BORROW_LOAD_FAST_BORROW 11 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              12 (right_chunk)
+
+437           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       38 (to L1)
+              NOT_TAKEN
+
+439           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (left_pad)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+440           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (new_left_pad)
+              JUMP_FORWARD            22 (to L2)
+
+443   L1:     LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (left_pad)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+444   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 192 (right_chunk, padded)
+              LOAD_FAST_BORROW        13 (pad_area)
+              STORE_SUBSCR
+
+446   L3:     LOAD_FAST_BORROW         5 (right_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      131 (to L6)
+              NOT_TAKEN
+
+451           LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         6 (period)
+              BINARY_OP               10 (-)
+              STORE_FAST              10 (slice_start)
+
+452           LOAD_FAST_BORROW        10 (slice_start)
+              LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (period, right_pad)
+              CALL                     2
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (slice_end)
+
+453           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 169 (slice_start, slice_end)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              14 (left_slice)
+
+454           LOAD_FAST_BORROW_LOAD_FAST_BORROW 14 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              15 (left_chunk)
+
+456           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (right_pad, period)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       41 (to L4)
+              NOT_TAKEN
+
+458           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+
+459           LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         6 (period)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+458           CALL                     2
+              STORE_FAST              13 (pad_area)
+
+460           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (right_pad, period)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (new_right_pad)
+              JUMP_FORWARD            23 (to L5)
+
+463   L4:     LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_CONST               1 (None)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+464   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 240 (left_chunk, padded)
+              LOAD_FAST_BORROW        13 (pad_area)
+              STORE_SUBSCR
+
+466   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (new_left_pad, new_right_pad)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _as_pairs at 0x128f51e0, file "numpy\lib\_arraypad_impl.py", line 469>:
+469           RESUME                   0
+
+497           LOAD_FAST_BORROW         0 (x)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+              NOT_TAKEN
+
+500           LOAD_CONST               4 (((None, None),))
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+502   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+503           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       54 (to L2)
+              NOT_TAKEN
+
+504           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (round)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_ATTR                7 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (intp)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('copy',))
+              CALL_KW                  2
+              STORE_FAST               0 (x)
+
+506   L2:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               10 (ndim)
+              LOAD_SMALL_INT           3
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE      209 (to L7)
+              NOT_TAKEN
+
+511           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               12 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       69 (to L4)
+              NOT_TAKEN
+
+513           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               15 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (x)
+
+514           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L3)
+              NOT_TAKEN
+
+515           LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+516   L3:     LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              BUILD_TUPLE              2
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+518   L4:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               12 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      107 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               18 (shape)
+              LOAD_CONST               5 ((2, 1))
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       90 (to L7)
+              NOT_TAKEN
+
+523           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               15 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (x)
+
+524           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        15 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+
+525   L5:     LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+526   L6:     LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BUILD_TUPLE              2
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+528   L7:     LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L8)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               21 (min + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L8)
+              NOT_TAKEN
+
+529           LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+533   L8:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               22 (broadcast_to)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, ndim)
+              LOAD_SMALL_INT           2
+              BUILD_TUPLE              2
+              CALL                     2
+              LOAD_ATTR               25 (tolist + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _pad_dispatcher at 0x7987c958edb0, file "numpy\lib\_arraypad_impl.py", line 536>:
+536           RESUME                   0
+
+537           LOAD_FAST_BORROW         0 (array)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object pad at 0x1291f010, file "numpy\lib\_arraypad_impl.py", line 544>:
+ 544            RESUME                   0
+
+ 749            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR                2 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (array)
+                CALL                     1
+                STORE_FAST               0 (array)
+
+ 750            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR                2 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (pad_width)
+                CALL                     1
+                STORE_FAST               1 (pad_width)
+
+ 752            LOAD_FAST_BORROW         1 (pad_width)
+                LOAD_ATTR                4 (dtype)
+                LOAD_ATTR                6 (kind)
+                LOAD_CONST               1 ('i')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        12 (to L1)
+                NOT_TAKEN
+
+ 753            LOAD_GLOBAL              9 (TypeError + NULL)
+                LOAD_CONST               2 ('`pad_width` must be of integral type.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 756    L1:     LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (pad_width, array)
+                LOAD_ATTR               12 (ndim)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('as_index',))
+                CALL_KW                  3
+                STORE_FAST               1 (pad_width)
+
+ 758            LOAD_GLOBAL             15 (callable + NULL)
+                LOAD_FAST_BORROW         2 (mode)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE      135 (to L6)
+                NOT_TAKEN
+
+ 760            LOAD_FAST                2 (mode)
+                STORE_FAST               4 (function)
+
+ 762            LOAD_GLOBAL             17 (_pad_simple + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (array, pad_width)
+                LOAD_SMALL_INT           0
+                LOAD_CONST               5 (('fill_value',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (padded, _)
+
+ 765            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     1
+                GET_ITER
+        L2:     FOR_ITER                90 (to L5)
+                STORE_FAST               7 (axis)
+
+ 770            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               20 (moveaxis)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (padded, axis)
+                LOAD_CONST              30 (-1)
+                CALL                     3
+                STORE_FAST               8 (view)
+
+ 774            LOAD_GLOBAL             23 (ndindex + NULL)
+                LOAD_FAST_BORROW         8 (view)
+                LOAD_ATTR               24 (shape)
+                LOAD_CONST               6 (None)
+                LOAD_CONST              30 (-1)
+                BINARY_SLICE
+                CALL                     1
+                STORE_FAST               9 (inds)
+
+ 775            LOAD_CONST               7 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arraypad_impl.py", line 775>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         9 (inds)
+                GET_ITER
+                CALL                     0
+                STORE_FAST               9 (inds)
+
+ 776            LOAD_FAST_BORROW         9 (inds)
+                GET_ITER
+        L3:     FOR_ITER                25 (to L4)
+                STORE_FAST              10 (ind)
+
+ 777            LOAD_FAST_BORROW         4 (function)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (view, ind)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (pad_width, axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (axis, kwargs)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           27 (to L3)
+
+ 776    L4:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           92 (to L2)
+
+ 765    L5:     END_FOR
+                POP_ITER
+
+ 779            LOAD_FAST_BORROW         5 (padded)
+                RETURN_VALUE
+
+ 783    L6:     LOAD_CONST               8 ('empty')
+                BUILD_LIST               0
+                LOAD_CONST               9 ('edge')
+                BUILD_LIST               0
+                LOAD_CONST              10 ('wrap')
+                BUILD_LIST               0
+
+ 784            LOAD_CONST              11 ('constant')
+                LOAD_CONST              12 ('constant_values')
+                BUILD_LIST               1
+
+ 785            LOAD_CONST              13 ('linear_ramp')
+                LOAD_CONST              14 ('end_values')
+                BUILD_LIST               1
+
+ 786            LOAD_CONST              15 ('maximum')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 787            LOAD_CONST              17 ('mean')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 788            LOAD_CONST              18 ('median')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 789            LOAD_CONST              19 ('minimum')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 790            LOAD_CONST              20 ('reflect')
+                LOAD_CONST              21 ('reflect_type')
+                BUILD_LIST               1
+
+ 791            LOAD_CONST              22 ('symmetric')
+                LOAD_CONST              21 ('reflect_type')
+                BUILD_LIST               1
+
+ 782            BUILD_MAP               11
+                STORE_FAST              11 (allowed_kwargs)
+
+ 793            NOP
+
+ 794    L7:     LOAD_GLOBAL             27 (set + NULL)
+                LOAD_FAST_BORROW         3 (kwargs)
+                CALL                     1
+                LOAD_GLOBAL             27 (set + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (allowed_kwargs, mode)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST              12 (unsupported_kwargs)
+
+ 797    L8:     LOAD_FAST               12 (unsupported_kwargs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L9)
+                NOT_TAKEN
+
+ 798            LOAD_GLOBAL             31 (ValueError + NULL)
+                LOAD_CONST              25 ("unsupported keyword arguments for mode '")
+
+ 799            LOAD_FAST                2 (mode)
+                FORMAT_SIMPLE
+                LOAD_CONST              26 ("': ")
+                LOAD_FAST               12 (unsupported_kwargs)
+                FORMAT_SIMPLE
+
+ 798            BUILD_STRING             4
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 801    L9:     LOAD_CONST              15 ('maximum')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               32 (amax)
+                LOAD_CONST              19 ('minimum')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               34 (amin)
+
+ 802            LOAD_CONST              17 ('mean')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               36 (mean)
+                LOAD_CONST              18 ('median')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               38 (median)
+
+ 801            BUILD_MAP                4
+                STORE_FAST              13 (stat_functions)
+
+ 806            LOAD_GLOBAL             17 (_pad_simple + NULL)
+                LOAD_FAST_LOAD_FAST      1 (array, pad_width)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   94 (padded, original_area_slice)
+
+ 809            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     1
+                STORE_FAST              15 (axes)
+
+ 811            LOAD_FAST                2 (mode)
+                LOAD_CONST              11 ('constant')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       92 (to L12)
+                NOT_TAKEN
+
+ 812            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              12 ('constant_values')
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST              16 (values)
+
+ 813            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               16 (values)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     2
+                STORE_FAST              16 (values)
+
+ 814            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               16 (values)
+                CALL                     3
+                GET_ITER
+       L10:     FOR_ITER                33 (to L11)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              18 (value_pair)
+
+ 815            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 816            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               18 (value_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           35 (to L10)
+
+ 814   L11:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 818   L12:     LOAD_FAST                2 (mode)
+                LOAD_CONST               8 ('empty')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L13)
+                NOT_TAKEN
+
+ 819            NOP
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 821   L13:     LOAD_FAST                0 (array)
+                LOAD_ATTR               48 (size)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       82 (to L18)
+                NOT_TAKEN
+
+ 825            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L14:     FOR_ITER                64 (to L17)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+
+ 826            LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                JUMP_BACKWARD           32 (to L14)
+       L15:     LOAD_GLOBAL             51 (any + NULL)
+                LOAD_FAST               17 (width_pair)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+                JUMP_BACKWARD           51 (to L14)
+
+ 827   L16:     LOAD_GLOBAL             31 (ValueError + NULL)
+
+ 828            LOAD_CONST              27 ("can't extend empty axis ")
+                LOAD_FAST                7 (axis)
+                FORMAT_SIMPLE
+                LOAD_CONST              28 (" using modes other than 'constant' or 'empty'")
+                BUILD_STRING             3
+
+ 827            CALL                     1
+                RAISE_VARARGS            1
+
+ 825   L17:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 834   L18:     LOAD_FAST                2 (mode)
+                LOAD_CONST               9 ('edge')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       63 (to L21)
+                NOT_TAKEN
+
+ 835            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L19:     FOR_ITER                45 (to L20)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+
+ 836            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 837            LOAD_GLOBAL             53 (_get_edges + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                CALL                     3
+                STORE_FAST              20 (edge_pair)
+
+ 838            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               20 (edge_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           47 (to L19)
+
+ 835   L20:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 840   L21:     LOAD_FAST                2 (mode)
+                LOAD_CONST              13 ('linear_ramp')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      106 (to L24)
+                NOT_TAKEN
+
+ 841            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              14 ('end_values')
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST              21 (end_values)
+
+ 842            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               21 (end_values)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     2
+                STORE_FAST              21 (end_values)
+
+ 843            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               21 (end_values)
+                CALL                     3
+                GET_ITER
+       L22:     FOR_ITER                47 (to L23)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              18 (value_pair)
+
+ 844            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 845            LOAD_GLOBAL             55 (_get_linear_ramps + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               18 (value_pair)
+                CALL                     4
+                STORE_FAST              22 (ramp_pair)
+
+ 846            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               22 (ramp_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           49 (to L22)
+
+ 843   L23:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 848   L24:     LOAD_FAST_LOAD_FAST     45 (mode, stat_functions)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      116 (to L27)
+                NOT_TAKEN
+
+ 849            LOAD_FAST_LOAD_FAST    210 (stat_functions, mode)
+                BINARY_OP               26 ([])
+                STORE_FAST              23 (func)
+
+ 850            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              16 ('stat_length')
+                CALL                     1
+                STORE_FAST              24 (length)
+
+ 851            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               24 (length)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('as_index',))
+                CALL_KW                  3
+                STORE_FAST              24 (length)
+
+ 852            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               24 (length)
+                CALL                     3
+                GET_ITER
+       L25:     FOR_ITER                48 (to L26)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              25 (length_pair)
+
+ 853            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 854            LOAD_GLOBAL             57 (_get_stats + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               25 (length_pair)
+                LOAD_FAST               23 (func)
+                CALL                     5
+                STORE_FAST              26 (stat_pair)
+
+ 855            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               26 (stat_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           50 (to L25)
+
+ 852   L26:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 857   L27:     LOAD_FAST                2 (mode)
+                LOAD_CONST              31 (frozenset({'symmetric', 'reflect'}))
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      185 (to L34)
+                NOT_TAKEN
+
+ 858            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              21 ('reflect_type')
+                LOAD_CONST              29 ('even')
+                CALL                     2
+                STORE_FAST              27 (method)
+
+ 859            LOAD_FAST                2 (mode)
+                LOAD_CONST              22 ('symmetric')
+                COMPARE_OP              72 (==)
+                STORE_FAST              28 (include_edge)
+
+ 860            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L28:     FOR_ITER               144 (to L33)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+
+ 861            LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       46 (to L30)
+                NOT_TAKEN
+                LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         8 (to L29)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       32 (to L30)
+                NOT_TAKEN
+
+ 864   L29:     LOAD_GLOBAL             53 (_get_edges + NULL)
+                LOAD_FAST_LOAD_FAST     87 (padded, axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                CALL                     3
+                STORE_FAST              20 (edge_pair)
+
+ 865            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+
+ 866            LOAD_FAST_LOAD_FAST     87 (padded, axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                LOAD_FAST               20 (edge_pair)
+
+ 865            CALL                     4
+                POP_TOP
+
+ 867            JUMP_BACKWARD           78 (to L28)
+
+ 869   L30:     LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 870   L31:     LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE        10 (to L32)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L32)
+                NOT_TAKEN
+                JUMP_BACKWARD          106 (to L28)
+
+ 874   L32:     LOAD_GLOBAL             59 (_set_reflect_both + NULL)
+
+ 875            LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+
+ 876            LOAD_FAST               27 (method)
+                LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST               28 (include_edge)
+
+ 874            CALL                     6
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+                JUMP_BACKWARD           56 (to L31)
+
+ 860   L33:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 879   L34:     LOAD_FAST                2 (mode)
+                LOAD_CONST              10 ('wrap')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      105 (to L39)
+                NOT_TAKEN
+
+ 880            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L35:     FOR_ITER                89 (to L38)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+
+ 881            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 882            LOAD_FAST                5 (padded)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST               30 (right_index)
+                BINARY_OP               10 (-)
+                LOAD_FAST               29 (left_index)
+                BINARY_OP               10 (-)
+                STORE_FAST              31 (original_period)
+
+ 883   L36:     LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE        10 (to L37)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L37)
+                NOT_TAKEN
+                JUMP_BACKWARD           70 (to L35)
+
+ 887   L37:     LOAD_GLOBAL             61 (_set_wrap_both + NULL)
+
+ 888            LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                LOAD_FAST               31 (original_period)
+
+ 887            CALL                     4
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+                JUMP_BACKWARD           37 (to L36)
+
+ 880   L38:     END_FOR
+                POP_ITER
+
+ 890   L39:     LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+  --   L40:     PUSH_EXC_INFO
+
+ 795            LOAD_GLOBAL             28 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L41)
+                NOT_TAKEN
+                POP_TOP
+
+ 796            LOAD_GLOBAL             31 (ValueError + NULL)
+                LOAD_CONST              23 ("mode '")
+                LOAD_FAST                2 (mode)
+                FORMAT_SIMPLE
+                LOAD_CONST              24 ("' is not supported")
+                BUILD_STRING             3
+                CALL                     1
+                LOAD_CONST               6 (None)
+                RAISE_VARARGS            2
+
+ 795   L41:     RERAISE                  0
+
+  --   L42:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L7 to L8 -> L40 [0]
+  L40 to L42 -> L42 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arraypad_impl.py", line 775>:
+ 775           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                18 (to L3)
+               STORE_FAST_LOAD_FAST    17 (ind, ind)
+               LOAD_GLOBAL              0 (Ellipsis)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[5] = _round_if_needed (file: numpy\lib\_arraypad_impl.py) ---
+
+ 17           RESUME                   0
+
+ 28           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (issubdtype)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (dtype)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L1)
+              NOT_TAKEN
+
+ 29           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                7 (round + NULL|self)
+              LOAD_FAST_BORROW         0 (arr)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  1
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 28   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _slice_at_axis (file: numpy\lib\_arraypad_impl.py) ---
+
+ 32           RESUME                   0
+
+ 54           LOAD_GLOBAL              1 (slice + NULL)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (sl)
+              BUILD_TUPLE              1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 ((Ellipsis,))
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _view_roi (file: numpy\lib\_arraypad_impl.py) ---
+
+ 57           RESUME                   0
+
+ 80           LOAD_FAST_BORROW         2 (axis)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (axis)
+
+ 81           LOAD_GLOBAL              1 (slice + NULL)
+              LOAD_CONST               1 (None)
+              CALL                     1
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (original_area_slice, axis)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (sl)
+
+ 82           LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (array, sl)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _pad_simple (file: numpy\lib\_arraypad_impl.py) ---
+
+ 85            RESUME                   0
+
+108            LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       40 (to L3)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>)
+               MAKE_FUNCTION
+
+110            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+108            CALL                     0
+       L1:     FOR_ITER                 3 (to L2)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L1)
+       L2:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               JUMP_FORWARD            33 (to L4)
+       L3:     PUSH_NULL
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>)
+               MAKE_FUNCTION
+
+110            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+108            CALL                     0
+               CALL                     1
+       L4:     STORE_FAST               3 (new_shape)
+
+112            LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                6 (flags)
+               LOAD_ATTR                8 (fnc)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L5)
+               NOT_TAKEN
+               LOAD_CONST               2 ('F')
+               JUMP_FORWARD             1 (to L6)
+       L5:     LOAD_CONST               3 ('C')
+       L6:     STORE_FAST               4 (order)
+
+113            LOAD_GLOBAL             10 (np)
+               LOAD_ATTR               12 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (new_shape, array)
+               LOAD_ATTR               14 (dtype)
+               LOAD_FAST_BORROW         4 (order)
+               LOAD_CONST               4 (('dtype', 'order'))
+               CALL_KW                  3
+               STORE_FAST               5 (padded)
+
+115            LOAD_FAST_BORROW         2 (fill_value)
+               POP_JUMP_IF_NONE        18 (to L7)
+               NOT_TAKEN
+
+116            LOAD_FAST_BORROW         5 (padded)
+               LOAD_ATTR               17 (fill + NULL|self)
+               LOAD_FAST_BORROW         2 (fill_value)
+               CALL                     1
+               POP_TOP
+
+119    L7:     LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       40 (to L10)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_CONST               5 (<code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>)
+               MAKE_FUNCTION
+
+121            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+119            CALL                     0
+       L8:     FOR_ITER                 3 (to L9)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L8)
+       L9:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               JUMP_FORWARD            33 (to L11)
+      L10:     PUSH_NULL
+               LOAD_CONST               5 (<code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>)
+               MAKE_FUNCTION
+
+121            LOAD_GLOBAL              3 (zip + NULL)
+               LOAD_FAST_BORROW         0 (array)
+               LOAD_ATTR                4 (shape)
+               LOAD_FAST_BORROW         1 (pad_width)
+               CALL                     2
+               GET_ITER
+
+119            CALL                     0
+               CALL                     1
+      L11:     STORE_FAST               6 (original_area_slice)
+
+123            LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (array, padded)
+               LOAD_FAST_BORROW         6 (original_area_slice)
+               STORE_SUBSCR
+
+125            LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (padded, original_area_slice)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9576c10, file "numpy\lib\_arraypad_impl.py", line 108>:
+ 108           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 110   L2:     FOR_ITER                25 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               1 (size)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (left, right)
+
+ 109           LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (left, size)
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         3 (right)
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+
+ 110   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c9576e50, file "numpy\lib\_arraypad_impl.py", line 119>:
+ 119           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 121   L2:     FOR_ITER                28 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               1 (size)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (left, right)
+
+ 120           LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 34 (left, left)
+               LOAD_FAST_BORROW         1 (size)
+               BINARY_OP                0 (+)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           30 (to L2)
+
+ 121   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[9] = _set_pad_area (file: numpy\lib\_arraypad_impl.py) ---
+
+128           RESUME                   0
+
+145           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               4 (left_slice)
+
+146           LOAD_FAST_BORROW         3 (value_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (padded, left_slice)
+              STORE_SUBSCR
+
+148           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+
+149           LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                4 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (None)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+148           CALL                     2
+              STORE_FAST               5 (right_slice)
+
+150           LOAD_FAST_BORROW         3 (value_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (padded, right_slice)
+              STORE_SUBSCR
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = _get_edges (file: numpy\lib\_arraypad_impl.py) ---
+
+153           RESUME                   0
+
+174           LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (left_index)
+
+175           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 51 (left_index, left_index)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               4 (left_slice)
+
+176           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (left_edge)
+
+178           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                4 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (right_index)
+
+179           LOAD_GLOBAL              1 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              3 (slice + NULL)
+              LOAD_FAST_BORROW         6 (right_index)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (right_index)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST               7 (right_slice)
+
+180           LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST               8 (right_edge)
+
+182           LOAD_FAST_BORROW_LOAD_FAST_BORROW 88 (left_edge, right_edge)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _get_linear_ramps (file: numpy\lib\_arraypad_impl.py) ---
+
+  --           MAKE_CELL                0 (padded)
+               MAKE_CELL                1 (axis)
+
+ 185           RESUME                   0
+
+ 207           LOAD_GLOBAL              1 (_get_edges + NULL)
+               LOAD_DEREF               0 (padded)
+               LOAD_DEREF               1 (axis)
+               LOAD_FAST_BORROW         2 (width_pair)
+               CALL                     3
+               STORE_FAST               4 (edge_pair)
+
+ 209           LOAD_FAST_BORROW         1 (axis)
+               LOAD_FAST_BORROW         0 (padded)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c997f3f0, file "numpy\lib\_arraypad_impl.py", line 209>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 218           LOAD_GLOBAL              3 (zip + NULL)
+
+ 219           LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (end_value_pair, edge_pair)
+               LOAD_FAST_BORROW         2 (width_pair)
+
+ 218           CALL                     3
+               GET_ITER
+
+ 209           CALL                     0
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (left_ramp, right_ramp)
+
+ 224           LOAD_FAST_BORROW         6 (right_ramp)
+               LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+               LOAD_GLOBAL              7 (slice + NULL)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (-1)
+               CALL                     3
+               LOAD_DEREF               1 (axis)
+               CALL                     2
+               BINARY_OP               26 ([])
+               STORE_FAST               6 (right_ramp)
+
+ 226           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (left_ramp, right_ramp)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c997f3f0, file "numpy\lib\_arraypad_impl.py", line 209>:
+  --           COPY_FREE_VARS           2
+
+ 209           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 218   L2:     FOR_ITER                61 (to L3)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (end_value, edge)
+               STORE_FAST               3 (width)
+
+ 210           LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (linspace)
+               PUSH_NULL
+
+ 211           LOAD_FAST_BORROW         1 (end_value)
+
+ 212           LOAD_FAST_BORROW         2 (edge)
+               LOAD_ATTR                5 (squeeze + NULL|self)
+               LOAD_DEREF               4 (axis)
+               CALL                     1
+
+ 213           LOAD_FAST_BORROW         3 (width)
+
+ 214           LOAD_CONST               0 (False)
+
+ 215           LOAD_DEREF               5 (padded)
+               LOAD_ATTR                6 (dtype)
+
+ 216           LOAD_DEREF               4 (axis)
+
+ 210           LOAD_CONST               1 (('start', 'stop', 'num', 'endpoint', 'dtype', 'axis'))
+               CALL_KW                  6
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           63 (to L2)
+
+ 218   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[12] = _get_stats (file: numpy\lib\_arraypad_impl.py) ---
+
+229           RESUME                   0
+
+256           LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (left_index)
+
+257           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (width_pair)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (right_index)
+
+259           LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (right_index, left_index)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (max_length)
+
+262           LOAD_FAST_BORROW         3 (length_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  137 (left_length, right_length)
+
+263           LOAD_FAST_BORROW         8 (left_length)
+              POP_JUMP_IF_NONE         7 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (max_length, left_length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+264   L1:     LOAD_FAST                7 (max_length)
+              STORE_FAST               8 (left_length)
+
+265   L2:     LOAD_FAST_BORROW         9 (right_length)
+              POP_JUMP_IF_NONE         7 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 121 (max_length, right_length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+266   L3:     LOAD_FAST                7 (max_length)
+              STORE_FAST               9 (right_length)
+
+268   L4:     LOAD_FAST_BORROW         8 (left_length)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         8 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         9 (right_length)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       49 (to L6)
+              NOT_TAKEN
+
+269   L5:     LOAD_FAST_BORROW         4 (stat_func)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (amax)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                6 (amin)
+              BUILD_SET                2
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+
+272           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               1 ('stat_length of 0 yields no value for padding')
+              CALL                     1
+              RAISE_VARARGS            1
+
+275   L6:     LOAD_GLOBAL             11 (_slice_at_axis + NULL)
+
+276           LOAD_GLOBAL             13 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 85 (left_index, left_index)
+              LOAD_FAST_BORROW         8 (left_length)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+275           CALL                     2
+              STORE_FAST              10 (left_slice)
+
+277           LOAD_FAST_BORROW_LOAD_FAST_BORROW 10 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              11 (left_chunk)
+
+278           LOAD_FAST_BORROW         4 (stat_func)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (left_chunk, axis)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('axis', 'keepdims'))
+              CALL_KW                  3
+              STORE_FAST              12 (left_stat)
+
+279           LOAD_GLOBAL             15 (_round_if_needed + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 192 (left_stat, padded)
+              LOAD_ATTR               16 (dtype)
+              CALL                     2
+              POP_TOP
+
+281           LOAD_FAST_LOAD_FAST    137 (left_length, right_length)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         7 (max_length)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        6 (to L8)
+              NOT_TAKEN
+              NOP
+
+283           LOAD_FAST_BORROW_LOAD_FAST_BORROW 204 (left_stat, left_stat)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+281   L7:     POP_TOP
+
+286   L8:     LOAD_GLOBAL             11 (_slice_at_axis + NULL)
+
+287           LOAD_GLOBAL             13 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 105 (right_index, right_length)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (right_index)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+286           CALL                     2
+              STORE_FAST              13 (right_slice)
+
+288           LOAD_FAST_BORROW_LOAD_FAST_BORROW 13 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              14 (right_chunk)
+
+289           LOAD_FAST_BORROW         4 (stat_func)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 225 (right_chunk, axis)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('axis', 'keepdims'))
+              CALL_KW                  3
+              STORE_FAST              15 (right_stat)
+
+290           LOAD_GLOBAL             15 (_round_if_needed + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 240 (right_stat, padded)
+              LOAD_ATTR               16 (dtype)
+              CALL                     2
+              POP_TOP
+
+292           LOAD_FAST_BORROW_LOAD_FAST_BORROW 207 (left_stat, right_stat)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _set_reflect_both (file: numpy\lib\_arraypad_impl.py) ---
+
+295           RESUME                   0
+
+323           LOAD_FAST_BORROW         2 (width_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (left_pad, right_pad)
+
+324           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         7 (right_pad)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         6 (left_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (old_length)
+
+326           LOAD_FAST_BORROW         5 (include_edge)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L1)
+              NOT_TAKEN
+
+330           LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (old_length, original_period)
+              BINARY_OP                2 (//)
+              LOAD_FAST_BORROW         4 (original_period)
+              BINARY_OP                5 (*)
+              STORE_FAST               8 (old_length)
+
+332           LOAD_SMALL_INT           1
+              STORE_FAST               9 (edge_offset)
+              JUMP_FORWARD            55 (to L2)
+
+337   L1:     LOAD_FAST_BORROW         8 (old_length)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (original_period)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                2 (//)
+
+338           LOAD_FAST_BORROW         4 (original_period)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+
+337           BINARY_OP                5 (*)
+
+338           LOAD_SMALL_INT           1
+
+337           BINARY_OP                0 (+)
+              STORE_FAST               8 (old_length)
+
+339           LOAD_SMALL_INT           0
+              STORE_FAST               9 (edge_offset)
+
+340           LOAD_FAST_BORROW         8 (old_length)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               8 (old_length)
+
+342   L2:     LOAD_FAST_BORROW         6 (left_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      158 (to L4)
+              NOT_TAKEN
+
+345           LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (old_length, left_pad)
+              CALL                     2
+              STORE_FAST              10 (chunk_length)
+
+347           LOAD_FAST_BORROW_LOAD_FAST_BORROW 105 (left_pad, edge_offset)
+              BINARY_OP               10 (-)
+              STORE_FAST              11 (stop)
+
+348           LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (stop, chunk_length)
+              BINARY_OP                0 (+)
+              STORE_FAST              12 (start)
+
+349           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (left_slice)
+
+350           LOAD_FAST_BORROW_LOAD_FAST_BORROW 13 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              14 (left_chunk)
+
+352           LOAD_FAST_BORROW         3 (method)
+              LOAD_CONST               1 ('odd')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       51 (to L3)
+              NOT_TAKEN
+
+354           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 102 (left_pad, left_pad)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              15 (edge_slice)
+
+355           LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 15 (padded, edge_slice)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW        14 (left_chunk)
+              BINARY_OP               10 (-)
+              STORE_FAST              14 (left_chunk)
+
+358   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 106 (left_pad, chunk_length)
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+359           LOAD_FAST                6 (left_pad)
+              STORE_FAST              11 (stop)
+
+360           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              16 (pad_area)
+
+361           LOAD_FAST_BORROW_LOAD_FAST_BORROW 224 (left_chunk, padded)
+              LOAD_FAST_BORROW        16 (pad_area)
+              STORE_SUBSCR
+
+363           LOAD_FAST_BORROW_LOAD_FAST_BORROW 106 (left_pad, chunk_length)
+              BINARY_OP               23 (-=)
+              STORE_FAST               6 (left_pad)
+
+365   L4:     LOAD_FAST_BORROW         7 (right_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      196 (to L6)
+              NOT_TAKEN
+
+368           LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 135 (old_length, right_pad)
+              CALL                     2
+              STORE_FAST              10 (chunk_length)
+
+370           LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         9 (edge_offset)
+              BINARY_OP                0 (+)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+371           LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (start, chunk_length)
+              BINARY_OP               10 (-)
+              STORE_FAST              11 (stop)
+
+372           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              17 (right_slice)
+
+373           LOAD_FAST_BORROW         0 (padded)
+              LOAD_FAST_BORROW        17 (right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              18 (right_chunk)
+
+375           LOAD_FAST_BORROW         3 (method)
+              LOAD_CONST               1 ('odd')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       54 (to L5)
+              NOT_TAKEN
+
+377           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+
+378           LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         7 (right_pad)
+              UNARY_NEGATIVE
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+377           CALL                     2
+              STORE_FAST              15 (edge_slice)
+
+379           LOAD_SMALL_INT           2
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 15 (padded, edge_slice)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW        18 (right_chunk)
+              BINARY_OP               10 (-)
+              STORE_FAST              18 (right_chunk)
+
+382   L5:     LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         7 (right_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST              12 (start)
+
+383           LOAD_FAST_BORROW_LOAD_FAST_BORROW 202 (start, chunk_length)
+              BINARY_OP                0 (+)
+              STORE_FAST              11 (stop)
+
+384           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 203 (start, stop)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              16 (pad_area)
+
+385           LOAD_FAST_BORROW        18 (right_chunk)
+              LOAD_FAST_BORROW         0 (padded)
+              LOAD_FAST_BORROW        16 (pad_area)
+              STORE_SUBSCR
+
+387           LOAD_FAST_BORROW_LOAD_FAST_BORROW 122 (right_pad, chunk_length)
+              BINARY_OP               23 (-=)
+              STORE_FAST               7 (right_pad)
+
+389   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (left_pad, right_pad)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = _set_wrap_both (file: numpy\lib\_arraypad_impl.py) ---
+
+392           RESUME                   0
+
+414           LOAD_FAST_BORROW         2 (width_pair)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (left_pad, right_pad)
+
+415           LOAD_FAST_BORROW         0 (padded)
+              LOAD_ATTR                0 (shape)
+              LOAD_FAST_BORROW         1 (axis)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         5 (right_pad)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (left_pad)
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (period)
+
+418           LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (period, original_period)
+              BINARY_OP                2 (//)
+              LOAD_FAST_BORROW         3 (original_period)
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (period)
+
+424           LOAD_SMALL_INT           0
+              STORE_FAST               7 (new_left_pad)
+
+425           LOAD_SMALL_INT           0
+              STORE_FAST               8 (new_right_pad)
+
+427           LOAD_FAST_BORROW         4 (left_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      125 (to L3)
+              NOT_TAKEN
+
+432           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (slice_end)
+
+433           LOAD_FAST_BORROW         9 (slice_end)
+              LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 100 (period, left_pad)
+              CALL                     2
+              BINARY_OP               10 (-)
+              STORE_FAST              10 (slice_start)
+
+434           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 169 (slice_start, slice_end)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              11 (right_slice)
+
+435           LOAD_FAST_BORROW_LOAD_FAST_BORROW 11 (padded, right_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              12 (right_chunk)
+
+437           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       38 (to L1)
+              NOT_TAKEN
+
+439           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         4 (left_pad)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+440           LOAD_FAST_BORROW_LOAD_FAST_BORROW 70 (left_pad, period)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (new_left_pad)
+              JUMP_FORWARD            22 (to L2)
+
+443   L1:     LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (left_pad)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+444   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 192 (right_chunk, padded)
+              LOAD_FAST_BORROW        13 (pad_area)
+              STORE_SUBSCR
+
+446   L3:     LOAD_FAST_BORROW         5 (right_pad)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      131 (to L6)
+              NOT_TAKEN
+
+451           LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         6 (period)
+              BINARY_OP               10 (-)
+              STORE_FAST              10 (slice_start)
+
+452           LOAD_FAST_BORROW        10 (slice_start)
+              LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 101 (period, right_pad)
+              CALL                     2
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (slice_end)
+
+453           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 169 (slice_start, slice_end)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              14 (left_slice)
+
+454           LOAD_FAST_BORROW_LOAD_FAST_BORROW 14 (padded, left_slice)
+              BINARY_OP               26 ([])
+              STORE_FAST              15 (left_chunk)
+
+456           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (right_pad, period)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       41 (to L4)
+              NOT_TAKEN
+
+458           LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+
+459           LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_FAST_BORROW         6 (period)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+
+458           CALL                     2
+              STORE_FAST              13 (pad_area)
+
+460           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (right_pad, period)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (new_right_pad)
+              JUMP_FORWARD            23 (to L5)
+
+463   L4:     LOAD_GLOBAL              5 (_slice_at_axis + NULL)
+              LOAD_GLOBAL              7 (slice + NULL)
+              LOAD_FAST_BORROW         5 (right_pad)
+              UNARY_NEGATIVE
+              LOAD_CONST               1 (None)
+              CALL                     2
+              LOAD_FAST_BORROW         1 (axis)
+              CALL                     2
+              STORE_FAST              13 (pad_area)
+
+464   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 240 (left_chunk, padded)
+              LOAD_FAST_BORROW        13 (pad_area)
+              STORE_SUBSCR
+
+466   L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 120 (new_left_pad, new_right_pad)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = _as_pairs (file: numpy\lib\_arraypad_impl.py) ---
+
+469           RESUME                   0
+
+497           LOAD_FAST_BORROW         0 (x)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+              NOT_TAKEN
+
+500           LOAD_CONST               4 (((None, None),))
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+502   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+503           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       54 (to L2)
+              NOT_TAKEN
+
+504           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (round)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_ATTR                7 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (intp)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('copy',))
+              CALL_KW                  2
+              STORE_FAST               0 (x)
+
+506   L2:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               10 (ndim)
+              LOAD_SMALL_INT           3
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE      209 (to L7)
+              NOT_TAKEN
+
+511           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               12 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       69 (to L4)
+              NOT_TAKEN
+
+513           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               15 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (x)
+
+514           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L3)
+              NOT_TAKEN
+
+515           LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+516   L3:     LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              BUILD_TUPLE              2
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+518   L4:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               12 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      107 (to L7)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               18 (shape)
+              LOAD_CONST               5 ((2, 1))
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       90 (to L7)
+              NOT_TAKEN
+
+523           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               15 (ravel + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (x)
+
+524           LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L6)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        15 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L6)
+              NOT_TAKEN
+
+525   L5:     LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+526   L6:     LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              BUILD_TUPLE              2
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         1 (ndim)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+528   L7:     LOAD_FAST_BORROW         2 (as_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L8)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               21 (min + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L8)
+              NOT_TAKEN
+
+529           LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               3 ("index can't contain negative values")
+              CALL                     1
+              RAISE_VARARGS            1
+
+533   L8:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               22 (broadcast_to)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, ndim)
+              LOAD_SMALL_INT           2
+              BUILD_TUPLE              2
+              CALL                     2
+              LOAD_ATTR               25 (tolist + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = _pad_dispatcher (file: numpy\lib\_arraypad_impl.py) ---
+
+536           RESUME                   0
+
+537           LOAD_FAST_BORROW         0 (array)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = pad (file: numpy\lib\_arraypad_impl.py) ---
+
+ 544            RESUME                   0
+
+ 749            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR                2 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (array)
+                CALL                     1
+                STORE_FAST               0 (array)
+
+ 750            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR                2 (asarray)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (pad_width)
+                CALL                     1
+                STORE_FAST               1 (pad_width)
+
+ 752            LOAD_FAST_BORROW         1 (pad_width)
+                LOAD_ATTR                4 (dtype)
+                LOAD_ATTR                6 (kind)
+                LOAD_CONST               1 ('i')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        12 (to L1)
+                NOT_TAKEN
+
+ 753            LOAD_GLOBAL              9 (TypeError + NULL)
+                LOAD_CONST               2 ('`pad_width` must be of integral type.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 756    L1:     LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (pad_width, array)
+                LOAD_ATTR               12 (ndim)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('as_index',))
+                CALL_KW                  3
+                STORE_FAST               1 (pad_width)
+
+ 758            LOAD_GLOBAL             15 (callable + NULL)
+                LOAD_FAST_BORROW         2 (mode)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE      135 (to L6)
+                NOT_TAKEN
+
+ 760            LOAD_FAST                2 (mode)
+                STORE_FAST               4 (function)
+
+ 762            LOAD_GLOBAL             17 (_pad_simple + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (array, pad_width)
+                LOAD_SMALL_INT           0
+                LOAD_CONST               5 (('fill_value',))
+                CALL_KW                  3
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (padded, _)
+
+ 765            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     1
+                GET_ITER
+        L2:     FOR_ITER                90 (to L5)
+                STORE_FAST               7 (axis)
+
+ 770            LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               20 (moveaxis)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (padded, axis)
+                LOAD_CONST              30 (-1)
+                CALL                     3
+                STORE_FAST               8 (view)
+
+ 774            LOAD_GLOBAL             23 (ndindex + NULL)
+                LOAD_FAST_BORROW         8 (view)
+                LOAD_ATTR               24 (shape)
+                LOAD_CONST               6 (None)
+                LOAD_CONST              30 (-1)
+                BINARY_SLICE
+                CALL                     1
+                STORE_FAST               9 (inds)
+
+ 775            LOAD_CONST               7 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arraypad_impl.py", line 775>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW         9 (inds)
+                GET_ITER
+                CALL                     0
+                STORE_FAST               9 (inds)
+
+ 776            LOAD_FAST_BORROW         9 (inds)
+                GET_ITER
+        L3:     FOR_ITER                25 (to L4)
+                STORE_FAST              10 (ind)
+
+ 777            LOAD_FAST_BORROW         4 (function)
+                PUSH_NULL
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 138 (view, ind)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (pad_width, axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 115 (axis, kwargs)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           27 (to L3)
+
+ 776    L4:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD           92 (to L2)
+
+ 765    L5:     END_FOR
+                POP_ITER
+
+ 779            LOAD_FAST_BORROW         5 (padded)
+                RETURN_VALUE
+
+ 783    L6:     LOAD_CONST               8 ('empty')
+                BUILD_LIST               0
+                LOAD_CONST               9 ('edge')
+                BUILD_LIST               0
+                LOAD_CONST              10 ('wrap')
+                BUILD_LIST               0
+
+ 784            LOAD_CONST              11 ('constant')
+                LOAD_CONST              12 ('constant_values')
+                BUILD_LIST               1
+
+ 785            LOAD_CONST              13 ('linear_ramp')
+                LOAD_CONST              14 ('end_values')
+                BUILD_LIST               1
+
+ 786            LOAD_CONST              15 ('maximum')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 787            LOAD_CONST              17 ('mean')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 788            LOAD_CONST              18 ('median')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 789            LOAD_CONST              19 ('minimum')
+                LOAD_CONST              16 ('stat_length')
+                BUILD_LIST               1
+
+ 790            LOAD_CONST              20 ('reflect')
+                LOAD_CONST              21 ('reflect_type')
+                BUILD_LIST               1
+
+ 791            LOAD_CONST              22 ('symmetric')
+                LOAD_CONST              21 ('reflect_type')
+                BUILD_LIST               1
+
+ 782            BUILD_MAP               11
+                STORE_FAST              11 (allowed_kwargs)
+
+ 793            NOP
+
+ 794    L7:     LOAD_GLOBAL             27 (set + NULL)
+                LOAD_FAST_BORROW         3 (kwargs)
+                CALL                     1
+                LOAD_GLOBAL             27 (set + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (allowed_kwargs, mode)
+                BINARY_OP               26 ([])
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST              12 (unsupported_kwargs)
+
+ 797    L8:     LOAD_FAST               12 (unsupported_kwargs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L9)
+                NOT_TAKEN
+
+ 798            LOAD_GLOBAL             31 (ValueError + NULL)
+                LOAD_CONST              25 ("unsupported keyword arguments for mode '")
+
+ 799            LOAD_FAST                2 (mode)
+                FORMAT_SIMPLE
+                LOAD_CONST              26 ("': ")
+                LOAD_FAST               12 (unsupported_kwargs)
+                FORMAT_SIMPLE
+
+ 798            BUILD_STRING             4
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 801    L9:     LOAD_CONST              15 ('maximum')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               32 (amax)
+                LOAD_CONST              19 ('minimum')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               34 (amin)
+
+ 802            LOAD_CONST              17 ('mean')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               36 (mean)
+                LOAD_CONST              18 ('median')
+                LOAD_GLOBAL              0 (np)
+                LOAD_ATTR               38 (median)
+
+ 801            BUILD_MAP                4
+                STORE_FAST              13 (stat_functions)
+
+ 806            LOAD_GLOBAL             17 (_pad_simple + NULL)
+                LOAD_FAST_LOAD_FAST      1 (array, pad_width)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   94 (padded, original_area_slice)
+
+ 809            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     1
+                STORE_FAST              15 (axes)
+
+ 811            LOAD_FAST                2 (mode)
+                LOAD_CONST              11 ('constant')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       92 (to L12)
+                NOT_TAKEN
+
+ 812            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              12 ('constant_values')
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST              16 (values)
+
+ 813            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               16 (values)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     2
+                STORE_FAST              16 (values)
+
+ 814            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               16 (values)
+                CALL                     3
+                GET_ITER
+       L10:     FOR_ITER                33 (to L11)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              18 (value_pair)
+
+ 815            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 816            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               18 (value_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           35 (to L10)
+
+ 814   L11:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 818   L12:     LOAD_FAST                2 (mode)
+                LOAD_CONST               8 ('empty')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L13)
+                NOT_TAKEN
+
+ 819            NOP
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 821   L13:     LOAD_FAST                0 (array)
+                LOAD_ATTR               48 (size)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       82 (to L18)
+                NOT_TAKEN
+
+ 825            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L14:     FOR_ITER                64 (to L17)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+
+ 826            LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         3 (to L15)
+                NOT_TAKEN
+                JUMP_BACKWARD           32 (to L14)
+       L15:     LOAD_GLOBAL             51 (any + NULL)
+                LOAD_FAST               17 (width_pair)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+                JUMP_BACKWARD           51 (to L14)
+
+ 827   L16:     LOAD_GLOBAL             31 (ValueError + NULL)
+
+ 828            LOAD_CONST              27 ("can't extend empty axis ")
+                LOAD_FAST                7 (axis)
+                FORMAT_SIMPLE
+                LOAD_CONST              28 (" using modes other than 'constant' or 'empty'")
+                BUILD_STRING             3
+
+ 827            CALL                     1
+                RAISE_VARARGS            1
+
+ 825   L17:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 834   L18:     LOAD_FAST                2 (mode)
+                LOAD_CONST               9 ('edge')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       63 (to L21)
+                NOT_TAKEN
+
+ 835            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L19:     FOR_ITER                45 (to L20)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+
+ 836            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 837            LOAD_GLOBAL             53 (_get_edges + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                CALL                     3
+                STORE_FAST              20 (edge_pair)
+
+ 838            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               20 (edge_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           47 (to L19)
+
+ 835   L20:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 840   L21:     LOAD_FAST                2 (mode)
+                LOAD_CONST              13 ('linear_ramp')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      106 (to L24)
+                NOT_TAKEN
+
+ 841            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              14 ('end_values')
+                LOAD_SMALL_INT           0
+                CALL                     2
+                STORE_FAST              21 (end_values)
+
+ 842            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               21 (end_values)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                CALL                     2
+                STORE_FAST              21 (end_values)
+
+ 843            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               21 (end_values)
+                CALL                     3
+                GET_ITER
+       L22:     FOR_ITER                47 (to L23)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              18 (value_pair)
+
+ 844            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 845            LOAD_GLOBAL             55 (_get_linear_ramps + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               18 (value_pair)
+                CALL                     4
+                STORE_FAST              22 (ramp_pair)
+
+ 846            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               22 (ramp_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           49 (to L22)
+
+ 843   L23:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 848   L24:     LOAD_FAST_LOAD_FAST     45 (mode, stat_functions)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      116 (to L27)
+                NOT_TAKEN
+
+ 849            LOAD_FAST_LOAD_FAST    210 (stat_functions, mode)
+                BINARY_OP               26 ([])
+                STORE_FAST              23 (func)
+
+ 850            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              16 ('stat_length')
+                CALL                     1
+                STORE_FAST              24 (length)
+
+ 851            LOAD_GLOBAL             11 (_as_pairs + NULL)
+                LOAD_FAST               24 (length)
+                LOAD_FAST                5 (padded)
+                LOAD_ATTR               12 (ndim)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('as_index',))
+                CALL_KW                  3
+                STORE_FAST              24 (length)
+
+ 852            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                LOAD_FAST               24 (length)
+                CALL                     3
+                GET_ITER
+       L25:     FOR_ITER                48 (to L26)
+                UNPACK_SEQUENCE          3
+                STORE_FAST               7 (axis)
+                STORE_FAST              17 (width_pair)
+                STORE_FAST              25 (length_pair)
+
+ 853            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 854            LOAD_GLOBAL             57 (_get_stats + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               25 (length_pair)
+                LOAD_FAST               23 (func)
+                CALL                     5
+                STORE_FAST              26 (stat_pair)
+
+ 855            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+                LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               17 (width_pair)
+                LOAD_FAST               26 (stat_pair)
+                CALL                     4
+                POP_TOP
+                JUMP_BACKWARD           50 (to L25)
+
+ 852   L26:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 857   L27:     LOAD_FAST                2 (mode)
+                LOAD_CONST              31 (frozenset({'symmetric', 'reflect'}))
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE      185 (to L34)
+                NOT_TAKEN
+
+ 858            LOAD_FAST                3 (kwargs)
+                LOAD_ATTR               41 (get + NULL|self)
+                LOAD_CONST              21 ('reflect_type')
+                LOAD_CONST              29 ('even')
+                CALL                     2
+                STORE_FAST              27 (method)
+
+ 859            LOAD_FAST                2 (mode)
+                LOAD_CONST              22 ('symmetric')
+                COMPARE_OP              72 (==)
+                STORE_FAST              28 (include_edge)
+
+ 860            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L28:     FOR_ITER               144 (to L33)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+
+ 861            LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       46 (to L30)
+                NOT_TAKEN
+                LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         8 (to L29)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       32 (to L30)
+                NOT_TAKEN
+
+ 864   L29:     LOAD_GLOBAL             53 (_get_edges + NULL)
+                LOAD_FAST_LOAD_FAST     87 (padded, axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                CALL                     3
+                STORE_FAST              20 (edge_pair)
+
+ 865            LOAD_GLOBAL             47 (_set_pad_area + NULL)
+
+ 866            LOAD_FAST_LOAD_FAST     87 (padded, axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                LOAD_FAST               20 (edge_pair)
+
+ 865            CALL                     4
+                POP_TOP
+
+ 867            JUMP_BACKWARD           78 (to L28)
+
+ 869   L30:     LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 870   L31:     LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE        10 (to L32)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L32)
+                NOT_TAKEN
+                JUMP_BACKWARD          106 (to L28)
+
+ 874   L32:     LOAD_GLOBAL             59 (_set_reflect_both + NULL)
+
+ 875            LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+
+ 876            LOAD_FAST               27 (method)
+                LOAD_FAST                0 (array)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST               28 (include_edge)
+
+ 874            CALL                     6
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+                JUMP_BACKWARD           56 (to L31)
+
+ 860   L33:     END_FOR
+                POP_ITER
+
+ 890            LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+ 879   L34:     LOAD_FAST                2 (mode)
+                LOAD_CONST              10 ('wrap')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      105 (to L39)
+                NOT_TAKEN
+
+ 880            LOAD_GLOBAL             43 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    241 (axes, pad_width)
+                CALL                     2
+                GET_ITER
+       L35:     FOR_ITER                89 (to L38)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (axis)
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+
+ 881            LOAD_GLOBAL             45 (_view_roi + NULL)
+                LOAD_FAST_LOAD_FAST     94 (padded, original_area_slice)
+                LOAD_FAST                7 (axis)
+                CALL                     3
+                STORE_FAST              19 (roi)
+
+ 882            LOAD_FAST                5 (padded)
+                LOAD_ATTR               24 (shape)
+                LOAD_FAST                7 (axis)
+                BINARY_OP               26 ([])
+                LOAD_FAST               30 (right_index)
+                BINARY_OP               10 (-)
+                LOAD_FAST               29 (left_index)
+                BINARY_OP               10 (-)
+                STORE_FAST              31 (original_period)
+
+ 883   L36:     LOAD_FAST               29 (left_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE        10 (to L37)
+                NOT_TAKEN
+                LOAD_FAST               30 (right_index)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         3 (to L37)
+                NOT_TAKEN
+                JUMP_BACKWARD           70 (to L35)
+
+ 887   L37:     LOAD_GLOBAL             61 (_set_wrap_both + NULL)
+
+ 888            LOAD_FAST               19 (roi)
+                LOAD_FAST                7 (axis)
+                LOAD_FAST               29 (left_index)
+                LOAD_FAST               30 (right_index)
+                BUILD_TUPLE              2
+                LOAD_FAST               31 (original_period)
+
+ 887            CALL                     4
+                UNPACK_SEQUENCE          2
+                STORE_FAST              29 (left_index)
+                STORE_FAST              30 (right_index)
+                JUMP_BACKWARD           37 (to L36)
+
+ 880   L38:     END_FOR
+                POP_ITER
+
+ 890   L39:     LOAD_FAST                5 (padded)
+                RETURN_VALUE
+
+  --   L40:     PUSH_EXC_INFO
+
+ 795            LOAD_GLOBAL             28 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L41)
+                NOT_TAKEN
+                POP_TOP
+
+ 796            LOAD_GLOBAL             31 (ValueError + NULL)
+                LOAD_CONST              23 ("mode '")
+                LOAD_FAST                2 (mode)
+                FORMAT_SIMPLE
+                LOAD_CONST              24 ("' is not supported")
+                BUILD_STRING             3
+                CALL                     1
+                LOAD_CONST               6 (None)
+                RAISE_VARARGS            2
+
+ 795   L41:     RERAISE                  0
+
+  --   L42:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L7 to L8 -> L40 [0]
+  L40 to L42 -> L42 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arraypad_impl.py", line 775>:
+ 775           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                18 (to L3)
+               STORE_FAST_LOAD_FAST    17 (ind, ind)
+               LOAD_GLOBAL              0 (Ellipsis)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

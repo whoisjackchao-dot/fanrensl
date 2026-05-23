@@ -1,0 +1,3469 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/polynomial/polynomial.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\polynomial\polynomial.py
+
+# Constants:
+#   0: '\n=================================================\nPower Series (:mod:`numpy.polynomial.polynomial`)...'
+#   1: 'Polynomial'
+#   2: None
+#   3: ('normalize_axis_index',)
+#   4: ('polyutils',)
+#   5: ('ABCPolyBase',)
+#   6: 1.0
+#   7: <code object polyline at 0x7987c95816b0, file "numpy\polynomial\polynomial.py", line 114>
+#   8: <code object polyfromroots at 0x7987c9920930, file "numpy\polynomial\polynomial.py", line 152>
+#   9: <code object polyadd at 0x7987c9553130, file "numpy\polynomial\polynomial.py", line 216>
+#   10: <code object polysub at 0x7987c9553530, file "numpy\polynomial\polynomial.py", line 252>
+#   11: <code object polymulx at 0x7987c994fe10, file "numpy\polynomial\polynomial.py", line 289>
+#   12: <code object polymul at 0x7987c98fd370, file "numpy\polynomial\polynomial.py", line 331>
+#   13: <code object polydiv at 0x128ea2d0, file "numpy\polynomial\polynomial.py", line 369>
+#   14: <code object polypow at 0x7987c94cb3f0, file "numpy\polynomial\polynomial.py", line 427>
+#   15: <code object polyder at 0x128d97e0, file "numpy\polynomial\polynomial.py", line 466>
+#   16: <code object polyint at 0x12912af0, file "numpy\polynomial\polynomial.py", line 546>
+#   17: <code object polyval at 0x128d23b0, file "numpy\polynomial\polynomial.py", line 663>
+#   18: <code object polyvalfromroots at 0x128ee880, file "numpy\polynomial\polynomial.py", line 758>
+#   19: <code object polyval2d at 0x7987c942d8a0, file "numpy\polynomial\polynomial.py", line 845>
+#   20: <code object polygrid2d at 0x7987c942cad0, file "numpy\polynomial\polynomial.py", line 897>
+#   21: <code object polyval3d at 0x7987c95cc030, file "numpy\polynomial\polynomial.py", line 953>
+#   22: <code object polygrid3d at 0x7987c95cce00, file "numpy\polynomial\polynomial.py", line 1006>
+#   23: <code object polyvander at 0x128e7fd0, file "numpy\polynomial\polynomial.py", line 1065>
+#   24: <code object polyvander2d at 0x7987c94cb990, file "numpy\polynomial\polynomial.py", line 1132>
+#   25: <code object polyvander3d at 0x7987c95da630, file "numpy\polynomial\polynomial.py", line 1211>
+#   26: <code object polyfit at 0x7987c95cf220, file "numpy\polynomial\polynomial.py", line 1285>
+#   27: <code object polycompanion at 0x12899690, file "numpy\polynomial\polynomial.py", line 1439>
+#   28: <code object polyroots at 0x128e74c0, file "numpy\polynomial\polynomial.py", line 1482>
+#   29: <code object Polynomial at 0x1291deb0, file "numpy\polynomial\polynomial.py", line 1548>
+#   30: ('polyzero', 'polyone', 'polyx', 'polydomain', 'polyline', 'polyadd', 'polysub', 'polymulx', 'polymul', 'polydiv', 'polypow', 'polyval', 'polyvalfromroots', 'polyder', 'polyint', 'polyfromroots', 'polyvander', 'polyfit', 'polytrim', 'polyroots', 'Polynomial', 'polyval2d', 'polyval3d', 'polygrid2d', 'polygrid3d', 'polyvander2d', 'polyvander3d', 'polycompanion')
+#   31: -1.0
+#   32: (None,)
+#   33: (1, 1, 0)
+#   34: (True,)
+#   35: (None, False, None)
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: numpy
+#   3: np
+#   4: numpy.linalg
+#   5: linalg
+#   6: la
+#   7: numpy.lib.array_utils
+#   8: normalize_axis_index
+#   9: 
+#   10: polyutils
+#   11: pu
+#   12: _polybase
+#   13: ABCPolyBase
+#   14: trimcoef
+#   15: polytrim
+#   16: array
+#   17: polydomain
+#   18: polyzero
+#   19: polyone
+#   20: polyx
+#   21: polyline
+#   22: polyfromroots
+#   23: polyadd
+#   24: polysub
+#   25: polymulx
+#   26: polymul
+#   27: polydiv
+#   28: polypow
+#   29: polyder
+#   30: polyint
+#   31: polyval
+#   32: polyvalfromroots
+#   33: polyval2d
+#   34: polygrid2d
+#   35: polyval3d
+#   36: polygrid3d
+#   37: polyvander
+#   38: polyvander2d
+#   39: polyvander3d
+#   40: polyfit
+#   41: polycompanion
+#   42: polyroots
+#   43: Polynomial
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\n=================================================\nPower Series (:mod:`numpy.polynomial.polynomial`)\n=================================================\n\nThis module provides a number of objects (mostly functions) useful for\ndealing with polynomials, including a `Polynomial` class that\nencapsulates the usual arithmetic operations.  (General information\non how this module represents and works with polynomial objects is in\nthe docstring for its "parent" sub-package, `numpy.polynomial`).\n\nClasses\n-------\n.. autosummary::\n   :toctree: generated/\n\n   Polynomial\n\nConstants\n---------\n.. autosummary::\n   :toctree: generated/\n\n   polydomain\n   polyzero\n   polyone\n   polyx\n\nArithmetic\n----------\n.. autosummary::\n   :toctree: generated/\n\n   polyadd\n   polysub\n   polymulx\n   polymul\n   polydiv\n   polypow\n   polyval\n   polyval2d\n   polyval3d\n   polygrid2d\n   polygrid3d\n\nCalculus\n--------\n.. autosummary::\n   :toctree: generated/\n\n   polyder\n   polyint\n\nMisc Functions\n--------------\n.. autosummary::\n   :toctree: generated/\n\n   polyfromroots\n   polyroots\n   polyvalfromroots\n   polyvander\n   polyvander2d\n   polyvander3d\n   polycompanion\n   polyfit\n   polytrim\n   polyline\n\nSee Also\n--------\n`numpy.polynomial`\n\n')
+               STORE_NAME               0 (__doc__)
+
+  75           BUILD_LIST               0
+               LOAD_CONST              30 (('polyzero', 'polyone', 'polyx', 'polydomain', 'polyline', 'polyadd', 'polysub', 'polymulx', 'polymul', 'polydiv', 'polypow', 'polyval', 'polyvalfromroots', 'polyder', 'polyint', 'polyfromroots', 'polyvander', 'polyfit', 'polytrim', 'polyroots', 'Polynomial', 'polyval2d', 'polyval3d', 'polygrid2d', 'polygrid3d', 'polyvander2d', 'polyvander3d', 'polycompanion'))
+               LIST_EXTEND              1
+               STORE_NAME               1 (__all__)
+
+  83           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (numpy)
+               STORE_NAME               3 (np)
+
+  84           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              4 (numpy.linalg)
+               IMPORT_FROM              5 (linalg)
+               STORE_NAME               6 (la)
+               POP_TOP
+
+  85           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('normalize_axis_index',))
+               IMPORT_NAME              7 (numpy.lib.array_utils)
+               IMPORT_FROM              8 (normalize_axis_index)
+               STORE_NAME               8 (normalize_axis_index)
+               POP_TOP
+
+  87           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('polyutils',))
+               IMPORT_NAME              9
+               IMPORT_FROM             10 (polyutils)
+               STORE_NAME              11 (pu)
+               POP_TOP
+
+  88           LOAD_SMALL_INT           1
+               LOAD_CONST               5 (('ABCPolyBase',))
+               IMPORT_NAME             12 (_polybase)
+               IMPORT_FROM             13 (ABCPolyBase)
+               STORE_NAME              13 (ABCPolyBase)
+               POP_TOP
+
+  90           LOAD_NAME               11 (pu)
+               LOAD_ATTR               28 (trimcoef)
+               STORE_NAME              15 (polytrim)
+
+  98           LOAD_NAME                3 (np)
+               LOAD_ATTR               32 (array)
+               PUSH_NULL
+               LOAD_CONST              31 (-1.0)
+               LOAD_CONST               6 (1.0)
+               BUILD_LIST               2
+               CALL                     1
+               STORE_NAME              17 (polydomain)
+
+ 101           LOAD_NAME                3 (np)
+               LOAD_ATTR               32 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               CALL                     1
+               STORE_NAME              18 (polyzero)
+
+ 104           LOAD_NAME                3 (np)
+               LOAD_ATTR               32 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           1
+               BUILD_LIST               1
+               CALL                     1
+               STORE_NAME              19 (polyone)
+
+ 107           LOAD_NAME                3 (np)
+               LOAD_ATTR               32 (array)
+               PUSH_NULL
+               LOAD_SMALL_INT           0
+               LOAD_SMALL_INT           1
+               BUILD_LIST               2
+               CALL                     1
+               STORE_NAME              20 (polyx)
+
+ 114           LOAD_CONST               7 (<code object polyline at 0x7987c95816b0, file "numpy\polynomial\polynomial.py", line 114>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (polyline)
+
+ 152           LOAD_CONST               8 (<code object polyfromroots at 0x7987c9920930, file "numpy\polynomial\polynomial.py", line 152>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (polyfromroots)
+
+ 216           LOAD_CONST               9 (<code object polyadd at 0x7987c9553130, file "numpy\polynomial\polynomial.py", line 216>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (polyadd)
+
+ 252           LOAD_CONST              10 (<code object polysub at 0x7987c9553530, file "numpy\polynomial\polynomial.py", line 252>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (polysub)
+
+ 289           LOAD_CONST              11 (<code object polymulx at 0x7987c994fe10, file "numpy\polynomial\polynomial.py", line 289>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (polymulx)
+
+ 331           LOAD_CONST              12 (<code object polymul at 0x7987c98fd370, file "numpy\polynomial\polynomial.py", line 331>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (polymul)
+
+ 369           LOAD_CONST              13 (<code object polydiv at 0x128ea2d0, file "numpy\polynomial\polynomial.py", line 369>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (polydiv)
+
+ 427           LOAD_CONST              32 ((None,))
+               LOAD_CONST              14 (<code object polypow at 0x7987c94cb3f0, file "numpy\polynomial\polynomial.py", line 427>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              28 (polypow)
+
+ 466           LOAD_CONST              33 ((1, 1, 0))
+               LOAD_CONST              15 (<code object polyder at 0x128d97e0, file "numpy\polynomial\polynomial.py", line 466>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              29 (polyder)
+
+ 546           LOAD_SMALL_INT           1
+               BUILD_LIST               0
+               LOAD_SMALL_INT           0
+               LOAD_SMALL_INT           1
+               LOAD_SMALL_INT           0
+               BUILD_TUPLE              5
+               LOAD_CONST              16 (<code object polyint at 0x12912af0, file "numpy\polynomial\polynomial.py", line 546>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              30 (polyint)
+
+ 663           LOAD_CONST              34 ((True,))
+               LOAD_CONST              17 (<code object polyval at 0x128d23b0, file "numpy\polynomial\polynomial.py", line 663>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              31 (polyval)
+
+ 758           LOAD_CONST              34 ((True,))
+               LOAD_CONST              18 (<code object polyvalfromroots at 0x128ee880, file "numpy\polynomial\polynomial.py", line 758>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              32 (polyvalfromroots)
+
+ 845           LOAD_CONST              19 (<code object polyval2d at 0x7987c942d8a0, file "numpy\polynomial\polynomial.py", line 845>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (polyval2d)
+
+ 897           LOAD_CONST              20 (<code object polygrid2d at 0x7987c942cad0, file "numpy\polynomial\polynomial.py", line 897>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (polygrid2d)
+
+ 953           LOAD_CONST              21 (<code object polyval3d at 0x7987c95cc030, file "numpy\polynomial\polynomial.py", line 953>)
+               MAKE_FUNCTION
+               STORE_NAME              35 (polyval3d)
+
+1006           LOAD_CONST              22 (<code object polygrid3d at 0x7987c95cce00, file "numpy\polynomial\polynomial.py", line 1006>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (polygrid3d)
+
+1065           LOAD_CONST              23 (<code object polyvander at 0x128e7fd0, file "numpy\polynomial\polynomial.py", line 1065>)
+               MAKE_FUNCTION
+               STORE_NAME              37 (polyvander)
+
+1132           LOAD_CONST              24 (<code object polyvander2d at 0x7987c94cb990, file "numpy\polynomial\polynomial.py", line 1132>)
+               MAKE_FUNCTION
+               STORE_NAME              38 (polyvander2d)
+
+1211           LOAD_CONST              25 (<code object polyvander3d at 0x7987c95da630, file "numpy\polynomial\polynomial.py", line 1211>)
+               MAKE_FUNCTION
+               STORE_NAME              39 (polyvander3d)
+
+1285           LOAD_CONST              35 ((None, False, None))
+               LOAD_CONST              26 (<code object polyfit at 0x7987c95cf220, file "numpy\polynomial\polynomial.py", line 1285>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              40 (polyfit)
+
+1439           LOAD_CONST              27 (<code object polycompanion at 0x12899690, file "numpy\polynomial\polynomial.py", line 1439>)
+               MAKE_FUNCTION
+               STORE_NAME              41 (polycompanion)
+
+1482           LOAD_CONST              28 (<code object polyroots at 0x128e74c0, file "numpy\polynomial\polynomial.py", line 1482>)
+               MAKE_FUNCTION
+               STORE_NAME              42 (polyroots)
+
+1548           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              29 (<code object Polynomial at 0x1291deb0, file "numpy\polynomial\polynomial.py", line 1548>)
+               MAKE_FUNCTION
+               LOAD_CONST               1 ('Polynomial')
+               LOAD_NAME               13 (ABCPolyBase)
+               CALL                     3
+               STORE_NAME              43 (Polynomial)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object polyline at 0x7987c95816b0, file "numpy\polynomial\polynomial.py", line 114>:
+114           RESUME                   0
+
+146           LOAD_FAST_BORROW         1 (scl)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+147           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (off, scl)
+              BUILD_LIST               2
+              CALL                     1
+              RETURN_VALUE
+
+149   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (off)
+              BUILD_LIST               1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object polyfromroots at 0x7987c9920930, file "numpy\polynomial\polynomial.py", line 152>:
+152           RESUME                   0
+
+213           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_fromroots)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyline)
+              LOAD_GLOBAL              6 (polymul)
+              LOAD_FAST_BORROW         0 (roots)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object polyadd at 0x7987c9553130, file "numpy\polynomial\polynomial.py", line 216>:
+216           RESUME                   0
+
+249           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_add)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object polysub at 0x7987c9553530, file "numpy\polynomial\polynomial.py", line 252>:
+252           RESUME                   0
+
+286           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_sub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object polymulx at 0x7987c994fe10, file "numpy\polynomial\polynomial.py", line 289>:
+289           RESUME                   0
+
+320           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+322           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+323           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+325   L1:     LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               1 (prd)
+
+326           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+327           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, prd)
+              LOAD_CONST               2 (slice(1, None, None))
+              STORE_SUBSCR
+
+328           LOAD_FAST_BORROW         1 (prd)
+              RETURN_VALUE
+
+Disassembly of <code object polymul at 0x7987c98fd370, file "numpy\polynomial\polynomial.py", line 331>:
+331           RESUME                   0
+
+364           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+365           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (convolve)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              STORE_FAST               2 (ret)
+
+366           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                8 (trimseq)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (ret)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object polydiv at 0x128ea2d0, file "numpy\polynomial\polynomial.py", line 369>:
+369           RESUME                   0
+
+403           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+404           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+405           LOAD_GLOBAL              4 (ZeroDivisionError)
+              RAISE_VARARGS            1
+
+408   L1:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              STORE_FAST               2 (lc1)
+
+409           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (c2)
+              CALL                     1
+              STORE_FAST               3 (lc2)
+
+410           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (lc1, lc2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       19 (to L2)
+              NOT_TAKEN
+
+411           LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               1 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (c1)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+412   L2:     LOAD_FAST_BORROW         3 (lc2)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       32 (to L3)
+              NOT_TAKEN
+
+413           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              BINARY_OP               11 (/)
+              LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               1 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+415   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (lc1, lc2)
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (dlen)
+
+416           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (scl)
+
+417           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               3 (-1)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         5 (scl)
+              BINARY_OP               11 (/)
+              STORE_FAST               1 (c2)
+
+418           LOAD_FAST                4 (dlen)
+              STORE_FAST               6 (i)
+
+419           LOAD_FAST_BORROW         2 (lc1)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (j)
+
+420   L4:     LOAD_FAST_BORROW         6 (i)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       51 (to L5)
+              NOT_TAKEN
+
+421           LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (c1, i)
+              LOAD_FAST_BORROW         7 (j)
+              COPY                     3
+              COPY                     3
+              COPY                     3
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (c2, c1)
+              LOAD_FAST_BORROW         7 (j)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              BINARY_OP               23 (-=)
+              SWAP                     4
+              SWAP                     3
+              SWAP                     2
+              STORE_SLICE
+
+422           LOAD_FAST_BORROW         6 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               6 (i)
+
+423           LOAD_FAST_BORROW         7 (j)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               7 (j)
+              JUMP_BACKWARD           57 (to L4)
+
+424   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c1, j)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         5 (scl)
+              BINARY_OP               11 (/)
+              LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                8 (trimseq)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         7 (j)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object polypow at 0x7987c94cb3f0, file "numpy\polynomial\polynomial.py", line 427>:
+427           RESUME                   0
+
+463           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_pow)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (convolve)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, pow)
+              LOAD_FAST_BORROW         2 (maxpower)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object polyder at 0x128d97e0, file "numpy\polynomial\polynomial.py", line 466>:
+466           RESUME                   0
+
+516           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               0 (c)
+
+517           LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+519           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               4 (0.0)
+              BINARY_OP                0 (+)
+              STORE_FAST               0 (c)
+
+520   L1:     LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR                4 (dtype)
+              STORE_FAST               4 (cdt)
+
+521           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (_as_int)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (m)
+              LOAD_CONST               5 ('the order of derivation')
+              CALL                     2
+              STORE_FAST               5 (cnt)
+
+522           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (_as_int)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (axis)
+              LOAD_CONST               6 ('the axis')
+              CALL                     2
+              STORE_FAST               6 (iaxis)
+
+523           LOAD_FAST_BORROW         5 (cnt)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+524           LOAD_GLOBAL             13 (ValueError + NULL)
+              LOAD_CONST               7 ('The order of derivation must be non-negative')
+              CALL                     1
+              RAISE_VARARGS            1
+
+525   L2:     LOAD_GLOBAL             15 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (iaxis, c)
+              LOAD_ATTR               16 (ndim)
+              CALL                     2
+              STORE_FAST               6 (iaxis)
+
+527           LOAD_FAST_BORROW         5 (cnt)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+528           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+530   L3:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (moveaxis)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (c, iaxis)
+              LOAD_SMALL_INT           0
+              CALL                     3
+              STORE_FAST               0 (c)
+
+531           LOAD_GLOBAL             21 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              STORE_FAST               7 (n)
+
+532           LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (cnt, n)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       18 (to L4)
+              NOT_TAKEN
+
+533           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               8 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c)
+              JUMP_FORWARD           130 (to L9)
+
+535   L4:     LOAD_GLOBAL             23 (range + NULL)
+              LOAD_FAST_BORROW         5 (cnt)
+              CALL                     1
+              GET_ITER
+      L5:     FOR_ITER               115 (to L8)
+              STORE_FAST               8 (i)
+
+536           LOAD_FAST_BORROW         7 (n)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (n)
+
+537           LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, scl)
+              BINARY_OP               18 (*=)
+              STORE_FAST               0 (c)
+
+538           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               24 (empty)
+              PUSH_NULL
+              LOAD_FAST_BORROW         7 (n)
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               26 (shape)
+              LOAD_CONST               9 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         4 (cdt)
+              LOAD_CONST              10 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               9 (der)
+
+539           LOAD_GLOBAL             23 (range + NULL)
+              LOAD_FAST_BORROW         7 (n)
+              LOAD_SMALL_INT           0
+              LOAD_CONST              11 (-1)
+              CALL                     3
+              GET_ITER
+      L6:     FOR_ITER                27 (to L7)
+              STORE_FAST              10 (j)
+
+540           LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (j, c)
+              LOAD_FAST_BORROW        10 (j)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (der, j)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_SUBSCR
+              JUMP_BACKWARD           29 (to L6)
+
+539   L7:     END_FOR
+              POP_ITER
+
+541           LOAD_FAST                9 (der)
+              STORE_FAST               0 (c)
+              JUMP_BACKWARD          117 (to L5)
+
+535   L8:     END_FOR
+              POP_ITER
+
+542   L9:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (moveaxis)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         6 (iaxis)
+              CALL                     3
+              STORE_FAST               0 (c)
+
+543           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+Disassembly of <code object polyint at 0x12912af0, file "numpy\polynomial\polynomial.py", line 546>:
+546            RESUME                   0
+
+622            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+623            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L1)
+               NOT_TAKEN
+
+625            LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               4 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (c)
+
+626    L1:     LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               STORE_FAST               6 (cdt)
+
+627            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                8 (iterable)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L2)
+               NOT_TAKEN
+
+628            LOAD_FAST_BORROW         2 (k)
+               BUILD_LIST               1
+               STORE_FAST               2 (k)
+
+629    L2:     LOAD_GLOBAL             10 (pu)
+               LOAD_ATTR               12 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               5 ('the order of integration')
+               CALL                     2
+               STORE_FAST               7 (cnt)
+
+630            LOAD_GLOBAL             10 (pu)
+               LOAD_ATTR               12 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (axis)
+               LOAD_CONST               6 ('the axis')
+               CALL                     2
+               STORE_FAST               8 (iaxis)
+
+631            LOAD_FAST_BORROW         7 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+632            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               7 ('The order of integration must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+633    L3:     LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_FAST_BORROW         7 (cnt)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+634            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               8 ('Too many integration constants')
+               CALL                     1
+               RAISE_VARARGS            1
+
+635    L4:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (lbnd)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+
+636            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               9 ('lbnd must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+637    L5:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (scl)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L6)
+               NOT_TAKEN
+
+638            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST              10 ('scl must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+639    L6:     LOAD_GLOBAL             21 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 128 (iaxis, c)
+               LOAD_ATTR               18 (ndim)
+               CALL                     2
+               STORE_FAST               8 (iaxis)
+
+641            LOAD_FAST_BORROW         7 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+
+642            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+644    L7:     LOAD_GLOBAL             23 (list + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         7 (cnt)
+               LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (k)
+
+645            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               24 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 8 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+646            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         7 (cnt)
+               CALL                     1
+               GET_ITER
+       L8:     EXTENDED_ARG             1
+               FOR_ITER               279 (to L12)
+               STORE_FAST               9 (i)
+
+647            LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST              10 (n)
+
+648            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+649            LOAD_FAST_BORROW        10 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       68 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (all)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L9)
+               NOT_TAKEN
+
+650            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 41 (k, i)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           97 (to L8)
+
+652    L9:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               30 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW        10 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               32 (shape)
+               LOAD_CONST              11 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (cdt)
+               LOAD_CONST              12 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              11 (tmp)
+
+653            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+654            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+655            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW        10 (n)
+               CALL                     2
+               GET_ITER
+      L10:     FOR_ITER                34 (to L11)
+               STORE_FAST              12 (j)
+
+656            LOAD_FAST_BORROW_LOAD_FAST_BORROW 12 (c, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        12 (j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 188 (tmp, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_SUBSCR
+               JUMP_BACKWARD           36 (to L10)
+
+655   L11:     END_FOR
+               POP_ITER
+
+657            LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 41 (k, i)
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL             35 (polyval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 59 (lbnd, tmp)
+               CALL                     2
+               BINARY_OP               10 (-)
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+658            LOAD_FAST               11 (tmp)
+               STORE_FAST               0 (c)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          282 (to L8)
+
+646   L12:     END_FOR
+               POP_ITER
+
+659            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               24 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         8 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+660            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+Disassembly of <code object polyval at 0x128d23b0, file "numpy\polynomial\polynomial.py", line 663>:
+663           RESUME                   0
+
+743           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (c)
+
+744           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+746           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               4 (0.0)
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (c)
+
+747   L1:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             10 (tuple)
+              LOAD_GLOBAL             12 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+748           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               14 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+749   L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L3)
+              NOT_TAKEN
+
+750           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               19 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               20 (shape)
+              LOAD_CONST               5 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               22 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+752   L3:     LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               6 (-1)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (c0)
+
+753           LOAD_GLOBAL             25 (range + NULL)
+              LOAD_SMALL_INT           2
+              LOAD_GLOBAL             27 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L4:     FOR_ITER                25 (to L5)
+              STORE_FAST               4 (i)
+
+754           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c0, x)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (c0)
+              JUMP_BACKWARD           27 (to L4)
+
+753   L5:     END_FOR
+              POP_ITER
+
+755           LOAD_FAST_BORROW         3 (c0)
+              RETURN_VALUE
+
+Disassembly of <code object polyvalfromroots at 0x128ee880, file "numpy\polynomial\polynomial.py", line 758>:
+758           RESUME                   0
+
+832           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (r)
+
+833           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+834           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR                9 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (double)
+              CALL                     1
+              STORE_FAST               1 (r)
+
+835   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             14 (tuple)
+              LOAD_GLOBAL             16 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+836           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+837   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               20 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       99 (to L4)
+              NOT_TAKEN
+
+838           LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              NOT_TAKEN
+
+839           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               23 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               24 (shape)
+              LOAD_CONST               6 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (r)
+              JUMP_FORWARD            38 (to L4)
+
+840   L3:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               26 (ndim)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       12 (to L4)
+              NOT_TAKEN
+
+841           LOAD_GLOBAL             29 (ValueError + NULL)
+              LOAD_CONST               4 ('x.ndim must be < r.ndim when tensor == False')
+              CALL                     1
+              RAISE_VARARGS            1
+
+842   L4:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               30 (prod)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, r)
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('axis',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object polyval2d at 0x7987c942d8a0, file "numpy\polynomial\polynomial.py", line 845>:
+845           RESUME                   0
+
+894           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_valnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object polygrid2d at 0x7987c942cad0, file "numpy\polynomial\polynomial.py", line 897>:
+897           RESUME                   0
+
+950           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_gridnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object polyval3d at 0x7987c95cc030, file "numpy\polynomial\polynomial.py", line 953>:
+ 953           RESUME                   0
+
+1003           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_valnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object polygrid3d at 0x7987c95cce00, file "numpy\polynomial\polynomial.py", line 1006>:
+1006           RESUME                   0
+
+1062           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object polyvander at 0x128e7fd0, file "numpy\polynomial\polynomial.py", line 1065>:
+1065           RESUME                   0
+
+1116           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               2 (ideg)
+
+1117           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1118           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1120   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               3 (None)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('copy', 'ndmin'))
+               CALL_KW                  3
+               LOAD_CONST               5 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (x)
+
+1121           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               10 (shape)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dims)
+
+1122           LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               4 (dtyp)
+
+1123           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               14 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (dims, dtyp)
+               LOAD_CONST               6 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               5 (v)
+
+1124           LOAD_FAST_BORROW         0 (x)
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+1125           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       55 (to L4)
+               NOT_TAKEN
+
+1126           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (x, v)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+1127           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                27 (to L3)
+               STORE_FAST               6 (i)
+
+1128           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (x)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               STORE_SUBSCR
+               JUMP_BACKWARD           29 (to L2)
+
+1127   L3:     END_FOR
+               POP_ITER
+
+1129   L4:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               18 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               7 (-1)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object polyvander2d at 0x7987c94cb990, file "numpy\polynomial\polynomial.py", line 1132>:
+1132           RESUME                   0
+
+1208           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         2 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object polyvander3d at 0x7987c95da630, file "numpy\polynomial\polynomial.py", line 1211>:
+1211           RESUME                   0
+
+1282           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW         2 (z)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW         3 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object polyfit at 0x7987c95cf220, file "numpy\polynomial\polynomial.py", line 1285>:
+1285           RESUME                   0
+
+1436           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_fit)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (deg, rcond)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (full, w)
+               CALL                     7
+               RETURN_VALUE
+
+Disassembly of <code object polycompanion at 0x12899690, file "numpy\polynomial\polynomial.py", line 1439>:
+1439           RESUME                   0
+
+1468           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1469           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1470           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               1 ('Series must have maximum degree of at least 1.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1471   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       47 (to L2)
+               NOT_TAKEN
+
+1472           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1474   L2:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               1 (n)
+
+1475           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               12 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (n, n)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               14 (dtype)
+               LOAD_CONST               2 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               2 (mat)
+
+1476           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               17 (reshape + NULL|self)
+               LOAD_CONST               5 (-1)
+               CALL                     1
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_CONST               3 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               3 (bot)
+
+1477           LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         3 (bot)
+               LOAD_CONST               4 (Ellipsis)
+               STORE_SUBSCR
+
+1478           LOAD_FAST_BORROW         2 (mat)
+               LOAD_CONST               6 ((slice(None, None, None), -1))
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               5 (-1)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+1479           LOAD_FAST_BORROW         2 (mat)
+               RETURN_VALUE
+
+Disassembly of <code object polyroots at 0x128e74c0, file "numpy\polynomial\polynomial.py", line 1482>:
+1482           RESUME                   0
+
+1532           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1533           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       35 (to L1)
+               NOT_TAKEN
+
+1534           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               10 (dtype)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+1535   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       46 (to L2)
+               NOT_TAKEN
+
+1536           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1538   L2:     LOAD_GLOBAL             13 (polycompanion + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               1 (m)
+
+1539           LOAD_GLOBAL             14 (la)
+               LOAD_ATTR               16 (eigvals)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               CALL                     1
+               STORE_FAST               2 (r)
+
+1540           LOAD_FAST_BORROW         2 (r)
+               LOAD_ATTR               19 (sort + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1541           LOAD_FAST_BORROW         2 (r)
+               RETURN_VALUE
+
+Disassembly of <code object Polynomial at 0x1291deb0, file "numpy\polynomial\polynomial.py", line 1548>:
+  --           MAKE_CELL                0 (__classdict__)
+
+1548           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Polynomial')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1548)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+1549           LOAD_CONST               2 ("A power series class.\n\nThe Polynomial class provides the standard Python numerical methods\n'+', '-', '*', '//', '%', 'divmod', '**', and '()' as well as the\nattributes and methods listed below.\n\nParameters\n----------\ncoef : array_like\n    Polynomial coefficients in order of increasing degree, i.e.,\n    ``(1, 2, 3)`` give ``1 + 2*x + 3*x**2``.\ndomain : (2,) array_like, optional\n    Domain to use. The interval ``[domain[0], domain[1]]`` is mapped\n    to the interval ``[window[0], window[1]]`` by shifting and scaling.\n    The default value is [-1., 1.].\nwindow : (2,) array_like, optional\n    Window, see `domain` for its use. The default value is [-1., 1.].\nsymbol : str, optional\n    Symbol used to represent the independent variable in string\n    representations of the polynomial expression, e.g. for printing.\n    The symbol must be a valid Python identifier. Default value is 'x'.\n\n    .. versionadded:: 1.24\n\n")
+               STORE_NAME               4 (__doc__)
+
+1575           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                6 (polyadd)
+               CALL                     1
+               STORE_NAME               7 (_add)
+
+1576           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (polysub)
+               CALL                     1
+               STORE_NAME               9 (_sub)
+
+1577           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               10 (polymul)
+               CALL                     1
+               STORE_NAME              11 (_mul)
+
+1578           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               12 (polydiv)
+               CALL                     1
+               STORE_NAME              13 (_div)
+
+1579           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               14 (polypow)
+               CALL                     1
+               STORE_NAME              15 (_pow)
+
+1580           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               16 (polyval)
+               CALL                     1
+               STORE_NAME              17 (_val)
+
+1581           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               18 (polyint)
+               CALL                     1
+               STORE_NAME              19 (_int)
+
+1582           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (polyder)
+               CALL                     1
+               STORE_NAME              21 (_der)
+
+1583           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               22 (polyfit)
+               CALL                     1
+               STORE_NAME              23 (_fit)
+
+1584           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               24 (polyline)
+               CALL                     1
+               STORE_NAME              25 (_line)
+
+1585           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               26 (polyroots)
+               CALL                     1
+               STORE_NAME              27 (_roots)
+
+1586           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               28 (polyfromroots)
+               CALL                     1
+               STORE_NAME              29 (_fromroots)
+
+1589           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (polydomain)
+               CALL                     1
+               STORE_NAME              33 (domain)
+
+1590           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (polydomain)
+               CALL                     1
+               STORE_NAME              34 (window)
+
+1591           LOAD_CONST               3 (None)
+               STORE_NAME              35 (basis_name)
+
+1593           LOAD_NAME               36 (classmethod)
+
+1594           LOAD_CONST               4 (<code object _str_term_unicode at 0x7987c95d9f10, file "numpy\polynomial\polynomial.py", line 1593>)
+               MAKE_FUNCTION
+
+1593           CALL                     0
+
+1594           STORE_NAME              37 (_str_term_unicode)
+
+1600           LOAD_NAME                5 (staticmethod)
+
+1601           LOAD_CONST               5 (<code object _str_term_ascii at 0x7987c9551b30, file "numpy\polynomial\polynomial.py", line 1600>)
+               MAKE_FUNCTION
+
+1600           CALL                     0
+
+1601           STORE_NAME              38 (_str_term_ascii)
+
+1607           LOAD_NAME                5 (staticmethod)
+
+1608           LOAD_CONST               6 (<code object _repr_latex_term at 0x7987c95da040, file "numpy\polynomial\polynomial.py", line 1607>)
+               MAKE_FUNCTION
+
+1607           CALL                     0
+
+1608           STORE_NAME              39 (_repr_latex_term)
+               LOAD_CONST               7 (())
+               STORE_NAME              40 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              41 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _str_term_unicode at 0x7987c95d9f10, file "numpy\polynomial\polynomial.py", line 1593>:
+1593           RESUME                   0
+
+1595           LOAD_FAST_BORROW         1 (i)
+               LOAD_CONST               0 ('1')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L1)
+               NOT_TAKEN
+
+1596           LOAD_CONST               1 ('·')
+               LOAD_FAST_BORROW         2 (arg_str)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               RETURN_VALUE
+
+1598   L1:     LOAD_CONST               1 ('·')
+               LOAD_FAST_BORROW         2 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         1 (i)
+               LOAD_ATTR                1 (translate + NULL|self)
+               LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                2 (_superscript_mapping)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               RETURN_VALUE
+
+Disassembly of <code object _str_term_ascii at 0x7987c9551b30, file "numpy\polynomial\polynomial.py", line 1600>:
+1600           RESUME                   0
+
+1602           LOAD_FAST_BORROW         0 (i)
+               LOAD_CONST               0 ('1')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L1)
+               NOT_TAKEN
+
+1603           LOAD_CONST               1 (' ')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               RETURN_VALUE
+
+1605   L1:     LOAD_CONST               1 (' ')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('**')
+               LOAD_FAST_BORROW         0 (i)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+               RETURN_VALUE
+
+Disassembly of <code object _repr_latex_term at 0x7987c95da040, file "numpy\polynomial\polynomial.py", line 1607>:
+1607           RESUME                   0
+
+1609           LOAD_FAST_BORROW         2 (needs_parens)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+1610           LOAD_CONST               0 ('\\left(')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('\\right)')
+               BUILD_STRING             3
+               STORE_FAST               1 (arg_str)
+
+1611   L1:     LOAD_FAST_BORROW         0 (i)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+1612           LOAD_CONST               2 ('1')
+               RETURN_VALUE
+
+1613   L2:     LOAD_FAST_BORROW         0 (i)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+1614           LOAD_FAST_BORROW         1 (arg_str)
+               RETURN_VALUE
+
+1616   L3:     LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('^{')
+               LOAD_FAST_BORROW         0 (i)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('}')
+               BUILD_STRING             4
+               RETURN_VALUE
+
+
+# --- Nested code: const[7] = polyline (file: numpy\polynomial\polynomial.py) ---
+
+114           RESUME                   0
+
+146           LOAD_FAST_BORROW         1 (scl)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L1)
+              NOT_TAKEN
+
+147           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (off, scl)
+              BUILD_LIST               2
+              CALL                     1
+              RETURN_VALUE
+
+149   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (off)
+              BUILD_LIST               1
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = polyfromroots (file: numpy\polynomial\polynomial.py) ---
+
+152           RESUME                   0
+
+213           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_fromroots)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyline)
+              LOAD_GLOBAL              6 (polymul)
+              LOAD_FAST_BORROW         0 (roots)
+              CALL                     3
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = polyadd (file: numpy\polynomial\polynomial.py) ---
+
+216           RESUME                   0
+
+249           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_add)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = polysub (file: numpy\polynomial\polynomial.py) ---
+
+252           RESUME                   0
+
+286           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_sub)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = polymulx (file: numpy\polynomial\polynomial.py) ---
+
+289           RESUME                   0
+
+320           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              BUILD_LIST               1
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               0 (c)
+
+322           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+323           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+325   L1:     LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (empty)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               10 (dtype)
+              LOAD_CONST               1 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               1 (prd)
+
+326           LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         1 (prd)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+327           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, prd)
+              LOAD_CONST               2 (slice(1, None, None))
+              STORE_SUBSCR
+
+328           LOAD_FAST_BORROW         1 (prd)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = polymul (file: numpy\polynomial\polynomial.py) ---
+
+331           RESUME                   0
+
+364           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+365           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (convolve)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              CALL                     2
+              STORE_FAST               2 (ret)
+
+366           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                8 (trimseq)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (ret)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = polydiv (file: numpy\polynomial\polynomial.py) ---
+
+369           RESUME                   0
+
+403           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (as_series)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              BUILD_LIST               2
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (c1, c2)
+
+404           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+405           LOAD_GLOBAL              4 (ZeroDivisionError)
+              RAISE_VARARGS            1
+
+408   L1:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         0 (c1)
+              CALL                     1
+              STORE_FAST               2 (lc1)
+
+409           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         1 (c2)
+              CALL                     1
+              STORE_FAST               3 (lc2)
+
+410           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (lc1, lc2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       19 (to L2)
+              NOT_TAKEN
+
+411           LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               1 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW         0 (c1)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+412   L2:     LOAD_FAST_BORROW         3 (lc2)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       32 (to L3)
+              NOT_TAKEN
+
+413           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c1, c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              BINARY_OP               11 (/)
+              LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               1 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+415   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (lc1, lc2)
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (dlen)
+
+416           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               3 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (scl)
+
+417           LOAD_FAST_BORROW         1 (c2)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               3 (-1)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         5 (scl)
+              BINARY_OP               11 (/)
+              STORE_FAST               1 (c2)
+
+418           LOAD_FAST                4 (dlen)
+              STORE_FAST               6 (i)
+
+419           LOAD_FAST_BORROW         2 (lc1)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (j)
+
+420   L4:     LOAD_FAST_BORROW         6 (i)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       51 (to L5)
+              NOT_TAKEN
+
+421           LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (c1, i)
+              LOAD_FAST_BORROW         7 (j)
+              COPY                     3
+              COPY                     3
+              COPY                     3
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (c2, c1)
+              LOAD_FAST_BORROW         7 (j)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              BINARY_OP               23 (-=)
+              SWAP                     4
+              SWAP                     3
+              SWAP                     2
+              STORE_SLICE
+
+422           LOAD_FAST_BORROW         6 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               6 (i)
+
+423           LOAD_FAST_BORROW         7 (j)
+              LOAD_SMALL_INT           1
+              BINARY_OP               23 (-=)
+              STORE_FAST               7 (j)
+              JUMP_BACKWARD           57 (to L4)
+
+424   L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 7 (c1, j)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         5 (scl)
+              BINARY_OP               11 (/)
+              LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                8 (trimseq)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c1)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         7 (j)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = polypow (file: numpy\polynomial\polynomial.py) ---
+
+427           RESUME                   0
+
+463           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_pow)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (convolve)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (c, pow)
+              LOAD_FAST_BORROW         2 (maxpower)
+              CALL                     4
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = polyder (file: numpy\polynomial\polynomial.py) ---
+
+466           RESUME                   0
+
+516           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               0 (c)
+
+517           LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+519           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               4 (0.0)
+              BINARY_OP                0 (+)
+              STORE_FAST               0 (c)
+
+520   L1:     LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR                4 (dtype)
+              STORE_FAST               4 (cdt)
+
+521           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (_as_int)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (m)
+              LOAD_CONST               5 ('the order of derivation')
+              CALL                     2
+              STORE_FAST               5 (cnt)
+
+522           LOAD_GLOBAL              8 (pu)
+              LOAD_ATTR               10 (_as_int)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (axis)
+              LOAD_CONST               6 ('the axis')
+              CALL                     2
+              STORE_FAST               6 (iaxis)
+
+523           LOAD_FAST_BORROW         5 (cnt)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+524           LOAD_GLOBAL             13 (ValueError + NULL)
+              LOAD_CONST               7 ('The order of derivation must be non-negative')
+              CALL                     1
+              RAISE_VARARGS            1
+
+525   L2:     LOAD_GLOBAL             15 (normalize_axis_index + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (iaxis, c)
+              LOAD_ATTR               16 (ndim)
+              CALL                     2
+              STORE_FAST               6 (iaxis)
+
+527           LOAD_FAST_BORROW         5 (cnt)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+528           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+530   L3:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (moveaxis)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (c, iaxis)
+              LOAD_SMALL_INT           0
+              CALL                     3
+              STORE_FAST               0 (c)
+
+531           LOAD_GLOBAL             21 (len + NULL)
+              LOAD_FAST_BORROW         0 (c)
+              CALL                     1
+              STORE_FAST               7 (n)
+
+532           LOAD_FAST_BORROW_LOAD_FAST_BORROW 87 (cnt, n)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       18 (to L4)
+              NOT_TAKEN
+
+533           LOAD_FAST_BORROW         0 (c)
+              LOAD_CONST               8 (slice(None, 1, None))
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (c)
+              JUMP_FORWARD           130 (to L9)
+
+535   L4:     LOAD_GLOBAL             23 (range + NULL)
+              LOAD_FAST_BORROW         5 (cnt)
+              CALL                     1
+              GET_ITER
+      L5:     FOR_ITER               115 (to L8)
+              STORE_FAST               8 (i)
+
+536           LOAD_FAST_BORROW         7 (n)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (n)
+
+537           LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (c, scl)
+              BINARY_OP               18 (*=)
+              STORE_FAST               0 (c)
+
+538           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               24 (empty)
+              PUSH_NULL
+              LOAD_FAST_BORROW         7 (n)
+              BUILD_TUPLE              1
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_ATTR               26 (shape)
+              LOAD_CONST               9 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              LOAD_FAST_BORROW         4 (cdt)
+              LOAD_CONST              10 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               9 (der)
+
+539           LOAD_GLOBAL             23 (range + NULL)
+              LOAD_FAST_BORROW         7 (n)
+              LOAD_SMALL_INT           0
+              LOAD_CONST              11 (-1)
+              CALL                     3
+              GET_ITER
+      L6:     FOR_ITER                27 (to L7)
+              STORE_FAST              10 (j)
+
+540           LOAD_FAST_BORROW_LOAD_FAST_BORROW 160 (j, c)
+              LOAD_FAST_BORROW        10 (j)
+              BINARY_OP               26 ([])
+              BINARY_OP                5 (*)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (der, j)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_SUBSCR
+              JUMP_BACKWARD           29 (to L6)
+
+539   L7:     END_FOR
+              POP_ITER
+
+541           LOAD_FAST                9 (der)
+              STORE_FAST               0 (c)
+              JUMP_BACKWARD          117 (to L5)
+
+535   L8:     END_FOR
+              POP_ITER
+
+542   L9:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (moveaxis)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (c)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         6 (iaxis)
+              CALL                     3
+              STORE_FAST               0 (c)
+
+543           LOAD_FAST_BORROW         0 (c)
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = polyint (file: numpy\polynomial\polynomial.py) ---
+
+546            RESUME                   0
+
+622            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                2 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (True)
+               LOAD_CONST               2 (('ndmin', 'copy'))
+               CALL_KW                  3
+               STORE_FAST               0 (c)
+
+623            LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               LOAD_ATTR                6 (char)
+               LOAD_CONST               3 ('?bBhHiIlLqQpP')
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L1)
+               NOT_TAKEN
+
+625            LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               4 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (c)
+
+626    L1:     LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR                4 (dtype)
+               STORE_FAST               6 (cdt)
+
+627            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR                8 (iterable)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L2)
+               NOT_TAKEN
+
+628            LOAD_FAST_BORROW         2 (k)
+               BUILD_LIST               1
+               STORE_FAST               2 (k)
+
+629    L2:     LOAD_GLOBAL             10 (pu)
+               LOAD_ATTR               12 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               LOAD_CONST               5 ('the order of integration')
+               CALL                     2
+               STORE_FAST               7 (cnt)
+
+630            LOAD_GLOBAL             10 (pu)
+               LOAD_ATTR               12 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (axis)
+               LOAD_CONST               6 ('the axis')
+               CALL                     2
+               STORE_FAST               8 (iaxis)
+
+631            LOAD_FAST_BORROW         7 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+632            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               7 ('The order of integration must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+633    L3:     LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_FAST_BORROW         7 (cnt)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       12 (to L4)
+               NOT_TAKEN
+
+634            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               8 ('Too many integration constants')
+               CALL                     1
+               RAISE_VARARGS            1
+
+635    L4:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (lbnd)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L5)
+               NOT_TAKEN
+
+636            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST               9 ('lbnd must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+637    L5:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               18 (ndim)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (scl)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L6)
+               NOT_TAKEN
+
+638            LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_CONST              10 ('scl must be a scalar.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+639    L6:     LOAD_GLOBAL             21 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 128 (iaxis, c)
+               LOAD_ATTR               18 (ndim)
+               CALL                     2
+               STORE_FAST               8 (iaxis)
+
+641            LOAD_FAST_BORROW         7 (cnt)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+               NOT_TAKEN
+
+642            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+644    L7:     LOAD_GLOBAL             23 (list + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               LOAD_SMALL_INT           0
+               BUILD_LIST               1
+               LOAD_FAST_BORROW         7 (cnt)
+               LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         2 (k)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (k)
+
+645            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               24 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 8 (c, iaxis)
+               LOAD_SMALL_INT           0
+               CALL                     3
+               STORE_FAST               0 (c)
+
+646            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_FAST_BORROW         7 (cnt)
+               CALL                     1
+               GET_ITER
+       L8:     EXTENDED_ARG             1
+               FOR_ITER               279 (to L12)
+               STORE_FAST               9 (i)
+
+647            LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST              10 (n)
+
+648            LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (c, scl)
+               BINARY_OP               18 (*=)
+               STORE_FAST               0 (c)
+
+649            LOAD_FAST_BORROW        10 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       68 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               28 (all)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               COMPARE_OP              72 (==)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L9)
+               NOT_TAKEN
+
+650            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 41 (k, i)
+               BINARY_OP               26 ([])
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           97 (to L8)
+
+652    L9:     LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               30 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW        10 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               32 (shape)
+               LOAD_CONST              11 (slice(1, None, None))
+               BINARY_OP               26 ([])
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (cdt)
+               LOAD_CONST              12 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST              11 (tmp)
+
+653            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+654            LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+655            LOAD_GLOBAL             27 (range + NULL)
+               LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW        10 (n)
+               CALL                     2
+               GET_ITER
+      L10:     FOR_ITER                34 (to L11)
+               STORE_FAST              12 (j)
+
+656            LOAD_FAST_BORROW_LOAD_FAST_BORROW 12 (c, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW        12 (j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP               11 (/)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 188 (tmp, j)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_SUBSCR
+               JUMP_BACKWARD           36 (to L10)
+
+655   L11:     END_FOR
+               POP_ITER
+
+657            LOAD_FAST_BORROW        11 (tmp)
+               LOAD_SMALL_INT           0
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 41 (k, i)
+               BINARY_OP               26 ([])
+               LOAD_GLOBAL             35 (polyval + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 59 (lbnd, tmp)
+               CALL                     2
+               BINARY_OP               10 (-)
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+658            LOAD_FAST               11 (tmp)
+               STORE_FAST               0 (c)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          282 (to L8)
+
+646   L12:     END_FOR
+               POP_ITER
+
+659            LOAD_GLOBAL              0 (np)
+               LOAD_ATTR               24 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW         8 (iaxis)
+               CALL                     3
+               STORE_FAST               0 (c)
+
+660            LOAD_FAST_BORROW         0 (c)
+               RETURN_VALUE
+
+
+# --- Nested code: const[17] = polyval (file: numpy\polynomial\polynomial.py) ---
+
+663           RESUME                   0
+
+743           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (c)
+
+744           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+746           LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               4 (0.0)
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (c)
+
+747   L1:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             10 (tuple)
+              LOAD_GLOBAL             12 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+748           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               14 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+749   L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L3)
+              NOT_TAKEN
+
+750           LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               19 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (c)
+              LOAD_ATTR               20 (shape)
+              LOAD_CONST               5 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               22 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (c)
+
+752   L3:     LOAD_FAST_BORROW         1 (c)
+              LOAD_CONST               6 (-1)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (c0)
+
+753           LOAD_GLOBAL             25 (range + NULL)
+              LOAD_SMALL_INT           2
+              LOAD_GLOBAL             27 (len + NULL)
+              LOAD_FAST_BORROW         1 (c)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L4:     FOR_ITER                25 (to L5)
+              STORE_FAST               4 (i)
+
+754           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (c, i)
+              UNARY_NEGATIVE
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c0, x)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (c0)
+              JUMP_BACKWARD           27 (to L4)
+
+753   L5:     END_FOR
+              POP_ITER
+
+755           LOAD_FAST_BORROW         3 (c0)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = polyvalfromroots (file: numpy\polynomial\polynomial.py) ---
+
+758           RESUME                   0
+
+832           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('ndmin', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               1 (r)
+
+833           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (char)
+              LOAD_CONST               3 ('?bBhHiIlLqQpP')
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+834           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR                9 (astype + NULL|self)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (double)
+              CALL                     1
+              STORE_FAST               1 (r)
+
+835   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL             14 (tuple)
+              LOAD_GLOBAL             16 (list)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+              NOT_TAKEN
+
+836           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               18 (asarray)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+837   L2:     LOAD_GLOBAL             13 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               20 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       99 (to L4)
+              NOT_TAKEN
+
+838           LOAD_FAST_BORROW         2 (tensor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              NOT_TAKEN
+
+839           LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               23 (reshape + NULL|self)
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               24 (shape)
+              LOAD_CONST               6 ((1,))
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               1 (r)
+              JUMP_FORWARD            38 (to L4)
+
+840   L3:     LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               26 (ndim)
+              LOAD_FAST_BORROW         1 (r)
+              LOAD_ATTR               26 (ndim)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       12 (to L4)
+              NOT_TAKEN
+
+841           LOAD_GLOBAL             29 (ValueError + NULL)
+              LOAD_CONST               4 ('x.ndim must be < r.ndim when tensor == False')
+              CALL                     1
+              RAISE_VARARGS            1
+
+842   L4:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               30 (prod)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, r)
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('axis',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = polyval2d (file: numpy\polynomial\polynomial.py) ---
+
+845           RESUME                   0
+
+894           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_valnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = polygrid2d (file: numpy\polynomial\polynomial.py) ---
+
+897           RESUME                   0
+
+950           LOAD_GLOBAL              0 (pu)
+              LOAD_ATTR                2 (_gridnd)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (polyval)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (c, x)
+              LOAD_FAST_BORROW         1 (y)
+              CALL                     4
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = polyval3d (file: numpy\polynomial\polynomial.py) ---
+
+ 953           RESUME                   0
+
+1003           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_valnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+
+# --- Nested code: const[22] = polygrid3d (file: numpy\polynomial\polynomial.py) ---
+
+1006           RESUME                   0
+
+1062           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_gridnd)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyval)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (c, x)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (y, z)
+               CALL                     5
+               RETURN_VALUE
+
+
+# --- Nested code: const[23] = polyvander (file: numpy\polynomial\polynomial.py) ---
+
+1065           RESUME                   0
+
+1116           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_as_int)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (deg)
+               LOAD_CONST               1 ('deg')
+               CALL                     2
+               STORE_FAST               2 (ideg)
+
+1117           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1118           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               2 ('deg must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1120   L1:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_CONST               3 (None)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('copy', 'ndmin'))
+               CALL_KW                  3
+               LOAD_CONST               5 (0.0)
+               BINARY_OP                0 (+)
+               STORE_FAST               0 (x)
+
+1121           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               10 (shape)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (dims)
+
+1122           LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR               12 (dtype)
+               STORE_FAST               4 (dtyp)
+
+1123           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               14 (empty)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (dims, dtyp)
+               LOAD_CONST               6 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               5 (v)
+
+1124           LOAD_FAST_BORROW         0 (x)
+               LOAD_SMALL_INT           0
+               BINARY_OP                5 (*)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               STORE_SUBSCR
+
+1125           LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           0
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       55 (to L4)
+               NOT_TAKEN
+
+1126           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (x, v)
+               LOAD_SMALL_INT           1
+               STORE_SUBSCR
+
+1127           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_SMALL_INT           2
+               LOAD_FAST_BORROW         2 (ideg)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                27 (to L3)
+               STORE_FAST               6 (i)
+
+1128           LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (x)
+               BINARY_OP                5 (*)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 86 (v, i)
+               STORE_SUBSCR
+               JUMP_BACKWARD           29 (to L2)
+
+1127   L3:     END_FOR
+               POP_ITER
+
+1129   L4:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               18 (moveaxis)
+               PUSH_NULL
+               LOAD_FAST_BORROW         5 (v)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               7 (-1)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[24] = polyvander2d (file: numpy\polynomial\polynomial.py) ---
+
+1132           RESUME                   0
+
+1208           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         2 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[25] = polyvander3d (file: numpy\polynomial\polynomial.py) ---
+
+1211           RESUME                   0
+
+1282           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_vander_nd_flat)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_GLOBAL              4 (polyvander)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW         2 (z)
+               BUILD_TUPLE              3
+               LOAD_FAST_BORROW         3 (deg)
+               CALL                     3
+               RETURN_VALUE
+
+
+# --- Nested code: const[26] = polyfit (file: numpy\polynomial\polynomial.py) ---
+
+1285           RESUME                   0
+
+1436           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (_fit)
+               PUSH_NULL
+               LOAD_GLOBAL              4 (polyvander)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (deg, rcond)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (full, w)
+               CALL                     7
+               RETURN_VALUE
+
+
+# --- Nested code: const[27] = polycompanion (file: numpy\polynomial\polynomial.py) ---
+
+1439           RESUME                   0
+
+1468           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1469           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+1470           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               1 ('Series must have maximum degree of at least 1.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1471   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       47 (to L2)
+               NOT_TAKEN
+
+1472           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1474   L2:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               1 (n)
+
+1475           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               12 (zeros)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (n, n)
+               BUILD_TUPLE              2
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               14 (dtype)
+               LOAD_CONST               2 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               2 (mat)
+
+1476           LOAD_FAST_BORROW         2 (mat)
+               LOAD_ATTR               17 (reshape + NULL|self)
+               LOAD_CONST               5 (-1)
+               CALL                     1
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_CONST               3 (None)
+               LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BUILD_SLICE              3
+               BINARY_OP               26 ([])
+               STORE_FAST               3 (bot)
+
+1477           LOAD_SMALL_INT           1
+               LOAD_FAST_BORROW         3 (bot)
+               LOAD_CONST               4 (Ellipsis)
+               STORE_SUBSCR
+
+1478           LOAD_FAST_BORROW         2 (mat)
+               LOAD_CONST               6 ((slice(None, None, None), -1))
+               COPY                     2
+               COPY                     2
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               5 (-1)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_CONST               5 (-1)
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BINARY_OP               23 (-=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+1479           LOAD_FAST_BORROW         2 (mat)
+               RETURN_VALUE
+
+
+# --- Nested code: const[28] = polyroots (file: numpy\polynomial\polynomial.py) ---
+
+1482           RESUME                   0
+
+1532           LOAD_GLOBAL              0 (pu)
+               LOAD_ATTR                2 (as_series)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               BUILD_LIST               1
+               CALL                     1
+               UNPACK_SEQUENCE          1
+               STORE_FAST               0 (c)
+
+1533           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       35 (to L1)
+               NOT_TAKEN
+
+1534           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_ATTR               10 (dtype)
+               LOAD_CONST               1 (('dtype',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+1535   L1:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       46 (to L2)
+               NOT_TAKEN
+
+1536           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               UNARY_NEGATIVE
+               LOAD_FAST_BORROW         0 (c)
+               LOAD_SMALL_INT           1
+               BINARY_OP               26 ([])
+               BINARY_OP               11 (/)
+               BUILD_LIST               1
+               CALL                     1
+               RETURN_VALUE
+
+1538   L2:     LOAD_GLOBAL             13 (polycompanion + NULL)
+               LOAD_FAST_BORROW         0 (c)
+               CALL                     1
+               STORE_FAST               1 (m)
+
+1539           LOAD_GLOBAL             14 (la)
+               LOAD_ATTR               16 (eigvals)
+               PUSH_NULL
+               LOAD_FAST_BORROW         1 (m)
+               CALL                     1
+               STORE_FAST               2 (r)
+
+1540           LOAD_FAST_BORROW         2 (r)
+               LOAD_ATTR               19 (sort + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1541           LOAD_FAST_BORROW         2 (r)
+               RETURN_VALUE
+
+
+# --- Nested code: const[29] = Polynomial (file: numpy\polynomial\polynomial.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+1548           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Polynomial')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1548)
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+1549           LOAD_CONST               2 ("A power series class.\n\nThe Polynomial class provides the standard Python numerical methods\n'+', '-', '*', '//', '%', 'divmod', '**', and '()' as well as the\nattributes and methods listed below.\n\nParameters\n----------\ncoef : array_like\n    Polynomial coefficients in order of increasing degree, i.e.,\n    ``(1, 2, 3)`` give ``1 + 2*x + 3*x**2``.\ndomain : (2,) array_like, optional\n    Domain to use. The interval ``[domain[0], domain[1]]`` is mapped\n    to the interval ``[window[0], window[1]]`` by shifting and scaling.\n    The default value is [-1., 1.].\nwindow : (2,) array_like, optional\n    Window, see `domain` for its use. The default value is [-1., 1.].\nsymbol : str, optional\n    Symbol used to represent the independent variable in string\n    representations of the polynomial expression, e.g. for printing.\n    The symbol must be a valid Python identifier. Default value is 'x'.\n\n    .. versionadded:: 1.24\n\n")
+               STORE_NAME               4 (__doc__)
+
+1575           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                6 (polyadd)
+               CALL                     1
+               STORE_NAME               7 (_add)
+
+1576           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME                8 (polysub)
+               CALL                     1
+               STORE_NAME               9 (_sub)
+
+1577           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               10 (polymul)
+               CALL                     1
+               STORE_NAME              11 (_mul)
+
+1578           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               12 (polydiv)
+               CALL                     1
+               STORE_NAME              13 (_div)
+
+1579           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               14 (polypow)
+               CALL                     1
+               STORE_NAME              15 (_pow)
+
+1580           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               16 (polyval)
+               CALL                     1
+               STORE_NAME              17 (_val)
+
+1581           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               18 (polyint)
+               CALL                     1
+               STORE_NAME              19 (_int)
+
+1582           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               20 (polyder)
+               CALL                     1
+               STORE_NAME              21 (_der)
+
+1583           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               22 (polyfit)
+               CALL                     1
+               STORE_NAME              23 (_fit)
+
+1584           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               24 (polyline)
+               CALL                     1
+               STORE_NAME              25 (_line)
+
+1585           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               26 (polyroots)
+               CALL                     1
+               STORE_NAME              27 (_roots)
+
+1586           LOAD_NAME                5 (staticmethod)
+               PUSH_NULL
+               LOAD_NAME               28 (polyfromroots)
+               CALL                     1
+               STORE_NAME              29 (_fromroots)
+
+1589           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (polydomain)
+               CALL                     1
+               STORE_NAME              33 (domain)
+
+1590           LOAD_NAME               30 (np)
+               LOAD_ATTR               62 (array)
+               PUSH_NULL
+               LOAD_NAME               32 (polydomain)
+               CALL                     1
+               STORE_NAME              34 (window)
+
+1591           LOAD_CONST               3 (None)
+               STORE_NAME              35 (basis_name)
+
+1593           LOAD_NAME               36 (classmethod)
+
+1594           LOAD_CONST               4 (<code object _str_term_unicode at 0x7987c95d9f10, file "numpy\polynomial\polynomial.py", line 1593>)
+               MAKE_FUNCTION
+
+1593           CALL                     0
+
+1594           STORE_NAME              37 (_str_term_unicode)
+
+1600           LOAD_NAME                5 (staticmethod)
+
+1601           LOAD_CONST               5 (<code object _str_term_ascii at 0x7987c9551b30, file "numpy\polynomial\polynomial.py", line 1600>)
+               MAKE_FUNCTION
+
+1600           CALL                     0
+
+1601           STORE_NAME              38 (_str_term_ascii)
+
+1607           LOAD_NAME                5 (staticmethod)
+
+1608           LOAD_CONST               6 (<code object _repr_latex_term at 0x7987c95da040, file "numpy\polynomial\polynomial.py", line 1607>)
+               MAKE_FUNCTION
+
+1607           CALL                     0
+
+1608           STORE_NAME              39 (_repr_latex_term)
+               LOAD_CONST               7 (())
+               STORE_NAME              40 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              41 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _str_term_unicode at 0x7987c95d9f10, file "numpy\polynomial\polynomial.py", line 1593>:
+1593           RESUME                   0
+
+1595           LOAD_FAST_BORROW         1 (i)
+               LOAD_CONST               0 ('1')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L1)
+               NOT_TAKEN
+
+1596           LOAD_CONST               1 ('·')
+               LOAD_FAST_BORROW         2 (arg_str)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               RETURN_VALUE
+
+1598   L1:     LOAD_CONST               1 ('·')
+               LOAD_FAST_BORROW         2 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         1 (i)
+               LOAD_ATTR                1 (translate + NULL|self)
+               LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                2 (_superscript_mapping)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               RETURN_VALUE
+
+Disassembly of <code object _str_term_ascii at 0x7987c9551b30, file "numpy\polynomial\polynomial.py", line 1600>:
+1600           RESUME                   0
+
+1602           LOAD_FAST_BORROW         0 (i)
+               LOAD_CONST               0 ('1')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L1)
+               NOT_TAKEN
+
+1603           LOAD_CONST               1 (' ')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               RETURN_VALUE
+
+1605   L1:     LOAD_CONST               1 (' ')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('**')
+               LOAD_FAST_BORROW         0 (i)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+               RETURN_VALUE
+
+Disassembly of <code object _repr_latex_term at 0x7987c95da040, file "numpy\polynomial\polynomial.py", line 1607>:
+1607           RESUME                   0
+
+1609           LOAD_FAST_BORROW         2 (needs_parens)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        7 (to L1)
+               NOT_TAKEN
+
+1610           LOAD_CONST               0 ('\\left(')
+               LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('\\right)')
+               BUILD_STRING             3
+               STORE_FAST               1 (arg_str)
+
+1611   L1:     LOAD_FAST_BORROW         0 (i)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+1612           LOAD_CONST               2 ('1')
+               RETURN_VALUE
+
+1613   L2:     LOAD_FAST_BORROW         0 (i)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L3)
+               NOT_TAKEN
+
+1614           LOAD_FAST_BORROW         1 (arg_str)
+               RETURN_VALUE
+
+1616   L3:     LOAD_FAST_BORROW         1 (arg_str)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('^{')
+               LOAD_FAST_BORROW         0 (i)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('}')
+               BUILD_STRING             4
+               RETURN_VALUE

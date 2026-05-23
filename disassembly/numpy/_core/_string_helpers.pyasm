@@ -1,0 +1,199 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_string_helpers.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_string_helpers.py
+
+# Constants:
+#   0: '\nString-handling utilities to avoid locale-dependence.\n\nUsed primarily to generate type name aliases...'
+#   1: 256
+#   2: slice(None, 65, None)
+#   3: None
+#   4: slice(None, 97, None)
+#   5: <code object english_lower at 0x7987c9553430, file "numpy\_core\_string_helpers.py", line 16>
+#   6: <code object english_upper at 0x7987c9553630, file "numpy\_core\_string_helpers.py", line 44>
+#   7: <code object english_capitalize at 0x7987c997bcc0, file "numpy\_core\_string_helpers.py", line 72>
+
+# Names:
+#   0: __doc__
+#   1: tuple
+#   2: map
+#   3: chr
+#   4: range
+#   5: _all_chars
+#   6: _ascii_upper
+#   7: _ascii_lower
+#   8: LOWER_TABLE
+#   9: UPPER_TABLE
+#   10: english_lower
+#   11: english_upper
+#   12: english_capitalize
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nString-handling utilities to avoid locale-dependence.\n\nUsed primarily to generate type name aliases.\n')
+              STORE_NAME               0 (__doc__)
+
+  9           LOAD_NAME                1 (tuple)
+              PUSH_NULL
+              LOAD_NAME                2 (map)
+              PUSH_NULL
+              LOAD_NAME                3 (chr)
+              LOAD_NAME                4 (range)
+              PUSH_NULL
+              LOAD_CONST               1 (256)
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              STORE_NAME               5 (_all_chars)
+
+ 10           LOAD_NAME                5 (_all_chars)
+              LOAD_SMALL_INT          65
+              LOAD_SMALL_INT          91
+              BINARY_SLICE
+              STORE_NAME               6 (_ascii_upper)
+
+ 11           LOAD_NAME                5 (_all_chars)
+              LOAD_SMALL_INT          97
+              LOAD_SMALL_INT         123
+              BINARY_SLICE
+              STORE_NAME               7 (_ascii_lower)
+
+ 12           LOAD_NAME                5 (_all_chars)
+              LOAD_CONST               2 (slice(None, 65, None))
+              BINARY_OP               26 ([])
+              LOAD_NAME                7 (_ascii_lower)
+              BINARY_OP                0 (+)
+              LOAD_NAME                5 (_all_chars)
+              LOAD_SMALL_INT          91
+              LOAD_CONST               3 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_NAME               8 (LOWER_TABLE)
+
+ 13           LOAD_NAME                5 (_all_chars)
+              LOAD_CONST               4 (slice(None, 97, None))
+              BINARY_OP               26 ([])
+              LOAD_NAME                6 (_ascii_upper)
+              BINARY_OP                0 (+)
+              LOAD_NAME                5 (_all_chars)
+              LOAD_SMALL_INT         123
+              LOAD_CONST               3 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_NAME               9 (UPPER_TABLE)
+
+ 16           LOAD_CONST               5 (<code object english_lower at 0x7987c9553430, file "numpy\_core\_string_helpers.py", line 16>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (english_lower)
+
+ 44           LOAD_CONST               6 (<code object english_upper at 0x7987c9553630, file "numpy\_core\_string_helpers.py", line 44>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (english_upper)
+
+ 72           LOAD_CONST               7 (<code object english_capitalize at 0x7987c997bcc0, file "numpy\_core\_string_helpers.py", line 72>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (english_capitalize)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object english_lower at 0x7987c9553430, file "numpy\_core\_string_helpers.py", line 16>:
+ 16           RESUME                   0
+
+ 40           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                1 (translate + NULL|self)
+              LOAD_GLOBAL              2 (LOWER_TABLE)
+              CALL                     1
+              STORE_FAST               1 (lowered)
+
+ 41           LOAD_FAST_BORROW         1 (lowered)
+              RETURN_VALUE
+
+Disassembly of <code object english_upper at 0x7987c9553630, file "numpy\_core\_string_helpers.py", line 44>:
+ 44           RESUME                   0
+
+ 68           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                1 (translate + NULL|self)
+              LOAD_GLOBAL              2 (UPPER_TABLE)
+              CALL                     1
+              STORE_FAST               1 (uppered)
+
+ 69           LOAD_FAST_BORROW         1 (uppered)
+              RETURN_VALUE
+
+Disassembly of <code object english_capitalize at 0x7987c997bcc0, file "numpy\_core\_string_helpers.py", line 72>:
+ 72           RESUME                   0
+
+ 97           LOAD_FAST_BORROW         0 (s)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L1)
+              NOT_TAKEN
+
+ 98           LOAD_GLOBAL              1 (english_upper + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_CONST               1 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+100   L1:     LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = english_lower (file: numpy\_core\_string_helpers.py) ---
+
+ 16           RESUME                   0
+
+ 40           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                1 (translate + NULL|self)
+              LOAD_GLOBAL              2 (LOWER_TABLE)
+              CALL                     1
+              STORE_FAST               1 (lowered)
+
+ 41           LOAD_FAST_BORROW         1 (lowered)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = english_upper (file: numpy\_core\_string_helpers.py) ---
+
+ 44           RESUME                   0
+
+ 68           LOAD_FAST_BORROW         0 (s)
+              LOAD_ATTR                1 (translate + NULL|self)
+              LOAD_GLOBAL              2 (UPPER_TABLE)
+              CALL                     1
+              STORE_FAST               1 (uppered)
+
+ 69           LOAD_FAST_BORROW         1 (uppered)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = english_capitalize (file: numpy\_core\_string_helpers.py) ---
+
+ 72           RESUME                   0
+
+ 97           LOAD_FAST_BORROW         0 (s)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L1)
+              NOT_TAKEN
+
+ 98           LOAD_GLOBAL              1 (english_upper + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_CONST               1 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+100   L1:     LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE

@@ -1,0 +1,246 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/testing/overrides.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\testing\overrides.py
+
+# Constants:
+#   0: 'Tools for testing implementations of __array_function__ and ufunc overrides\n\n\n'
+#   1: None
+#   2: ('ufunc',)
+#   3: ('ARRAY_FUNCTIONS',)
+#   4: <code object get_overridable_numpy_ufuncs at 0x7987c997f9b0, file "numpy\testing\overrides.py", line 11>
+#   5: <code object allows_array_ufunc_override at 0x7987c9553530, file "numpy\testing\overrides.py", line 28>
+#   6: <code object get_overridable_numpy_array_functions at 0x7987c942cad0, file "numpy\testing\overrides.py", line 51>
+#   7: <code object allows_array_function_override at 0x7987c94866a0, file "numpy\testing\overrides.py", line 70>
+
+# Names:
+#   0: __doc__
+#   1: numpy._core.umath
+#   2: _core
+#   3: umath
+#   4: _umath
+#   5: numpy
+#   6: ufunc
+#   7: _ufunc
+#   8: numpy._core.overrides
+#   9: ARRAY_FUNCTIONS
+#   10: _array_functions
+#   11: get_overridable_numpy_ufuncs
+#   12: allows_array_ufunc_override
+#   13: get_overridable_numpy_array_functions
+#   14: allows_array_function_override
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Tools for testing implementations of __array_function__ and ufunc overrides\n\n\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (numpy._core.umath)
+              IMPORT_FROM              2 (_core)
+              SWAP                     2
+              POP_TOP
+              IMPORT_FROM              3 (umath)
+              STORE_NAME               4 (_umath)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('ufunc',))
+              IMPORT_NAME              5 (numpy)
+              IMPORT_FROM              6 (ufunc)
+              STORE_NAME               7 (_ufunc)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('ARRAY_FUNCTIONS',))
+              IMPORT_NAME              8 (numpy._core.overrides)
+              IMPORT_FROM              9 (ARRAY_FUNCTIONS)
+              STORE_NAME              10 (_array_functions)
+              POP_TOP
+
+ 11           LOAD_CONST               4 (<code object get_overridable_numpy_ufuncs at 0x7987c997f9b0, file "numpy\testing\overrides.py", line 11>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (get_overridable_numpy_ufuncs)
+
+ 28           LOAD_CONST               5 (<code object allows_array_ufunc_override at 0x7987c9553530, file "numpy\testing\overrides.py", line 28>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (allows_array_ufunc_override)
+
+ 51           LOAD_CONST               6 (<code object get_overridable_numpy_array_functions at 0x7987c942cad0, file "numpy\testing\overrides.py", line 51>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (get_overridable_numpy_array_functions)
+
+ 70           LOAD_CONST               7 (<code object allows_array_function_override at 0x7987c94866a0, file "numpy\testing\overrides.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (allows_array_function_override)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_overridable_numpy_ufuncs at 0x7987c997f9b0, file "numpy\testing\overrides.py", line 11>:
+  11           RESUME                   0
+
+  23           LOAD_GLOBAL              0 (_umath)
+               LOAD_ATTR                2 (__dict__)
+               LOAD_ATTR                5 (values + NULL|self)
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (obj)
+               SWAP                     2
+       L1:     BUILD_SET                0
+               SWAP                     2
+       L2:     FOR_ITER                29 (to L5)
+               STORE_FAST               0 (obj)
+
+  24           LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (obj)
+               LOAD_GLOBAL              8 (_ufunc)
+               CALL                     2
+               TO_BOOL
+
+  23   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST_BORROW         0 (obj)
+               SET_ADD                  2
+               JUMP_BACKWARD           31 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               1 (ufuncs)
+               STORE_FAST               0 (obj)
+
+  25           LOAD_FAST_BORROW         1 (ufuncs)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  23           SWAP                     2
+               STORE_FAST               0 (obj)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+Disassembly of <code object allows_array_ufunc_override at 0x7987c9553530, file "numpy\testing\overrides.py", line 28>:
+ 28           RESUME                   0
+
+ 48           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              2 (_ufunc)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object get_overridable_numpy_array_functions at 0x7987c942cad0, file "numpy\testing\overrides.py", line 51>:
+ 51           RESUME                   0
+
+ 67           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('recfunctions',))
+              IMPORT_NAME              0 (numpy.lib)
+              IMPORT_FROM              1 (recfunctions)
+              STORE_FAST               0 (recfunctions)
+              POP_TOP
+
+ 68           LOAD_GLOBAL              4 (_array_functions)
+              LOAD_ATTR                6 (copy)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object allows_array_function_override at 0x7987c94866a0, file "numpy\testing\overrides.py", line 70>:
+ 70           RESUME                   0
+
+ 84           LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              0 (_array_functions)
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = get_overridable_numpy_ufuncs (file: numpy\testing\overrides.py) ---
+
+  11           RESUME                   0
+
+  23           LOAD_GLOBAL              0 (_umath)
+               LOAD_ATTR                2 (__dict__)
+               LOAD_ATTR                5 (values + NULL|self)
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (obj)
+               SWAP                     2
+       L1:     BUILD_SET                0
+               SWAP                     2
+       L2:     FOR_ITER                29 (to L5)
+               STORE_FAST               0 (obj)
+
+  24           LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (obj)
+               LOAD_GLOBAL              8 (_ufunc)
+               CALL                     2
+               TO_BOOL
+
+  23   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST_BORROW         0 (obj)
+               SET_ADD                  2
+               JUMP_BACKWARD           31 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               1 (ufuncs)
+               STORE_FAST               0 (obj)
+
+  25           LOAD_FAST_BORROW         1 (ufuncs)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  23           SWAP                     2
+               STORE_FAST               0 (obj)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+
+# --- Nested code: const[5] = allows_array_ufunc_override (file: numpy\testing\overrides.py) ---
+
+ 28           RESUME                   0
+
+ 48           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              2 (_ufunc)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = get_overridable_numpy_array_functions (file: numpy\testing\overrides.py) ---
+
+ 51           RESUME                   0
+
+ 67           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('recfunctions',))
+              IMPORT_NAME              0 (numpy.lib)
+              IMPORT_FROM              1 (recfunctions)
+              STORE_FAST               0 (recfunctions)
+              POP_TOP
+
+ 68           LOAD_GLOBAL              4 (_array_functions)
+              LOAD_ATTR                6 (copy)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = allows_array_function_override (file: numpy\testing\overrides.py) ---
+
+ 70           RESUME                   0
+
+ 84           LOAD_FAST_BORROW         0 (func)
+              LOAD_GLOBAL              0 (_array_functions)
+              CONTAINS_OP              0 (in)
+              RETURN_VALUE

@@ -1,0 +1,2256 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/fft/_pocketfft.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\fft\_pocketfft.py
+
+# Constants:
+#   0: '\nDiscrete Fourier Transforms\n\nRoutines in this module:\n\nfft(a, n=None, axis=-1, norm="backward")\niff...'
+#   1: None
+#   2: ('asarray', 'conjugate', 'empty_like', 'overrides', 'reciprocal', 'result_type', 'sqrt', 'take')
+#   3: ('normalize_axis_index',)
+#   4: ('_pocketfft_umath',)
+#   5: 'numpy.fft'
+#   6: ('module',)
+#   7: <code object _raw_fft at 0x128d9f00, file "numpy\fft\_pocketfft.py", line 58>
+#   8: 'backward'
+#   9: 'forward'
+#   10: 'ortho'
+#   11: <code object _swap_direction at 0x7987c997bcc0, file "numpy\fft\_pocketfft.py", line 108>
+#   12: <code object _fft_dispatcher at 0x7987c958edb0, file "numpy\fft\_pocketfft.py", line 116>
+#   13: <code object fft at 0x7987c95811b0, file "numpy\fft\_pocketfft.py", line 120>
+#   14: <code object ifft at 0x7987c95816b0, file "numpy\fft\_pocketfft.py", line 219>
+#   15: <code object rfft at 0x7987c95839b0, file "numpy\fft\_pocketfft.py", line 324>
+#   16: <code object irfft at 0x7987c98ff470, file "numpy\fft\_pocketfft.py", line 421>
+#   17: <code object hfft at 0x7987c9942730, file "numpy\fft\_pocketfft.py", line 529>
+#   18: <code object ihfft at 0x7987c98fd370, file "numpy\fft\_pocketfft.py", line 632>
+#   19: <code object _cook_nd_args at 0x128e47b0, file "numpy\fft\_pocketfft.py", line 704>
+#   20: <code object _raw_fftnd at 0x7987c99828b0, file "numpy\fft\_pocketfft.py", line 741>
+#   21: <code object _fftn_dispatcher at 0x7987c941d1b0, file "numpy\fft\_pocketfft.py", line 751>
+#   22: <code object fftn at 0x7987c9553130, file "numpy\fft\_pocketfft.py", line 755>
+#   23: <code object ifftn at 0x7987c9551b30, file "numpy\fft\_pocketfft.py", line 887>
+#   24: <code object fft2 at 0x7987c9553630, file "numpy\fft\_pocketfft.py", line 1019>
+#   25: <code object ifft2 at 0x7987c9553430, file "numpy\fft\_pocketfft.py", line 1144>
+#   26: <code object rfftn at 0x7987c949c8f0, file "numpy\fft\_pocketfft.py", line 1266>
+#   27: <code object rfft2 at 0x7987c94866a0, file "numpy\fft\_pocketfft.py", line 1393>
+#   28: <code object irfftn at 0x7987c949cab0, file "numpy\fft\_pocketfft.py", line 1473>
+#   29: <code object irfft2 at 0x7987c94864c0, file "numpy\fft\_pocketfft.py", line 1612>
+#   30: ('fft', 'ifft', 'rfft', 'irfft', 'hfft', 'ihfft', 'rfftn', 'irfftn', 'rfft2', 'irfft2', 'fft2', 'ifft2', 'fftn', 'ifftn')
+#   31: (None,)
+#   32: (None, None, None, None)
+#   33: (None, -1, None, None)
+#   34: (None, None, 0)
+#   35: (None, (-2, -1), None, None)
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: functools
+#   3: warnings
+#   4: numpy._core
+#   5: asarray
+#   6: conjugate
+#   7: empty_like
+#   8: overrides
+#   9: reciprocal
+#   10: result_type
+#   11: sqrt
+#   12: take
+#   13: numpy.lib.array_utils
+#   14: normalize_axis_index
+#   15: 
+#   16: _pocketfft_umath
+#   17: pfu
+#   18: partial
+#   19: array_function_dispatch
+#   20: _raw_fft
+#   21: _SWAP_DIRECTION_MAP
+#   22: _swap_direction
+#   23: _fft_dispatcher
+#   24: fft
+#   25: ifft
+#   26: rfft
+#   27: irfft
+#   28: hfft
+#   29: ihfft
+#   30: _cook_nd_args
+#   31: _raw_fftnd
+#   32: _fftn_dispatcher
+#   33: fftn
+#   34: ifftn
+#   35: fft2
+#   36: ifft2
+#   37: rfftn
+#   38: rfft2
+#   39: irfftn
+#   40: irfft2
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\nDiscrete Fourier Transforms\n\nRoutines in this module:\n\nfft(a, n=None, axis=-1, norm="backward")\nifft(a, n=None, axis=-1, norm="backward")\nrfft(a, n=None, axis=-1, norm="backward")\nirfft(a, n=None, axis=-1, norm="backward")\nhfft(a, n=None, axis=-1, norm="backward")\nihfft(a, n=None, axis=-1, norm="backward")\nfftn(a, s=None, axes=None, norm="backward")\nifftn(a, s=None, axes=None, norm="backward")\nrfftn(a, s=None, axes=None, norm="backward")\nirfftn(a, s=None, axes=None, norm="backward")\nfft2(a, s=None, axes=(-2,-1), norm="backward")\nifft2(a, s=None, axes=(-2, -1), norm="backward")\nrfft2(a, s=None, axes=(-2,-1), norm="backward")\nirfft2(a, s=None, axes=(-2, -1), norm="backward")\n\ni = inverse transform\nr = transform of purely real data\nh = Hermite transform\nn = n-dimensional transform\n2 = 2-dimensional transform\n(Note: 2D routines are just nD routines with different default\nbehavior.)\n\n')
+               STORE_NAME               0 (__doc__)
+
+  30           BUILD_LIST               0
+               LOAD_CONST              30 (('fft', 'ifft', 'rfft', 'irfft', 'hfft', 'ihfft', 'rfftn', 'irfftn', 'rfft2', 'irfft2', 'fft2', 'ifft2', 'fftn', 'ifftn'))
+               LIST_EXTEND              1
+               STORE_NAME               1 (__all__)
+
+  33           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (functools)
+               STORE_NAME               2 (functools)
+
+  34           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              3 (warnings)
+               STORE_NAME               3 (warnings)
+
+  36           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('asarray', 'conjugate', 'empty_like', 'overrides', 'reciprocal', 'result_type', 'sqrt', 'take'))
+               IMPORT_NAME              4 (numpy._core)
+               IMPORT_FROM              5 (asarray)
+               STORE_NAME               5 (asarray)
+               IMPORT_FROM              6 (conjugate)
+               STORE_NAME               6 (conjugate)
+               IMPORT_FROM              7 (empty_like)
+               STORE_NAME               7 (empty_like)
+               IMPORT_FROM              8 (overrides)
+               STORE_NAME               8 (overrides)
+               IMPORT_FROM              9 (reciprocal)
+               STORE_NAME               9 (reciprocal)
+               IMPORT_FROM             10 (result_type)
+               STORE_NAME              10 (result_type)
+               IMPORT_FROM             11 (sqrt)
+               STORE_NAME              11 (sqrt)
+               IMPORT_FROM             12 (take)
+               STORE_NAME              12 (take)
+               POP_TOP
+
+  46           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('normalize_axis_index',))
+               IMPORT_NAME             13 (numpy.lib.array_utils)
+               IMPORT_FROM             14 (normalize_axis_index)
+               STORE_NAME              14 (normalize_axis_index)
+               POP_TOP
+
+  48           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('_pocketfft_umath',))
+               IMPORT_NAME             15
+               IMPORT_FROM             16 (_pocketfft_umath)
+               STORE_NAME              17 (pfu)
+               POP_TOP
+
+  50           LOAD_NAME                2 (functools)
+               LOAD_ATTR               36 (partial)
+               PUSH_NULL
+
+  51           LOAD_NAME                8 (overrides)
+               LOAD_ATTR               38 (array_function_dispatch)
+               LOAD_CONST               5 ('numpy.fft')
+
+  50           LOAD_CONST               6 (('module',))
+               CALL_KW                  2
+               STORE_NAME              19 (array_function_dispatch)
+
+  58           LOAD_CONST              31 ((None,))
+               LOAD_CONST               7 (<code object _raw_fft at 0x128d9f00, file "numpy\fft\_pocketfft.py", line 58>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              20 (_raw_fft)
+
+ 104           LOAD_CONST               8 ('backward')
+               LOAD_CONST               9 ('forward')
+               LOAD_CONST               1 (None)
+               LOAD_CONST               9 ('forward')
+
+ 105           LOAD_CONST              10 ('ortho')
+               LOAD_CONST              10 ('ortho')
+               LOAD_CONST               9 ('forward')
+               LOAD_CONST               8 ('backward')
+
+ 104           BUILD_MAP                4
+               STORE_NAME              21 (_SWAP_DIRECTION_MAP)
+
+ 108           LOAD_CONST              11 (<code object _swap_direction at 0x7987c997bcc0, file "numpy\fft\_pocketfft.py", line 108>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (_swap_direction)
+
+ 116           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              12 (<code object _fft_dispatcher at 0x7987c958edb0, file "numpy\fft\_pocketfft.py", line 116>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              23 (_fft_dispatcher)
+
+ 120           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 121           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              13 (<code object fft at 0x7987c95811b0, file "numpy\fft\_pocketfft.py", line 120>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 120           CALL                     0
+
+ 121           STORE_NAME              24 (fft)
+
+ 219           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 220           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              14 (<code object ifft at 0x7987c95816b0, file "numpy\fft\_pocketfft.py", line 219>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 219           CALL                     0
+
+ 220           STORE_NAME              25 (ifft)
+
+ 324           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 325           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              15 (<code object rfft at 0x7987c95839b0, file "numpy\fft\_pocketfft.py", line 324>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 324           CALL                     0
+
+ 325           STORE_NAME              26 (rfft)
+
+ 421           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 422           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              16 (<code object irfft at 0x7987c98ff470, file "numpy\fft\_pocketfft.py", line 421>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 421           CALL                     0
+
+ 422           STORE_NAME              27 (irfft)
+
+ 529           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 530           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              17 (<code object hfft at 0x7987c9942730, file "numpy\fft\_pocketfft.py", line 529>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 529           CALL                     0
+
+ 530           STORE_NAME              28 (hfft)
+
+ 632           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               23 (_fft_dispatcher)
+               CALL                     1
+
+ 633           LOAD_CONST              33 ((None, -1, None, None))
+               LOAD_CONST              18 (<code object ihfft at 0x7987c98fd370, file "numpy\fft\_pocketfft.py", line 632>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 632           CALL                     0
+
+ 633           STORE_NAME              29 (ihfft)
+
+ 704           LOAD_CONST              34 ((None, None, 0))
+               LOAD_CONST              19 (<code object _cook_nd_args at 0x128e47b0, file "numpy\fft\_pocketfft.py", line 704>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              30 (_cook_nd_args)
+
+ 741           LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_NAME               24 (fft)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               BUILD_TUPLE              5
+               LOAD_CONST              20 (<code object _raw_fftnd at 0x7987c99828b0, file "numpy\fft\_pocketfft.py", line 741>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              31 (_raw_fftnd)
+
+ 751           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              21 (<code object _fftn_dispatcher at 0x7987c941d1b0, file "numpy\fft\_pocketfft.py", line 751>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              32 (_fftn_dispatcher)
+
+ 755           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+ 756           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              22 (<code object fftn at 0x7987c9553130, file "numpy\fft\_pocketfft.py", line 755>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 755           CALL                     0
+
+ 756           STORE_NAME              33 (fftn)
+
+ 887           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+ 888           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              23 (<code object ifftn at 0x7987c9551b30, file "numpy\fft\_pocketfft.py", line 887>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 887           CALL                     0
+
+ 888           STORE_NAME              34 (ifftn)
+
+1019           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1020           LOAD_CONST              35 ((None, (-2, -1), None, None))
+               LOAD_CONST              24 (<code object fft2 at 0x7987c9553630, file "numpy\fft\_pocketfft.py", line 1019>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1019           CALL                     0
+
+1020           STORE_NAME              35 (fft2)
+
+1144           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1145           LOAD_CONST              35 ((None, (-2, -1), None, None))
+               LOAD_CONST              25 (<code object ifft2 at 0x7987c9553430, file "numpy\fft\_pocketfft.py", line 1144>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1144           CALL                     0
+
+1145           STORE_NAME              36 (ifft2)
+
+1266           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1267           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              26 (<code object rfftn at 0x7987c949c8f0, file "numpy\fft\_pocketfft.py", line 1266>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1266           CALL                     0
+
+1267           STORE_NAME              37 (rfftn)
+
+1393           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1394           LOAD_CONST              35 ((None, (-2, -1), None, None))
+               LOAD_CONST              27 (<code object rfft2 at 0x7987c94866a0, file "numpy\fft\_pocketfft.py", line 1393>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1393           CALL                     0
+
+1394           STORE_NAME              38 (rfft2)
+
+1473           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1474           LOAD_CONST              32 ((None, None, None, None))
+               LOAD_CONST              28 (<code object irfftn at 0x7987c949cab0, file "numpy\fft\_pocketfft.py", line 1473>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1473           CALL                     0
+
+1474           STORE_NAME              39 (irfftn)
+
+1612           LOAD_NAME               19 (array_function_dispatch)
+               PUSH_NULL
+               LOAD_NAME               32 (_fftn_dispatcher)
+               CALL                     1
+
+1613           LOAD_CONST              35 ((None, (-2, -1), None, None))
+               LOAD_CONST              29 (<code object irfft2 at 0x7987c94864c0, file "numpy\fft\_pocketfft.py", line 1612>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+1612           CALL                     0
+
+1613           STORE_NAME              40 (irfft2)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _raw_fft at 0x128d9f00, file "numpy\fft\_pocketfft.py", line 58>:
+ 58            RESUME                   0
+
+ 59            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       16 (to L1)
+               NOT_TAKEN
+
+ 60            LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               1 ('Invalid number of FFT data points (')
+               LOAD_FAST_BORROW         1 (n)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (') specified.')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 64    L1:     LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 65            LOAD_GLOBAL              3 (_swap_direction + NULL)
+               LOAD_FAST_BORROW         5 (norm)
+               CALL                     1
+               STORE_FAST               5 (norm)
+
+ 67    L2:     LOAD_GLOBAL              5 (result_type + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                6 (real)
+               LOAD_ATTR                8 (dtype)
+               LOAD_CONST               3 (1.0)
+               CALL                     2
+               STORE_FAST               7 (real_dtype)
+
+ 68            LOAD_FAST_BORROW         5 (norm)
+               POP_JUMP_IF_NONE         8 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               5 ('backward')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L4)
+               NOT_TAKEN
+
+ 69    L3:     LOAD_SMALL_INT           1
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            64 (to L7)
+
+ 70    L4:     LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               6 ('ortho')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L5)
+               NOT_TAKEN
+
+ 71            LOAD_GLOBAL             11 (reciprocal + NULL)
+               LOAD_GLOBAL             13 (sqrt + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (n, real_dtype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               CALL                     1
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            35 (to L7)
+
+ 72    L5:     LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               8 ('forward')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       14 (to L6)
+               NOT_TAKEN
+
+ 73            LOAD_GLOBAL             11 (reciprocal + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (n, real_dtype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            15 (to L7)
+
+ 75    L6:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               9 ('Invalid norm value ')
+               LOAD_FAST_BORROW         5 (norm)
+               FORMAT_SIMPLE
+               LOAD_CONST              10 ('; should be "backward","ortho" or "forward".')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 78    L7:     LOAD_FAST                1 (n)
+               STORE_FAST               9 (n_out)
+
+ 79            LOAD_FAST_BORROW         3 (is_real)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       89 (to L11)
+               NOT_TAKEN
+
+ 80            LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       64 (to L10)
+               NOT_TAKEN
+
+ 81            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               BINARY_OP                6 (%)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               16 (rfft_n_even)
+               JUMP_FORWARD            15 (to L9)
+       L8:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               18 (rfft_n_odd)
+       L9:     STORE_FAST              10 (ufunc)
+
+ 82            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (n_out)
+               JUMP_FORWARD            57 (to L14)
+
+ 84   L10:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               20 (irfft)
+               STORE_FAST              10 (ufunc)
+               JUMP_FORWARD            40 (to L14)
+
+ 86   L11:     LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               22 (fft)
+               JUMP_FORWARD            15 (to L13)
+      L12:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               24 (ifft)
+      L13:     STORE_FAST              10 (ufunc)
+
+ 88   L14:     LOAD_GLOBAL             27 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (axis, a)
+               LOAD_ATTR               28 (ndim)
+               CALL                     2
+               STORE_FAST               2 (axis)
+
+ 90            LOAD_FAST_BORROW         6 (out)
+               POP_JUMP_IF_NOT_NONE   104 (to L17)
+               NOT_TAKEN
+
+ 91            LOAD_FAST_BORROW         3 (is_real)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L15)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L15)
+               NOT_TAKEN
+
+ 92            LOAD_FAST                7 (real_dtype)
+               STORE_FAST              11 (out_dtype)
+               JUMP_FORWARD            22 (to L16)
+
+ 94   L15:     LOAD_GLOBAL              5 (result_type + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                8 (dtype)
+               LOAD_CONST              11 (1j)
+               CALL                     2
+               STORE_FAST              11 (out_dtype)
+
+ 95   L16:     LOAD_GLOBAL             31 (empty_like + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (a, a)
+               LOAD_ATTR               32 (shape)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         2 (axis)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         9 (n_out)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               32 (shape)
+               LOAD_FAST_BORROW         2 (axis)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+
+ 96            LOAD_FAST_BORROW        11 (out_dtype)
+
+ 95            LOAD_CONST              12 (('shape', 'dtype'))
+               CALL_KW                  3
+               STORE_FAST               6 (out)
+               JUMP_FORWARD            67 (to L19)
+
+ 97   L17:     LOAD_GLOBAL             35 (getattr + NULL)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_CONST              13 ('shape')
+               LOAD_CONST               4 (None)
+               CALL                     3
+               COPY                     1
+               STORE_FAST              12 (shape)
+               POP_JUMP_IF_NONE        51 (to L19)
+               NOT_TAKEN
+
+ 98            LOAD_GLOBAL             37 (len + NULL)
+               LOAD_FAST_BORROW        12 (shape)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               28 (ndim)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE        14 (to L18)
+               NOT_TAKEN
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 194 (shape, axis)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (n_out)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L19)
+               NOT_TAKEN
+
+ 99   L18:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST              14 ('output array has wrong shape.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+101   L19:     LOAD_FAST_BORROW        10 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 8 (a, fct)
+               LOAD_FAST_BORROW         2 (axis)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (())
+               LOAD_FAST_BORROW         2 (axis)
+               BUILD_TUPLE              1
+               BUILD_LIST               3
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_CONST              15 (('axes', 'out'))
+               CALL_KW                  4
+               RETURN_VALUE
+
+Disassembly of <code object _swap_direction at 0x7987c997bcc0, file "numpy\fft\_pocketfft.py", line 108>:
+ 108           RESUME                   0
+
+ 109           NOP
+
+ 110   L1:     LOAD_GLOBAL              0 (_SWAP_DIRECTION_MAP)
+               LOAD_FAST_BORROW         0 (norm)
+               BINARY_OP               26 ([])
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 111           LOAD_GLOBAL              2 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+               POP_TOP
+
+ 112           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               0 ('Invalid norm value ')
+               LOAD_FAST                0 (norm)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('; should be "backward", "ortho" or "forward".')
+               BUILD_STRING             3
+               CALL                     1
+
+ 113           LOAD_CONST               2 (None)
+
+ 112           RAISE_VARARGS            2
+
+ 111   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti
+
+Disassembly of <code object _fft_dispatcher at 0x7987c958edb0, file "numpy\fft\_pocketfft.py", line 116>:
+116           RESUME                   0
+
+117           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object fft at 0x7987c95811b0, file "numpy\fft\_pocketfft.py", line 120>:
+120           RESUME                   0
+
+212           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+213           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+214           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+215   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (True)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              CALL                     7
+              STORE_FAST               5 (output)
+
+216           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+Disassembly of <code object ifft at 0x7987c95816b0, file "numpy\fft\_pocketfft.py", line 219>:
+219           RESUME                   0
+
+317           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+318           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+319           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+320   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+321           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+Disassembly of <code object rfft at 0x7987c95839b0, file "numpy\fft\_pocketfft.py", line 324>:
+324           RESUME                   0
+
+414           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+415           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+416           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+417   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+418           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+Disassembly of <code object irfft at 0x7987c98ff470, file "numpy\fft\_pocketfft.py", line 421>:
+421           RESUME                   0
+
+522           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+523           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    34 (to L1)
+              NOT_TAKEN
+
+524           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           2
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (n)
+
+525   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               3 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+526           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+Disassembly of <code object hfft at 0x7987c9942730, file "numpy\fft\_pocketfft.py", line 529>:
+529           RESUME                   0
+
+624           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+625           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    34 (to L1)
+              NOT_TAKEN
+
+626           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           2
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (n)
+
+627   L1:     LOAD_GLOBAL              5 (_swap_direction + NULL)
+              LOAD_FAST_BORROW         3 (norm)
+              CALL                     1
+              STORE_FAST               5 (new_norm)
+
+628           LOAD_GLOBAL              7 (irfft + NULL)
+              LOAD_GLOBAL              9 (conjugate + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (n, axis)
+              LOAD_FAST_BORROW         5 (new_norm)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               6 (output)
+
+629           LOAD_FAST_BORROW         6 (output)
+              RETURN_VALUE
+
+Disassembly of <code object ihfft at 0x7987c98fd370, file "numpy\fft\_pocketfft.py", line 632>:
+632           RESUME                   0
+
+696           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+697           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+698           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+699   L1:     LOAD_GLOBAL              5 (_swap_direction + NULL)
+              LOAD_FAST_BORROW         3 (norm)
+              CALL                     1
+              STORE_FAST               5 (new_norm)
+
+700           LOAD_GLOBAL              7 (rfft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axis, new_norm)
+              LOAD_FAST_BORROW         4 (out)
+              LOAD_CONST               1 (('norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               4 (out)
+
+701           LOAD_GLOBAL              9 (conjugate + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (out, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _cook_nd_args at 0x128e47b0, file "numpy\fft\_pocketfft.py", line 704>:
+ 704            RESUME                   0
+
+ 705            LOAD_FAST_BORROW         1 (s)
+                POP_JUMP_IF_NOT_NONE    52 (to L2)
+                NOT_TAKEN
+
+ 706            LOAD_CONST               1 (True)
+                STORE_FAST               4 (shapeless)
+
+ 707            LOAD_FAST_BORROW         2 (axes)
+                POP_JUMP_IF_NOT_NONE    23 (to L1)
+                NOT_TAKEN
+
+ 708            LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                CALL                     1
+                STORE_FAST               1 (s)
+                JUMP_FORWARD            25 (to L3)
+
+ 710    L1:     LOAD_GLOBAL              5 (take + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         2 (axes)
+                CALL                     2
+                STORE_FAST               1 (s)
+                JUMP_FORWARD             2 (to L3)
+
+ 712    L2:     LOAD_CONST               2 (False)
+                STORE_FAST               4 (shapeless)
+
+ 713    L3:     LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                STORE_FAST               1 (s)
+
+ 714            LOAD_FAST_BORROW         2 (axes)
+                POP_JUMP_IF_NOT_NONE    71 (to L5)
+                NOT_TAKEN
+
+ 715            LOAD_FAST_BORROW         4 (shapeless)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        32 (to L4)
+                NOT_TAKEN
+
+ 716            LOAD_CONST               3 ('`axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.')
+                STORE_FAST               5 (msg)
+
+ 722            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (msg)
+                LOAD_GLOBAL             10 (DeprecationWarning)
+                LOAD_SMALL_INT           3
+                LOAD_CONST               4 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 723    L4:     LOAD_GLOBAL              1 (list + NULL)
+                LOAD_GLOBAL             13 (range + NULL)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                UNARY_NEGATIVE
+                LOAD_SMALL_INT           0
+                CALL                     2
+                CALL                     1
+                STORE_FAST               2 (axes)
+
+ 724    L5:     LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         2 (axes)
+                CALL                     1
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L6)
+                NOT_TAKEN
+
+ 725            LOAD_GLOBAL             17 (ValueError + NULL)
+                LOAD_CONST               5 ('Shape and axes have different lengths.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 726    L6:     LOAD_FAST_BORROW         3 (invreal)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         4 (shapeless)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L7)
+                NOT_TAKEN
+
+ 727            LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         2 (axes)
+                LOAD_CONST               7 (-1)
+                BINARY_OP               26 ([])
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           2
+                BINARY_OP                5 (*)
+                LOAD_FAST_BORROW         1 (s)
+                LOAD_CONST               7 (-1)
+                STORE_SUBSCR
+
+ 728    L7:     LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         1 (s)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       32 (to L8)
+                NOT_TAKEN
+
+ 729            LOAD_CONST               6 ('Passing an array containing `None` values to `s` is deprecated in NumPy 2.0 and will raise an error in a future version of NumPy. To use the default behaviour of the corresponding 1-D transform, pass the value matching the default for its `n` parameter. To use the default behaviour for every axis, the `s` argument can be omitted.')
+                STORE_FAST               5 (msg)
+
+ 735            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (msg)
+                LOAD_GLOBAL             10 (DeprecationWarning)
+                LOAD_SMALL_INT           3
+                LOAD_CONST               4 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 737    L8:     LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, axes)
+                CALL                     2
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (_s)
+                LOAD_FAST_AND_CLEAR      7 (_a)
+                SWAP                     3
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                33 (to L13)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (_s, _a)
+                LOAD_FAST_BORROW         6 (_s)
+                LOAD_CONST               7 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         7 (_a)
+                BINARY_OP               26 ([])
+                JUMP_FORWARD             1 (to L12)
+       L11:     LOAD_FAST                6 (_s)
+       L12:     LIST_APPEND              2
+                JUMP_BACKWARD           35 (to L10)
+       L13:     END_FOR
+                POP_ITER
+       L14:     STORE_FAST               1 (s)
+                STORE_FAST               6 (_s)
+                STORE_FAST               7 (_a)
+
+ 738            LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, axes)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+ 737            SWAP                     3
+                STORE_FAST               7 (_a)
+                STORE_FAST               6 (_s)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L14 -> L15 [3]
+
+Disassembly of <code object _raw_fftnd at 0x7987c99828b0, file "numpy\fft\_pocketfft.py", line 741>:
+741           RESUME                   0
+
+742           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+743           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (s, axes)
+
+744           LOAD_GLOBAL              5 (list + NULL)
+              LOAD_GLOBAL              7 (range + NULL)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     1
+              CALL                     1
+              CALL                     1
+              STORE_FAST               6 (itl)
+
+745           LOAD_FAST_BORROW         6 (itl)
+              LOAD_ATTR               11 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+746           LOAD_FAST_BORROW         6 (itl)
+              GET_ITER
+      L1:     FOR_ITER                27 (to L2)
+              STORE_FAST               7 (ii)
+
+747           LOAD_FAST_BORROW         3 (function)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         7 (ii)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (axes, ii)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (norm, out)
+              LOAD_CONST               0 (('n', 'axis', 'norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               0 (a)
+              JUMP_BACKWARD           29 (to L1)
+
+746   L2:     END_FOR
+              POP_ITER
+
+748           LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+Disassembly of <code object _fftn_dispatcher at 0x7987c941d1b0, file "numpy\fft\_pocketfft.py", line 751>:
+751           RESUME                   0
+
+752           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object fftn at 0x7987c9553130, file "numpy\fft\_pocketfft.py", line 755>:
+755           RESUME                   0
+
+884           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         2 (axes)
+              LOAD_GLOBAL              2 (fft)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  6
+              RETURN_VALUE
+
+Disassembly of <code object ifftn at 0x7987c9551b30, file "numpy\fft\_pocketfft.py", line 887>:
+ 887           RESUME                   0
+
+1016           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (ifft)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+Disassembly of <code object fft2 at 0x7987c9553630, file "numpy\fft\_pocketfft.py", line 1019>:
+1019           RESUME                   0
+
+1141           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (fft)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+Disassembly of <code object ifft2 at 0x7987c9553430, file "numpy\fft\_pocketfft.py", line 1144>:
+1144           RESUME                   0
+
+1263           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (ifft)
+               LOAD_FAST_BORROW         3 (norm)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+Disassembly of <code object rfftn at 0x7987c949c8f0, file "numpy\fft\_pocketfft.py", line 1266>:
+1266           RESUME                   0
+
+1385           LOAD_GLOBAL              1 (asarray + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               STORE_FAST               0 (a)
+
+1386           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     3
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, axes)
+
+1387           LOAD_GLOBAL              5 (rfft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_CONST               2 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_CONST               2 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+
+1388           LOAD_GLOBAL              7 (range + NULL)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               LOAD_CONST               2 (-1)
+               LOAD_CONST               2 (-1)
+               CALL                     3
+               GET_ITER
+       L1:     FOR_ITER                30 (to L2)
+               STORE_FAST               5 (ii)
+
+1389           LOAD_GLOBAL             11 (fft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         5 (ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axes, ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+               JUMP_BACKWARD           32 (to L1)
+
+1388   L2:     END_FOR
+               POP_ITER
+
+1390           LOAD_FAST_BORROW         0 (a)
+               RETURN_VALUE
+
+Disassembly of <code object rfft2 at 0x7987c94866a0, file "numpy\fft\_pocketfft.py", line 1393>:
+1393           RESUME                   0
+
+1470           LOAD_GLOBAL              1 (rfftn + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (axes, norm)
+               LOAD_FAST_BORROW         4 (out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               RETURN_VALUE
+
+Disassembly of <code object irfftn at 0x7987c949cab0, file "numpy\fft\_pocketfft.py", line 1473>:
+1473           RESUME                   0
+
+1604           LOAD_GLOBAL              1 (asarray + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               STORE_FAST               0 (a)
+
+1605           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (('invreal',))
+               CALL_KW                  4
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, axes)
+
+1606           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER                29 (to L2)
+               STORE_FAST               5 (ii)
+
+1607           LOAD_GLOBAL              9 (ifft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         5 (ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axes, ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         3 (norm)
+               CALL                     4
+               STORE_FAST               0 (a)
+               JUMP_BACKWARD           31 (to L1)
+
+1606   L2:     END_FOR
+               POP_ITER
+
+1608           LOAD_GLOBAL             11 (irfft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_CONST               3 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_CONST               3 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+
+1609           LOAD_FAST_BORROW         0 (a)
+               RETURN_VALUE
+
+Disassembly of <code object irfft2 at 0x7987c94864c0, file "numpy\fft\_pocketfft.py", line 1612>:
+1612           RESUME                   0
+
+1693           LOAD_GLOBAL              1 (irfftn + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (axes, norm)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  5
+               RETURN_VALUE
+
+
+# --- Nested code: const[7] = _raw_fft (file: numpy\fft\_pocketfft.py) ---
+
+ 58            RESUME                   0
+
+ 59            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       16 (to L1)
+               NOT_TAKEN
+
+ 60            LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               1 ('Invalid number of FFT data points (')
+               LOAD_FAST_BORROW         1 (n)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (') specified.')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 64    L1:     LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               NOT_TAKEN
+
+ 65            LOAD_GLOBAL              3 (_swap_direction + NULL)
+               LOAD_FAST_BORROW         5 (norm)
+               CALL                     1
+               STORE_FAST               5 (norm)
+
+ 67    L2:     LOAD_GLOBAL              5 (result_type + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                6 (real)
+               LOAD_ATTR                8 (dtype)
+               LOAD_CONST               3 (1.0)
+               CALL                     2
+               STORE_FAST               7 (real_dtype)
+
+ 68            LOAD_FAST_BORROW         5 (norm)
+               POP_JUMP_IF_NONE         8 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               5 ('backward')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L4)
+               NOT_TAKEN
+
+ 69    L3:     LOAD_SMALL_INT           1
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            64 (to L7)
+
+ 70    L4:     LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               6 ('ortho')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L5)
+               NOT_TAKEN
+
+ 71            LOAD_GLOBAL             11 (reciprocal + NULL)
+               LOAD_GLOBAL             13 (sqrt + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (n, real_dtype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               CALL                     1
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            35 (to L7)
+
+ 72    L5:     LOAD_FAST_BORROW         5 (norm)
+               LOAD_CONST               8 ('forward')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       14 (to L6)
+               NOT_TAKEN
+
+ 73            LOAD_GLOBAL             11 (reciprocal + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 23 (n, real_dtype)
+               LOAD_CONST               7 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               8 (fct)
+               JUMP_FORWARD            15 (to L7)
+
+ 75    L6:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               9 ('Invalid norm value ')
+               LOAD_FAST_BORROW         5 (norm)
+               FORMAT_SIMPLE
+               LOAD_CONST              10 ('; should be "backward","ortho" or "forward".')
+               BUILD_STRING             3
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 78    L7:     LOAD_FAST                1 (n)
+               STORE_FAST               9 (n_out)
+
+ 79            LOAD_FAST_BORROW         3 (is_real)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       89 (to L11)
+               NOT_TAKEN
+
+ 80            LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       64 (to L10)
+               NOT_TAKEN
+
+ 81            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               BINARY_OP                6 (%)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               16 (rfft_n_even)
+               JUMP_FORWARD            15 (to L9)
+       L8:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               18 (rfft_n_odd)
+       L9:     STORE_FAST              10 (ufunc)
+
+ 82            LOAD_FAST_BORROW         1 (n)
+               LOAD_SMALL_INT           2
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (n_out)
+               JUMP_FORWARD            57 (to L14)
+
+ 84   L10:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               20 (irfft)
+               STORE_FAST              10 (ufunc)
+               JUMP_FORWARD            40 (to L14)
+
+ 86   L11:     LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               22 (fft)
+               JUMP_FORWARD            15 (to L13)
+      L12:     LOAD_GLOBAL             14 (pfu)
+               LOAD_ATTR               24 (ifft)
+      L13:     STORE_FAST              10 (ufunc)
+
+ 88   L14:     LOAD_GLOBAL             27 (normalize_axis_index + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (axis, a)
+               LOAD_ATTR               28 (ndim)
+               CALL                     2
+               STORE_FAST               2 (axis)
+
+ 90            LOAD_FAST_BORROW         6 (out)
+               POP_JUMP_IF_NOT_NONE   104 (to L17)
+               NOT_TAKEN
+
+ 91            LOAD_FAST_BORROW         3 (is_real)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L15)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (is_forward)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L15)
+               NOT_TAKEN
+
+ 92            LOAD_FAST                7 (real_dtype)
+               STORE_FAST              11 (out_dtype)
+               JUMP_FORWARD            22 (to L16)
+
+ 94   L15:     LOAD_GLOBAL              5 (result_type + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR                8 (dtype)
+               LOAD_CONST              11 (1j)
+               CALL                     2
+               STORE_FAST              11 (out_dtype)
+
+ 95   L16:     LOAD_GLOBAL             31 (empty_like + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (a, a)
+               LOAD_ATTR               32 (shape)
+               LOAD_CONST               4 (None)
+               LOAD_FAST_BORROW         2 (axis)
+               BINARY_SLICE
+               LOAD_FAST_BORROW         9 (n_out)
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               32 (shape)
+               LOAD_FAST_BORROW         2 (axis)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+
+ 96            LOAD_FAST_BORROW        11 (out_dtype)
+
+ 95            LOAD_CONST              12 (('shape', 'dtype'))
+               CALL_KW                  3
+               STORE_FAST               6 (out)
+               JUMP_FORWARD            67 (to L19)
+
+ 97   L17:     LOAD_GLOBAL             35 (getattr + NULL)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_CONST              13 ('shape')
+               LOAD_CONST               4 (None)
+               CALL                     3
+               COPY                     1
+               STORE_FAST              12 (shape)
+               POP_JUMP_IF_NONE        51 (to L19)
+               NOT_TAKEN
+
+ 98            LOAD_GLOBAL             37 (len + NULL)
+               LOAD_FAST_BORROW        12 (shape)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (a)
+               LOAD_ATTR               28 (ndim)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE        14 (to L18)
+               NOT_TAKEN
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 194 (shape, axis)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (n_out)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       12 (to L19)
+               NOT_TAKEN
+
+ 99   L18:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST              14 ('output array has wrong shape.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+101   L19:     LOAD_FAST_BORROW        10 (ufunc)
+               PUSH_NULL
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 8 (a, fct)
+               LOAD_FAST_BORROW         2 (axis)
+               BUILD_TUPLE              1
+               LOAD_CONST              16 (())
+               LOAD_FAST_BORROW         2 (axis)
+               BUILD_TUPLE              1
+               BUILD_LIST               3
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_CONST              15 (('axes', 'out'))
+               CALL_KW                  4
+               RETURN_VALUE
+
+
+# --- Nested code: const[11] = _swap_direction (file: numpy\fft\_pocketfft.py) ---
+
+ 108           RESUME                   0
+
+ 109           NOP
+
+ 110   L1:     LOAD_GLOBAL              0 (_SWAP_DIRECTION_MAP)
+               LOAD_FAST_BORROW         0 (norm)
+               BINARY_OP               26 ([])
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 111           LOAD_GLOBAL              2 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       18 (to L4)
+               NOT_TAKEN
+               POP_TOP
+
+ 112           LOAD_GLOBAL              5 (ValueError + NULL)
+               LOAD_CONST               0 ('Invalid norm value ')
+               LOAD_FAST                0 (norm)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('; should be "backward", "ortho" or "forward".')
+               BUILD_STRING             3
+               CALL                     1
+
+ 113           LOAD_CONST               2 (None)
+
+ 112           RAISE_VARARGS            2
+
+ 111   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti
+
+
+# --- Nested code: const[12] = _fft_dispatcher (file: numpy\fft\_pocketfft.py) ---
+
+116           RESUME                   0
+
+117           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = fft (file: numpy\fft\_pocketfft.py) ---
+
+120           RESUME                   0
+
+212           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+213           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+214           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+215   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (True)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              CALL                     7
+              STORE_FAST               5 (output)
+
+216           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = ifft (file: numpy\fft\_pocketfft.py) ---
+
+219           RESUME                   0
+
+317           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+318           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+319           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+320   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+321           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = rfft (file: numpy\fft\_pocketfft.py) ---
+
+324           RESUME                   0
+
+414           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+415           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+416           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+417   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+418           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = irfft (file: numpy\fft\_pocketfft.py) ---
+
+421           RESUME                   0
+
+522           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+523           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    34 (to L1)
+              NOT_TAKEN
+
+524           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           2
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (n)
+
+525   L1:     LOAD_GLOBAL              5 (_raw_fft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW         2 (axis)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (False)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               3 (('out',))
+              CALL_KW                  7
+              STORE_FAST               5 (output)
+
+526           LOAD_FAST_BORROW         5 (output)
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = hfft (file: numpy\fft\_pocketfft.py) ---
+
+529           RESUME                   0
+
+624           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+625           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    34 (to L1)
+              NOT_TAKEN
+
+626           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           2
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (n)
+
+627   L1:     LOAD_GLOBAL              5 (_swap_direction + NULL)
+              LOAD_FAST_BORROW         3 (norm)
+              CALL                     1
+              STORE_FAST               5 (new_norm)
+
+628           LOAD_GLOBAL              7 (irfft + NULL)
+              LOAD_GLOBAL              9 (conjugate + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (n, axis)
+              LOAD_FAST_BORROW         5 (new_norm)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (('norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               6 (output)
+
+629           LOAD_FAST_BORROW         6 (output)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = ihfft (file: numpy\fft\_pocketfft.py) ---
+
+632           RESUME                   0
+
+696           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+697           LOAD_FAST_BORROW         1 (n)
+              POP_JUMP_IF_NOT_NONE    20 (to L1)
+              NOT_TAKEN
+
+698           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (shape)
+              LOAD_FAST_BORROW         2 (axis)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (n)
+
+699   L1:     LOAD_GLOBAL              5 (_swap_direction + NULL)
+              LOAD_FAST_BORROW         3 (norm)
+              CALL                     1
+              STORE_FAST               5 (new_norm)
+
+700           LOAD_GLOBAL              7 (rfft + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, n)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axis, new_norm)
+              LOAD_FAST_BORROW         4 (out)
+              LOAD_CONST               1 (('norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               4 (out)
+
+701           LOAD_GLOBAL              9 (conjugate + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 68 (out, out)
+              LOAD_CONST               2 (('out',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = _cook_nd_args (file: numpy\fft\_pocketfft.py) ---
+
+ 704            RESUME                   0
+
+ 705            LOAD_FAST_BORROW         1 (s)
+                POP_JUMP_IF_NOT_NONE    52 (to L2)
+                NOT_TAKEN
+
+ 706            LOAD_CONST               1 (True)
+                STORE_FAST               4 (shapeless)
+
+ 707            LOAD_FAST_BORROW         2 (axes)
+                POP_JUMP_IF_NOT_NONE    23 (to L1)
+                NOT_TAKEN
+
+ 708            LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                CALL                     1
+                STORE_FAST               1 (s)
+                JUMP_FORWARD            25 (to L3)
+
+ 710    L1:     LOAD_GLOBAL              5 (take + NULL)
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         2 (axes)
+                CALL                     2
+                STORE_FAST               1 (s)
+                JUMP_FORWARD             2 (to L3)
+
+ 712    L2:     LOAD_CONST               2 (False)
+                STORE_FAST               4 (shapeless)
+
+ 713    L3:     LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                STORE_FAST               1 (s)
+
+ 714            LOAD_FAST_BORROW         2 (axes)
+                POP_JUMP_IF_NOT_NONE    71 (to L5)
+                NOT_TAKEN
+
+ 715            LOAD_FAST_BORROW         4 (shapeless)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        32 (to L4)
+                NOT_TAKEN
+
+ 716            LOAD_CONST               3 ('`axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.')
+                STORE_FAST               5 (msg)
+
+ 722            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (msg)
+                LOAD_GLOBAL             10 (DeprecationWarning)
+                LOAD_SMALL_INT           3
+                LOAD_CONST               4 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 723    L4:     LOAD_GLOBAL              1 (list + NULL)
+                LOAD_GLOBAL             13 (range + NULL)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                UNARY_NEGATIVE
+                LOAD_SMALL_INT           0
+                CALL                     2
+                CALL                     1
+                STORE_FAST               2 (axes)
+
+ 724    L5:     LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         1 (s)
+                CALL                     1
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST_BORROW         2 (axes)
+                CALL                     1
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       12 (to L6)
+                NOT_TAKEN
+
+ 725            LOAD_GLOBAL             17 (ValueError + NULL)
+                LOAD_CONST               5 ('Shape and axes have different lengths.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 726    L6:     LOAD_FAST_BORROW         3 (invreal)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L7)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         4 (shapeless)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L7)
+                NOT_TAKEN
+
+ 727            LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         2 (axes)
+                LOAD_CONST               7 (-1)
+                BINARY_OP               26 ([])
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           2
+                BINARY_OP                5 (*)
+                LOAD_FAST_BORROW         1 (s)
+                LOAD_CONST               7 (-1)
+                STORE_SUBSCR
+
+ 728    L7:     LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         1 (s)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       32 (to L8)
+                NOT_TAKEN
+
+ 729            LOAD_CONST               6 ('Passing an array containing `None` values to `s` is deprecated in NumPy 2.0 and will raise an error in a future version of NumPy. To use the default behaviour of the corresponding 1-D transform, pass the value matching the default for its `n` parameter. To use the default behaviour for every axis, the `s` argument can be omitted.')
+                STORE_FAST               5 (msg)
+
+ 735            LOAD_GLOBAL              6 (warnings)
+                LOAD_ATTR                8 (warn)
+                PUSH_NULL
+                LOAD_FAST_BORROW         5 (msg)
+                LOAD_GLOBAL             10 (DeprecationWarning)
+                LOAD_SMALL_INT           3
+                LOAD_CONST               4 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+
+ 737    L8:     LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, axes)
+                CALL                     2
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (_s)
+                LOAD_FAST_AND_CLEAR      7 (_a)
+                SWAP                     3
+        L9:     BUILD_LIST               0
+                SWAP                     2
+       L10:     FOR_ITER                33 (to L13)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (_s, _a)
+                LOAD_FAST_BORROW         6 (_s)
+                LOAD_CONST               7 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         0 (a)
+                LOAD_ATTR                2 (shape)
+                LOAD_FAST_BORROW         7 (_a)
+                BINARY_OP               26 ([])
+                JUMP_FORWARD             1 (to L12)
+       L11:     LOAD_FAST                6 (_s)
+       L12:     LIST_APPEND              2
+                JUMP_BACKWARD           35 (to L10)
+       L13:     END_FOR
+                POP_ITER
+       L14:     STORE_FAST               1 (s)
+                STORE_FAST               6 (_s)
+                STORE_FAST               7 (_a)
+
+ 738            LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (s, axes)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+ 737            SWAP                     3
+                STORE_FAST               7 (_a)
+                STORE_FAST               6 (_s)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L14 -> L15 [3]
+
+
+# --- Nested code: const[20] = _raw_fftnd (file: numpy\fft\_pocketfft.py) ---
+
+741           RESUME                   0
+
+742           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+743           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (s, axes)
+
+744           LOAD_GLOBAL              5 (list + NULL)
+              LOAD_GLOBAL              7 (range + NULL)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST_BORROW         2 (axes)
+              CALL                     1
+              CALL                     1
+              CALL                     1
+              STORE_FAST               6 (itl)
+
+745           LOAD_FAST_BORROW         6 (itl)
+              LOAD_ATTR               11 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+746           LOAD_FAST_BORROW         6 (itl)
+              GET_ITER
+      L1:     FOR_ITER                27 (to L2)
+              STORE_FAST               7 (ii)
+
+747           LOAD_FAST_BORROW         3 (function)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         7 (ii)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (axes, ii)
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (norm, out)
+              LOAD_CONST               0 (('n', 'axis', 'norm', 'out'))
+              CALL_KW                  5
+              STORE_FAST               0 (a)
+              JUMP_BACKWARD           29 (to L1)
+
+746   L2:     END_FOR
+              POP_ITER
+
+748           LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = _fftn_dispatcher (file: numpy\fft\_pocketfft.py) ---
+
+751           RESUME                   0
+
+752           LOAD_FAST_BORROW_LOAD_FAST_BORROW 4 (a, out)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = fftn (file: numpy\fft\_pocketfft.py) ---
+
+755           RESUME                   0
+
+884           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+              LOAD_FAST_BORROW         2 (axes)
+              LOAD_GLOBAL              2 (fft)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+              LOAD_CONST               1 (('out',))
+              CALL_KW                  6
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = ifftn (file: numpy\fft\_pocketfft.py) ---
+
+ 887           RESUME                   0
+
+1016           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (ifft)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+
+# --- Nested code: const[24] = fft2 (file: numpy\fft\_pocketfft.py) ---
+
+1019           RESUME                   0
+
+1141           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (fft)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+
+# --- Nested code: const[25] = ifft2 (file: numpy\fft\_pocketfft.py) ---
+
+1144           RESUME                   0
+
+1263           LOAD_GLOBAL              1 (_raw_fftnd + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_GLOBAL              2 (ifft)
+               LOAD_FAST_BORROW         3 (norm)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  6
+               RETURN_VALUE
+
+
+# --- Nested code: const[26] = rfftn (file: numpy\fft\_pocketfft.py) ---
+
+1266           RESUME                   0
+
+1385           LOAD_GLOBAL              1 (asarray + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               STORE_FAST               0 (a)
+
+1386           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     3
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, axes)
+
+1387           LOAD_GLOBAL              5 (rfft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_CONST               2 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_CONST               2 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+
+1388           LOAD_GLOBAL              7 (range + NULL)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               BINARY_OP               10 (-)
+               LOAD_CONST               2 (-1)
+               LOAD_CONST               2 (-1)
+               CALL                     3
+               GET_ITER
+       L1:     FOR_ITER                30 (to L2)
+               STORE_FAST               5 (ii)
+
+1389           LOAD_GLOBAL             11 (fft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         5 (ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axes, ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+               JUMP_BACKWARD           32 (to L1)
+
+1388   L2:     END_FOR
+               POP_ITER
+
+1390           LOAD_FAST_BORROW         0 (a)
+               RETURN_VALUE
+
+
+# --- Nested code: const[27] = rfft2 (file: numpy\fft\_pocketfft.py) ---
+
+1393           RESUME                   0
+
+1470           LOAD_GLOBAL              1 (rfftn + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (axes, norm)
+               LOAD_FAST_BORROW         4 (out)
+               LOAD_CONST               1 (('out',))
+               CALL_KW                  5
+               RETURN_VALUE
+
+
+# --- Nested code: const[28] = irfftn (file: numpy\fft\_pocketfft.py) ---
+
+1473           RESUME                   0
+
+1604           LOAD_GLOBAL              1 (asarray + NULL)
+               LOAD_FAST_BORROW         0 (a)
+               CALL                     1
+               STORE_FAST               0 (a)
+
+1605           LOAD_GLOBAL              3 (_cook_nd_args + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_SMALL_INT           1
+               LOAD_CONST               1 (('invreal',))
+               CALL_KW                  4
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (s, axes)
+
+1606           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST_BORROW         2 (axes)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER                29 (to L2)
+               STORE_FAST               5 (ii)
+
+1607           LOAD_GLOBAL              9 (ifft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW         5 (ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (axes, ii)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         3 (norm)
+               CALL                     4
+               STORE_FAST               0 (a)
+               JUMP_BACKWARD           31 (to L1)
+
+1606   L2:     END_FOR
+               POP_ITER
+
+1608           LOAD_GLOBAL             11 (irfft + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_CONST               3 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         2 (axes)
+               LOAD_CONST               3 (-1)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (norm, out)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  5
+               STORE_FAST               0 (a)
+
+1609           LOAD_FAST_BORROW         0 (a)
+               RETURN_VALUE
+
+
+# --- Nested code: const[29] = irfft2 (file: numpy\fft\_pocketfft.py) ---
+
+1612           RESUME                   0
+
+1693           LOAD_GLOBAL              1 (irfftn + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, s)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (axes, norm)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               2 (('out',))
+               CALL_KW                  5
+               RETURN_VALUE

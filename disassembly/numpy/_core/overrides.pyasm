@@ -1,0 +1,816 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/overrides.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\overrides.py
+
+# Constants:
+#   0: 'Implementation of __array_function__ overrides from NEP-18.'
+#   1: None
+#   2: ('_ArrayFunctionDispatcher', '_get_implementing_args', 'add_docstring')
+#   3: ('set_module',)
+#   4: ('getargspec',)
+#   5: 'like : array_like, optional\n        Reference object to allow the creation of arrays which are not\n ...'
+#   6: <code object get_array_function_like_doc at 0x7987c98fd370, file "numpy\_core\overrides.py", line 24>
+#   7: <code object finalize_array_function_like at 0x7987c9553630, file "numpy\_core\overrides.py", line 29>
+#   8: '\n    Class to wrap functions with checks for __array_function__ overrides.\n\n    All arguments are re...'
+#   9: '\n    Collect arguments on which to call __array_function__.\n\n    Parameters\n    ----------\n    relev...'
+#   10: 'ArgSpec'
+#   11: 'args varargs keywords defaults'
+#   12: <code object verify_matching_signatures at 0x128edaf0, file "numpy\_core\overrides.py", line 85>
+#   13: <code object array_function_dispatch at 0x7987c94863d0, file "numpy\_core\overrides.py", line 107>
+#   14: <code object array_function_from_dispatcher at 0x7987c94866a0, file "numpy\_core\overrides.py", line 175>
+#   15: ('',)
+#   16: (None, None, True, False)
+#   17: (None, True, True)
+
+# Names:
+#   0: __doc__
+#   1: collections
+#   2: functools
+#   3: numpy._core._multiarray_umath
+#   4: _ArrayFunctionDispatcher
+#   5: _get_implementing_args
+#   6: add_docstring
+#   7: numpy._utils
+#   8: set_module
+#   9: numpy._utils._inspect
+#   10: getargspec
+#   11: set
+#   12: ARRAY_FUNCTIONS
+#   13: array_function_like_doc
+#   14: get_array_function_like_doc
+#   15: finalize_array_function_like
+#   16: namedtuple
+#   17: ArgSpec
+#   18: verify_matching_signatures
+#   19: array_function_dispatch
+#   20: array_function_from_dispatcher
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Implementation of __array_function__ overrides from NEP-18.')
+              STORE_NAME               0 (__doc__)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (collections)
+              STORE_NAME               1 (collections)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (functools)
+              STORE_NAME               2 (functools)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('_ArrayFunctionDispatcher', '_get_implementing_args', 'add_docstring'))
+              IMPORT_NAME              3 (numpy._core._multiarray_umath)
+              IMPORT_FROM              4 (_ArrayFunctionDispatcher)
+              STORE_NAME               4 (_ArrayFunctionDispatcher)
+              IMPORT_FROM              5 (_get_implementing_args)
+              STORE_NAME               5 (_get_implementing_args)
+              IMPORT_FROM              6 (add_docstring)
+              STORE_NAME               6 (add_docstring)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('set_module',))
+              IMPORT_NAME              7 (numpy._utils)
+              IMPORT_FROM              8 (set_module)
+              STORE_NAME               8 (set_module)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('getargspec',))
+              IMPORT_NAME              9 (numpy._utils._inspect)
+              IMPORT_FROM             10 (getargspec)
+              STORE_NAME              10 (getargspec)
+              POP_TOP
+
+ 13           LOAD_NAME               11 (set)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              12 (ARRAY_FUNCTIONS)
+
+ 16           LOAD_CONST               5 ('like : array_like, optional\n        Reference object to allow the creation of arrays which are not\n        NumPy arrays. If an array-like passed in as ``like`` supports\n        the ``__array_function__`` protocol, the result will be defined\n        by it. In this case, it ensures the creation of an array object\n        compatible with that passed in via this argument.')
+
+ 15           STORE_NAME              13 (array_function_like_doc)
+
+ 24           LOAD_CONST              15 (('',))
+              LOAD_CONST               6 (<code object get_array_function_like_doc at 0x7987c98fd370, file "numpy\_core\overrides.py", line 24>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (get_array_function_like_doc)
+
+ 29           LOAD_CONST               7 (<code object finalize_array_function_like at 0x7987c9553630, file "numpy\_core\overrides.py", line 29>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (finalize_array_function_like)
+
+ 34           LOAD_NAME                6 (add_docstring)
+              PUSH_NULL
+
+ 35           LOAD_NAME                4 (_ArrayFunctionDispatcher)
+
+ 36           LOAD_CONST               8 ('\n    Class to wrap functions with checks for __array_function__ overrides.\n\n    All arguments are required, and can only be passed by position.\n\n    Parameters\n    ----------\n    dispatcher : function or None\n        The dispatcher function that returns a single sequence-like object\n        of all arguments relevant.  It must have the same signature (except\n        the default values) as the actual implementation.\n        If ``None``, this is a ``like=`` dispatcher and the\n        ``_ArrayFunctionDispatcher`` must be called with ``like`` as the\n        first (additional and positional) argument.\n    implementation : function\n        Function that implements the operation on NumPy arrays without\n        overrides.  Arguments passed calling the ``_ArrayFunctionDispatcher``\n        will be forwarded to this (and the ``dispatcher``) as if using\n        ``*args, **kwargs``.\n\n    Attributes\n    ----------\n    _implementation : function\n        The original implementation passed in.\n    ')
+
+ 34           CALL                     2
+              POP_TOP
+
+ 64           LOAD_NAME                6 (add_docstring)
+              PUSH_NULL
+
+ 65           LOAD_NAME                5 (_get_implementing_args)
+
+ 66           LOAD_CONST               9 ('\n    Collect arguments on which to call __array_function__.\n\n    Parameters\n    ----------\n    relevant_args : iterable of array-like\n        Iterable of possibly array-like arguments to check for\n        __array_function__ methods.\n\n    Returns\n    -------\n    Sequence of arguments with __array_function__ methods, in the order in\n    which they should be called.\n    ')
+
+ 64           CALL                     2
+              POP_TOP
+
+ 82           LOAD_NAME                1 (collections)
+              LOAD_ATTR               32 (namedtuple)
+              PUSH_NULL
+              LOAD_CONST              10 ('ArgSpec')
+              LOAD_CONST              11 ('args varargs keywords defaults')
+              CALL                     2
+              STORE_NAME              17 (ArgSpec)
+
+ 85           LOAD_CONST              12 (<code object verify_matching_signatures at 0x128edaf0, file "numpy\_core\overrides.py", line 85>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (verify_matching_signatures)
+
+107           LOAD_CONST              16 ((None, None, True, False))
+              LOAD_CONST              13 (<code object array_function_dispatch at 0x7987c94863d0, file "numpy\_core\overrides.py", line 107>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (array_function_dispatch)
+
+175           LOAD_CONST              17 ((None, True, True))
+              LOAD_CONST              14 (<code object array_function_from_dispatcher at 0x7987c94866a0, file "numpy\_core\overrides.py", line 175>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              20 (array_function_from_dispatcher)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_array_function_like_doc at 0x7987c98fd370, file "numpy\_core\overrides.py", line 24>:
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              0 (ARRAY_FUNCTIONS)
+              LOAD_ATTR                3 (add + NULL|self)
+              LOAD_FAST_BORROW         0 (public_api)
+              CALL                     1
+              POP_TOP
+
+ 26           LOAD_FAST_BORROW         0 (public_api)
+              LOAD_ATTR                4 (__doc__)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST                1 (docstring_template)
+      L1:     STORE_FAST               2 (docstring)
+
+ 27           LOAD_FAST_BORROW         2 (docstring)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               0 ('${ARRAY_FUNCTION_LIKE}')
+              LOAD_GLOBAL              8 (array_function_like_doc)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object finalize_array_function_like at 0x7987c9553630, file "numpy\_core\overrides.py", line 29>:
+ 29           RESUME                   0
+
+ 30           LOAD_GLOBAL              1 (get_array_function_like_doc + NULL)
+              LOAD_FAST_BORROW         0 (public_api)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (public_api)
+              STORE_ATTR               1 (__doc__)
+
+ 31           LOAD_FAST_BORROW         0 (public_api)
+              RETURN_VALUE
+
+Disassembly of <code object verify_matching_signatures at 0x128edaf0, file "numpy\_core\overrides.py", line 85>:
+ 85           RESUME                   0
+
+ 87           LOAD_GLOBAL              1 (ArgSpec + NULL)
+              LOAD_GLOBAL              3 (getargspec + NULL)
+              LOAD_FAST_BORROW         0 (implementation)
+              CALL                     1
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               2 (implementation_spec)
+
+ 88           LOAD_GLOBAL              1 (ArgSpec + NULL)
+              LOAD_GLOBAL              3 (getargspec + NULL)
+              LOAD_FAST_BORROW         1 (dispatcher)
+              CALL                     1
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               3 (dispatcher_spec)
+
+ 90           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                4 (args)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                4 (args)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       159 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                6 (varargs)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                6 (varargs)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       132 (to L1)
+              NOT_TAKEN
+
+ 92           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                8 (keywords)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                8 (keywords)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       105 (to L1)
+              NOT_TAKEN
+
+ 93           LOAD_GLOBAL             11 (bool + NULL)
+              LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 94           LOAD_GLOBAL             11 (bool + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 93           COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        60 (to L1)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              POP_JUMP_IF_NONE        64 (to L2)
+              NOT_TAKEN
+
+ 96           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 97           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 96           COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       19 (to L2)
+              NOT_TAKEN
+
+ 98   L1:     LOAD_GLOBAL             17 (RuntimeError + NULL)
+              LOAD_CONST               2 ('implementation and dispatcher for %s have different function signatures')
+
+ 99           LOAD_FAST_BORROW         0 (implementation)
+
+ 98           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+101   L2:     LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              POP_JUMP_IF_NONE        57 (to L4)
+              NOT_TAKEN
+
+102           LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              LOAD_CONST               4 ((None,))
+              LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+              BINARY_OP                5 (*)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L3)
+              NOT_TAKEN
+
+103           LOAD_GLOBAL             17 (RuntimeError + NULL)
+              LOAD_CONST               3 ('dispatcher functions can only use None for default argument values')
+              CALL                     1
+              RAISE_VARARGS            1
+
+102   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+101   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object array_function_dispatch at 0x7987c94863d0, file "numpy\_core\overrides.py", line 107>:
+  --           MAKE_CELL                0 (dispatcher)
+               MAKE_CELL                1 (module)
+               MAKE_CELL                2 (verify)
+               MAKE_CELL                3 (docs_from_dispatcher)
+
+ 107           RESUME                   0
+
+ 144           LOAD_FAST_BORROW         0 (dispatcher)
+               LOAD_FAST_BORROW         3 (docs_from_dispatcher)
+               LOAD_FAST_BORROW         1 (module)
+               LOAD_FAST_BORROW         2 (verify)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object decorator at 0x128e7fd0, file "numpy\_core\overrides.py", line 144>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (decorator)
+
+ 172           LOAD_FAST_BORROW         4 (decorator)
+               RETURN_VALUE
+
+Disassembly of <code object decorator at 0x128e7fd0, file "numpy\_core\overrides.py", line 144>:
+  --           COPY_FREE_VARS           4
+
+ 144           RESUME                   0
+
+ 145           LOAD_DEREF               7 (verify)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      124 (to L3)
+               NOT_TAKEN
+
+ 146           LOAD_DEREF               4 (dispatcher)
+               POP_JUMP_IF_NONE        14 (to L1)
+               NOT_TAKEN
+
+ 147           LOAD_GLOBAL              1 (verify_matching_signatures + NULL)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_DEREF               4 (dispatcher)
+               CALL                     2
+               POP_TOP
+               JUMP_FORWARD           106 (to L3)
+
+ 150   L1:     LOAD_FAST_BORROW         0 (implementation)
+               LOAD_ATTR                2 (__code__)
+               STORE_FAST               1 (co)
+
+ 151           LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                4 (co_argcount)
+               LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                6 (co_kwonlyargcount)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               2 (last_arg)
+
+ 152           LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                8 (co_varnames)
+               LOAD_FAST_BORROW         2 (last_arg)
+               BINARY_OP               26 ([])
+               STORE_FAST               2 (last_arg)
+
+ 153           LOAD_FAST_BORROW         2 (last_arg)
+               LOAD_CONST               1 ('like')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE        18 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                6 (co_kwonlyargcount)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L3)
+               NOT_TAKEN
+
+ 154   L2:     LOAD_GLOBAL             11 (RuntimeError + NULL)
+
+ 155           LOAD_CONST               2 ('__array_function__ expects `like=` to be the last argument and a keyword-only argument. ')
+
+ 157           LOAD_FAST_BORROW         0 (implementation)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (' does not seem to comply.')
+
+ 155           BUILD_STRING             3
+
+ 154           CALL                     1
+               RAISE_VARARGS            1
+
+ 159   L3:     LOAD_DEREF               5 (docs_from_dispatcher)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L4)
+               NOT_TAKEN
+
+ 160           LOAD_GLOBAL             13 (add_docstring + NULL)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_DEREF               4 (dispatcher)
+               LOAD_ATTR               14 (__doc__)
+               CALL                     2
+               POP_TOP
+
+ 162   L4:     LOAD_GLOBAL             17 (_ArrayFunctionDispatcher + NULL)
+               LOAD_DEREF               4 (dispatcher)
+               LOAD_FAST_BORROW         0 (implementation)
+               CALL                     2
+               STORE_FAST               3 (public_api)
+
+ 163           LOAD_GLOBAL             18 (functools)
+               LOAD_ATTR               20 (wraps)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (implementation)
+               CALL                     1
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (public_api)
+               CALL                     1
+               STORE_FAST               3 (public_api)
+
+ 165           LOAD_DEREF               6 (module)
+               POP_JUMP_IF_NONE         8 (to L5)
+               NOT_TAKEN
+
+ 166           LOAD_DEREF               6 (module)
+               LOAD_FAST_BORROW         3 (public_api)
+               STORE_ATTR              11 (__module__)
+
+ 168   L5:     LOAD_GLOBAL             24 (ARRAY_FUNCTIONS)
+               LOAD_ATTR               27 (add + NULL|self)
+               LOAD_FAST_BORROW         3 (public_api)
+               CALL                     1
+               POP_TOP
+
+ 170           LOAD_FAST_BORROW         3 (public_api)
+               RETURN_VALUE
+
+Disassembly of <code object array_function_from_dispatcher at 0x7987c94866a0, file "numpy\_core\overrides.py", line 175>:
+  --           MAKE_CELL                0 (implementation)
+               MAKE_CELL                1 (module)
+               MAKE_CELL                2 (verify)
+               MAKE_CELL                3 (docs_from_dispatcher)
+
+ 175           RESUME                   0
+
+ 179           LOAD_FAST_BORROW         3 (docs_from_dispatcher)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_FAST_BORROW         1 (module)
+               LOAD_FAST_BORROW         2 (verify)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object decorator at 0x7987c9553530, file "numpy\_core\overrides.py", line 179>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (decorator)
+
+ 183           LOAD_FAST_BORROW         4 (decorator)
+               RETURN_VALUE
+
+Disassembly of <code object decorator at 0x7987c9553530, file "numpy\_core\overrides.py", line 179>:
+  --           COPY_FREE_VARS           4
+
+ 179           RESUME                   0
+
+ 180           LOAD_GLOBAL              1 (array_function_dispatch + NULL)
+
+ 181           LOAD_FAST_BORROW         0 (dispatcher)
+               LOAD_DEREF               3 (module)
+               LOAD_DEREF               4 (verify)
+
+ 182           LOAD_DEREF               1 (docs_from_dispatcher)
+
+ 180           LOAD_CONST               0 (('verify', 'docs_from_dispatcher'))
+               CALL_KW                  4
+               PUSH_NULL
+
+ 182           LOAD_DEREF               2 (implementation)
+
+ 180           CALL                     1
+               RETURN_VALUE
+
+
+# --- Nested code: const[6] = get_array_function_like_doc (file: numpy\_core\overrides.py) ---
+
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              0 (ARRAY_FUNCTIONS)
+              LOAD_ATTR                3 (add + NULL|self)
+              LOAD_FAST_BORROW         0 (public_api)
+              CALL                     1
+              POP_TOP
+
+ 26           LOAD_FAST_BORROW         0 (public_api)
+              LOAD_ATTR                4 (__doc__)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST                1 (docstring_template)
+      L1:     STORE_FAST               2 (docstring)
+
+ 27           LOAD_FAST_BORROW         2 (docstring)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               0 ('${ARRAY_FUNCTION_LIKE}')
+              LOAD_GLOBAL              8 (array_function_like_doc)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = finalize_array_function_like (file: numpy\_core\overrides.py) ---
+
+ 29           RESUME                   0
+
+ 30           LOAD_GLOBAL              1 (get_array_function_like_doc + NULL)
+              LOAD_FAST_BORROW         0 (public_api)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (public_api)
+              STORE_ATTR               1 (__doc__)
+
+ 31           LOAD_FAST_BORROW         0 (public_api)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = verify_matching_signatures (file: numpy\_core\overrides.py) ---
+
+ 85           RESUME                   0
+
+ 87           LOAD_GLOBAL              1 (ArgSpec + NULL)
+              LOAD_GLOBAL              3 (getargspec + NULL)
+              LOAD_FAST_BORROW         0 (implementation)
+              CALL                     1
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               2 (implementation_spec)
+
+ 88           LOAD_GLOBAL              1 (ArgSpec + NULL)
+              LOAD_GLOBAL              3 (getargspec + NULL)
+              LOAD_FAST_BORROW         1 (dispatcher)
+              CALL                     1
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              STORE_FAST               3 (dispatcher_spec)
+
+ 90           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                4 (args)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                4 (args)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       159 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                6 (varargs)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                6 (varargs)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       132 (to L1)
+              NOT_TAKEN
+
+ 92           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR                8 (keywords)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR                8 (keywords)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE       105 (to L1)
+              NOT_TAKEN
+
+ 93           LOAD_GLOBAL             11 (bool + NULL)
+              LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 94           LOAD_GLOBAL             11 (bool + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 93           COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        60 (to L1)
+              NOT_TAKEN
+
+ 95           LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              POP_JUMP_IF_NONE        64 (to L2)
+              NOT_TAKEN
+
+ 96           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 97           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+
+ 96           COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       19 (to L2)
+              NOT_TAKEN
+
+ 98   L1:     LOAD_GLOBAL             17 (RuntimeError + NULL)
+              LOAD_CONST               2 ('implementation and dispatcher for %s have different function signatures')
+
+ 99           LOAD_FAST_BORROW         0 (implementation)
+
+ 98           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+101   L2:     LOAD_FAST_BORROW         2 (implementation_spec)
+              LOAD_ATTR               12 (defaults)
+              POP_JUMP_IF_NONE        57 (to L4)
+              NOT_TAKEN
+
+102           LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              LOAD_CONST               4 ((None,))
+              LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST_BORROW         3 (dispatcher_spec)
+              LOAD_ATTR               12 (defaults)
+              CALL                     1
+              BINARY_OP                5 (*)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       12 (to L3)
+              NOT_TAKEN
+
+103           LOAD_GLOBAL             17 (RuntimeError + NULL)
+              LOAD_CONST               3 ('dispatcher functions can only use None for default argument values')
+              CALL                     1
+              RAISE_VARARGS            1
+
+102   L3:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+101   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = array_function_dispatch (file: numpy\_core\overrides.py) ---
+
+  --           MAKE_CELL                0 (dispatcher)
+               MAKE_CELL                1 (module)
+               MAKE_CELL                2 (verify)
+               MAKE_CELL                3 (docs_from_dispatcher)
+
+ 107           RESUME                   0
+
+ 144           LOAD_FAST_BORROW         0 (dispatcher)
+               LOAD_FAST_BORROW         3 (docs_from_dispatcher)
+               LOAD_FAST_BORROW         1 (module)
+               LOAD_FAST_BORROW         2 (verify)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object decorator at 0x128e7fd0, file "numpy\_core\overrides.py", line 144>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (decorator)
+
+ 172           LOAD_FAST_BORROW         4 (decorator)
+               RETURN_VALUE
+
+Disassembly of <code object decorator at 0x128e7fd0, file "numpy\_core\overrides.py", line 144>:
+  --           COPY_FREE_VARS           4
+
+ 144           RESUME                   0
+
+ 145           LOAD_DEREF               7 (verify)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      124 (to L3)
+               NOT_TAKEN
+
+ 146           LOAD_DEREF               4 (dispatcher)
+               POP_JUMP_IF_NONE        14 (to L1)
+               NOT_TAKEN
+
+ 147           LOAD_GLOBAL              1 (verify_matching_signatures + NULL)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_DEREF               4 (dispatcher)
+               CALL                     2
+               POP_TOP
+               JUMP_FORWARD           106 (to L3)
+
+ 150   L1:     LOAD_FAST_BORROW         0 (implementation)
+               LOAD_ATTR                2 (__code__)
+               STORE_FAST               1 (co)
+
+ 151           LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                4 (co_argcount)
+               LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                6 (co_kwonlyargcount)
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               STORE_FAST               2 (last_arg)
+
+ 152           LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                8 (co_varnames)
+               LOAD_FAST_BORROW         2 (last_arg)
+               BINARY_OP               26 ([])
+               STORE_FAST               2 (last_arg)
+
+ 153           LOAD_FAST_BORROW         2 (last_arg)
+               LOAD_CONST               1 ('like')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE        18 (to L2)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (co)
+               LOAD_ATTR                6 (co_kwonlyargcount)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L3)
+               NOT_TAKEN
+
+ 154   L2:     LOAD_GLOBAL             11 (RuntimeError + NULL)
+
+ 155           LOAD_CONST               2 ('__array_function__ expects `like=` to be the last argument and a keyword-only argument. ')
+
+ 157           LOAD_FAST_BORROW         0 (implementation)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (' does not seem to comply.')
+
+ 155           BUILD_STRING             3
+
+ 154           CALL                     1
+               RAISE_VARARGS            1
+
+ 159   L3:     LOAD_DEREF               5 (docs_from_dispatcher)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L4)
+               NOT_TAKEN
+
+ 160           LOAD_GLOBAL             13 (add_docstring + NULL)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_DEREF               4 (dispatcher)
+               LOAD_ATTR               14 (__doc__)
+               CALL                     2
+               POP_TOP
+
+ 162   L4:     LOAD_GLOBAL             17 (_ArrayFunctionDispatcher + NULL)
+               LOAD_DEREF               4 (dispatcher)
+               LOAD_FAST_BORROW         0 (implementation)
+               CALL                     2
+               STORE_FAST               3 (public_api)
+
+ 163           LOAD_GLOBAL             18 (functools)
+               LOAD_ATTR               20 (wraps)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (implementation)
+               CALL                     1
+               PUSH_NULL
+               LOAD_FAST_BORROW         3 (public_api)
+               CALL                     1
+               STORE_FAST               3 (public_api)
+
+ 165           LOAD_DEREF               6 (module)
+               POP_JUMP_IF_NONE         8 (to L5)
+               NOT_TAKEN
+
+ 166           LOAD_DEREF               6 (module)
+               LOAD_FAST_BORROW         3 (public_api)
+               STORE_ATTR              11 (__module__)
+
+ 168   L5:     LOAD_GLOBAL             24 (ARRAY_FUNCTIONS)
+               LOAD_ATTR               27 (add + NULL|self)
+               LOAD_FAST_BORROW         3 (public_api)
+               CALL                     1
+               POP_TOP
+
+ 170           LOAD_FAST_BORROW         3 (public_api)
+               RETURN_VALUE
+
+
+# --- Nested code: const[14] = array_function_from_dispatcher (file: numpy\_core\overrides.py) ---
+
+  --           MAKE_CELL                0 (implementation)
+               MAKE_CELL                1 (module)
+               MAKE_CELL                2 (verify)
+               MAKE_CELL                3 (docs_from_dispatcher)
+
+ 175           RESUME                   0
+
+ 179           LOAD_FAST_BORROW         3 (docs_from_dispatcher)
+               LOAD_FAST_BORROW         0 (implementation)
+               LOAD_FAST_BORROW         1 (module)
+               LOAD_FAST_BORROW         2 (verify)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object decorator at 0x7987c9553530, file "numpy\_core\overrides.py", line 179>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (decorator)
+
+ 183           LOAD_FAST_BORROW         4 (decorator)
+               RETURN_VALUE
+
+Disassembly of <code object decorator at 0x7987c9553530, file "numpy\_core\overrides.py", line 179>:
+  --           COPY_FREE_VARS           4
+
+ 179           RESUME                   0
+
+ 180           LOAD_GLOBAL              1 (array_function_dispatch + NULL)
+
+ 181           LOAD_FAST_BORROW         0 (dispatcher)
+               LOAD_DEREF               3 (module)
+               LOAD_DEREF               4 (verify)
+
+ 182           LOAD_DEREF               1 (docs_from_dispatcher)
+
+ 180           LOAD_CONST               0 (('verify', 'docs_from_dispatcher'))
+               CALL_KW                  4
+               PUSH_NULL
+
+ 182           LOAD_DEREF               2 (implementation)
+
+ 180           CALL                     1
+               RETURN_VALUE

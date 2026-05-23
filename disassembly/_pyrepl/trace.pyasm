@@ -1,0 +1,379 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/_pyrepl/trace.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: _pyrepl\trace.py
+
+# Constants:
+#   0: 0
+#   1: ('annotations',)
+#   2: None
+#   3: 'IO[str] | None'
+#   4: 'trace_file'
+#   5: 'PYREPL_TRACE'
+#   6: 'a'
+#   7: 'emscripten'
+#   8: ('_emscripten_log',)
+#   9: <code object __annotate__ at 0x7987c9553330, file "_pyrepl\trace.py", line 20>
+#   10: <code object trace at 0x7987c98fdbb0, file "_pyrepl\trace.py", line 20>
+#   11: <code object __annotate__ at 0x7987c9553530, file "_pyrepl\trace.py", line 28>
+#   12: <code object trace at 0x7987c95ffb90, file "_pyrepl\trace.py", line 28>
+
+# Names:
+#   0: __conditional_annotations__
+#   1: __future__
+#   2: annotations
+#   3: os
+#   4: sys
+#   5: typing
+#   6: IO
+#   7: trace_file
+#   8: __annotations__
+#   9: environ
+#   10: get
+#   11: trace_filename
+#   12: open
+#   13: platform
+#   14: posix
+#   15: _emscripten_log
+#   16: trace
+
+# Varnames:
+
+# Main bytecode:
+  --           MAKE_CELL                0 (__conditional_annotations__)
+
+   0           RESUME                   0
+
+   1           BUILD_SET                0
+               STORE_NAME               0 (__conditional_annotations__)
+               SETUP_ANNOTATIONS
+               LOAD_SMALL_INT           0
+               LOAD_CONST               1 (('annotations',))
+               IMPORT_NAME              1 (__future__)
+               IMPORT_FROM              2 (annotations)
+               STORE_NAME               2 (annotations)
+               POP_TOP
+
+   3           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              3 (os)
+               STORE_NAME               3 (os)
+
+   4           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              4 (sys)
+               STORE_NAME               4 (sys)
+
+   7           NOP
+
+  11           LOAD_CONST               2 (None)
+               STORE_NAME               7 (trace_file)
+               LOAD_CONST               3 ('IO[str] | None')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST               4 ('trace_file')
+               STORE_SUBSCR
+
+  12           LOAD_NAME                3 (os)
+               LOAD_ATTR               18 (environ)
+               LOAD_ATTR               21 (get + NULL|self)
+               LOAD_CONST               5 ('PYREPL_TRACE')
+               CALL                     1
+               COPY                     1
+               STORE_NAME              11 (trace_filename)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L1)
+               NOT_TAKEN
+
+  13           LOAD_NAME               12 (open)
+               PUSH_NULL
+               LOAD_NAME               11 (trace_filename)
+               LOAD_CONST               6 ('a')
+               CALL                     2
+               STORE_NAME               7 (trace_file)
+
+  17   L1:     LOAD_NAME                4 (sys)
+               LOAD_ATTR               26 (platform)
+               LOAD_CONST               7 ('emscripten')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       15 (to L2)
+               NOT_TAKEN
+
+  18           LOAD_SMALL_INT           0
+               LOAD_CONST               8 (('_emscripten_log',))
+               IMPORT_NAME             14 (posix)
+               IMPORT_FROM             15 (_emscripten_log)
+               STORE_NAME              15 (_emscripten_log)
+               POP_TOP
+
+  20           LOAD_CONST               9 (<code object __annotate__ at 0x7987c9553330, file "_pyrepl\trace.py", line 20>)
+               MAKE_FUNCTION
+               LOAD_CONST              10 (<code object trace at 0x7987c98fdbb0, file "_pyrepl\trace.py", line 20>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              16 (trace)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  28   L2:     LOAD_CONST              11 (<code object __annotate__ at 0x7987c9553530, file "_pyrepl\trace.py", line 28>)
+               MAKE_FUNCTION
+               LOAD_CONST              12 (<code object trace at 0x7987c95ffb90, file "_pyrepl\trace.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              16 (trace)
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553330, file "_pyrepl\trace.py", line 20>:
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('k')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               5 ('kw')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object trace at 0x7987c98fdbb0, file "_pyrepl\trace.py", line 20>:
+ 20           RESUME                   0
+
+ 21           LOAD_CONST               0 ('PYREPL_TRACE')
+              LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 22           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 23   L1:     LOAD_FAST_BORROW         1 (k)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         9 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (kw)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+
+ 24   L2:     LOAD_FAST_BORROW         0 (line)
+              LOAD_ATTR                4 (format)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (k)
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (kw)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               0 (line)
+
+ 25   L3:     LOAD_GLOBAL              7 (_emscripten_log + NULL)
+              LOAD_FAST_BORROW         0 (line)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553530, file "_pyrepl\trace.py", line 28>:
+ 28           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('k')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               5 ('kw')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object trace at 0x7987c95ffb90, file "_pyrepl\trace.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (trace_file)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 30           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 31   L1:     LOAD_FAST_BORROW         1 (k)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         9 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (kw)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+
+ 32   L2:     LOAD_FAST_BORROW         0 (line)
+              LOAD_ATTR                2 (format)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (k)
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (kw)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               0 (line)
+
+ 33   L3:     LOAD_GLOBAL              0 (trace_file)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST_BORROW         0 (line)
+              LOAD_CONST               1 ('\n')
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 34           LOAD_GLOBAL              0 (trace_file)
+              LOAD_ATTR                7 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = __annotate__ (file: _pyrepl\trace.py) ---
+
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('k')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               5 ('kw')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = trace (file: _pyrepl\trace.py) ---
+
+ 20           RESUME                   0
+
+ 21           LOAD_CONST               0 ('PYREPL_TRACE')
+              LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 22           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 23   L1:     LOAD_FAST_BORROW         1 (k)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         9 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (kw)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+
+ 24   L2:     LOAD_FAST_BORROW         0 (line)
+              LOAD_ATTR                4 (format)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (k)
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (kw)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               0 (line)
+
+ 25   L3:     LOAD_GLOBAL              7 (_emscripten_log + NULL)
+              LOAD_FAST_BORROW         0 (line)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = __annotate__ (file: _pyrepl\trace.py) ---
+
+ 28           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('line')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('k')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               5 ('kw')
+              LOAD_CONST               4 ('object')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = trace (file: _pyrepl\trace.py) ---
+
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (trace_file)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 30           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 31   L1:     LOAD_FAST_BORROW         1 (k)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         9 (to L2)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (kw)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+              NOT_TAKEN
+
+ 32   L2:     LOAD_FAST_BORROW         0 (line)
+              LOAD_ATTR                2 (format)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (k)
+              BUILD_MAP                0
+              LOAD_FAST_BORROW         2 (kw)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX
+              STORE_FAST               0 (line)
+
+ 33   L3:     LOAD_GLOBAL              0 (trace_file)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST_BORROW         0 (line)
+              LOAD_CONST               1 ('\n')
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 34           LOAD_GLOBAL              0 (trace_file)
+              LOAD_ATTR                7 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE

@@ -1,0 +1,930 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/base_tasks.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\base_tasks.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('base_futures',)
+#   3: ('coroutines',)
+#   4: <code object _task_repr_info at 0x128a04c0, file "asyncio\base_tasks.py", line 9>
+#   5: <code object _task_repr at 0x7987c95811b0, file "asyncio\base_tasks.py", line 28>
+#   6: <code object _task_get_stack at 0x128e47b0, file "asyncio\base_tasks.py", line 34>
+#   7: <code object _task_print_stack at 0x128ed070, file "asyncio\base_tasks.py", line 69>
+
+# Names:
+#   0: linecache
+#   1: reprlib
+#   2: traceback
+#   3: 
+#   4: base_futures
+#   5: coroutines
+#   6: _task_repr_info
+#   7: recursive_repr
+#   8: _task_repr
+#   9: _task_get_stack
+#   10: _task_print_stack
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (linecache)
+              STORE_NAME               0 (linecache)
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (reprlib)
+              STORE_NAME               1 (reprlib)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (traceback)
+              STORE_NAME               2 (traceback)
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('base_futures',))
+              IMPORT_NAME              3
+              IMPORT_FROM              4 (base_futures)
+              STORE_NAME               4 (base_futures)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('coroutines',))
+              IMPORT_NAME              3
+              IMPORT_FROM              5 (coroutines)
+              STORE_NAME               5 (coroutines)
+              POP_TOP
+
+  9           LOAD_CONST               4 (<code object _task_repr_info at 0x128a04c0, file "asyncio\base_tasks.py", line 9>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_task_repr_info)
+
+ 28           LOAD_NAME                1 (reprlib)
+              LOAD_ATTR               14 (recursive_repr)
+              PUSH_NULL
+              CALL                     0
+
+ 29           LOAD_CONST               5 (<code object _task_repr at 0x7987c95811b0, file "asyncio\base_tasks.py", line 28>)
+              MAKE_FUNCTION
+
+ 28           CALL                     0
+
+ 29           STORE_NAME               8 (_task_repr)
+
+ 34           LOAD_CONST               6 (<code object _task_get_stack at 0x128e47b0, file "asyncio\base_tasks.py", line 34>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_task_get_stack)
+
+ 69           LOAD_CONST               7 (<code object _task_print_stack at 0x128ed070, file "asyncio\base_tasks.py", line 69>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_task_print_stack)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _task_repr_info at 0x128a04c0, file "asyncio\base_tasks.py", line 9>:
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              0 (base_futures)
+              LOAD_ATTR                2 (_future_repr_info)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (task)
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 12           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                5 (cancelling + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                7 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+              NOT_TAKEN
+
+ 14           LOAD_CONST               0 ('cancelling')
+              LOAD_FAST_BORROW         1 (info)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+ 16   L1:     LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 ('name=%r')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               11 (get_name + NULL|self)
+              CALL                     0
+              BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+
+ 18           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               12 (_fut_waiter)
+              POP_JUMP_IF_NONE        33 (to L2)
+              NOT_TAKEN
+
+ 19           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               2 ('wait_for=')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               12 (_fut_waiter)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     2
+              POP_TOP
+
+ 21   L2:     LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               14 (_coro)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       55 (to L3)
+              NOT_TAKEN
+
+ 22           LOAD_GLOBAL             16 (coroutines)
+              LOAD_ATTR               18 (_format_coroutine)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               14 (_coro)
+              CALL                     1
+              STORE_FAST               2 (coro)
+
+ 23           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               3 ('coro=<')
+              LOAD_FAST_BORROW         2 (coro)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('>')
+              BUILD_STRING             3
+              CALL                     2
+              POP_TOP
+
+ 25   L3:     LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+Disassembly of <code object _task_repr at 0x7987c95811b0, file "asyncio\base_tasks.py", line 28>:
+ 28           RESUME                   0
+
+ 30           LOAD_CONST               0 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              3 (_task_repr_info + NULL)
+              LOAD_FAST_BORROW         0 (task)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 31           LOAD_CONST               1 ('<')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' ')
+              LOAD_FAST_BORROW         1 (info)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object _task_get_stack at 0x128e47b0, file "asyncio\base_tasks.py", line 34>:
+ 34            RESUME                   0
+
+ 35            BUILD_LIST               0
+               STORE_FAST               2 (frames)
+
+ 36            LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               0 ('cr_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L1)
+               NOT_TAKEN
+
+ 38            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                4 (cr_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD           104 (to L4)
+
+ 39    L1:     LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               1 ('gi_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L2)
+               NOT_TAKEN
+
+ 41            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                6 (gi_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD            53 (to L4)
+
+ 42    L2:     LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               2 ('ag_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L3)
+               NOT_TAKEN
+
+ 44            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                8 (ag_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD             2 (to L4)
+
+ 47    L3:     LOAD_CONST               3 (None)
+               STORE_FAST               3 (f)
+
+ 48    L4:     LOAD_FAST_BORROW         3 (f)
+               POP_JUMP_IF_NONE        75 (to L9)
+               NOT_TAKEN
+
+ 49    L5:     LOAD_FAST_BORROW         3 (f)
+               POP_JUMP_IF_NONE        53 (to L8)
+               NOT_TAKEN
+
+ 50            LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        18 (to L7)
+               NOT_TAKEN
+
+ 51            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        2 (to L6)
+               NOT_TAKEN
+
+ 52            JUMP_FORWARD            40 (to L8)
+
+ 53    L6:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               STORE_FAST               1 (limit)
+
+ 54    L7:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST_BORROW         3 (f)
+               CALL                     1
+               POP_TOP
+
+ 55            LOAD_FAST_BORROW         3 (f)
+               LOAD_ATTR               12 (f_back)
+               STORE_FAST               3 (f)
+               JUMP_BACKWARD           56 (to L5)
+
+ 56    L8:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               15 (reverse + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 66            LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+ 57    L9:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               16 (_exception)
+               POP_JUMP_IF_NONE        91 (to L13)
+               NOT_TAKEN
+
+ 58            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               16 (_exception)
+               LOAD_ATTR               18 (__traceback__)
+               STORE_FAST               4 (tb)
+
+ 59   L10:     LOAD_FAST_BORROW         4 (tb)
+               POP_JUMP_IF_NONE        65 (to L13)
+               NOT_TAKEN
+
+ 60            LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        20 (to L12)
+               NOT_TAKEN
+
+ 61            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        4 (to L11)
+               NOT_TAKEN
+
+ 62            NOP
+
+ 66            LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+ 63   L11:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               STORE_FAST               1 (limit)
+
+ 64   L12:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST_BORROW         4 (tb)
+               LOAD_ATTR               20 (tb_frame)
+               CALL                     1
+               POP_TOP
+
+ 65            LOAD_FAST_BORROW         4 (tb)
+               LOAD_ATTR               22 (tb_next)
+               STORE_FAST               4 (tb)
+               JUMP_BACKWARD           68 (to L10)
+
+ 66   L13:     LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+Disassembly of <code object _task_print_stack at 0x128ed070, file "asyncio\base_tasks.py", line 69>:
+ 69           RESUME                   0
+
+ 70           BUILD_LIST               0
+              STORE_FAST               3 (extracted_list)
+
+ 71           LOAD_GLOBAL              1 (set + NULL)
+              CALL                     0
+              STORE_FAST               4 (checked)
+
+ 72           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                3 (get_stack + NULL|self)
+              LOAD_FAST_BORROW         1 (limit)
+              LOAD_CONST               0 (('limit',))
+              CALL_KW                  1
+              GET_ITER
+      L1:     FOR_ITER               148 (to L3)
+              STORE_FAST               5 (f)
+
+ 73           LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR                4 (f_lineno)
+              STORE_FAST               6 (lineno)
+
+ 74           LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR                6 (f_code)
+              STORE_FAST               7 (co)
+
+ 75           LOAD_FAST_BORROW         7 (co)
+              LOAD_ATTR                8 (co_filename)
+              STORE_FAST               8 (filename)
+
+ 76           LOAD_FAST_BORROW         7 (co)
+              LOAD_ATTR               10 (co_name)
+              STORE_FAST               9 (name)
+
+ 77           LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (filename, checked)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       40 (to L2)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         4 (checked)
+              LOAD_ATTR               13 (add + NULL|self)
+              LOAD_FAST_BORROW         8 (filename)
+              CALL                     1
+              POP_TOP
+
+ 79           LOAD_GLOBAL             14 (linecache)
+              LOAD_ATTR               16 (checkcache)
+              PUSH_NULL
+              LOAD_FAST_BORROW         8 (filename)
+              CALL                     1
+              POP_TOP
+
+ 80   L2:     LOAD_GLOBAL             14 (linecache)
+              LOAD_ATTR               18 (getline)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (filename, lineno)
+              LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR               20 (f_globals)
+              CALL                     3
+              STORE_FAST              10 (line)
+
+ 81           LOAD_FAST_BORROW         3 (extracted_list)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (filename, lineno)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (name, line)
+              BUILD_TUPLE              4
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          150 (to L1)
+
+ 72   L3:     END_FOR
+              POP_ITER
+
+ 83           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               24 (_exception)
+              STORE_FAST              11 (exc)
+
+ 84           LOAD_FAST_BORROW         3 (extracted_list)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L4)
+              NOT_TAKEN
+
+ 85           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               1 ('No stack for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              JUMP_FORWARD            41 (to L6)
+
+ 86   L4:     LOAD_FAST_BORROW        11 (exc)
+              POP_JUMP_IF_NONE        20 (to L5)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               4 ('Traceback for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' (most recent call last):')
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              JUMP_FORWARD            18 (to L6)
+
+ 89   L5:     LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               6 ('Stack for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' (most recent call last):')
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+ 91   L6:     LOAD_GLOBAL             28 (traceback)
+              LOAD_ATTR               30 (print_list)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (extracted_list, file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+ 92           LOAD_FAST_BORROW        11 (exc)
+              POP_JUMP_IF_NONE        56 (to L9)
+              NOT_TAKEN
+
+ 93           LOAD_GLOBAL             28 (traceback)
+              LOAD_ATTR               32 (format_exception_only)
+              PUSH_NULL
+              LOAD_FAST_BORROW        11 (exc)
+              LOAD_ATTR               34 (__class__)
+              LOAD_FAST_BORROW        11 (exc)
+              CALL                     2
+              GET_ITER
+      L7:     FOR_ITER                16 (to L8)
+              STORE_FAST              10 (line)
+
+ 94           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 162 (line, file)
+              LOAD_CONST               7 ('')
+              LOAD_CONST               8 (('file', 'end'))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD           18 (to L7)
+
+ 93   L8:     END_FOR
+              POP_ITER
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 92   L9:     LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = _task_repr_info (file: asyncio\base_tasks.py) ---
+
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              0 (base_futures)
+              LOAD_ATTR                2 (_future_repr_info)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (task)
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 12           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                5 (cancelling + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                7 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+              NOT_TAKEN
+
+ 14           LOAD_CONST               0 ('cancelling')
+              LOAD_FAST_BORROW         1 (info)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+
+ 16   L1:     LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           1
+              LOAD_CONST               1 ('name=%r')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               11 (get_name + NULL|self)
+              CALL                     0
+              BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+
+ 18           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               12 (_fut_waiter)
+              POP_JUMP_IF_NONE        33 (to L2)
+              NOT_TAKEN
+
+ 19           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               2 ('wait_for=')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               12 (_fut_waiter)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     2
+              POP_TOP
+
+ 21   L2:     LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               14 (_coro)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       55 (to L3)
+              NOT_TAKEN
+
+ 22           LOAD_GLOBAL             16 (coroutines)
+              LOAD_ATTR               18 (_format_coroutine)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               14 (_coro)
+              CALL                     1
+              STORE_FAST               2 (coro)
+
+ 23           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (insert + NULL|self)
+              LOAD_SMALL_INT           2
+              LOAD_CONST               3 ('coro=<')
+              LOAD_FAST_BORROW         2 (coro)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('>')
+              BUILD_STRING             3
+              CALL                     2
+              POP_TOP
+
+ 25   L3:     LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = _task_repr (file: asyncio\base_tasks.py) ---
+
+ 28           RESUME                   0
+
+ 30           LOAD_CONST               0 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              3 (_task_repr_info + NULL)
+              LOAD_FAST_BORROW         0 (task)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 31           LOAD_CONST               1 ('<')
+              LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' ')
+              LOAD_FAST_BORROW         1 (info)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _task_get_stack (file: asyncio\base_tasks.py) ---
+
+ 34            RESUME                   0
+
+ 35            BUILD_LIST               0
+               STORE_FAST               2 (frames)
+
+ 36            LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               0 ('cr_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L1)
+               NOT_TAKEN
+
+ 38            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                4 (cr_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD           104 (to L4)
+
+ 39    L1:     LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               1 ('gi_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L2)
+               NOT_TAKEN
+
+ 41            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                6 (gi_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD            53 (to L4)
+
+ 42    L2:     LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_CONST               2 ('ag_frame')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       24 (to L3)
+               NOT_TAKEN
+
+ 44            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR                2 (_coro)
+               LOAD_ATTR                8 (ag_frame)
+               STORE_FAST               3 (f)
+               JUMP_FORWARD             2 (to L4)
+
+ 47    L3:     LOAD_CONST               3 (None)
+               STORE_FAST               3 (f)
+
+ 48    L4:     LOAD_FAST_BORROW         3 (f)
+               POP_JUMP_IF_NONE        75 (to L9)
+               NOT_TAKEN
+
+ 49    L5:     LOAD_FAST_BORROW         3 (f)
+               POP_JUMP_IF_NONE        53 (to L8)
+               NOT_TAKEN
+
+ 50            LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        18 (to L7)
+               NOT_TAKEN
+
+ 51            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        2 (to L6)
+               NOT_TAKEN
+
+ 52            JUMP_FORWARD            40 (to L8)
+
+ 53    L6:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               STORE_FAST               1 (limit)
+
+ 54    L7:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST_BORROW         3 (f)
+               CALL                     1
+               POP_TOP
+
+ 55            LOAD_FAST_BORROW         3 (f)
+               LOAD_ATTR               12 (f_back)
+               STORE_FAST               3 (f)
+               JUMP_BACKWARD           56 (to L5)
+
+ 56    L8:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               15 (reverse + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 66            LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+ 57    L9:     LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               16 (_exception)
+               POP_JUMP_IF_NONE        91 (to L13)
+               NOT_TAKEN
+
+ 58            LOAD_FAST_BORROW         0 (task)
+               LOAD_ATTR               16 (_exception)
+               LOAD_ATTR               18 (__traceback__)
+               STORE_FAST               4 (tb)
+
+ 59   L10:     LOAD_FAST_BORROW         4 (tb)
+               POP_JUMP_IF_NONE        65 (to L13)
+               NOT_TAKEN
+
+ 60            LOAD_FAST_BORROW         1 (limit)
+               POP_JUMP_IF_NONE        20 (to L12)
+               NOT_TAKEN
+
+ 61            LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           0
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        4 (to L11)
+               NOT_TAKEN
+
+ 62            NOP
+
+ 66            LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+ 63   L11:     LOAD_FAST_BORROW         1 (limit)
+               LOAD_SMALL_INT           1
+               BINARY_OP               23 (-=)
+               STORE_FAST               1 (limit)
+
+ 64   L12:     LOAD_FAST_BORROW         2 (frames)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST_BORROW         4 (tb)
+               LOAD_ATTR               20 (tb_frame)
+               CALL                     1
+               POP_TOP
+
+ 65            LOAD_FAST_BORROW         4 (tb)
+               LOAD_ATTR               22 (tb_next)
+               STORE_FAST               4 (tb)
+               JUMP_BACKWARD           68 (to L10)
+
+ 66   L13:     LOAD_FAST_BORROW         2 (frames)
+               RETURN_VALUE
+
+
+# --- Nested code: const[7] = _task_print_stack (file: asyncio\base_tasks.py) ---
+
+ 69           RESUME                   0
+
+ 70           BUILD_LIST               0
+              STORE_FAST               3 (extracted_list)
+
+ 71           LOAD_GLOBAL              1 (set + NULL)
+              CALL                     0
+              STORE_FAST               4 (checked)
+
+ 72           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR                3 (get_stack + NULL|self)
+              LOAD_FAST_BORROW         1 (limit)
+              LOAD_CONST               0 (('limit',))
+              CALL_KW                  1
+              GET_ITER
+      L1:     FOR_ITER               148 (to L3)
+              STORE_FAST               5 (f)
+
+ 73           LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR                4 (f_lineno)
+              STORE_FAST               6 (lineno)
+
+ 74           LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR                6 (f_code)
+              STORE_FAST               7 (co)
+
+ 75           LOAD_FAST_BORROW         7 (co)
+              LOAD_ATTR                8 (co_filename)
+              STORE_FAST               8 (filename)
+
+ 76           LOAD_FAST_BORROW         7 (co)
+              LOAD_ATTR               10 (co_name)
+              STORE_FAST               9 (name)
+
+ 77           LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (filename, checked)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_FALSE       40 (to L2)
+              NOT_TAKEN
+
+ 78           LOAD_FAST_BORROW         4 (checked)
+              LOAD_ATTR               13 (add + NULL|self)
+              LOAD_FAST_BORROW         8 (filename)
+              CALL                     1
+              POP_TOP
+
+ 79           LOAD_GLOBAL             14 (linecache)
+              LOAD_ATTR               16 (checkcache)
+              PUSH_NULL
+              LOAD_FAST_BORROW         8 (filename)
+              CALL                     1
+              POP_TOP
+
+ 80   L2:     LOAD_GLOBAL             14 (linecache)
+              LOAD_ATTR               18 (getline)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (filename, lineno)
+              LOAD_FAST_BORROW         5 (f)
+              LOAD_ATTR               20 (f_globals)
+              CALL                     3
+              STORE_FAST              10 (line)
+
+ 81           LOAD_FAST_BORROW         3 (extracted_list)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 134 (filename, lineno)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 154 (name, line)
+              BUILD_TUPLE              4
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          150 (to L1)
+
+ 72   L3:     END_FOR
+              POP_ITER
+
+ 83           LOAD_FAST_BORROW         0 (task)
+              LOAD_ATTR               24 (_exception)
+              STORE_FAST              11 (exc)
+
+ 84           LOAD_FAST_BORROW         3 (extracted_list)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L4)
+              NOT_TAKEN
+
+ 85           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               1 ('No stack for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              JUMP_FORWARD            41 (to L6)
+
+ 86   L4:     LOAD_FAST_BORROW        11 (exc)
+              POP_JUMP_IF_NONE        20 (to L5)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               4 ('Traceback for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' (most recent call last):')
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              JUMP_FORWARD            18 (to L6)
+
+ 89   L5:     LOAD_GLOBAL             27 (print + NULL)
+              LOAD_CONST               6 ('Stack for ')
+              LOAD_FAST_BORROW         0 (task)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' (most recent call last):')
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         2 (file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+ 91   L6:     LOAD_GLOBAL             28 (traceback)
+              LOAD_ATTR               30 (print_list)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (extracted_list, file)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+ 92           LOAD_FAST_BORROW        11 (exc)
+              POP_JUMP_IF_NONE        56 (to L9)
+              NOT_TAKEN
+
+ 93           LOAD_GLOBAL             28 (traceback)
+              LOAD_ATTR               32 (format_exception_only)
+              PUSH_NULL
+              LOAD_FAST_BORROW        11 (exc)
+              LOAD_ATTR               34 (__class__)
+              LOAD_FAST_BORROW        11 (exc)
+              CALL                     2
+              GET_ITER
+      L7:     FOR_ITER                16 (to L8)
+              STORE_FAST              10 (line)
+
+ 94           LOAD_GLOBAL             27 (print + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 162 (line, file)
+              LOAD_CONST               7 ('')
+              LOAD_CONST               8 (('file', 'end'))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD           18 (to L7)
+
+ 93   L8:     END_FOR
+              POP_ITER
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 92   L9:     LOAD_CONST               3 (None)
+              RETURN_VALUE

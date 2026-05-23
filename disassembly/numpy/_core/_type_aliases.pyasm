@@ -1,0 +1,657 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_type_aliases.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_type_aliases.py
+
+# Constants:
+#   0: '\nDue to compatibility, numpy has a very large number of different naming\nconventions for the scalar ...'
+#   1: None
+#   2: ('dtype', 'typeinfo')
+#   3: 'NPY_'
+#   4: slice(4, None, None)
+#   5: 'double'
+#   6: 'float64'
+#   7: 'cdouble'
+#   8: 'complex128'
+#   9: 'single'
+#   10: 'float32'
+#   11: 'csingle'
+#   12: 'complex64'
+#   13: 'half'
+#   14: 'float16'
+#   15: 'bool_'
+#   16: 'bool'
+#   17: 'int_'
+#   18: 'intp'
+#   19: 'uint'
+#   20: 'uintp'
+#   21: 'float'
+#   22: 'complex'
+#   23: 'object'
+#   24: 'object_'
+#   25: 'bytes'
+#   26: 'bytes_'
+#   27: 'a'
+#   28: 'int'
+#   29: 'str'
+#   30: 'str_'
+#   31: 'unicode'
+#   32: 'others'
+#   33: <code object <lambda> at 0x7987c9553630, file "numpy\_core\_type_aliases.py", line 118>
+#   34: ('key',)
+#   35: <code object __annotate__ at 0x7987c95ffb90, file "numpy\_core\_type_aliases.py", line 1>
+#   36: frozenset({'character', 'integer', 'signedinteger', 'complexfloating', 'inexact', 'generic', 'number', 'floating', 'flexible', 'unsignedinteger'})
+#   37: ((False, 'longdouble'), (True, 'clongdouble'))
+#   38: ('M', 'm')
+
+# Names:
+#   0: __conditional_annotations__
+#   1: __doc__
+#   2: numpy._core.multiarray
+#   3: _core
+#   4: multiarray
+#   5: ma
+#   6: dtype
+#   7: typeinfo
+#   8: sctypeDict
+#   9: allTypes
+#   10: c_names_dict
+#   11: _abstract_type_names
+#   12: _abstract_type_name
+#   13: getattr
+#   14: items
+#   15: k
+#   16: v
+#   17: startswith
+#   18: type
+#   19: concrete_type
+#   20: _aliases
+#   21: _extra_aliases
+#   22: is_complex
+#   23: full_name
+#   24: longdouble_type
+#   25: itemsize
+#   26: bits
+#   27: base_name
+#   28: extended_prec_name
+#   29: set
+#   30: sctypes
+#   31: values
+#   32: type_info
+#   33: kind
+#   34: signedinteger
+#   35: unsignedinteger
+#   36: floating
+#   37: complexfloating
+#   38: generic
+#   39: type_group
+#   40: abstract_type
+#   41: issubclass
+#   42: add
+#   43: keys
+#   44: sctype_key
+#   45: list
+#   46: sctype_list
+#   47: sort
+#   48: __annotate__
+
+# Varnames:
+
+# Main bytecode:
+  --            MAKE_CELL                0 (__conditional_annotations__)
+
+   0            RESUME                   0
+
+   1            LOAD_CONST              35 (<code object __annotate__ at 0x7987c95ffb90, file "numpy\_core\_type_aliases.py", line 1>)
+                MAKE_FUNCTION
+                STORE_NAME              48 (__annotate__)
+                BUILD_SET                0
+                STORE_NAME               0 (__conditional_annotations__)
+                LOAD_CONST               0 ('\nDue to compatibility, numpy has a very large number of different naming\nconventions for the scalar types (those subclassing from `numpy.generic`).\nThis file produces a convoluted set of dictionaries mapping names to types,\nand sometimes other mappings too.\n\n.. data:: allTypes\n    A dictionary of names to types that will be exposed as attributes through\n    ``np._core.numerictypes.*``\n\n.. data:: sctypeDict\n    Similar to `allTypes`, but maps a broader set of aliases to their types.\n\n.. data:: sctypes\n    A dictionary keyed by a "type group" string, providing a list of types\n    under that group.\n\n')
+                STORE_NAME               1 (__doc__)
+
+  20            LOAD_SMALL_INT           0
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              2 (numpy._core.multiarray)
+                IMPORT_FROM              3 (_core)
+                SWAP                     2
+                POP_TOP
+                IMPORT_FROM              4 (multiarray)
+                STORE_NAME               5 (ma)
+                POP_TOP
+
+  21            LOAD_SMALL_INT           0
+                LOAD_CONST               2 (('dtype', 'typeinfo'))
+                IMPORT_NAME              2 (numpy._core.multiarray)
+                IMPORT_FROM              6 (dtype)
+                STORE_NAME               6 (dtype)
+                IMPORT_FROM              7 (typeinfo)
+                STORE_NAME               7 (typeinfo)
+                POP_TOP
+
+  27            BUILD_MAP                0
+                STORE_NAME               8 (sctypeDict)
+
+  28            BUILD_MAP                0
+                STORE_NAME               9 (allTypes)
+
+  29            BUILD_MAP                0
+                STORE_NAME              10 (c_names_dict)
+
+  31            BUILD_SET                0
+                LOAD_CONST              36 (frozenset({'character', 'integer', 'signedinteger', 'complexfloating', 'inexact', 'generic', 'number', 'floating', 'flexible', 'unsignedinteger'}))
+                SET_UPDATE               1
+                STORE_NAME              11 (_abstract_type_names)
+
+  37            LOAD_NAME               11 (_abstract_type_names)
+                GET_ITER
+        L1:     FOR_ITER                15 (to L2)
+                STORE_NAME              12 (_abstract_type_name)
+
+  38            LOAD_NAME               13 (getattr)
+                PUSH_NULL
+                LOAD_NAME                5 (ma)
+                LOAD_NAME               12 (_abstract_type_name)
+                CALL                     2
+                LOAD_NAME                9 (allTypes)
+                LOAD_NAME               12 (_abstract_type_name)
+                STORE_SUBSCR
+                JUMP_BACKWARD           17 (to L1)
+
+  37    L2:     END_FOR
+                POP_ITER
+
+  40            LOAD_NAME                7 (typeinfo)
+                LOAD_ATTR               28 (items)
+                PUSH_NULL
+                CALL                     0
+                GET_ITER
+        L3:     FOR_ITER                72 (to L5)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              15 (k)
+                STORE_NAME              16 (v)
+
+  41            LOAD_NAME               15 (k)
+                LOAD_ATTR               35 (startswith + NULL|self)
+                LOAD_CONST               3 ('NPY_')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L4)
+                NOT_TAKEN
+                LOAD_NAME               16 (v)
+                LOAD_NAME               10 (c_names_dict)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_FALSE       15 (to L4)
+                NOT_TAKEN
+
+  42            LOAD_NAME               16 (v)
+                LOAD_NAME               10 (c_names_dict)
+                LOAD_NAME               15 (k)
+                LOAD_CONST               4 (slice(4, None, None))
+                BINARY_OP               26 ([])
+                STORE_SUBSCR
+                JUMP_BACKWARD           50 (to L3)
+
+  44    L4:     LOAD_NAME               16 (v)
+                LOAD_ATTR               36 (type)
+                STORE_NAME              19 (concrete_type)
+
+  45            LOAD_NAME               19 (concrete_type)
+                LOAD_NAME                9 (allTypes)
+                LOAD_NAME               15 (k)
+                STORE_SUBSCR
+
+  46            LOAD_NAME               19 (concrete_type)
+                LOAD_NAME                8 (sctypeDict)
+                LOAD_NAME               15 (k)
+                STORE_SUBSCR
+                JUMP_BACKWARD           74 (to L3)
+
+  40    L5:     END_FOR
+                POP_ITER
+
+  49            LOAD_CONST               5 ('double')
+                LOAD_CONST               6 ('float64')
+
+  50            LOAD_CONST               7 ('cdouble')
+                LOAD_CONST               8 ('complex128')
+
+  51            LOAD_CONST               9 ('single')
+                LOAD_CONST              10 ('float32')
+
+  52            LOAD_CONST              11 ('csingle')
+                LOAD_CONST              12 ('complex64')
+
+  53            LOAD_CONST              13 ('half')
+                LOAD_CONST              14 ('float16')
+
+  54            LOAD_CONST              15 ('bool_')
+                LOAD_CONST              16 ('bool')
+
+  56            LOAD_CONST              17 ('int_')
+                LOAD_CONST              18 ('intp')
+
+  57            LOAD_CONST              19 ('uint')
+                LOAD_CONST              20 ('uintp')
+
+  48            BUILD_MAP                8
+                STORE_NAME              20 (_aliases)
+
+  60            LOAD_NAME               20 (_aliases)
+                LOAD_ATTR               29 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L6:     FOR_ITER                30 (to L7)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              15 (k)
+                STORE_NAME              16 (v)
+
+  61            LOAD_NAME                9 (allTypes)
+                LOAD_NAME               16 (v)
+                BINARY_OP               26 ([])
+                LOAD_NAME                8 (sctypeDict)
+                LOAD_NAME               15 (k)
+                STORE_SUBSCR
+
+  62            LOAD_NAME                9 (allTypes)
+                LOAD_NAME               16 (v)
+                BINARY_OP               26 ([])
+                LOAD_NAME                9 (allTypes)
+                LOAD_NAME               15 (k)
+                STORE_SUBSCR
+                JUMP_BACKWARD           32 (to L6)
+
+  60    L7:     END_FOR
+                POP_ITER
+
+  67            LOAD_CONST              21 ('float')
+                LOAD_CONST               6 ('float64')
+
+  68            LOAD_CONST              22 ('complex')
+                LOAD_CONST               8 ('complex128')
+
+  69            LOAD_CONST              23 ('object')
+                LOAD_CONST              24 ('object_')
+
+  70            LOAD_CONST              25 ('bytes')
+                LOAD_CONST              26 ('bytes_')
+
+  71            LOAD_CONST              27 ('a')
+                LOAD_CONST              26 ('bytes_')
+
+  72            LOAD_CONST              28 ('int')
+                LOAD_CONST              17 ('int_')
+
+  73            LOAD_CONST              29 ('str')
+                LOAD_CONST              30 ('str_')
+
+  74            LOAD_CONST              31 ('unicode')
+                LOAD_CONST              30 ('str_')
+
+  66            BUILD_MAP                8
+                STORE_NAME              21 (_extra_aliases)
+
+  77            LOAD_NAME               21 (_extra_aliases)
+                LOAD_ATTR               29 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L8:     FOR_ITER                18 (to L9)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              15 (k)
+                STORE_NAME              16 (v)
+
+  78            LOAD_NAME                9 (allTypes)
+                LOAD_NAME               16 (v)
+                BINARY_OP               26 ([])
+                LOAD_NAME                8 (sctypeDict)
+                LOAD_NAME               15 (k)
+                STORE_SUBSCR
+                JUMP_BACKWARD           20 (to L8)
+
+  77    L9:     END_FOR
+                POP_ITER
+
+  81            LOAD_CONST              37 (((False, 'longdouble'), (True, 'clongdouble')))
+                GET_ITER
+       L10:     FOR_ITER                93 (to L14)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              22 (is_complex)
+                STORE_NAME              23 (full_name)
+
+  82            LOAD_NAME                9 (allTypes)
+                LOAD_NAME               23 (full_name)
+                BINARY_OP               26 ([])
+                STORE_NAME              24 (longdouble_type)
+                LOAD_NAME                0 (__conditional_annotations__)
+                LOAD_SMALL_INT           0
+                SET_ADD                  1
+                POP_TOP
+
+  84            LOAD_NAME                6 (dtype)
+                PUSH_NULL
+                LOAD_NAME               24 (longdouble_type)
+                CALL                     1
+                LOAD_ATTR               50 (itemsize)
+                LOAD_SMALL_INT           8
+                BINARY_OP                5 (*)
+                STORE_NAME              26 (bits)
+                LOAD_NAME                0 (__conditional_annotations__)
+                LOAD_SMALL_INT           1
+                SET_ADD                  1
+                POP_TOP
+
+  85            LOAD_NAME               22 (is_complex)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L11)
+                NOT_TAKEN
+                LOAD_CONST              22 ('complex')
+                JUMP_FORWARD             1 (to L12)
+       L11:     LOAD_CONST              21 ('float')
+       L12:     STORE_NAME              27 (base_name)
+                LOAD_NAME                0 (__conditional_annotations__)
+                LOAD_SMALL_INT           2
+                SET_ADD                  1
+                POP_TOP
+
+  86            LOAD_NAME               27 (base_name)
+                FORMAT_SIMPLE
+                LOAD_NAME               26 (bits)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                STORE_NAME              28 (extended_prec_name)
+                LOAD_NAME                0 (__conditional_annotations__)
+                LOAD_SMALL_INT           3
+                SET_ADD                  1
+                POP_TOP
+
+  87            LOAD_NAME               28 (extended_prec_name)
+                LOAD_NAME                9 (allTypes)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_TRUE         3 (to L13)
+                NOT_TAKEN
+                JUMP_BACKWARD           83 (to L10)
+
+  88   L13:     LOAD_NAME               24 (longdouble_type)
+                LOAD_NAME                8 (sctypeDict)
+                LOAD_NAME               28 (extended_prec_name)
+                STORE_SUBSCR
+
+  89            LOAD_NAME               24 (longdouble_type)
+                LOAD_NAME                9 (allTypes)
+                LOAD_NAME               28 (extended_prec_name)
+                STORE_SUBSCR
+                JUMP_BACKWARD           95 (to L10)
+
+  81   L14:     END_FOR
+                POP_ITER
+
+  96            LOAD_CONST              28 ('int')
+                LOAD_NAME               29 (set)
+                PUSH_NULL
+                CALL                     0
+                LOAD_CONST              19 ('uint')
+                LOAD_NAME               29 (set)
+                PUSH_NULL
+                CALL                     0
+                LOAD_CONST              21 ('float')
+                LOAD_NAME               29 (set)
+                PUSH_NULL
+                CALL                     0
+
+  97            LOAD_CONST              22 ('complex')
+                LOAD_NAME               29 (set)
+                PUSH_NULL
+                CALL                     0
+                LOAD_CONST              32 ('others')
+                LOAD_NAME               29 (set)
+                PUSH_NULL
+                CALL                     0
+
+  96            BUILD_MAP                5
+                STORE_NAME              30 (sctypes)
+
+  99            LOAD_NAME                7 (typeinfo)
+                LOAD_ATTR               62 (values)
+                PUSH_NULL
+                CALL                     0
+                GET_ITER
+       L15:     FOR_ITER               153 (to L20)
+                STORE_NAME              32 (type_info)
+
+ 100            LOAD_NAME               32 (type_info)
+                LOAD_ATTR               66 (kind)
+                LOAD_CONST              38 (('M', 'm'))
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        3 (to L16)
+                NOT_TAKEN
+
+ 101            JUMP_BACKWARD           22 (to L15)
+
+ 103   L16:     LOAD_NAME               32 (type_info)
+                LOAD_ATTR               36 (type)
+                STORE_NAME              19 (concrete_type)
+
+ 107            LOAD_CONST              28 ('int')
+                LOAD_NAME                5 (ma)
+                LOAD_ATTR               68 (signedinteger)
+                BUILD_TUPLE              2
+                LOAD_CONST              19 ('uint')
+                LOAD_NAME                5 (ma)
+                LOAD_ATTR               70 (unsignedinteger)
+                BUILD_TUPLE              2
+
+ 108            LOAD_CONST              21 ('float')
+                LOAD_NAME                5 (ma)
+                LOAD_ATTR               72 (floating)
+                BUILD_TUPLE              2
+                LOAD_CONST              22 ('complex')
+                LOAD_NAME                5 (ma)
+                LOAD_ATTR               74 (complexfloating)
+                BUILD_TUPLE              2
+
+ 109            LOAD_CONST              32 ('others')
+                LOAD_NAME                5 (ma)
+                LOAD_ATTR               76 (generic)
+                BUILD_TUPLE              2
+
+ 106            BUILD_TUPLE              5
+                GET_ITER
+       L17:     FOR_ITER                48 (to L19)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              39 (type_group)
+                STORE_NAME              40 (abstract_type)
+
+ 111            LOAD_NAME               41 (issubclass)
+                PUSH_NULL
+                LOAD_NAME               19 (concrete_type)
+                LOAD_NAME               40 (abstract_type)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L18)
+                NOT_TAKEN
+                JUMP_BACKWARD           23 (to L17)
+
+ 112   L18:     LOAD_NAME               30 (sctypes)
+                LOAD_NAME               39 (type_group)
+                BINARY_OP               26 ([])
+                LOAD_ATTR               85 (add + NULL|self)
+                LOAD_NAME               19 (concrete_type)
+                CALL                     1
+                POP_TOP
+
+ 113            POP_TOP
+                JUMP_BACKWARD          151 (to L15)
+
+ 106   L19:     END_FOR
+                POP_ITER
+                JUMP_BACKWARD          155 (to L15)
+
+  99   L20:     END_FOR
+                POP_ITER
+
+ 116            LOAD_NAME               30 (sctypes)
+                LOAD_ATTR               87 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L21:     FOR_ITER                42 (to L22)
+                STORE_NAME              44 (sctype_key)
+
+ 117            LOAD_NAME               45 (list)
+                PUSH_NULL
+                LOAD_NAME               30 (sctypes)
+                LOAD_NAME               44 (sctype_key)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_NAME              46 (sctype_list)
+
+ 118            LOAD_NAME               46 (sctype_list)
+                LOAD_ATTR               95 (sort + NULL|self)
+                LOAD_CONST              33 (<code object <lambda> at 0x7987c9553630, file "numpy\_core\_type_aliases.py", line 118>)
+                MAKE_FUNCTION
+                LOAD_CONST              34 (('key',))
+                CALL_KW                  1
+                POP_TOP
+
+ 119            LOAD_NAME               46 (sctype_list)
+                LOAD_NAME               30 (sctypes)
+                LOAD_NAME               44 (sctype_key)
+                STORE_SUBSCR
+                JUMP_BACKWARD           44 (to L21)
+
+ 116   L22:     END_FOR
+                POP_ITER
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c9553630, file "numpy\_core\_type_aliases.py", line 118>:
+118           RESUME                   0
+              LOAD_GLOBAL              1 (dtype + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_ATTR                2 (itemsize)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95ffb90, file "numpy\_core\_type_aliases.py", line 1>:
+  1           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     BUILD_MAP                0
+
+ 82           LOAD_SMALL_INT           0
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (type)
+              COPY                     2
+              LOAD_CONST               1 ('longdouble_type')
+
+  1           STORE_SUBSCR
+
+ 84   L2:     LOAD_SMALL_INT           1
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              4 (int)
+              COPY                     2
+              LOAD_CONST               2 ('bits')
+
+  1           STORE_SUBSCR
+
+ 85   L3:     LOAD_SMALL_INT           2
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L4)
+              NOT_TAKEN
+              LOAD_GLOBAL              6 (str)
+              COPY                     2
+              LOAD_CONST               3 ('base_name')
+
+  1           STORE_SUBSCR
+
+ 86   L4:     LOAD_SMALL_INT           3
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L5)
+              NOT_TAKEN
+              LOAD_GLOBAL              6 (str)
+              COPY                     2
+              LOAD_CONST               4 ('extended_prec_name')
+
+  1           STORE_SUBSCR
+      L5:     RETURN_VALUE
+
+
+# --- Nested code: const[33] = <lambda> (file: numpy\_core\_type_aliases.py) ---
+
+118           RESUME                   0
+              LOAD_GLOBAL              1 (dtype + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_ATTR                2 (itemsize)
+              RETURN_VALUE
+
+
+# --- Nested code: const[35] = __annotate__ (file: numpy\_core\_type_aliases.py) ---
+
+  1           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     BUILD_MAP                0
+
+ 82           LOAD_SMALL_INT           0
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L2)
+              NOT_TAKEN
+              LOAD_GLOBAL              2 (type)
+              COPY                     2
+              LOAD_CONST               1 ('longdouble_type')
+
+  1           STORE_SUBSCR
+
+ 84   L2:     LOAD_SMALL_INT           1
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L3)
+              NOT_TAKEN
+              LOAD_GLOBAL              4 (int)
+              COPY                     2
+              LOAD_CONST               2 ('bits')
+
+  1           STORE_SUBSCR
+
+ 85   L3:     LOAD_SMALL_INT           2
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L4)
+              NOT_TAKEN
+              LOAD_GLOBAL              6 (str)
+              COPY                     2
+              LOAD_CONST               3 ('base_name')
+
+  1           STORE_SUBSCR
+
+ 86   L4:     LOAD_SMALL_INT           3
+              LOAD_GLOBAL              0 (__conditional_annotations__)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       10 (to L5)
+              NOT_TAKEN
+              LOAD_GLOBAL              6 (str)
+              COPY                     2
+              LOAD_CONST               4 ('extended_prec_name')
+
+  1           STORE_SUBSCR
+      L5:     RETURN_VALUE

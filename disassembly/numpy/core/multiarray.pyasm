@@ -1,0 +1,161 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/core/multiarray.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\core\multiarray.py
+
+# Constants:
+#   0: 0
+#   1: ('multiarray',)
+#   2: <code object __getattr__ at 0x7987c95812f0, file "numpy\core\multiarray.py", line 13>
+#   3: None
+#   4: ('_reconstruct', 'scalar')
+
+# Names:
+#   0: numpy._core
+#   1: multiarray
+#   2: item
+#   3: getattr
+#   4: globals
+#   5: _ARRAY_API
+#   6: __getattr__
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('multiarray',))
+              IMPORT_NAME              0 (numpy._core)
+              IMPORT_FROM              1 (multiarray)
+              STORE_NAME               1 (multiarray)
+              POP_TOP
+
+  5           LOAD_CONST               4 (('_reconstruct', 'scalar'))
+              GET_ITER
+      L1:     FOR_ITER                20 (to L2)
+              STORE_NAME               2 (item)
+
+  6           LOAD_NAME                3 (getattr)
+              PUSH_NULL
+              LOAD_NAME                1 (multiarray)
+              LOAD_NAME                2 (item)
+              CALL                     2
+              LOAD_NAME                4 (globals)
+              PUSH_NULL
+              CALL                     0
+              LOAD_NAME                2 (item)
+              STORE_SUBSCR
+              JUMP_BACKWARD           22 (to L1)
+
+  5   L2:     END_FOR
+              POP_ITER
+
+ 11           LOAD_NAME                1 (multiarray)
+              LOAD_ATTR               10 (_ARRAY_API)
+              STORE_NAME               5 (_ARRAY_API)
+
+ 13           LOAD_CONST               2 (<code object __getattr__ at 0x7987c95812f0, file "numpy\core\multiarray.py", line 13>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__getattr__)
+
+ 25           DELETE_NAME              1 (multiarray)
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __getattr__ at 0x7987c95812f0, file "numpy\core\multiarray.py", line 13>:
+ 13           RESUME                   0
+
+ 14           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('multiarray',))
+              IMPORT_NAME              0 (numpy._core)
+              IMPORT_FROM              1 (multiarray)
+              STORE_FAST               1 (multiarray)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('_raise_warning',))
+              IMPORT_NAME              2 (_utils)
+              IMPORT_FROM              3 (_raise_warning)
+              STORE_FAST               2 (_raise_warning)
+              POP_TOP
+
+ 17           LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (multiarray, attr_name)
+              LOAD_CONST               3 (None)
+              CALL                     3
+              STORE_FAST               3 (ret)
+
+ 18           LOAD_FAST_BORROW         3 (ret)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+              NOT_TAKEN
+
+ 19           LOAD_GLOBAL             11 (AttributeError + NULL)
+
+ 20           LOAD_CONST               4 ("module 'numpy.core.multiarray' has no attribute ")
+              LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+ 19           CALL                     1
+              RAISE_VARARGS            1
+
+ 21   L1:     LOAD_FAST_BORROW         2 (_raise_warning)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (attr_name)
+              LOAD_CONST               5 ('multiarray')
+              CALL                     2
+              POP_TOP
+
+ 22           LOAD_FAST_BORROW         3 (ret)
+              RETURN_VALUE
+
+
+# --- Nested code: const[2] = __getattr__ (file: numpy\core\multiarray.py) ---
+
+ 13           RESUME                   0
+
+ 14           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('multiarray',))
+              IMPORT_NAME              0 (numpy._core)
+              IMPORT_FROM              1 (multiarray)
+              STORE_FAST               1 (multiarray)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('_raise_warning',))
+              IMPORT_NAME              2 (_utils)
+              IMPORT_FROM              3 (_raise_warning)
+              STORE_FAST               2 (_raise_warning)
+              POP_TOP
+
+ 17           LOAD_GLOBAL              9 (getattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (multiarray, attr_name)
+              LOAD_CONST               3 (None)
+              CALL                     3
+              STORE_FAST               3 (ret)
+
+ 18           LOAD_FAST_BORROW         3 (ret)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+              NOT_TAKEN
+
+ 19           LOAD_GLOBAL             11 (AttributeError + NULL)
+
+ 20           LOAD_CONST               4 ("module 'numpy.core.multiarray' has no attribute ")
+              LOAD_FAST_BORROW         0 (attr_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+ 19           CALL                     1
+              RAISE_VARARGS            1
+
+ 21   L1:     LOAD_FAST_BORROW         2 (_raise_warning)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (attr_name)
+              LOAD_CONST               5 ('multiarray')
+              CALL                     2
+              POP_TOP
+
+ 22           LOAD_FAST_BORROW         3 (ret)
+              RETURN_VALUE

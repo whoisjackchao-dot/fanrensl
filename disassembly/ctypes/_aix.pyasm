@@ -1,0 +1,1773 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/ctypes/_aix.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: ctypes\_aix.py
+
+# Constants:
+#   0: '\nLib/ctypes.util.find_library() support for AIX\nSimilar approach as done for Darwin support by using...'
+#   1: 'Michael Felt <aixtools@felt.demon.nl>'
+#   2: None
+#   3: ('environ', 'path')
+#   4: ('executable',)
+#   5: ('c_void_p', 'sizeof')
+#   6: ('Popen', 'PIPE', 'DEVNULL')
+#   7: ('maxsize',)
+#   8: <code object _last_version at 0x7987c942d8a0, file "ctypes\_aix.py", line 61>
+#   9: <code object get_ld_header at 0x7987c997f3f0, file "ctypes\_aix.py", line 74>
+#   10: <code object get_ld_header_info at 0x7987c997f9b0, file "ctypes\_aix.py", line 84>
+#   11: <code object get_ld_headers at 0x7987c994fc30, file "ctypes\_aix.py", line 97>
+#   12: <code object get_shared at 0x7987c9595290, file "ctypes\_aix.py", line 117>
+#   13: <code object get_one_match at 0x7987c99428b0, file "ctypes\_aix.py", line 133>
+#   14: <code object get_legacy at 0x7987c95fdc50, file "ctypes\_aix.py", line 147>
+#   15: <code object get_version at 0x7987c98db2f0, file "ctypes\_aix.py", line 170>
+#   16: <code object get_member at 0x7987c98fb910, file "ctypes\_aix.py", line 208>
+#   17: <code object get_libpaths at 0x1291deb0, file "ctypes\_aix.py", line 236>
+#   18: <code object find_shared at 0x7987c99328e0, file "ctypes\_aix.py", line 262>
+#   19: <code object find_library at 0x7987c992a4f0, file "ctypes\_aix.py", line 287>
+
+# Names:
+#   0: __doc__
+#   1: __author__
+#   2: re
+#   3: os
+#   4: environ
+#   5: path
+#   6: sys
+#   7: executable
+#   8: ctypes
+#   9: c_void_p
+#   10: sizeof
+#   11: subprocess
+#   12: Popen
+#   13: PIPE
+#   14: DEVNULL
+#   15: AIX_ABI
+#   16: maxsize
+#   17: _last_version
+#   18: get_ld_header
+#   19: get_ld_header_info
+#   20: get_ld_headers
+#   21: get_shared
+#   22: get_one_match
+#   23: get_legacy
+#   24: get_version
+#   25: get_member
+#   26: get_libpaths
+#   27: find_shared
+#   28: find_library
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nLib/ctypes.util.find_library() support for AIX\nSimilar approach as done for Darwin support by using separate files\nbut unlike Darwin - no extension such as ctypes.macholib.*\n\ndlopen() is an interface to AIX initAndLoad() - primary documentation at:\nhttps://www.ibm.com/support/knowledgecenter/en/ssw_aix_61/com.ibm.aix.basetrf1/dlopen.htm\nhttps://www.ibm.com/support/knowledgecenter/en/ssw_aix_61/com.ibm.aix.basetrf1/load.htm\n\nAIX supports two styles for dlopen(): svr4 (System V Release 4) which is common on posix\nplatforms, but also a BSD style - aka SVR3.\n\nFrom AIX 5.3 Difference Addendum (December 2004)\n2.9 SVR4 linking affinity\nNowadays, there are two major object file formats used by the operating systems:\nXCOFF: The COFF enhanced by IBM and others. The original COFF (Common\nObject File Format) was the base of SVR3 and BSD 4.2 systems.\nELF:   Executable and Linking Format that was developed by AT&T and is a\nbase for SVR4 UNIX.\n\nWhile the shared library content is identical on AIX - one is located as a filepath name\n(svr4 style) and the other is located as a member of an archive (and the archive\nis located as a filepath name).\n\nThe key difference arises when supporting multiple abi formats (i.e., 32 and 64 bit).\nFor svr4 either only one ABI is supported, or there are two directories, or there\nare different file names. The most common solution for multiple ABI is multiple\ndirectories.\n\nFor the XCOFF (aka AIX) style - one directory (one archive file) is sufficient\nas multiple shared libraries can be in the archive - even sharing the same name.\nIn documentation the archive is also referred to as the "base" and the shared\nlibrary object is referred to as the "member".\n\nFor dlopen() on AIX (read initAndLoad()) the calls are similar.\nDefault activity occurs when no path information is provided. When path\ninformation is provided dlopen() does not search any other directories.\n\nFor SVR4 - the shared library name is the name of the file expected: libFOO.so\nFor AIX - the shared library is expressed as base(member). The search is for the\nbase (e.g., libFOO.a) and once the base is found the shared library - identified by\nmember (e.g., libFOO.so, or shr.o) is located and loaded.\n\nThe mode bit RTLD_MEMBER tells initAndLoad() that it needs to use the AIX (SVR3)\nnaming style.\n')
+              STORE_NAME               0 (__doc__)
+
+ 47           LOAD_CONST               1 ('Michael Felt <aixtools@felt.demon.nl>')
+              STORE_NAME               1 (__author__)
+
+ 49           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (re)
+              STORE_NAME               2 (re)
+
+ 50           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('environ', 'path'))
+              IMPORT_NAME              3 (os)
+              IMPORT_FROM              4 (environ)
+              STORE_NAME               4 (environ)
+              IMPORT_FROM              5 (path)
+              STORE_NAME               5 (path)
+              POP_TOP
+
+ 51           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('executable',))
+              IMPORT_NAME              6 (sys)
+              IMPORT_FROM              7 (executable)
+              STORE_NAME               7 (executable)
+              POP_TOP
+
+ 52           LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('c_void_p', 'sizeof'))
+              IMPORT_NAME              8 (ctypes)
+              IMPORT_FROM              9 (c_void_p)
+              STORE_NAME               9 (c_void_p)
+              IMPORT_FROM             10 (sizeof)
+              STORE_NAME              10 (sizeof)
+              POP_TOP
+
+ 53           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (('Popen', 'PIPE', 'DEVNULL'))
+              IMPORT_NAME             11 (subprocess)
+              IMPORT_FROM             12 (Popen)
+              STORE_NAME              12 (Popen)
+              IMPORT_FROM             13 (PIPE)
+              STORE_NAME              13 (PIPE)
+              IMPORT_FROM             14 (DEVNULL)
+              STORE_NAME              14 (DEVNULL)
+              POP_TOP
+
+ 57           LOAD_NAME               10 (sizeof)
+              PUSH_NULL
+              LOAD_NAME                9 (c_void_p)
+              CALL                     1
+              LOAD_SMALL_INT           8
+              BINARY_OP                5 (*)
+              STORE_NAME              15 (AIX_ABI)
+
+ 60           LOAD_SMALL_INT           0
+              LOAD_CONST               7 (('maxsize',))
+              IMPORT_NAME              6 (sys)
+              IMPORT_FROM             16 (maxsize)
+              STORE_NAME              16 (maxsize)
+              POP_TOP
+
+ 61           LOAD_CONST               8 (<code object _last_version at 0x7987c942d8a0, file "ctypes\_aix.py", line 61>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_last_version)
+
+ 74           LOAD_CONST               9 (<code object get_ld_header at 0x7987c997f3f0, file "ctypes\_aix.py", line 74>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (get_ld_header)
+
+ 84           LOAD_CONST              10 (<code object get_ld_header_info at 0x7987c997f9b0, file "ctypes\_aix.py", line 84>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (get_ld_header_info)
+
+ 97           LOAD_CONST              11 (<code object get_ld_headers at 0x7987c994fc30, file "ctypes\_aix.py", line 97>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (get_ld_headers)
+
+117           LOAD_CONST              12 (<code object get_shared at 0x7987c9595290, file "ctypes\_aix.py", line 117>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (get_shared)
+
+133           LOAD_CONST              13 (<code object get_one_match at 0x7987c99428b0, file "ctypes\_aix.py", line 133>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (get_one_match)
+
+147           LOAD_CONST              14 (<code object get_legacy at 0x7987c95fdc50, file "ctypes\_aix.py", line 147>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (get_legacy)
+
+170           LOAD_CONST              15 (<code object get_version at 0x7987c98db2f0, file "ctypes\_aix.py", line 170>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (get_version)
+
+208           LOAD_CONST              16 (<code object get_member at 0x7987c98fb910, file "ctypes\_aix.py", line 208>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (get_member)
+
+236           LOAD_CONST              17 (<code object get_libpaths at 0x1291deb0, file "ctypes\_aix.py", line 236>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (get_libpaths)
+
+262           LOAD_CONST              18 (<code object find_shared at 0x7987c99328e0, file "ctypes\_aix.py", line 262>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (find_shared)
+
+287           LOAD_CONST              19 (<code object find_library at 0x7987c992a4f0, file "ctypes\_aix.py", line 287>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (find_library)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _last_version at 0x7987c942d8a0, file "ctypes\_aix.py", line 61>:
+  --           MAKE_CELL                1 (sep)
+
+  61           RESUME                   0
+
+  62           LOAD_FAST_BORROW         1 (sep)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object _num_version at 0x7987c99828b0, file "ctypes\_aix.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (_num_version)
+
+  72           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_GLOBAL              3 (reversed + NULL)
+               LOAD_FAST_BORROW         0 (libnames)
+               CALL                     1
+               LOAD_FAST_BORROW         2 (_num_version)
+               LOAD_CONST               1 (('key',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+Disassembly of <code object _num_version at 0x7987c99828b0, file "ctypes\_aix.py", line 62>:
+  --            COPY_FREE_VARS           1
+
+  62            RESUME                   0
+
+  64            LOAD_FAST_BORROW         0 (libname)
+                LOAD_ATTR                1 (split + NULL|self)
+                LOAD_DEREF               3 (sep)
+                CALL                     1
+                STORE_FAST               1 (parts)
+
+  65            BUILD_LIST               0
+                STORE_FAST               2 (nums)
+
+  66            NOP
+
+  67    L1:     LOAD_FAST_BORROW         1 (parts)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L4)
+        L2:     NOT_TAKEN
+
+  68    L3:     LOAD_FAST_BORROW         2 (nums)
+                LOAD_ATTR                3 (insert + NULL|self)
+                LOAD_SMALL_INT           0
+                LOAD_GLOBAL              5 (int + NULL)
+                LOAD_FAST_BORROW         1 (parts)
+                LOAD_ATTR                7 (pop + NULL|self)
+                CALL                     0
+                CALL                     1
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           51 (to L1)
+
+  67    L4:     NOP
+
+  71    L5:     LOAD_FAST                2 (nums)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         8 (to L6)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL             10 (maxsize)
+                BUILD_LIST               1
+        L6:     RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+  69            LOAD_GLOBAL              8 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+  70    L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 30 (to L5)
+
+  69    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L3 to L4 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object get_ld_header at 0x7987c997f3f0, file "ctypes\_aix.py", line 74>:
+ 74           RESUME                   0
+
+ 76           LOAD_CONST               0 (None)
+              STORE_FAST               1 (ld_header)
+
+ 77           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                0 (stdout)
+              GET_ITER
+      L1:     FOR_ITER                56 (to L4)
+              STORE_FAST               2 (line)
+
+ 78           LOAD_FAST_BORROW         2 (line)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               3 (('/', './', '../'))
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 79           LOAD_FAST                2 (line)
+              STORE_FAST               1 (ld_header)
+              JUMP_BACKWARD           30 (to L1)
+
+ 80   L2:     LOAD_CONST               1 ('INDEX')
+              LOAD_FAST_BORROW         2 (line)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           39 (to L1)
+
+ 81   L3:     LOAD_FAST_BORROW         1 (ld_header)
+              LOAD_ATTR                5 (rstrip + NULL|self)
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 77   L4:     END_FOR
+              POP_ITER
+
+ 82           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_ld_header_info at 0x7987c997f9b0, file "ctypes\_aix.py", line 84>:
+ 84           RESUME                   0
+
+ 88           BUILD_LIST               0
+              STORE_FAST               1 (info)
+
+ 89           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                0 (stdout)
+              GET_ITER
+      L1:     FOR_ITER                52 (to L3)
+              STORE_FAST               2 (line)
+
+ 90           LOAD_GLOBAL              2 (re)
+              LOAD_ATTR                4 (match)
+              PUSH_NULL
+              LOAD_CONST               0 ('[0-9]')
+              LOAD_FAST_BORROW         2 (line)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L2)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (line)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           51 (to L1)
+
+ 94   L2:     POP_TOP
+
+ 95           LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+ 89   L3:     END_FOR
+              POP_ITER
+
+ 95           LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+Disassembly of <code object get_ld_headers at 0x7987c994fc30, file "ctypes\_aix.py", line 97>:
+ 97           RESUME                   0
+
+107           BUILD_LIST               0
+              STORE_FAST               1 (ldr_headers)
+
+108           LOAD_GLOBAL              1 (Popen + NULL)
+              LOAD_CONST               1 ('/usr/bin/dump')
+              LOAD_CONST               2 ('-X')
+              LOAD_GLOBAL              2 (AIX_ABI)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              LOAD_CONST               3 ('-H')
+              LOAD_FAST_BORROW         0 (file)
+              BUILD_LIST               4
+
+109           LOAD_CONST               4 (True)
+              LOAD_GLOBAL              4 (PIPE)
+              LOAD_GLOBAL              6 (DEVNULL)
+
+108           LOAD_CONST               5 (('universal_newlines', 'stdout', 'stderr'))
+              CALL_KW                  4
+              STORE_FAST               2 (p)
+
+111   L1:     LOAD_GLOBAL              9 (get_ld_header + NULL)
+              LOAD_FAST_BORROW         2 (p)
+              CALL                     1
+              COPY                     1
+              STORE_FAST               3 (ld_header)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+112           LOAD_FAST_BORROW         1 (ldr_headers)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         3 (ld_header)
+              LOAD_GLOBAL             13 (get_ld_header_info + NULL)
+              LOAD_FAST_BORROW         2 (p)
+              CALL                     1
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           49 (to L1)
+
+113   L2:     LOAD_FAST_BORROW         2 (p)
+              LOAD_ATTR               14 (stdout)
+              LOAD_ATTR               17 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+114           LOAD_FAST_BORROW         2 (p)
+              LOAD_ATTR               19 (wait + NULL|self)
+              CALL                     0
+              POP_TOP
+
+115           LOAD_FAST_BORROW         1 (ldr_headers)
+              RETURN_VALUE
+
+Disassembly of <code object get_shared at 0x7987c9595290, file "ctypes\_aix.py", line 117>:
+117           RESUME                   0
+
+124           BUILD_LIST               0
+              STORE_FAST               1 (shared)
+
+125           LOAD_FAST_BORROW         0 (ld_headers)
+              GET_ITER
+      L1:     FOR_ITER                48 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (line, _)
+
+128           LOAD_CONST               1 ('[')
+              LOAD_FAST_BORROW         2 (line)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           14 (to L1)
+
+130   L2:     LOAD_FAST_BORROW         1 (shared)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 34 (line, line)
+              LOAD_ATTR                3 (index + NULL|self)
+              LOAD_CONST               1 ('[')
+              CALL                     1
+              LOAD_CONST               2 (-1)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           50 (to L1)
+
+125   L3:     END_FOR
+              POP_ITER
+
+131           LOAD_FAST_BORROW         1 (shared)
+              RETURN_VALUE
+
+Disassembly of <code object get_one_match at 0x7987c99428b0, file "ctypes\_aix.py", line 133>:
+  --           MAKE_CELL                0 (expr)
+
+ 133           RESUME                   0
+
+ 139           LOAD_CONST               1 ('\\[(')
+               LOAD_DEREF               0 (expr)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (')\\]')
+               BUILD_STRING             3
+               STORE_DEREF              0 (expr)
+
+ 140           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_GLOBAL              3 (filter + NULL)
+               LOAD_CONST               3 (None)
+               LOAD_FAST_BORROW         0 (expr)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object <genexpr> at 0x7987c95d9f10, file "ctypes\_aix.py", line 140>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         1 (lines)
+               GET_ITER
+               CALL                     0
+               CALL                     2
+               CALL                     1
+               STORE_FAST               2 (matches)
+
+ 141           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         2 (matches)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       25 (to L1)
+               NOT_TAKEN
+
+ 142           LOAD_FAST_BORROW         2 (matches)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_ATTR                7 (group + NULL|self)
+               LOAD_SMALL_INT           1
+               CALL                     1
+               RETURN_VALUE
+
+ 144   L1:     LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c95d9f10, file "ctypes\_aix.py", line 140>:
+  --           COPY_FREE_VARS           1
+
+ 140           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                28 (to L3)
+               STORE_FAST               1 (line)
+               LOAD_GLOBAL              0 (re)
+               LOAD_ATTR                2 (search)
+               PUSH_NULL
+               LOAD_DEREF               2 (expr)
+               LOAD_FAST_BORROW         1 (line)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           30 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object get_legacy at 0x7987c95fdc50, file "ctypes\_aix.py", line 147>:
+147           RESUME                   0
+
+154           LOAD_GLOBAL              0 (AIX_ABI)
+              LOAD_SMALL_INT          64
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       27 (to L2)
+              NOT_TAKEN
+
+156           LOAD_CONST               1 ('shr4?_?64\\.o')
+              STORE_FAST               1 (expr)
+
+157           LOAD_GLOBAL              3 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (expr, members)
+              CALL                     2
+              STORE_FAST               2 (member)
+
+158           LOAD_FAST_BORROW         2 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+159           LOAD_FAST_BORROW         2 (member)
+              RETURN_VALUE
+
+158   L1:     NOP
+
+168           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+164   L2:     LOAD_CONST               3 (('shr.o', 'shr4.o'))
+              GET_ITER
+      L3:     FOR_ITER                47 (to L5)
+              STORE_FAST               3 (name)
+
+165           LOAD_GLOBAL              3 (get_one_match + NULL)
+              LOAD_GLOBAL              4 (re)
+              LOAD_ATTR                6 (escape)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (name)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (members)
+              CALL                     2
+              STORE_FAST               2 (member)
+
+166           LOAD_FAST_BORROW         2 (member)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           45 (to L3)
+
+167   L4:     LOAD_FAST_BORROW         2 (member)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+164   L5:     END_FOR
+              POP_ITER
+
+168           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_version at 0x7987c98db2f0, file "ctypes\_aix.py", line 170>:
+170           RESUME                   0
+
+196           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\\.so\\.[0-9]+[0-9.]*')
+              BUILD_STRING             3
+
+197           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('_?64\\.so\\.[0-9]+[0-9.]*')
+              BUILD_STRING             3
+
+196           BUILD_LIST               2
+              STORE_FAST               2 (exprs)
+
+198           LOAD_FAST_BORROW         2 (exprs)
+              GET_ITER
+      L1:     FOR_ITER               100 (to L6)
+              STORE_FAST               3 (expr)
+
+199           BUILD_LIST               0
+              STORE_FAST               4 (versions)
+
+200           LOAD_FAST_BORROW         1 (members)
+              GET_ITER
+      L2:     FOR_ITER                67 (to L4)
+              STORE_FAST               5 (line)
+
+201           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (search)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (expr, line)
+              CALL                     2
+              STORE_FAST               6 (m)
+
+202           LOAD_FAST_BORROW         6 (m)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L2)
+
+203   L3:     LOAD_FAST_BORROW         4 (versions)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         6 (m)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           69 (to L2)
+
+200   L4:     END_FOR
+              POP_ITER
+
+204           LOAD_FAST_BORROW         4 (versions)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           88 (to L1)
+
+205   L5:     LOAD_GLOBAL              9 (_last_version + NULL)
+              LOAD_FAST_BORROW         4 (versions)
+              LOAD_CONST               4 ('.')
+              CALL                     2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+198   L6:     END_FOR
+              POP_ITER
+
+206           LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object get_member at 0x7987c98fb910, file "ctypes\_aix.py", line 208>:
+208           RESUME                   0
+
+218           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\\.so')
+              BUILD_STRING             3
+              STORE_FAST               2 (expr)
+
+219           LOAD_GLOBAL              1 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (expr, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+220           LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+221           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+222   L1:     LOAD_GLOBAL              2 (AIX_ABI)
+              LOAD_SMALL_INT          64
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+223           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('64\\.so')
+              BUILD_STRING             3
+              STORE_FAST               2 (expr)
+
+224           LOAD_GLOBAL              1 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (expr, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+225   L2:     LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+226           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+230   L3:     LOAD_GLOBAL              5 (get_version + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+231           LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+232           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+234   L4:     LOAD_GLOBAL              7 (get_legacy + NULL)
+              LOAD_FAST_BORROW         1 (members)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object get_libpaths at 0x1291deb0, file "ctypes\_aix.py", line 236>:
+236           RESUME                   0
+
+246           LOAD_GLOBAL              0 (environ)
+              LOAD_ATTR                2 (get)
+              PUSH_NULL
+              LOAD_CONST               1 ('LD_LIBRARY_PATH')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+247           LOAD_FAST_BORROW         0 (libpaths)
+              POP_JUMP_IF_NOT_NONE    23 (to L1)
+              NOT_TAKEN
+
+248           LOAD_GLOBAL              0 (environ)
+              LOAD_ATTR                2 (get)
+              PUSH_NULL
+              LOAD_CONST               2 ('LIBPATH')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+249   L1:     LOAD_FAST_BORROW         0 (libpaths)
+              POP_JUMP_IF_NOT_NONE     4 (to L2)
+              NOT_TAKEN
+
+250           BUILD_LIST               0
+              STORE_FAST               0 (libpaths)
+              JUMP_FORWARD            17 (to L3)
+
+252   L2:     LOAD_FAST_BORROW         0 (libpaths)
+              LOAD_ATTR                5 (split + NULL|self)
+              LOAD_CONST               3 (':')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+253   L3:     LOAD_GLOBAL              7 (get_ld_headers + NULL)
+              LOAD_GLOBAL              8 (executable)
+              CALL                     1
+              STORE_FAST               1 (objects)
+
+254           LOAD_FAST_BORROW         1 (objects)
+              GET_ITER
+      L4:     FOR_ITER                79 (to L8)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (_, lines)
+
+255           LOAD_FAST_BORROW         3 (lines)
+              GET_ITER
+      L5:     FOR_ITER                68 (to L7)
+              STORE_FAST               4 (line)
+
+257           LOAD_FAST_BORROW         4 (line)
+              LOAD_ATTR                5 (split + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (path)
+
+258           LOAD_CONST               4 ('/')
+              LOAD_FAST_BORROW         5 (path)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L6)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L5)
+
+259   L6:     LOAD_FAST_BORROW         0 (libpaths)
+              LOAD_ATTR               11 (extend + NULL|self)
+              LOAD_FAST_BORROW         5 (path)
+              LOAD_ATTR                4 (split)
+              PUSH_NULL
+              LOAD_CONST               3 (':')
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           70 (to L5)
+
+255   L7:     END_FOR
+              POP_ITER
+              JUMP_BACKWARD           81 (to L4)
+
+254   L8:     END_FOR
+              POP_ITER
+
+260           LOAD_FAST_BORROW         0 (libpaths)
+              RETURN_VALUE
+
+Disassembly of <code object find_shared at 0x7987c99328e0, file "ctypes\_aix.py", line 262>:
+262           RESUME                   0
+
+270           LOAD_FAST_BORROW         0 (paths)
+              GET_ITER
+      L1:     FOR_ITER               133 (to L5)
+              STORE_FAST               2 (dir)
+
+272           LOAD_FAST_BORROW         2 (dir)
+              LOAD_CONST               1 ('/lib')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+273           JUMP_BACKWARD           12 (to L1)
+
+276   L2:     LOAD_CONST               2 ('lib')
+              LOAD_FAST_BORROW         1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('.a')
+              BUILD_STRING             3
+              STORE_FAST               3 (base)
+
+277           LOAD_GLOBAL              0 (path)
+              LOAD_ATTR                2 (join)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (dir, base)
+              CALL                     2
+              STORE_FAST               4 (archive)
+
+278           LOAD_GLOBAL              0 (path)
+              LOAD_ATTR                4 (exists)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (archive)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           70 (to L1)
+
+279   L3:     LOAD_GLOBAL              7 (get_shared + NULL)
+              LOAD_GLOBAL              9 (get_ld_headers + NULL)
+              LOAD_FAST_BORROW         4 (archive)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               5 (members)
+
+280           LOAD_GLOBAL             11 (get_member + NULL)
+              LOAD_GLOBAL             12 (re)
+              LOAD_ATTR               14 (escape)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (name)
+              CALL                     1
+              LOAD_FAST_BORROW         5 (members)
+              CALL                     2
+              STORE_FAST               6 (member)
+
+281           LOAD_FAST_BORROW         6 (member)
+              POP_JUMP_IF_NONE         6 (to L4)
+              NOT_TAKEN
+
+282           LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (base, member)
+              BUILD_TUPLE              2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+284   L4:     LOAD_CONST               4 ((None, None))
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+270   L5:     END_FOR
+              POP_ITER
+
+285           LOAD_CONST               4 ((None, None))
+              RETURN_VALUE
+
+Disassembly of <code object find_library at 0x7987c992a4f0, file "ctypes\_aix.py", line 287>:
+287           RESUME                   0
+
+304           LOAD_GLOBAL              1 (get_libpaths + NULL)
+              CALL                     0
+              STORE_FAST               1 (libpaths)
+
+305           LOAD_GLOBAL              3 (find_shared + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (libpaths, name)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (base, member)
+
+306           LOAD_FAST_BORROW         2 (base)
+              POP_JUMP_IF_NONE         9 (to L1)
+              NOT_TAKEN
+
+307           LOAD_FAST_BORROW         2 (base)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('(')
+              LOAD_FAST_BORROW         3 (member)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+318   L1:     LOAD_CONST               4 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('.so')
+              BUILD_STRING             3
+              STORE_FAST               4 (soname)
+
+319           LOAD_FAST_BORROW         1 (libpaths)
+              GET_ITER
+      L2:     FOR_ITER                66 (to L5)
+              STORE_FAST               5 (dir)
+
+321           LOAD_FAST_BORROW         5 (dir)
+              LOAD_CONST               6 ('/lib')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+322           JUMP_BACKWARD           12 (to L2)
+
+323   L3:     LOAD_GLOBAL              4 (path)
+              LOAD_ATTR                6 (join)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (dir, soname)
+              CALL                     2
+              STORE_FAST               6 (shlib)
+
+324           LOAD_GLOBAL              4 (path)
+              LOAD_ATTR                8 (exists)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (shlib)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           64 (to L2)
+
+325   L4:     LOAD_FAST_BORROW         4 (soname)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+319   L5:     END_FOR
+              POP_ITER
+
+327           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _last_version (file: ctypes\_aix.py) ---
+
+  --           MAKE_CELL                1 (sep)
+
+  61           RESUME                   0
+
+  62           LOAD_FAST_BORROW         1 (sep)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object _num_version at 0x7987c99828b0, file "ctypes\_aix.py", line 62>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (_num_version)
+
+  72           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_GLOBAL              3 (reversed + NULL)
+               LOAD_FAST_BORROW         0 (libnames)
+               CALL                     1
+               LOAD_FAST_BORROW         2 (_num_version)
+               LOAD_CONST               1 (('key',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+Disassembly of <code object _num_version at 0x7987c99828b0, file "ctypes\_aix.py", line 62>:
+  --            COPY_FREE_VARS           1
+
+  62            RESUME                   0
+
+  64            LOAD_FAST_BORROW         0 (libname)
+                LOAD_ATTR                1 (split + NULL|self)
+                LOAD_DEREF               3 (sep)
+                CALL                     1
+                STORE_FAST               1 (parts)
+
+  65            BUILD_LIST               0
+                STORE_FAST               2 (nums)
+
+  66            NOP
+
+  67    L1:     LOAD_FAST_BORROW         1 (parts)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L4)
+        L2:     NOT_TAKEN
+
+  68    L3:     LOAD_FAST_BORROW         2 (nums)
+                LOAD_ATTR                3 (insert + NULL|self)
+                LOAD_SMALL_INT           0
+                LOAD_GLOBAL              5 (int + NULL)
+                LOAD_FAST_BORROW         1 (parts)
+                LOAD_ATTR                7 (pop + NULL|self)
+                CALL                     0
+                CALL                     1
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           51 (to L1)
+
+  67    L4:     NOP
+
+  71    L5:     LOAD_FAST                2 (nums)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         8 (to L6)
+                NOT_TAKEN
+                POP_TOP
+                LOAD_GLOBAL             10 (maxsize)
+                BUILD_LIST               1
+        L6:     RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+  69            LOAD_GLOBAL              8 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+  70    L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 30 (to L5)
+
+  69    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L3 to L4 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+
+# --- Nested code: const[9] = get_ld_header (file: ctypes\_aix.py) ---
+
+ 74           RESUME                   0
+
+ 76           LOAD_CONST               0 (None)
+              STORE_FAST               1 (ld_header)
+
+ 77           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                0 (stdout)
+              GET_ITER
+      L1:     FOR_ITER                56 (to L4)
+              STORE_FAST               2 (line)
+
+ 78           LOAD_FAST_BORROW         2 (line)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               3 (('/', './', '../'))
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 79           LOAD_FAST                2 (line)
+              STORE_FAST               1 (ld_header)
+              JUMP_BACKWARD           30 (to L1)
+
+ 80   L2:     LOAD_CONST               1 ('INDEX')
+              LOAD_FAST_BORROW         2 (line)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           39 (to L1)
+
+ 81   L3:     LOAD_FAST_BORROW         1 (ld_header)
+              LOAD_ATTR                5 (rstrip + NULL|self)
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 77   L4:     END_FOR
+              POP_ITER
+
+ 82           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = get_ld_header_info (file: ctypes\_aix.py) ---
+
+ 84           RESUME                   0
+
+ 88           BUILD_LIST               0
+              STORE_FAST               1 (info)
+
+ 89           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                0 (stdout)
+              GET_ITER
+      L1:     FOR_ITER                52 (to L3)
+              STORE_FAST               2 (line)
+
+ 90           LOAD_GLOBAL              2 (re)
+              LOAD_ATTR                4 (match)
+              PUSH_NULL
+              LOAD_CONST               0 ('[0-9]')
+              LOAD_FAST_BORROW         2 (line)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L2)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST_BORROW         2 (line)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           51 (to L1)
+
+ 94   L2:     POP_TOP
+
+ 95           LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+ 89   L3:     END_FOR
+              POP_ITER
+
+ 95           LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = get_ld_headers (file: ctypes\_aix.py) ---
+
+ 97           RESUME                   0
+
+107           BUILD_LIST               0
+              STORE_FAST               1 (ldr_headers)
+
+108           LOAD_GLOBAL              1 (Popen + NULL)
+              LOAD_CONST               1 ('/usr/bin/dump')
+              LOAD_CONST               2 ('-X')
+              LOAD_GLOBAL              2 (AIX_ABI)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              LOAD_CONST               3 ('-H')
+              LOAD_FAST_BORROW         0 (file)
+              BUILD_LIST               4
+
+109           LOAD_CONST               4 (True)
+              LOAD_GLOBAL              4 (PIPE)
+              LOAD_GLOBAL              6 (DEVNULL)
+
+108           LOAD_CONST               5 (('universal_newlines', 'stdout', 'stderr'))
+              CALL_KW                  4
+              STORE_FAST               2 (p)
+
+111   L1:     LOAD_GLOBAL              9 (get_ld_header + NULL)
+              LOAD_FAST_BORROW         2 (p)
+              CALL                     1
+              COPY                     1
+              STORE_FAST               3 (ld_header)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L2)
+              NOT_TAKEN
+
+112           LOAD_FAST_BORROW         1 (ldr_headers)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         3 (ld_header)
+              LOAD_GLOBAL             13 (get_ld_header_info + NULL)
+              LOAD_FAST_BORROW         2 (p)
+              CALL                     1
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           49 (to L1)
+
+113   L2:     LOAD_FAST_BORROW         2 (p)
+              LOAD_ATTR               14 (stdout)
+              LOAD_ATTR               17 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+114           LOAD_FAST_BORROW         2 (p)
+              LOAD_ATTR               19 (wait + NULL|self)
+              CALL                     0
+              POP_TOP
+
+115           LOAD_FAST_BORROW         1 (ldr_headers)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = get_shared (file: ctypes\_aix.py) ---
+
+117           RESUME                   0
+
+124           BUILD_LIST               0
+              STORE_FAST               1 (shared)
+
+125           LOAD_FAST_BORROW         0 (ld_headers)
+              GET_ITER
+      L1:     FOR_ITER                48 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (line, _)
+
+128           LOAD_CONST               1 ('[')
+              LOAD_FAST_BORROW         2 (line)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           14 (to L1)
+
+130   L2:     LOAD_FAST_BORROW         1 (shared)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 34 (line, line)
+              LOAD_ATTR                3 (index + NULL|self)
+              LOAD_CONST               1 ('[')
+              CALL                     1
+              LOAD_CONST               2 (-1)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           50 (to L1)
+
+125   L3:     END_FOR
+              POP_ITER
+
+131           LOAD_FAST_BORROW         1 (shared)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = get_one_match (file: ctypes\_aix.py) ---
+
+  --           MAKE_CELL                0 (expr)
+
+ 133           RESUME                   0
+
+ 139           LOAD_CONST               1 ('\\[(')
+               LOAD_DEREF               0 (expr)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (')\\]')
+               BUILD_STRING             3
+               STORE_DEREF              0 (expr)
+
+ 140           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_GLOBAL              3 (filter + NULL)
+               LOAD_CONST               3 (None)
+               LOAD_FAST_BORROW         0 (expr)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object <genexpr> at 0x7987c95d9f10, file "ctypes\_aix.py", line 140>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         1 (lines)
+               GET_ITER
+               CALL                     0
+               CALL                     2
+               CALL                     1
+               STORE_FAST               2 (matches)
+
+ 141           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         2 (matches)
+               CALL                     1
+               LOAD_SMALL_INT           1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       25 (to L1)
+               NOT_TAKEN
+
+ 142           LOAD_FAST_BORROW         2 (matches)
+               LOAD_SMALL_INT           0
+               BINARY_OP               26 ([])
+               LOAD_ATTR                7 (group + NULL|self)
+               LOAD_SMALL_INT           1
+               CALL                     1
+               RETURN_VALUE
+
+ 144   L1:     LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c95d9f10, file "ctypes\_aix.py", line 140>:
+  --           COPY_FREE_VARS           1
+
+ 140           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                28 (to L3)
+               STORE_FAST               1 (line)
+               LOAD_GLOBAL              0 (re)
+               LOAD_ATTR                2 (search)
+               PUSH_NULL
+               LOAD_DEREF               2 (expr)
+               LOAD_FAST_BORROW         1 (line)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           30 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[14] = get_legacy (file: ctypes\_aix.py) ---
+
+147           RESUME                   0
+
+154           LOAD_GLOBAL              0 (AIX_ABI)
+              LOAD_SMALL_INT          64
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       27 (to L2)
+              NOT_TAKEN
+
+156           LOAD_CONST               1 ('shr4?_?64\\.o')
+              STORE_FAST               1 (expr)
+
+157           LOAD_GLOBAL              3 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (expr, members)
+              CALL                     2
+              STORE_FAST               2 (member)
+
+158           LOAD_FAST_BORROW         2 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+159           LOAD_FAST_BORROW         2 (member)
+              RETURN_VALUE
+
+158   L1:     NOP
+
+168           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+164   L2:     LOAD_CONST               3 (('shr.o', 'shr4.o'))
+              GET_ITER
+      L3:     FOR_ITER                47 (to L5)
+              STORE_FAST               3 (name)
+
+165           LOAD_GLOBAL              3 (get_one_match + NULL)
+              LOAD_GLOBAL              4 (re)
+              LOAD_ATTR                6 (escape)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (name)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (members)
+              CALL                     2
+              STORE_FAST               2 (member)
+
+166           LOAD_FAST_BORROW         2 (member)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           45 (to L3)
+
+167   L4:     LOAD_FAST_BORROW         2 (member)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+164   L5:     END_FOR
+              POP_ITER
+
+168           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = get_version (file: ctypes\_aix.py) ---
+
+170           RESUME                   0
+
+196           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\\.so\\.[0-9]+[0-9.]*')
+              BUILD_STRING             3
+
+197           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('_?64\\.so\\.[0-9]+[0-9.]*')
+              BUILD_STRING             3
+
+196           BUILD_LIST               2
+              STORE_FAST               2 (exprs)
+
+198           LOAD_FAST_BORROW         2 (exprs)
+              GET_ITER
+      L1:     FOR_ITER               100 (to L6)
+              STORE_FAST               3 (expr)
+
+199           BUILD_LIST               0
+              STORE_FAST               4 (versions)
+
+200           LOAD_FAST_BORROW         1 (members)
+              GET_ITER
+      L2:     FOR_ITER                67 (to L4)
+              STORE_FAST               5 (line)
+
+201           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (search)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 53 (expr, line)
+              CALL                     2
+              STORE_FAST               6 (m)
+
+202           LOAD_FAST_BORROW         6 (m)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L2)
+
+203   L3:     LOAD_FAST_BORROW         4 (versions)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_BORROW         6 (m)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_SMALL_INT           0
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           69 (to L2)
+
+200   L4:     END_FOR
+              POP_ITER
+
+204           LOAD_FAST_BORROW         4 (versions)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           88 (to L1)
+
+205   L5:     LOAD_GLOBAL              9 (_last_version + NULL)
+              LOAD_FAST_BORROW         4 (versions)
+              LOAD_CONST               4 ('.')
+              CALL                     2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+198   L6:     END_FOR
+              POP_ITER
+
+206           LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = get_member (file: ctypes\_aix.py) ---
+
+208           RESUME                   0
+
+218           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\\.so')
+              BUILD_STRING             3
+              STORE_FAST               2 (expr)
+
+219           LOAD_GLOBAL              1 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (expr, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+220           LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+221           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+222   L1:     LOAD_GLOBAL              2 (AIX_ABI)
+              LOAD_SMALL_INT          64
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L2)
+              NOT_TAKEN
+
+223           LOAD_CONST               1 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('64\\.so')
+              BUILD_STRING             3
+              STORE_FAST               2 (expr)
+
+224           LOAD_GLOBAL              1 (get_one_match + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (expr, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+225   L2:     LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+226           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+230   L3:     LOAD_GLOBAL              5 (get_version + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, members)
+              CALL                     2
+              STORE_FAST               3 (member)
+
+231           LOAD_FAST_BORROW         3 (member)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L4)
+              NOT_TAKEN
+
+232           LOAD_FAST_BORROW         3 (member)
+              RETURN_VALUE
+
+234   L4:     LOAD_GLOBAL              7 (get_legacy + NULL)
+              LOAD_FAST_BORROW         1 (members)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = get_libpaths (file: ctypes\_aix.py) ---
+
+236           RESUME                   0
+
+246           LOAD_GLOBAL              0 (environ)
+              LOAD_ATTR                2 (get)
+              PUSH_NULL
+              LOAD_CONST               1 ('LD_LIBRARY_PATH')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+247           LOAD_FAST_BORROW         0 (libpaths)
+              POP_JUMP_IF_NOT_NONE    23 (to L1)
+              NOT_TAKEN
+
+248           LOAD_GLOBAL              0 (environ)
+              LOAD_ATTR                2 (get)
+              PUSH_NULL
+              LOAD_CONST               2 ('LIBPATH')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+249   L1:     LOAD_FAST_BORROW         0 (libpaths)
+              POP_JUMP_IF_NOT_NONE     4 (to L2)
+              NOT_TAKEN
+
+250           BUILD_LIST               0
+              STORE_FAST               0 (libpaths)
+              JUMP_FORWARD            17 (to L3)
+
+252   L2:     LOAD_FAST_BORROW         0 (libpaths)
+              LOAD_ATTR                5 (split + NULL|self)
+              LOAD_CONST               3 (':')
+              CALL                     1
+              STORE_FAST               0 (libpaths)
+
+253   L3:     LOAD_GLOBAL              7 (get_ld_headers + NULL)
+              LOAD_GLOBAL              8 (executable)
+              CALL                     1
+              STORE_FAST               1 (objects)
+
+254           LOAD_FAST_BORROW         1 (objects)
+              GET_ITER
+      L4:     FOR_ITER                79 (to L8)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (_, lines)
+
+255           LOAD_FAST_BORROW         3 (lines)
+              GET_ITER
+      L5:     FOR_ITER                68 (to L7)
+              STORE_FAST               4 (line)
+
+257           LOAD_FAST_BORROW         4 (line)
+              LOAD_ATTR                5 (split + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              STORE_FAST               5 (path)
+
+258           LOAD_CONST               4 ('/')
+              LOAD_FAST_BORROW         5 (path)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_TRUE         3 (to L6)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L5)
+
+259   L6:     LOAD_FAST_BORROW         0 (libpaths)
+              LOAD_ATTR               11 (extend + NULL|self)
+              LOAD_FAST_BORROW         5 (path)
+              LOAD_ATTR                4 (split)
+              PUSH_NULL
+              LOAD_CONST               3 (':')
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           70 (to L5)
+
+255   L7:     END_FOR
+              POP_ITER
+              JUMP_BACKWARD           81 (to L4)
+
+254   L8:     END_FOR
+              POP_ITER
+
+260           LOAD_FAST_BORROW         0 (libpaths)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = find_shared (file: ctypes\_aix.py) ---
+
+262           RESUME                   0
+
+270           LOAD_FAST_BORROW         0 (paths)
+              GET_ITER
+      L1:     FOR_ITER               133 (to L5)
+              STORE_FAST               2 (dir)
+
+272           LOAD_FAST_BORROW         2 (dir)
+              LOAD_CONST               1 ('/lib')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+273           JUMP_BACKWARD           12 (to L1)
+
+276   L2:     LOAD_CONST               2 ('lib')
+              LOAD_FAST_BORROW         1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('.a')
+              BUILD_STRING             3
+              STORE_FAST               3 (base)
+
+277           LOAD_GLOBAL              0 (path)
+              LOAD_ATTR                2 (join)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (dir, base)
+              CALL                     2
+              STORE_FAST               4 (archive)
+
+278           LOAD_GLOBAL              0 (path)
+              LOAD_ATTR                4 (exists)
+              PUSH_NULL
+              LOAD_FAST_BORROW         4 (archive)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+              NOT_TAKEN
+              JUMP_BACKWARD           70 (to L1)
+
+279   L3:     LOAD_GLOBAL              7 (get_shared + NULL)
+              LOAD_GLOBAL              9 (get_ld_headers + NULL)
+              LOAD_FAST_BORROW         4 (archive)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               5 (members)
+
+280           LOAD_GLOBAL             11 (get_member + NULL)
+              LOAD_GLOBAL             12 (re)
+              LOAD_ATTR               14 (escape)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (name)
+              CALL                     1
+              LOAD_FAST_BORROW         5 (members)
+              CALL                     2
+              STORE_FAST               6 (member)
+
+281           LOAD_FAST_BORROW         6 (member)
+              POP_JUMP_IF_NONE         6 (to L4)
+              NOT_TAKEN
+
+282           LOAD_FAST_BORROW_LOAD_FAST_BORROW 54 (base, member)
+              BUILD_TUPLE              2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+284   L4:     LOAD_CONST               4 ((None, None))
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+270   L5:     END_FOR
+              POP_ITER
+
+285           LOAD_CONST               4 ((None, None))
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = find_library (file: ctypes\_aix.py) ---
+
+287           RESUME                   0
+
+304           LOAD_GLOBAL              1 (get_libpaths + NULL)
+              CALL                     0
+              STORE_FAST               1 (libpaths)
+
+305           LOAD_GLOBAL              3 (find_shared + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (libpaths, name)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (base, member)
+
+306           LOAD_FAST_BORROW         2 (base)
+              POP_JUMP_IF_NONE         9 (to L1)
+              NOT_TAKEN
+
+307           LOAD_FAST_BORROW         2 (base)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('(')
+              LOAD_FAST_BORROW         3 (member)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+318   L1:     LOAD_CONST               4 ('lib')
+              LOAD_FAST_BORROW         0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('.so')
+              BUILD_STRING             3
+              STORE_FAST               4 (soname)
+
+319           LOAD_FAST_BORROW         1 (libpaths)
+              GET_ITER
+      L2:     FOR_ITER                66 (to L5)
+              STORE_FAST               5 (dir)
+
+321           LOAD_FAST_BORROW         5 (dir)
+              LOAD_CONST               6 ('/lib')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+              NOT_TAKEN
+
+322           JUMP_BACKWARD           12 (to L2)
+
+323   L3:     LOAD_GLOBAL              4 (path)
+              LOAD_ATTR                6 (join)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (dir, soname)
+              CALL                     2
+              STORE_FAST               6 (shlib)
+
+324           LOAD_GLOBAL              4 (path)
+              LOAD_ATTR                8 (exists)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (shlib)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+              NOT_TAKEN
+              JUMP_BACKWARD           64 (to L2)
+
+325   L4:     LOAD_FAST_BORROW         4 (soname)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+319   L5:     END_FOR
+              POP_ITER
+
+327           LOAD_CONST               1 (None)
+              RETURN_VALUE

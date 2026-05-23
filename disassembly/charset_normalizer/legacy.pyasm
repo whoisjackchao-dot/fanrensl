@@ -1,0 +1,614 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/charset_normalizer/legacy.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: charset_normalizer\legacy.py
+
+# Constants:
+#   0: 0
+#   1: ('annotations',)
+#   2: ('TYPE_CHECKING', 'Any')
+#   3: ('warn',)
+#   4: ('from_bytes',)
+#   5: ('CHARDET_CORRESPONDENCE', 'TOO_SMALL_SEQUENCE')
+#   6: ('TypedDict',)
+#   7: <code object ResultDict at 0x7987c942d8a0, file "charset_normalizer\legacy.py", line 13>
+#   8: 'ResultDict'
+#   9: <code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\legacy.py", line 19>
+#   10: <code object detect at 0x128db760, file "charset_normalizer\legacy.py", line 19>
+#   11: None
+#   12: (False,)
+
+# Names:
+#   0: __future__
+#   1: annotations
+#   2: typing
+#   3: TYPE_CHECKING
+#   4: Any
+#   5: warnings
+#   6: warn
+#   7: api
+#   8: from_bytes
+#   9: constant
+#   10: CHARDET_CORRESPONDENCE
+#   11: TOO_SMALL_SEQUENCE
+#   12: typing_extensions
+#   13: TypedDict
+#   14: ResultDict
+#   15: detect
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('TYPE_CHECKING', 'Any'))
+              IMPORT_NAME              2 (typing)
+              IMPORT_FROM              3 (TYPE_CHECKING)
+              STORE_NAME               3 (TYPE_CHECKING)
+              IMPORT_FROM              4 (Any)
+              STORE_NAME               4 (Any)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('warn',))
+              IMPORT_NAME              5 (warnings)
+              IMPORT_FROM              6 (warn)
+              STORE_NAME               6 (warn)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('from_bytes',))
+              IMPORT_NAME              7 (api)
+              IMPORT_FROM              8 (from_bytes)
+              STORE_NAME               8 (from_bytes)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('CHARDET_CORRESPONDENCE', 'TOO_SMALL_SEQUENCE'))
+              IMPORT_NAME              9 (constant)
+              IMPORT_FROM             10 (CHARDET_CORRESPONDENCE)
+              STORE_NAME              10 (CHARDET_CORRESPONDENCE)
+              IMPORT_FROM             11 (TOO_SMALL_SEQUENCE)
+              STORE_NAME              11 (TOO_SMALL_SEQUENCE)
+              POP_TOP
+
+ 10           LOAD_NAME                3 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (('TypedDict',))
+              IMPORT_NAME             12 (typing_extensions)
+              IMPORT_FROM             13 (TypedDict)
+              STORE_NAME              13 (TypedDict)
+              POP_TOP
+
+ 13           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object ResultDict at 0x7987c942d8a0, file "charset_normalizer\legacy.py", line 13>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('ResultDict')
+              LOAD_NAME               13 (TypedDict)
+              CALL                     3
+              STORE_NAME              14 (ResultDict)
+
+ 19   L1:     LOAD_CONST              12 ((False,))
+              LOAD_CONST               9 (<code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\legacy.py", line 19>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 (<code object detect at 0x128db760, file "charset_normalizer\legacy.py", line 19>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (detect)
+              LOAD_CONST              11 (None)
+              RETURN_VALUE
+
+Disassembly of <code object ResultDict at 0x7987c942d8a0, file "charset_normalizer\legacy.py", line 13>:
+ 13           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ResultDict')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          13
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 14           LOAD_CONST               1 ('str | None')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               2 ('encoding')
+              STORE_SUBSCR
+
+ 15           LOAD_CONST               3 ('str')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('language')
+              STORE_SUBSCR
+
+ 16           LOAD_CONST               5 ('float | None')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               6 ('confidence')
+              STORE_SUBSCR
+              LOAD_CONST               7 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "charset_normalizer\legacy.py", line 19>:
+ 19           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('byte_str')
+
+ 20           LOAD_CONST               2 ('bytes')
+
+ 19           LOAD_CONST               3 ('should_rename_legacy')
+
+ 20           LOAD_CONST               4 ('bool')
+
+ 19           LOAD_CONST               5 ('kwargs')
+
+ 20           LOAD_CONST               6 ('Any')
+
+ 19           LOAD_CONST               7 ('return')
+
+ 21           LOAD_CONST               8 ('ResultDict')
+
+ 19           BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object detect at 0x128db760, file "charset_normalizer\legacy.py", line 19>:
+ 19            RESUME                   0
+
+ 33            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         2 (kwargs)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       54 (to L1)
+               NOT_TAKEN
+
+ 34            LOAD_GLOBAL              3 (warn + NULL)
+
+ 35            LOAD_CONST               1 ("charset-normalizer disregard arguments '")
+               LOAD_CONST               2 (',')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_GLOBAL              7 (list + NULL)
+               LOAD_FAST_BORROW         2 (kwargs)
+               LOAD_ATTR                9 (keys + NULL|self)
+               CALL                     0
+               CALL                     1
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ("' in legacy function detect()")
+               BUILD_STRING             3
+
+ 34            CALL                     1
+               POP_TOP
+
+ 38    L1:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               LOAD_GLOBAL             12 (bytearray)
+               LOAD_GLOBAL             14 (bytes)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        24 (to L2)
+               NOT_TAKEN
+
+ 39            LOAD_GLOBAL             17 (TypeError + NULL)
+
+ 40            LOAD_CONST               4 ('Expected object of type bytes or bytearray, got: ')
+               LOAD_GLOBAL             19 (type + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+ 39            CALL                     1
+               RAISE_VARARGS            1
+
+ 43    L2:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               LOAD_GLOBAL             12 (bytearray)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+ 44            LOAD_GLOBAL             15 (bytes + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               STORE_FAST               0 (byte_str)
+
+ 46    L3:     LOAD_GLOBAL             21 (from_bytes + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               LOAD_ATTR               23 (best + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (r)
+
+ 48            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        13 (to L4)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               24 (encoding)
+               JUMP_FORWARD             1 (to L5)
+       L4:     LOAD_CONST               5 (None)
+       L5:     STORE_FAST               4 (encoding)
+
+ 49            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        30 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               26 (language)
+               LOAD_CONST               6 ('Unknown')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       13 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               26 (language)
+               JUMP_FORWARD             1 (to L7)
+       L6:     LOAD_CONST               7 ('')
+       L7:     STORE_FAST               5 (language)
+
+ 50            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        20 (to L8)
+               NOT_TAKEN
+               LOAD_CONST               8 (1.0)
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               28 (chaos)
+               BINARY_OP               10 (-)
+               JUMP_FORWARD             1 (to L9)
+       L8:     LOAD_CONST               5 (None)
+       L9:     STORE_FAST               6 (confidence)
+
+ 56            LOAD_FAST_BORROW         6 (confidence)
+               POP_JUMP_IF_NONE        60 (to L10)
+               NOT_TAKEN
+
+ 57            LOAD_FAST_BORROW         6 (confidence)
+               LOAD_CONST               9 (0.9)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       53 (to L10)
+               NOT_TAKEN
+
+ 58            LOAD_FAST_BORROW         4 (encoding)
+
+ 59            LOAD_CONST              17 (frozenset({'ascii', 'utf_8'}))
+
+ 58            CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       46 (to L10)
+               NOT_TAKEN
+
+ 63            LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               30 (bom)
+               LOAD_CONST              11 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       30 (to L10)
+               NOT_TAKEN
+
+ 64            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               LOAD_GLOBAL             32 (TOO_SMALL_SEQUENCE)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+
+ 66            LOAD_FAST_BORROW         6 (confidence)
+               LOAD_CONST              12 (0.2)
+               BINARY_OP               23 (-=)
+               STORE_FAST               6 (confidence)
+
+ 70   L10:     LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        35 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (encoding)
+               LOAD_CONST              10 ('utf_8')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       28 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               30 (bom)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+
+ 71            LOAD_FAST_BORROW         4 (encoding)
+               LOAD_CONST              13 ('_sig')
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (encoding)
+
+ 73   L11:     LOAD_FAST_BORROW         1 (should_rename_legacy)
+               LOAD_CONST              11 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       25 (to L12)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (encoding)
+               LOAD_GLOBAL             34 (CHARDET_CORRESPONDENCE)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       14 (to L12)
+               NOT_TAKEN
+
+ 74            LOAD_GLOBAL             34 (CHARDET_CORRESPONDENCE)
+               LOAD_FAST_BORROW         4 (encoding)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (encoding)
+
+ 77   L12:     LOAD_CONST              14 ('encoding')
+               LOAD_FAST_BORROW         4 (encoding)
+
+ 78            LOAD_CONST              15 ('language')
+               LOAD_FAST_BORROW         5 (language)
+
+ 79            LOAD_CONST              16 ('confidence')
+               LOAD_FAST_BORROW         6 (confidence)
+
+ 76            BUILD_MAP                3
+               RETURN_VALUE
+
+
+# --- Nested code: const[7] = ResultDict (file: charset_normalizer\legacy.py) ---
+
+ 13           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ResultDict')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          13
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 14           LOAD_CONST               1 ('str | None')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               2 ('encoding')
+              STORE_SUBSCR
+
+ 15           LOAD_CONST               3 ('str')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('language')
+              STORE_SUBSCR
+
+ 16           LOAD_CONST               5 ('float | None')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               6 ('confidence')
+              STORE_SUBSCR
+              LOAD_CONST               7 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = __annotate__ (file: charset_normalizer\legacy.py) ---
+
+ 19           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('byte_str')
+
+ 20           LOAD_CONST               2 ('bytes')
+
+ 19           LOAD_CONST               3 ('should_rename_legacy')
+
+ 20           LOAD_CONST               4 ('bool')
+
+ 19           LOAD_CONST               5 ('kwargs')
+
+ 20           LOAD_CONST               6 ('Any')
+
+ 19           LOAD_CONST               7 ('return')
+
+ 21           LOAD_CONST               8 ('ResultDict')
+
+ 19           BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = detect (file: charset_normalizer\legacy.py) ---
+
+ 19            RESUME                   0
+
+ 33            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         2 (kwargs)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       54 (to L1)
+               NOT_TAKEN
+
+ 34            LOAD_GLOBAL              3 (warn + NULL)
+
+ 35            LOAD_CONST               1 ("charset-normalizer disregard arguments '")
+               LOAD_CONST               2 (',')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_GLOBAL              7 (list + NULL)
+               LOAD_FAST_BORROW         2 (kwargs)
+               LOAD_ATTR                9 (keys + NULL|self)
+               CALL                     0
+               CALL                     1
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ("' in legacy function detect()")
+               BUILD_STRING             3
+
+ 34            CALL                     1
+               POP_TOP
+
+ 38    L1:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               LOAD_GLOBAL             12 (bytearray)
+               LOAD_GLOBAL             14 (bytes)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        24 (to L2)
+               NOT_TAKEN
+
+ 39            LOAD_GLOBAL             17 (TypeError + NULL)
+
+ 40            LOAD_CONST               4 ('Expected object of type bytes or bytearray, got: ')
+               LOAD_GLOBAL             19 (type + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+ 39            CALL                     1
+               RAISE_VARARGS            1
+
+ 43    L2:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               LOAD_GLOBAL             12 (bytearray)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L3)
+               NOT_TAKEN
+
+ 44            LOAD_GLOBAL             15 (bytes + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               STORE_FAST               0 (byte_str)
+
+ 46    L3:     LOAD_GLOBAL             21 (from_bytes + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               LOAD_ATTR               23 (best + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (r)
+
+ 48            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        13 (to L4)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               24 (encoding)
+               JUMP_FORWARD             1 (to L5)
+       L4:     LOAD_CONST               5 (None)
+       L5:     STORE_FAST               4 (encoding)
+
+ 49            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        30 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               26 (language)
+               LOAD_CONST               6 ('Unknown')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       13 (to L6)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               26 (language)
+               JUMP_FORWARD             1 (to L7)
+       L6:     LOAD_CONST               7 ('')
+       L7:     STORE_FAST               5 (language)
+
+ 50            LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        20 (to L8)
+               NOT_TAKEN
+               LOAD_CONST               8 (1.0)
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               28 (chaos)
+               BINARY_OP               10 (-)
+               JUMP_FORWARD             1 (to L9)
+       L8:     LOAD_CONST               5 (None)
+       L9:     STORE_FAST               6 (confidence)
+
+ 56            LOAD_FAST_BORROW         6 (confidence)
+               POP_JUMP_IF_NONE        60 (to L10)
+               NOT_TAKEN
+
+ 57            LOAD_FAST_BORROW         6 (confidence)
+               LOAD_CONST               9 (0.9)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       53 (to L10)
+               NOT_TAKEN
+
+ 58            LOAD_FAST_BORROW         4 (encoding)
+
+ 59            LOAD_CONST              17 (frozenset({'ascii', 'utf_8'}))
+
+ 58            CONTAINS_OP              1 (not in)
+               POP_JUMP_IF_FALSE       46 (to L10)
+               NOT_TAKEN
+
+ 63            LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               30 (bom)
+               LOAD_CONST              11 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       30 (to L10)
+               NOT_TAKEN
+
+ 64            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST_BORROW         0 (byte_str)
+               CALL                     1
+               LOAD_GLOBAL             32 (TOO_SMALL_SEQUENCE)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+
+ 66            LOAD_FAST_BORROW         6 (confidence)
+               LOAD_CONST              12 (0.2)
+               BINARY_OP               23 (-=)
+               STORE_FAST               6 (confidence)
+
+ 70   L10:     LOAD_FAST_BORROW         3 (r)
+               POP_JUMP_IF_NONE        35 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (encoding)
+               LOAD_CONST              10 ('utf_8')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       28 (to L11)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         3 (r)
+               LOAD_ATTR               30 (bom)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+
+ 71            LOAD_FAST_BORROW         4 (encoding)
+               LOAD_CONST              13 ('_sig')
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (encoding)
+
+ 73   L11:     LOAD_FAST_BORROW         1 (should_rename_legacy)
+               LOAD_CONST              11 (False)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       25 (to L12)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         4 (encoding)
+               LOAD_GLOBAL             34 (CHARDET_CORRESPONDENCE)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       14 (to L12)
+               NOT_TAKEN
+
+ 74            LOAD_GLOBAL             34 (CHARDET_CORRESPONDENCE)
+               LOAD_FAST_BORROW         4 (encoding)
+               BINARY_OP               26 ([])
+               STORE_FAST               4 (encoding)
+
+ 77   L12:     LOAD_CONST              14 ('encoding')
+               LOAD_FAST_BORROW         4 (encoding)
+
+ 78            LOAD_CONST              15 ('language')
+               LOAD_FAST_BORROW         5 (language)
+
+ 79            LOAD_CONST              16 ('confidence')
+               LOAD_FAST_BORROW         6 (confidence)
+
+ 76            BUILD_MAP                3
+               RETURN_VALUE

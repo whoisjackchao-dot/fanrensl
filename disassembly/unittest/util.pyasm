@@ -1,0 +1,1953 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/unittest/util.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:55:00 2026
+# Code object: <module>
+# File: unittest\util.py
+
+# Constants:
+#   0: 'Various utility functions.'
+#   1: ('namedtuple', 'Counter')
+#   2: ('commonprefix',)
+#   3: True
+#   4: <code object _shorten at 0x7987c98fdbb0, file "unittest\util.py", line 18>
+#   5: <code object _common_shorten_repr at 0x128d0a10, file "unittest\util.py", line 24>
+#   6: <code object safe_repr at 0x7987c98fa250, file "unittest\util.py", line 45>
+#   7: <code object strclass at 0x7987c95cf330, file "unittest\util.py", line 54>
+#   8: <code object sorted_list_difference at 0x128d2ed0, file "unittest\util.py", line 57>
+#   9: <code object unorderable_list_difference at 0x7987c99437b0, file "unittest\util.py", line 98>
+#   10: <code object three_way_cmp at 0x7987c94866a0, file "unittest\util.py", line 115>
+#   11: 'Mismatch'
+#   12: 'actual expected value'
+#   13: <code object _count_diff_all_purpose at 0x128f2120, file "unittest\util.py", line 121>
+#   14: <code object _count_diff_hashable at 0x128e5ff0, file "unittest\util.py", line 156>
+#   15: None
+#   16: (False,)
+
+# Names:
+#   0: __doc__
+#   1: collections
+#   2: namedtuple
+#   3: Counter
+#   4: os.path
+#   5: commonprefix
+#   6: __unittest
+#   7: _MAX_LENGTH
+#   8: _PLACEHOLDER_LEN
+#   9: _MIN_BEGIN_LEN
+#   10: _MIN_END_LEN
+#   11: _MIN_COMMON_LEN
+#   12: _MIN_DIFF_LEN
+#   13: _shorten
+#   14: _common_shorten_repr
+#   15: safe_repr
+#   16: strclass
+#   17: sorted_list_difference
+#   18: unorderable_list_difference
+#   19: three_way_cmp
+#   20: _Mismatch
+#   21: _count_diff_all_purpose
+#   22: _count_diff_hashable
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Various utility functions.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('namedtuple', 'Counter'))
+              IMPORT_NAME              1 (collections)
+              IMPORT_FROM              2 (namedtuple)
+              STORE_NAME               2 (namedtuple)
+              IMPORT_FROM              3 (Counter)
+              STORE_NAME               3 (Counter)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('commonprefix',))
+              IMPORT_NAME              4 (os.path)
+              IMPORT_FROM              5 (commonprefix)
+              STORE_NAME               5 (commonprefix)
+              POP_TOP
+
+  6           LOAD_CONST               3 (True)
+              STORE_NAME               6 (__unittest)
+
+  8           LOAD_SMALL_INT          80
+              STORE_NAME               7 (_MAX_LENGTH)
+
+  9           LOAD_SMALL_INT          12
+              STORE_NAME               8 (_PLACEHOLDER_LEN)
+
+ 10           LOAD_SMALL_INT           5
+              STORE_NAME               9 (_MIN_BEGIN_LEN)
+
+ 11           LOAD_SMALL_INT           5
+              STORE_NAME              10 (_MIN_END_LEN)
+
+ 12           LOAD_SMALL_INT           5
+              STORE_NAME              11 (_MIN_COMMON_LEN)
+
+ 13           LOAD_NAME                7 (_MAX_LENGTH)
+
+ 14           LOAD_NAME                9 (_MIN_BEGIN_LEN)
+              LOAD_NAME                8 (_PLACEHOLDER_LEN)
+              BINARY_OP                0 (+)
+              LOAD_NAME               11 (_MIN_COMMON_LEN)
+              BINARY_OP                0 (+)
+
+ 15           LOAD_NAME                8 (_PLACEHOLDER_LEN)
+
+ 14           BINARY_OP                0 (+)
+
+ 15           LOAD_NAME               10 (_MIN_END_LEN)
+
+ 14           BINARY_OP                0 (+)
+
+ 13           BINARY_OP               10 (-)
+              STORE_NAME              12 (_MIN_DIFF_LEN)
+
+ 16           LOAD_NAME               12 (_MIN_DIFF_LEN)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+ 18   L1:     LOAD_CONST               4 (<code object _shorten at 0x7987c98fdbb0, file "unittest\util.py", line 18>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_shorten)
+
+ 24           LOAD_CONST               5 (<code object _common_shorten_repr at 0x128d0a10, file "unittest\util.py", line 24>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_common_shorten_repr)
+
+ 45           LOAD_CONST              16 ((False,))
+              LOAD_CONST               6 (<code object safe_repr at 0x7987c98fa250, file "unittest\util.py", line 45>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (safe_repr)
+
+ 54           LOAD_CONST               7 (<code object strclass at 0x7987c95cf330, file "unittest\util.py", line 54>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (strclass)
+
+ 57           LOAD_CONST               8 (<code object sorted_list_difference at 0x128d2ed0, file "unittest\util.py", line 57>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (sorted_list_difference)
+
+ 98           LOAD_CONST               9 (<code object unorderable_list_difference at 0x7987c99437b0, file "unittest\util.py", line 98>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (unorderable_list_difference)
+
+115           LOAD_CONST              10 (<code object three_way_cmp at 0x7987c94866a0, file "unittest\util.py", line 115>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (three_way_cmp)
+
+119           LOAD_NAME                2 (namedtuple)
+              PUSH_NULL
+              LOAD_CONST              11 ('Mismatch')
+              LOAD_CONST              12 ('actual expected value')
+              CALL                     2
+              STORE_NAME              20 (_Mismatch)
+
+121           LOAD_CONST              13 (<code object _count_diff_all_purpose at 0x128f2120, file "unittest\util.py", line 121>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (_count_diff_all_purpose)
+
+156           LOAD_CONST              14 (<code object _count_diff_hashable at 0x128e5ff0, file "unittest\util.py", line 156>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (_count_diff_hashable)
+              LOAD_CONST              15 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _shorten at 0x7987c98fdbb0, file "unittest\util.py", line 18>:
+ 18           RESUME                   0
+
+ 19           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (prefixlen)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         2 (suffixlen)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (skip)
+
+ 20           LOAD_FAST_BORROW         3 (skip)
+              LOAD_GLOBAL              2 (_PLACEHOLDER_LEN)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       34 (to L1)
+              NOT_TAKEN
+
+ 21           LOAD_CONST               0 ('%s[%d chars]%s')
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (prefixlen)
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (skip, s)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (suffixlen)
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              BUILD_TUPLE              3
+              BINARY_OP                6 (%)
+              STORE_FAST               0 (s)
+
+ 22   L1:     LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE
+
+Disassembly of <code object _common_shorten_repr at 0x128d0a10, file "unittest\util.py", line 24>:
+  --           MAKE_CELL                3 (prefix)
+               MAKE_CELL                4 (prefixlen)
+
+  24           RESUME                   0
+
+  25           LOAD_GLOBAL              1 (tuple + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              4 (safe_repr)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               0 (args)
+
+  26           LOAD_GLOBAL              7 (max + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              8 (len)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               1 (maxlen)
+
+  27           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+  28           LOAD_FAST_BORROW         0 (args)
+               RETURN_VALUE
+
+  30   L1:     LOAD_GLOBAL             13 (commonprefix + NULL)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     1
+               STORE_DEREF              3 (prefix)
+
+  31           LOAD_GLOBAL              9 (len + NULL)
+               LOAD_DEREF               3 (prefix)
+               CALL                     1
+               STORE_DEREF              4 (prefixlen)
+
+  33           LOAD_GLOBAL             10 (_MAX_LENGTH)
+
+  34           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_DEREF               4 (prefixlen)
+               BINARY_OP               10 (-)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             16 (_PLACEHOLDER_LEN)
+               BINARY_OP                0 (+)
+
+  33           BINARY_OP               10 (-)
+               STORE_FAST               2 (common_len)
+
+  35           LOAD_FAST_BORROW         2 (common_len)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      123 (to L6)
+               NOT_TAKEN
+
+  36           LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_GLOBAL             16 (_PLACEHOLDER_LEN)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               BINARY_OP                0 (+)
+
+  37           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_DEREF               4 (prefixlen)
+               BINARY_OP               10 (-)
+
+  36           BINARY_OP                0 (+)
+
+  37           LOAD_GLOBAL             10 (_MAX_LENGTH)
+
+  36           COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+  38   L2:     LOAD_GLOBAL             21 (_shorten + NULL)
+               LOAD_DEREF               3 (prefix)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_FAST_BORROW         2 (common_len)
+               CALL                     3
+               STORE_DEREF              3 (prefix)
+
+  39           LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       24 (to L5)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+               CALL                     0
+       L3:     FOR_ITER                 3 (to L4)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L3)
+       L4:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               RETURN_VALUE
+       L5:     PUSH_NULL
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+  41   L6:     LOAD_GLOBAL             21 (_shorten + NULL)
+               LOAD_DEREF               3 (prefix)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               CALL                     3
+               STORE_DEREF              3 (prefix)
+
+  42           LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       24 (to L9)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  43           LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+
+  42           CALL                     0
+       L7:     FOR_ITER                 3 (to L8)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L7)
+       L8:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               RETURN_VALUE
+       L9:     PUSH_NULL
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  43           LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+
+  42           CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>:
+  --           COPY_FREE_VARS           2
+
+  39           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                17 (to L3)
+               STORE_FAST               1 (s)
+               LOAD_DEREF               2 (prefix)
+               LOAD_FAST_BORROW         1 (s)
+               LOAD_DEREF               3 (prefixlen)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           19 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>:
+  --           COPY_FREE_VARS           2
+
+  42           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  43   L2:     FOR_ITER                36 (to L3)
+               STORE_FAST               1 (s)
+
+  42           LOAD_DEREF               2 (prefix)
+               LOAD_GLOBAL              1 (_shorten + NULL)
+               LOAD_FAST_BORROW         1 (s)
+               LOAD_DEREF               3 (prefixlen)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_GLOBAL              2 (_MIN_DIFF_LEN)
+               LOAD_GLOBAL              4 (_MIN_END_LEN)
+               CALL                     3
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           38 (to L2)
+
+  43   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object safe_repr at 0x7987c98fa250, file "unittest\util.py", line 45>:
+  45           RESUME                   0
+
+  46           NOP
+
+  47   L1:     LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         0 (obj)
+               CALL                     1
+               STORE_FAST               2 (result)
+
+  50   L2:     LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST_BORROW         2 (result)
+               CALL                     1
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+  51   L3:     LOAD_FAST_BORROW         2 (result)
+               RETURN_VALUE
+
+  52   L4:     LOAD_FAST_BORROW         2 (result)
+               LOAD_CONST               0 (None)
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               BINARY_SLICE
+               LOAD_CONST               1 (' [truncated]...')
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+  48           LOAD_GLOBAL              2 (Exception)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+  49           LOAD_GLOBAL              4 (object)
+               LOAD_ATTR                7 (__repr__ + NULL|self)
+               LOAD_FAST                0 (obj)
+               CALL                     1
+               STORE_FAST               2 (result)
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 80 (to L2)
+
+  48   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object strclass at 0x7987c95cf330, file "unittest\util.py", line 54>:
+ 54           RESUME                   0
+
+ 55           LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                0 (__module__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('.')
+              LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                2 (__qualname__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object sorted_list_difference at 0x128d2ed0, file "unittest\util.py", line 57>:
+  57            RESUME                   0
+
+  65            LOAD_SMALL_INT           0
+                COPY                     1
+                STORE_FAST_STORE_FAST   35 (i, j)
+
+  66            BUILD_LIST               0
+                STORE_FAST               4 (missing)
+
+  67            BUILD_LIST               0
+                STORE_FAST               5 (unexpected)
+
+  68    L1:     NOP
+
+  69            NOP
+
+  70    L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                STORE_FAST               6 (e)
+
+  71            LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                STORE_FAST               7 (a)
+
+  72            LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (e, a)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       53 (to L5)
+                NOT_TAKEN
+
+  73            LOAD_FAST_BORROW         4 (missing)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         6 (e)
+                CALL                     1
+                POP_TOP
+
+  74            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+
+  75    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         6 (e)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L4)
+                NOT_TAKEN
+
+  76            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+                JUMP_BACKWARD           24 (to L3)
+
+  75    L4:     JUMP_BACKWARD           76 (to L1)
+
+  77    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (e, a)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       53 (to L8)
+                NOT_TAKEN
+
+  78            LOAD_FAST_BORROW         5 (unexpected)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         7 (a)
+                CALL                     1
+                POP_TOP
+
+  79            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  80    L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L7)
+                NOT_TAKEN
+
+  81            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L6)
+
+  80    L7:     JUMP_BACKWARD          134 (to L1)
+
+  83    L8:     LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+
+  84    L9:     NOP
+
+  85   L10:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         6 (e)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L11)
+                NOT_TAKEN
+
+  86            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+                JUMP_BACKWARD           24 (to L10)
+
+  85   L11:     NOP
+
+  88   L12:     LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  89   L13:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L14)
+                NOT_TAKEN
+
+  90            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L13)
+
+  89   L14:     JUMP_BACKWARD          204 (to L1)
+
+  --   L15:     PUSH_EXC_INFO
+
+  88            LOAD_FAST                3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  89   L16:     LOAD_FAST_LOAD_FAST     19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST                7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L17)
+                NOT_TAKEN
+
+  90            LOAD_FAST                3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L16)
+
+  89   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+  91            LOAD_GLOBAL              2 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       44 (to L21)
+                NOT_TAKEN
+                POP_TOP
+
+  92            LOAD_FAST                4 (missing)
+                LOAD_ATTR                5 (extend + NULL|self)
+                LOAD_FAST_LOAD_FAST      2 (expected, i)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+  93            LOAD_FAST                5 (unexpected)
+                LOAD_ATTR                5 (extend + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (actual, j)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+  94   L20:     POP_EXCEPT
+
+  95            LOAD_FAST_LOAD_FAST     69 (missing, unexpected)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  91   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L4 -> L19 [0]
+  L5 to L7 -> L19 [0]
+  L8 to L9 -> L19 [0]
+  L10 to L11 -> L15 [0]
+  L12 to L14 -> L19 [0]
+  L15 to L18 -> L18 [1] lasti
+  L18 to L19 -> L19 [0]
+  L19 to L20 -> L22 [1] lasti
+  L21 to L22 -> L22 [1] lasti
+
+Disassembly of <code object unorderable_list_difference at 0x7987c99437b0, file "unittest\util.py", line 98>:
+  98           RESUME                   0
+
+ 104           BUILD_LIST               0
+               STORE_FAST               2 (missing)
+
+ 105   L1:     LOAD_FAST_BORROW         0 (expected)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+ 106           LOAD_FAST_BORROW         0 (expected)
+               LOAD_ATTR                1 (pop + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (item)
+
+ 107           NOP
+
+ 108   L2:     LOAD_FAST_BORROW         1 (actual)
+               LOAD_ATTR                3 (remove + NULL|self)
+               LOAD_FAST_BORROW         3 (item)
+               CALL                     1
+               POP_TOP
+       L3:     JUMP_BACKWARD           44 (to L1)
+
+ 113   L4:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (missing, actual)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+ 109           LOAD_GLOBAL              4 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+ 110           LOAD_FAST                2 (missing)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST                3 (item)
+               CALL                     1
+               POP_TOP
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD           78 (to L1)
+
+ 109   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object three_way_cmp at 0x7987c94866a0, file "unittest\util.py", line 115>:
+115           RESUME                   0
+
+117           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+              COMPARE_OP             132 (>)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+              COMPARE_OP               2 (<)
+              BINARY_OP               10 (-)
+              RETURN_VALUE
+
+Disassembly of <code object _count_diff_all_purpose at 0x128f2120, file "unittest\util.py", line 121>:
+121            RESUME                   0
+
+124            LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         0 (actual)
+               CALL                     1
+               LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         1 (expected)
+               CALL                     1
+               STORE_FAST_STORE_FAST   50 (t, s)
+
+125            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         2 (s)
+               CALL                     1
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               STORE_FAST_STORE_FAST   84 (n, m)
+
+126            LOAD_GLOBAL              5 (object + NULL)
+               CALL                     0
+               STORE_FAST               6 (NULL)
+
+127            BUILD_LIST               0
+               STORE_FAST               7 (result)
+
+128            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         2 (s)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER               139 (to L10)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (i, elem)
+
+129            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (elem, NULL)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+130            JUMP_BACKWARD           12 (to L1)
+
+131    L2:     LOAD_SMALL_INT           0
+               COPY                     1
+               STORE_FAST_STORE_FAST  171 (cnt_s, cnt_t)
+
+132            LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (i, m)
+               CALL                     2
+               GET_ITER
+       L3:     FOR_ITER                31 (to L5)
+               STORE_FAST              12 (j)
+
+133            LOAD_FAST_BORROW_LOAD_FAST_BORROW 44 (s, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           18 (to L3)
+
+134    L4:     LOAD_FAST_BORROW        10 (cnt_s)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              10 (cnt_s)
+
+135            LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (NULL, s)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L3)
+
+132    L5:     END_FOR
+               POP_ITER
+
+136            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               GET_ITER
+       L6:     FOR_ITER                26 (to L8)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  205 (j, other_elem)
+
+137            LOAD_FAST_BORROW_LOAD_FAST_BORROW 217 (other_elem, elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L7)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L6)
+
+138    L7:     LOAD_FAST_BORROW        11 (cnt_t)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              11 (cnt_t)
+
+139            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (NULL, t)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           28 (to L6)
+
+136    L8:     END_FOR
+               POP_ITER
+
+140            LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (cnt_s, cnt_t)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE         3 (to L9)
+               NOT_TAKEN
+               JUMP_BACKWARD          110 (to L1)
+
+141    L9:     LOAD_GLOBAL             11 (_Mismatch + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (cnt_s, cnt_t)
+               LOAD_FAST_BORROW         9 (elem)
+               CALL                     3
+               STORE_FAST              14 (diff)
+
+142            LOAD_FAST_BORROW         7 (result)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_FAST_BORROW        14 (diff)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          141 (to L1)
+
+128   L10:     END_FOR
+               POP_ITER
+
+144            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               GET_ITER
+      L11:     FOR_ITER                89 (to L16)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (i, elem)
+
+145            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (elem, NULL)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L12)
+               NOT_TAKEN
+
+146            JUMP_BACKWARD           12 (to L11)
+
+147   L12:     LOAD_SMALL_INT           0
+               STORE_FAST              11 (cnt_t)
+
+148            LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 133 (i, n)
+               CALL                     2
+               GET_ITER
+      L13:     FOR_ITER                31 (to L15)
+               STORE_FAST              12 (j)
+
+149            LOAD_FAST_BORROW_LOAD_FAST_BORROW 60 (t, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L14)
+               NOT_TAKEN
+               JUMP_BACKWARD           18 (to L13)
+
+150   L14:     LOAD_FAST_BORROW        11 (cnt_t)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              11 (cnt_t)
+
+151            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (NULL, t)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L13)
+
+148   L15:     END_FOR
+               POP_ITER
+
+152            LOAD_GLOBAL             11 (_Mismatch + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (cnt_t, elem)
+               CALL                     3
+               STORE_FAST              14 (diff)
+
+153            LOAD_FAST_BORROW         7 (result)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_FAST_BORROW        14 (diff)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           91 (to L11)
+
+144   L16:     END_FOR
+               POP_ITER
+
+154            LOAD_FAST_BORROW         7 (result)
+               RETURN_VALUE
+
+Disassembly of <code object _count_diff_hashable at 0x128e5ff0, file "unittest\util.py", line 156>:
+156           RESUME                   0
+
+159           LOAD_GLOBAL              1 (Counter + NULL)
+              LOAD_FAST_BORROW         0 (actual)
+              CALL                     1
+              LOAD_GLOBAL              1 (Counter + NULL)
+              LOAD_FAST_BORROW         1 (expected)
+              CALL                     1
+              STORE_FAST_STORE_FAST   50 (t, s)
+
+160           BUILD_LIST               0
+              STORE_FAST               4 (result)
+
+161           LOAD_FAST_BORROW         2 (s)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                60 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (elem, cnt_s)
+
+162           LOAD_FAST_BORROW         3 (t)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST_BORROW         5 (elem)
+              LOAD_SMALL_INT           0
+              CALL                     2
+              STORE_FAST               7 (cnt_t)
+
+163           LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (cnt_s, cnt_t)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           31 (to L1)
+
+164   L2:     LOAD_GLOBAL              7 (_Mismatch + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (cnt_s, cnt_t)
+              LOAD_FAST_BORROW         5 (elem)
+              CALL                     3
+              STORE_FAST               8 (diff)
+
+165           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         8 (diff)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           62 (to L1)
+
+161   L3:     END_FOR
+              POP_ITER
+
+166           LOAD_FAST_BORROW         3 (t)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L4:     FOR_ITER                42 (to L6)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   87 (elem, cnt_t)
+
+167           LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (elem, s)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_TRUE         3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           13 (to L4)
+
+168   L5:     LOAD_GLOBAL              7 (_Mismatch + NULL)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (cnt_t, elem)
+              CALL                     3
+              STORE_FAST               8 (diff)
+
+169           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         8 (diff)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           44 (to L4)
+
+166   L6:     END_FOR
+              POP_ITER
+
+170           LOAD_FAST_BORROW         4 (result)
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = _shorten (file: unittest\util.py) ---
+
+ 18           RESUME                   0
+
+ 19           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (prefixlen)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         2 (suffixlen)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (skip)
+
+ 20           LOAD_FAST_BORROW         3 (skip)
+              LOAD_GLOBAL              2 (_PLACEHOLDER_LEN)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       34 (to L1)
+              NOT_TAKEN
+
+ 21           LOAD_CONST               0 ('%s[%d chars]%s')
+              LOAD_FAST_BORROW         0 (s)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         1 (prefixlen)
+              BINARY_SLICE
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (skip, s)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (s)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (suffixlen)
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              BUILD_TUPLE              3
+              BINARY_OP                6 (%)
+              STORE_FAST               0 (s)
+
+ 22   L1:     LOAD_FAST_BORROW         0 (s)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = _common_shorten_repr (file: unittest\util.py) ---
+
+  --           MAKE_CELL                3 (prefix)
+               MAKE_CELL                4 (prefixlen)
+
+  24           RESUME                   0
+
+  25           LOAD_GLOBAL              1 (tuple + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              4 (safe_repr)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               0 (args)
+
+  26           LOAD_GLOBAL              7 (max + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              8 (len)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               1 (maxlen)
+
+  27           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+  28           LOAD_FAST_BORROW         0 (args)
+               RETURN_VALUE
+
+  30   L1:     LOAD_GLOBAL             13 (commonprefix + NULL)
+               LOAD_FAST_BORROW         0 (args)
+               CALL                     1
+               STORE_DEREF              3 (prefix)
+
+  31           LOAD_GLOBAL              9 (len + NULL)
+               LOAD_DEREF               3 (prefix)
+               CALL                     1
+               STORE_DEREF              4 (prefixlen)
+
+  33           LOAD_GLOBAL             10 (_MAX_LENGTH)
+
+  34           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_DEREF               4 (prefixlen)
+               BINARY_OP               10 (-)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             16 (_PLACEHOLDER_LEN)
+               BINARY_OP                0 (+)
+
+  33           BINARY_OP               10 (-)
+               STORE_FAST               2 (common_len)
+
+  35           LOAD_FAST_BORROW         2 (common_len)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      123 (to L6)
+               NOT_TAKEN
+
+  36           LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_GLOBAL             16 (_PLACEHOLDER_LEN)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               BINARY_OP                0 (+)
+
+  37           LOAD_FAST_BORROW         1 (maxlen)
+               LOAD_DEREF               4 (prefixlen)
+               BINARY_OP               10 (-)
+
+  36           BINARY_OP                0 (+)
+
+  37           LOAD_GLOBAL             10 (_MAX_LENGTH)
+
+  36           COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         3 (to L2)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+
+  38   L2:     LOAD_GLOBAL             21 (_shorten + NULL)
+               LOAD_DEREF               3 (prefix)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_FAST_BORROW         2 (common_len)
+               CALL                     3
+               STORE_DEREF              3 (prefix)
+
+  39           LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       24 (to L5)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+               CALL                     0
+       L3:     FOR_ITER                 3 (to L4)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L3)
+       L4:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               RETURN_VALUE
+       L5:     PUSH_NULL
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               0 (<code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+  41   L6:     LOAD_GLOBAL             21 (_shorten + NULL)
+               LOAD_DEREF               3 (prefix)
+               LOAD_GLOBAL             14 (_MIN_BEGIN_LEN)
+               LOAD_GLOBAL             18 (_MIN_COMMON_LEN)
+               CALL                     3
+               STORE_DEREF              3 (prefix)
+
+  42           LOAD_GLOBAL              0 (tuple)
+               COPY                     1
+               LOAD_COMMON_CONSTANT     2 (tuple)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       24 (to L9)
+               NOT_TAKEN
+               POP_TOP
+               BUILD_LIST               0
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  43           LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+
+  42           CALL                     0
+       L7:     FOR_ITER                 3 (to L8)
+               LIST_APPEND              2
+               JUMP_BACKWARD            5 (to L7)
+       L8:     END_FOR
+               POP_ITER
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               RETURN_VALUE
+       L9:     PUSH_NULL
+               LOAD_FAST_BORROW         3 (prefix)
+               LOAD_FAST_BORROW         4 (prefixlen)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  43           LOAD_FAST_BORROW         0 (args)
+               GET_ITER
+
+  42           CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "unittest\util.py", line 39>:
+  --           COPY_FREE_VARS           2
+
+  39           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                17 (to L3)
+               STORE_FAST               1 (s)
+               LOAD_DEREF               2 (prefix)
+               LOAD_FAST_BORROW         1 (s)
+               LOAD_DEREF               3 (prefixlen)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           19 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95839b0, file "unittest\util.py", line 42>:
+  --           COPY_FREE_VARS           2
+
+  42           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  43   L2:     FOR_ITER                36 (to L3)
+               STORE_FAST               1 (s)
+
+  42           LOAD_DEREF               2 (prefix)
+               LOAD_GLOBAL              1 (_shorten + NULL)
+               LOAD_FAST_BORROW         1 (s)
+               LOAD_DEREF               3 (prefixlen)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_GLOBAL              2 (_MIN_DIFF_LEN)
+               LOAD_GLOBAL              4 (_MIN_END_LEN)
+               CALL                     3
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           38 (to L2)
+
+  43   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[6] = safe_repr (file: unittest\util.py) ---
+
+  45           RESUME                   0
+
+  46           NOP
+
+  47   L1:     LOAD_GLOBAL              1 (repr + NULL)
+               LOAD_FAST_BORROW         0 (obj)
+               CALL                     1
+               STORE_FAST               2 (result)
+
+  50   L2:     LOAD_FAST_BORROW         1 (short)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST_BORROW         2 (result)
+               CALL                     1
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOT_TAKEN
+
+  51   L3:     LOAD_FAST_BORROW         2 (result)
+               RETURN_VALUE
+
+  52   L4:     LOAD_FAST_BORROW         2 (result)
+               LOAD_CONST               0 (None)
+               LOAD_GLOBAL             10 (_MAX_LENGTH)
+               BINARY_SLICE
+               LOAD_CONST               1 (' [truncated]...')
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+  48           LOAD_GLOBAL              2 (Exception)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+  49           LOAD_GLOBAL              4 (object)
+               LOAD_ATTR                7 (__repr__ + NULL|self)
+               LOAD_FAST                0 (obj)
+               CALL                     1
+               STORE_FAST               2 (result)
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 80 (to L2)
+
+  48   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+
+# --- Nested code: const[7] = strclass (file: unittest\util.py) ---
+
+ 54           RESUME                   0
+
+ 55           LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                0 (__module__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 ('.')
+              LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                2 (__qualname__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = sorted_list_difference (file: unittest\util.py) ---
+
+  57            RESUME                   0
+
+  65            LOAD_SMALL_INT           0
+                COPY                     1
+                STORE_FAST_STORE_FAST   35 (i, j)
+
+  66            BUILD_LIST               0
+                STORE_FAST               4 (missing)
+
+  67            BUILD_LIST               0
+                STORE_FAST               5 (unexpected)
+
+  68    L1:     NOP
+
+  69            NOP
+
+  70    L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                STORE_FAST               6 (e)
+
+  71            LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                STORE_FAST               7 (a)
+
+  72            LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (e, a)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       53 (to L5)
+                NOT_TAKEN
+
+  73            LOAD_FAST_BORROW         4 (missing)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         6 (e)
+                CALL                     1
+                POP_TOP
+
+  74            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+
+  75    L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         6 (e)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L4)
+                NOT_TAKEN
+
+  76            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+                JUMP_BACKWARD           24 (to L3)
+
+  75    L4:     JUMP_BACKWARD           76 (to L1)
+
+  77    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (e, a)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       53 (to L8)
+                NOT_TAKEN
+
+  78            LOAD_FAST_BORROW         5 (unexpected)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_BORROW         7 (a)
+                CALL                     1
+                POP_TOP
+
+  79            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  80    L6:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L7)
+                NOT_TAKEN
+
+  81            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L6)
+
+  80    L7:     JUMP_BACKWARD          134 (to L1)
+
+  83    L8:     LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+
+  84    L9:     NOP
+
+  85   L10:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (expected, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         6 (e)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L11)
+                NOT_TAKEN
+
+  86            LOAD_FAST_BORROW         2 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (i)
+                JUMP_BACKWARD           24 (to L10)
+
+  85   L11:     NOP
+
+  88   L12:     LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  89   L13:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L14)
+                NOT_TAKEN
+
+  90            LOAD_FAST_BORROW         3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L13)
+
+  89   L14:     JUMP_BACKWARD          204 (to L1)
+
+  --   L15:     PUSH_EXC_INFO
+
+  88            LOAD_FAST                3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+
+  89   L16:     LOAD_FAST_LOAD_FAST     19 (actual, j)
+                BINARY_OP               26 ([])
+                LOAD_FAST                7 (a)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L17)
+                NOT_TAKEN
+
+  90            LOAD_FAST                3 (j)
+                LOAD_SMALL_INT           1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (j)
+                JUMP_BACKWARD           24 (to L16)
+
+  89   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+  91            LOAD_GLOBAL              2 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       44 (to L21)
+                NOT_TAKEN
+                POP_TOP
+
+  92            LOAD_FAST                4 (missing)
+                LOAD_ATTR                5 (extend + NULL|self)
+                LOAD_FAST_LOAD_FAST      2 (expected, i)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+  93            LOAD_FAST                5 (unexpected)
+                LOAD_ATTR                5 (extend + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (actual, j)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+  94   L20:     POP_EXCEPT
+
+  95            LOAD_FAST_LOAD_FAST     69 (missing, unexpected)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  91   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L4 -> L19 [0]
+  L5 to L7 -> L19 [0]
+  L8 to L9 -> L19 [0]
+  L10 to L11 -> L15 [0]
+  L12 to L14 -> L19 [0]
+  L15 to L18 -> L18 [1] lasti
+  L18 to L19 -> L19 [0]
+  L19 to L20 -> L22 [1] lasti
+  L21 to L22 -> L22 [1] lasti
+
+
+# --- Nested code: const[9] = unorderable_list_difference (file: unittest\util.py) ---
+
+  98           RESUME                   0
+
+ 104           BUILD_LIST               0
+               STORE_FAST               2 (missing)
+
+ 105   L1:     LOAD_FAST_BORROW         0 (expected)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+ 106           LOAD_FAST_BORROW         0 (expected)
+               LOAD_ATTR                1 (pop + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (item)
+
+ 107           NOP
+
+ 108   L2:     LOAD_FAST_BORROW         1 (actual)
+               LOAD_ATTR                3 (remove + NULL|self)
+               LOAD_FAST_BORROW         3 (item)
+               CALL                     1
+               POP_TOP
+       L3:     JUMP_BACKWARD           44 (to L1)
+
+ 113   L4:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (missing, actual)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+ 109           LOAD_GLOBAL              4 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L7)
+               NOT_TAKEN
+               POP_TOP
+
+ 110           LOAD_FAST                2 (missing)
+               LOAD_ATTR                7 (append + NULL|self)
+               LOAD_FAST                3 (item)
+               CALL                     1
+               POP_TOP
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD           78 (to L1)
+
+ 109   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+
+# --- Nested code: const[10] = three_way_cmp (file: unittest\util.py) ---
+
+115           RESUME                   0
+
+117           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+              COMPARE_OP             132 (>)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, y)
+              COMPARE_OP               2 (<)
+              BINARY_OP               10 (-)
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = _count_diff_all_purpose (file: unittest\util.py) ---
+
+121            RESUME                   0
+
+124            LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         0 (actual)
+               CALL                     1
+               LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         1 (expected)
+               CALL                     1
+               STORE_FAST_STORE_FAST   50 (t, s)
+
+125            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         2 (s)
+               CALL                     1
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               STORE_FAST_STORE_FAST   84 (n, m)
+
+126            LOAD_GLOBAL              5 (object + NULL)
+               CALL                     0
+               STORE_FAST               6 (NULL)
+
+127            BUILD_LIST               0
+               STORE_FAST               7 (result)
+
+128            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         2 (s)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER               139 (to L10)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (i, elem)
+
+129            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (elem, NULL)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+130            JUMP_BACKWARD           12 (to L1)
+
+131    L2:     LOAD_SMALL_INT           0
+               COPY                     1
+               STORE_FAST_STORE_FAST  171 (cnt_s, cnt_t)
+
+132            LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 132 (i, m)
+               CALL                     2
+               GET_ITER
+       L3:     FOR_ITER                31 (to L5)
+               STORE_FAST              12 (j)
+
+133            LOAD_FAST_BORROW_LOAD_FAST_BORROW 44 (s, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           18 (to L3)
+
+134    L4:     LOAD_FAST_BORROW        10 (cnt_s)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              10 (cnt_s)
+
+135            LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (NULL, s)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L3)
+
+132    L5:     END_FOR
+               POP_ITER
+
+136            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               GET_ITER
+       L6:     FOR_ITER                26 (to L8)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  205 (j, other_elem)
+
+137            LOAD_FAST_BORROW_LOAD_FAST_BORROW 217 (other_elem, elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L7)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L6)
+
+138    L7:     LOAD_FAST_BORROW        11 (cnt_t)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              11 (cnt_t)
+
+139            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (NULL, t)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           28 (to L6)
+
+136    L8:     END_FOR
+               POP_ITER
+
+140            LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (cnt_s, cnt_t)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE         3 (to L9)
+               NOT_TAKEN
+               JUMP_BACKWARD          110 (to L1)
+
+141    L9:     LOAD_GLOBAL             11 (_Mismatch + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 171 (cnt_s, cnt_t)
+               LOAD_FAST_BORROW         9 (elem)
+               CALL                     3
+               STORE_FAST              14 (diff)
+
+142            LOAD_FAST_BORROW         7 (result)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_FAST_BORROW        14 (diff)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          141 (to L1)
+
+128   L10:     END_FOR
+               POP_ITER
+
+144            LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_FAST_BORROW         3 (t)
+               CALL                     1
+               GET_ITER
+      L11:     FOR_ITER                89 (to L16)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (i, elem)
+
+145            LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (elem, NULL)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L12)
+               NOT_TAKEN
+
+146            JUMP_BACKWARD           12 (to L11)
+
+147   L12:     LOAD_SMALL_INT           0
+               STORE_FAST              11 (cnt_t)
+
+148            LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 133 (i, n)
+               CALL                     2
+               GET_ITER
+      L13:     FOR_ITER                31 (to L15)
+               STORE_FAST              12 (j)
+
+149            LOAD_FAST_BORROW_LOAD_FAST_BORROW 60 (t, j)
+               BINARY_OP               26 ([])
+               LOAD_FAST_BORROW         9 (elem)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L14)
+               NOT_TAKEN
+               JUMP_BACKWARD           18 (to L13)
+
+150   L14:     LOAD_FAST_BORROW        11 (cnt_t)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               STORE_FAST              11 (cnt_t)
+
+151            LOAD_FAST_BORROW_LOAD_FAST_BORROW 99 (NULL, t)
+               LOAD_FAST_BORROW        12 (j)
+               STORE_SUBSCR
+               JUMP_BACKWARD           33 (to L13)
+
+148   L15:     END_FOR
+               POP_ITER
+
+152            LOAD_GLOBAL             11 (_Mismatch + NULL)
+               LOAD_SMALL_INT           0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (cnt_t, elem)
+               CALL                     3
+               STORE_FAST              14 (diff)
+
+153            LOAD_FAST_BORROW         7 (result)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_FAST_BORROW        14 (diff)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           91 (to L11)
+
+144   L16:     END_FOR
+               POP_ITER
+
+154            LOAD_FAST_BORROW         7 (result)
+               RETURN_VALUE
+
+
+# --- Nested code: const[14] = _count_diff_hashable (file: unittest\util.py) ---
+
+156           RESUME                   0
+
+159           LOAD_GLOBAL              1 (Counter + NULL)
+              LOAD_FAST_BORROW         0 (actual)
+              CALL                     1
+              LOAD_GLOBAL              1 (Counter + NULL)
+              LOAD_FAST_BORROW         1 (expected)
+              CALL                     1
+              STORE_FAST_STORE_FAST   50 (t, s)
+
+160           BUILD_LIST               0
+              STORE_FAST               4 (result)
+
+161           LOAD_FAST_BORROW         2 (s)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                60 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (elem, cnt_s)
+
+162           LOAD_FAST_BORROW         3 (t)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST_BORROW         5 (elem)
+              LOAD_SMALL_INT           0
+              CALL                     2
+              STORE_FAST               7 (cnt_t)
+
+163           LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (cnt_s, cnt_t)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         3 (to L2)
+              NOT_TAKEN
+              JUMP_BACKWARD           31 (to L1)
+
+164   L2:     LOAD_GLOBAL              7 (_Mismatch + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 103 (cnt_s, cnt_t)
+              LOAD_FAST_BORROW         5 (elem)
+              CALL                     3
+              STORE_FAST               8 (diff)
+
+165           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         8 (diff)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           62 (to L1)
+
+161   L3:     END_FOR
+              POP_ITER
+
+166           LOAD_FAST_BORROW         3 (t)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L4:     FOR_ITER                42 (to L6)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   87 (elem, cnt_t)
+
+167           LOAD_FAST_BORROW_LOAD_FAST_BORROW 82 (elem, s)
+              CONTAINS_OP              1 (not in)
+              POP_JUMP_IF_TRUE         3 (to L5)
+              NOT_TAKEN
+              JUMP_BACKWARD           13 (to L4)
+
+168   L5:     LOAD_GLOBAL              7 (_Mismatch + NULL)
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 117 (cnt_t, elem)
+              CALL                     3
+              STORE_FAST               8 (diff)
+
+169           LOAD_FAST_BORROW         4 (result)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST_BORROW         8 (diff)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           44 (to L4)
+
+166   L6:     END_FOR
+              POP_ITER
+
+170           LOAD_FAST_BORROW         4 (result)
+              RETURN_VALUE

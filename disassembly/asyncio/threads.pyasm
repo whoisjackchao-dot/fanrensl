@@ -1,0 +1,169 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/threads.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\threads.py
+
+# Constants:
+#   0: 'High-level support for working with threads in asyncio'
+#   1: None
+#   2: ('events',)
+#   3: <code object to_thread at 0x7987c99837e0, file "asyncio\threads.py", line 12>
+#   4: ('to_thread',)
+
+# Names:
+#   0: __doc__
+#   1: functools
+#   2: contextvars
+#   3: 
+#   4: events
+#   5: __all__
+#   6: to_thread
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('High-level support for working with threads in asyncio')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (functools)
+              STORE_NAME               1 (functools)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (contextvars)
+              STORE_NAME               2 (contextvars)
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('events',))
+              IMPORT_NAME              3
+              IMPORT_FROM              4 (events)
+              STORE_NAME               4 (events)
+              POP_TOP
+
+  9           LOAD_CONST               4 (('to_thread',))
+              STORE_NAME               5 (__all__)
+
+ 12           LOAD_CONST               3 (<code object to_thread at 0x7987c99837e0, file "asyncio\threads.py", line 12>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (to_thread)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object to_thread at 0x7987c99837e0, file "asyncio\threads.py", line 12>:
+  12           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  22           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               3 (loop)
+
+  23           LOAD_GLOBAL              4 (contextvars)
+               LOAD_ATTR                6 (copy_context)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               4 (ctx)
+
+  24           LOAD_GLOBAL              8 (functools)
+               LOAD_ATTR               10 (partial)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (ctx)
+               LOAD_ATTR               12 (run)
+               LOAD_FAST_BORROW         0 (func)
+               BUILD_LIST               2
+               LOAD_FAST_BORROW         1 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               STORE_FAST               5 (func_call)
+
+  25           LOAD_FAST_BORROW         3 (loop)
+               LOAD_ATTR               15 (run_in_executor + NULL|self)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         5 (func_call)
+               CALL                     2
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+
+# --- Nested code: const[3] = to_thread (file: asyncio\threads.py) ---
+
+  12           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  22           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               3 (loop)
+
+  23           LOAD_GLOBAL              4 (contextvars)
+               LOAD_ATTR                6 (copy_context)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               4 (ctx)
+
+  24           LOAD_GLOBAL              8 (functools)
+               LOAD_ATTR               10 (partial)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (ctx)
+               LOAD_ATTR               12 (run)
+               LOAD_FAST_BORROW         0 (func)
+               BUILD_LIST               2
+               LOAD_FAST_BORROW         1 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST_BORROW         2 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               STORE_FAST               5 (func_call)
+
+  25           LOAD_FAST_BORROW         3 (loop)
+               LOAD_ATTR               15 (run_in_executor + NULL|self)
+               LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         5 (func_call)
+               CALL                     2
+               GET_AWAITABLE            0
+               LOAD_CONST               1 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti

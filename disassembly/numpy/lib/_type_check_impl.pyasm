@@ -1,0 +1,1916 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_type_check_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_type_check_impl.py
+
+# Constants:
+#   0: 'Automatically adapted for numpy Sep 19, 2005 by convertcode.py\n\n'
+#   1: None
+#   2: ('getlimits', 'overrides')
+#   3: ('asanyarray', 'asarray', 'isnan', 'zeros')
+#   4: ('set_module',)
+#   5: ('isneginf', 'isposinf')
+#   6: 'numpy'
+#   7: ('module',)
+#   8: 'GDFgdfQqLlIiHhBb?'
+#   9: 'd'
+#   10: <code object mintypecode at 0x7987c95fed80, file "numpy\lib\_type_check_impl.py", line 25>
+#   11: <code object _real_dispatcher at 0x7987c941d1b0, file "numpy\lib\_type_check_impl.py", line 80>
+#   12: <code object real at 0x7987c95816b0, file "numpy\lib\_type_check_impl.py", line 84>
+#   13: <code object _imag_dispatcher at 0x7987c941cff0, file "numpy\lib\_type_check_impl.py", line 127>
+#   14: <code object imag at 0x7987c95811b0, file "numpy\lib\_type_check_impl.py", line 131>
+#   15: <code object _is_type_dispatcher at 0x7987c941d0d0, file "numpy\lib\_type_check_impl.py", line 171>
+#   16: <code object iscomplex at 0x7987c992a4f0, file "numpy\lib\_type_check_impl.py", line 175>
+#   17: <code object isreal at 0x7987c9486010, file "numpy\lib\_type_check_impl.py", line 213>
+#   18: <code object iscomplexobj at 0x7987c98fa250, file "numpy\lib\_type_check_impl.py", line 270>
+#   19: <code object isrealobj at 0x7987c9553630, file "numpy\lib\_type_check_impl.py", line 312>
+#   20: <code object _getmaxmin at 0x7987c95839b0, file "numpy\lib\_type_check_impl.py", line 363>
+#   21: <code object _nan_to_num_dispatcher at 0x7987c94d18b0, file "numpy\lib\_type_check_impl.py", line 369>
+#   22: <code object nan_to_num at 0x129213f0, file "numpy\lib\_type_check_impl.py", line 373>
+#   23: <code object _real_if_close_dispatcher at 0x7987c94d1df0, file "numpy\lib\_type_check_impl.py", line 485>
+#   24: <code object real_if_close at 0x128dc890, file "numpy\lib\_type_check_impl.py", line 489>
+#   25: 'S1'
+#   26: 'character'
+#   27: '?'
+#   28: 'bool'
+#   29: 'b'
+#   30: 'signed char'
+#   31: 'B'
+#   32: 'unsigned char'
+#   33: 'h'
+#   34: 'short'
+#   35: 'H'
+#   36: 'unsigned short'
+#   37: 'i'
+#   38: 'integer'
+#   39: 'I'
+#   40: 'unsigned integer'
+#   41: 'l'
+#   42: 'long integer'
+#   43: 'L'
+#   44: 'unsigned long integer'
+#   45: 'q'
+#   46: 'long long integer'
+#   47: 'Q'
+#   48: 'unsigned long long integer'
+#   49: 'f'
+#   50: 'single precision'
+#   51: 'double precision'
+#   52: 'g'
+#   53: 'long precision'
+#   54: 'F'
+#   55: 'complex single precision'
+#   56: 'D'
+#   57: 'complex double precision'
+#   58: 'G'
+#   59: 'complex long double precision'
+#   60: 'S'
+#   61: 'string'
+#   62: 'U'
+#   63: 'unicode'
+#   64: 'V'
+#   65: 'void'
+#   66: 'O'
+#   67: 'object'
+#   68: <code object typename at 0x7987c94866a0, file "numpy\lib\_type_check_impl.py", line 574>
+#   69: <code object _common_type_dispatcher at 0x7987c94d1450, file "numpy\lib\_type_check_impl.py", line 642>
+#   70: <code object common_type at 0x128de430, file "numpy\lib\_type_check_impl.py", line 646>
+#   71: ('iscomplexobj', 'isrealobj', 'imag', 'iscomplex', 'isreal', 'nan_to_num', 'real', 'real_if_close', 'typename', 'mintypecode', 'common_type')
+#   72: ('GDFgdf', 'd')
+#   73: (None, None, None, None)
+#   74: (True, 0.0, None, None)
+#   75: (None,)
+#   76: (100,)
+
+# Names:
+#   0: __doc__
+#   1: functools
+#   2: __all__
+#   3: numpy._core.numeric
+#   4: _core
+#   5: numeric
+#   6: _nx
+#   7: numpy._core
+#   8: getlimits
+#   9: overrides
+#   10: asanyarray
+#   11: asarray
+#   12: isnan
+#   13: zeros
+#   14: numpy._utils
+#   15: set_module
+#   16: _ufunclike_impl
+#   17: isneginf
+#   18: isposinf
+#   19: partial
+#   20: array_function_dispatch
+#   21: _typecodes_by_elsize
+#   22: mintypecode
+#   23: _real_dispatcher
+#   24: real
+#   25: _imag_dispatcher
+#   26: imag
+#   27: _is_type_dispatcher
+#   28: iscomplex
+#   29: isreal
+#   30: iscomplexobj
+#   31: isrealobj
+#   32: _getmaxmin
+#   33: _nan_to_num_dispatcher
+#   34: nan_to_num
+#   35: _real_if_close_dispatcher
+#   36: real_if_close
+#   37: _namefromtype
+#   38: typename
+#   39: float16
+#   40: float32
+#   41: float64
+#   42: longdouble
+#   43: complex64
+#   44: complex128
+#   45: clongdouble
+#   46: array_type
+#   47: array_precision
+#   48: _common_type_dispatcher
+#   49: common_type
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Automatically adapted for numpy Sep 19, 2005 by convertcode.py\n\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (functools)
+              STORE_NAME               1 (functools)
+
+  6           BUILD_LIST               0
+              LOAD_CONST              71 (('iscomplexobj', 'isrealobj', 'imag', 'iscomplex', 'isreal', 'nan_to_num', 'real', 'real_if_close', 'typename', 'mintypecode', 'common_type'))
+              LIST_EXTEND              1
+              STORE_NAME               2 (__all__)
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (numpy._core.numeric)
+              IMPORT_FROM              4 (_core)
+              SWAP                     2
+              POP_TOP
+              IMPORT_FROM              5 (numeric)
+              STORE_NAME               6 (_nx)
+              POP_TOP
+
+ 12           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('getlimits', 'overrides'))
+              IMPORT_NAME              7 (numpy._core)
+              IMPORT_FROM              8 (getlimits)
+              STORE_NAME               8 (getlimits)
+              IMPORT_FROM              9 (overrides)
+              STORE_NAME               9 (overrides)
+              POP_TOP
+
+ 13           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('asanyarray', 'asarray', 'isnan', 'zeros'))
+              IMPORT_NAME              3 (numpy._core.numeric)
+              IMPORT_FROM             10 (asanyarray)
+              STORE_NAME              10 (asanyarray)
+              IMPORT_FROM             11 (asarray)
+              STORE_NAME              11 (asarray)
+              IMPORT_FROM             12 (isnan)
+              STORE_NAME              12 (isnan)
+              IMPORT_FROM             13 (zeros)
+              STORE_NAME              13 (zeros)
+              POP_TOP
+
+ 14           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('set_module',))
+              IMPORT_NAME             14 (numpy._utils)
+              IMPORT_FROM             15 (set_module)
+              STORE_NAME              15 (set_module)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('isneginf', 'isposinf'))
+              IMPORT_NAME             16 (_ufunclike_impl)
+              IMPORT_FROM             17 (isneginf)
+              STORE_NAME              17 (isneginf)
+              IMPORT_FROM             18 (isposinf)
+              STORE_NAME              18 (isposinf)
+              POP_TOP
+
+ 18           LOAD_NAME                1 (functools)
+              LOAD_ATTR               38 (partial)
+              PUSH_NULL
+
+ 19           LOAD_NAME                9 (overrides)
+              LOAD_ATTR               40 (array_function_dispatch)
+              LOAD_CONST               6 ('numpy')
+
+ 18           LOAD_CONST               7 (('module',))
+              CALL_KW                  2
+              STORE_NAME              20 (array_function_dispatch)
+
+ 22           LOAD_CONST               8 ('GDFgdfQqLlIiHhBb?')
+              STORE_NAME              21 (_typecodes_by_elsize)
+
+ 25           LOAD_NAME               15 (set_module)
+              PUSH_NULL
+              LOAD_CONST               6 ('numpy')
+              CALL                     1
+
+ 26           LOAD_CONST              72 (('GDFgdf', 'd'))
+              LOAD_CONST              10 (<code object mintypecode at 0x7987c95fed80, file "numpy\lib\_type_check_impl.py", line 25>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 25           CALL                     0
+
+ 26           STORE_NAME              22 (mintypecode)
+
+ 80           LOAD_CONST              11 (<code object _real_dispatcher at 0x7987c941d1b0, file "numpy\lib\_type_check_impl.py", line 80>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (_real_dispatcher)
+
+ 84           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               23 (_real_dispatcher)
+              CALL                     1
+
+ 85           LOAD_CONST              12 (<code object real at 0x7987c95816b0, file "numpy\lib\_type_check_impl.py", line 84>)
+              MAKE_FUNCTION
+
+ 84           CALL                     0
+
+ 85           STORE_NAME              24 (real)
+
+127           LOAD_CONST              13 (<code object _imag_dispatcher at 0x7987c941cff0, file "numpy\lib\_type_check_impl.py", line 127>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (_imag_dispatcher)
+
+131           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               25 (_imag_dispatcher)
+              CALL                     1
+
+132           LOAD_CONST              14 (<code object imag at 0x7987c95811b0, file "numpy\lib\_type_check_impl.py", line 131>)
+              MAKE_FUNCTION
+
+131           CALL                     0
+
+132           STORE_NAME              26 (imag)
+
+171           LOAD_CONST              15 (<code object _is_type_dispatcher at 0x7987c941d0d0, file "numpy\lib\_type_check_impl.py", line 171>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (_is_type_dispatcher)
+
+175           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               27 (_is_type_dispatcher)
+              CALL                     1
+
+176           LOAD_CONST              16 (<code object iscomplex at 0x7987c992a4f0, file "numpy\lib\_type_check_impl.py", line 175>)
+              MAKE_FUNCTION
+
+175           CALL                     0
+
+176           STORE_NAME              28 (iscomplex)
+
+213           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               27 (_is_type_dispatcher)
+              CALL                     1
+
+214           LOAD_CONST              17 (<code object isreal at 0x7987c9486010, file "numpy\lib\_type_check_impl.py", line 213>)
+              MAKE_FUNCTION
+
+213           CALL                     0
+
+214           STORE_NAME              29 (isreal)
+
+270           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               27 (_is_type_dispatcher)
+              CALL                     1
+
+271           LOAD_CONST              18 (<code object iscomplexobj at 0x7987c98fa250, file "numpy\lib\_type_check_impl.py", line 270>)
+              MAKE_FUNCTION
+
+270           CALL                     0
+
+271           STORE_NAME              30 (iscomplexobj)
+
+312           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               27 (_is_type_dispatcher)
+              CALL                     1
+
+313           LOAD_CONST              19 (<code object isrealobj at 0x7987c9553630, file "numpy\lib\_type_check_impl.py", line 312>)
+              MAKE_FUNCTION
+
+312           CALL                     0
+
+313           STORE_NAME              31 (isrealobj)
+
+363           LOAD_CONST              20 (<code object _getmaxmin at 0x7987c95839b0, file "numpy\lib\_type_check_impl.py", line 363>)
+              MAKE_FUNCTION
+              STORE_NAME              32 (_getmaxmin)
+
+369           LOAD_CONST              73 ((None, None, None, None))
+              LOAD_CONST              21 (<code object _nan_to_num_dispatcher at 0x7987c94d18b0, file "numpy\lib\_type_check_impl.py", line 369>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              33 (_nan_to_num_dispatcher)
+
+373           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               33 (_nan_to_num_dispatcher)
+              CALL                     1
+
+374           LOAD_CONST              74 ((True, 0.0, None, None))
+              LOAD_CONST              22 (<code object nan_to_num at 0x129213f0, file "numpy\lib\_type_check_impl.py", line 373>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+373           CALL                     0
+
+374           STORE_NAME              34 (nan_to_num)
+
+485           LOAD_CONST              75 ((None,))
+              LOAD_CONST              23 (<code object _real_if_close_dispatcher at 0x7987c94d1df0, file "numpy\lib\_type_check_impl.py", line 485>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              35 (_real_if_close_dispatcher)
+
+489           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               35 (_real_if_close_dispatcher)
+              CALL                     1
+
+490           LOAD_CONST              76 ((100,))
+              LOAD_CONST              24 (<code object real_if_close at 0x128dc890, file "numpy\lib\_type_check_impl.py", line 489>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+489           CALL                     0
+
+490           STORE_NAME              36 (real_if_close)
+
+550           BUILD_MAP                0
+              LOAD_CONST              25 ('S1')
+              LOAD_CONST              26 ('character')
+              MAP_ADD                  1
+
+551           LOAD_CONST              27 ('?')
+              LOAD_CONST              28 ('bool')
+
+550           MAP_ADD                  1
+
+552           LOAD_CONST              29 ('b')
+              LOAD_CONST              30 ('signed char')
+
+550           MAP_ADD                  1
+
+553           LOAD_CONST              31 ('B')
+              LOAD_CONST              32 ('unsigned char')
+
+550           MAP_ADD                  1
+
+554           LOAD_CONST              33 ('h')
+              LOAD_CONST              34 ('short')
+
+550           MAP_ADD                  1
+
+555           LOAD_CONST              35 ('H')
+              LOAD_CONST              36 ('unsigned short')
+
+550           MAP_ADD                  1
+
+556           LOAD_CONST              37 ('i')
+              LOAD_CONST              38 ('integer')
+
+550           MAP_ADD                  1
+
+557           LOAD_CONST              39 ('I')
+              LOAD_CONST              40 ('unsigned integer')
+
+550           MAP_ADD                  1
+
+558           LOAD_CONST              41 ('l')
+              LOAD_CONST              42 ('long integer')
+
+550           MAP_ADD                  1
+
+559           LOAD_CONST              43 ('L')
+              LOAD_CONST              44 ('unsigned long integer')
+
+550           MAP_ADD                  1
+
+560           LOAD_CONST              45 ('q')
+              LOAD_CONST              46 ('long long integer')
+
+550           MAP_ADD                  1
+
+561           LOAD_CONST              47 ('Q')
+              LOAD_CONST              48 ('unsigned long long integer')
+
+550           MAP_ADD                  1
+
+562           LOAD_CONST              49 ('f')
+              LOAD_CONST              50 ('single precision')
+
+550           MAP_ADD                  1
+
+563           LOAD_CONST               9 ('d')
+              LOAD_CONST              51 ('double precision')
+
+550           MAP_ADD                  1
+
+564           LOAD_CONST              52 ('g')
+              LOAD_CONST              53 ('long precision')
+
+550           MAP_ADD                  1
+
+565           LOAD_CONST              54 ('F')
+              LOAD_CONST              55 ('complex single precision')
+
+550           MAP_ADD                  1
+
+566           LOAD_CONST              56 ('D')
+              LOAD_CONST              57 ('complex double precision')
+
+550           MAP_ADD                  1
+
+567           LOAD_CONST              58 ('G')
+              LOAD_CONST              59 ('complex long double precision')
+
+568           LOAD_CONST              60 ('S')
+              LOAD_CONST              61 ('string')
+
+569           LOAD_CONST              62 ('U')
+              LOAD_CONST              63 ('unicode')
+
+570           LOAD_CONST              64 ('V')
+              LOAD_CONST              65 ('void')
+
+571           LOAD_CONST              66 ('O')
+              LOAD_CONST              67 ('object')
+
+550           BUILD_MAP                5
+              DICT_UPDATE              1
+              STORE_NAME              37 (_namefromtype)
+
+574           LOAD_NAME               15 (set_module)
+              PUSH_NULL
+              LOAD_CONST               6 ('numpy')
+              CALL                     1
+
+575           LOAD_CONST              68 (<code object typename at 0x7987c94866a0, file "numpy\lib\_type_check_impl.py", line 574>)
+              MAKE_FUNCTION
+
+574           CALL                     0
+
+575           STORE_NAME              38 (typename)
+
+631           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               78 (float16)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               80 (float32)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               82 (float64)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               84 (longdouble)
+              BUILD_LIST               4
+
+632           LOAD_CONST               1 (None)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               86 (complex64)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               88 (complex128)
+              LOAD_NAME                6 (_nx)
+              LOAD_ATTR               90 (clongdouble)
+              BUILD_LIST               4
+
+631           BUILD_LIST               2
+              STORE_NAME              46 (array_type)
+
+633           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               78 (float16)
+              LOAD_SMALL_INT           0
+
+634           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               80 (float32)
+              LOAD_SMALL_INT           1
+
+635           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               82 (float64)
+              LOAD_SMALL_INT           2
+
+636           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               84 (longdouble)
+              LOAD_SMALL_INT           3
+
+637           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               86 (complex64)
+              LOAD_SMALL_INT           1
+
+638           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               88 (complex128)
+              LOAD_SMALL_INT           2
+
+639           LOAD_NAME                6 (_nx)
+              LOAD_ATTR               90 (clongdouble)
+              LOAD_SMALL_INT           3
+
+633           BUILD_MAP                7
+              STORE_NAME              47 (array_precision)
+
+642           LOAD_CONST              69 (<code object _common_type_dispatcher at 0x7987c94d1450, file "numpy\lib\_type_check_impl.py", line 642>)
+              MAKE_FUNCTION
+              STORE_NAME              48 (_common_type_dispatcher)
+
+646           LOAD_NAME               20 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               48 (_common_type_dispatcher)
+              CALL                     1
+
+647           LOAD_CONST              70 (<code object common_type at 0x128de430, file "numpy\lib\_type_check_impl.py", line 646>)
+              MAKE_FUNCTION
+
+646           CALL                     0
+
+647           STORE_NAME              49 (common_type)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object mintypecode at 0x7987c95fed80, file "numpy\lib\_type_check_impl.py", line 25>:
+  25           RESUME                   0
+
+  70           LOAD_CONST               1 (<code object <genexpr> at 0x7987c9942730, file "numpy\lib\_type_check_impl.py", line 70>)
+               MAKE_FUNCTION
+
+  71           LOAD_FAST_BORROW         0 (typechars)
+               GET_ITER
+
+  70           CALL                     0
+               STORE_FAST               3 (typecodes)
+
+  72           LOAD_FAST_BORROW         3 (typecodes)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (t)
+               SWAP                     2
+       L1:     BUILD_SET                0
+               SWAP                     2
+       L2:     FOR_ITER                13 (to L5)
+               STORE_FAST_LOAD_FAST    68 (t, t)
+               LOAD_FAST_BORROW         1 (typeset)
+               CONTAINS_OP              0 (in)
+       L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L2)
+       L4:     LOAD_FAST_BORROW         4 (t)
+               SET_ADD                  2
+               JUMP_BACKWARD           15 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               5 (intersection)
+               STORE_FAST               4 (t)
+
+  73           LOAD_FAST_BORROW         5 (intersection)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L7)
+               NOT_TAKEN
+
+  74           LOAD_FAST_BORROW         2 (default)
+               RETURN_VALUE
+
+  75   L7:     LOAD_CONST               2 ('F')
+               LOAD_FAST_BORROW         5 (intersection)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_CONST               3 ('d')
+               LOAD_FAST_BORROW         5 (intersection)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOT_TAKEN
+
+  76           LOAD_CONST               4 ('D')
+               RETURN_VALUE
+
+  77   L8:     LOAD_GLOBAL              1 (min + NULL)
+               LOAD_FAST_BORROW         5 (intersection)
+               LOAD_GLOBAL              2 (_typecodes_by_elsize)
+               LOAD_ATTR                4 (index)
+               LOAD_CONST               5 (('key',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+  --   L9:     SWAP                     2
+               POP_TOP
+
+  72           SWAP                     2
+               STORE_FAST               4 (t)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L9 [2]
+  L4 to L6 -> L9 [2]
+
+Disassembly of <code object <genexpr> at 0x7987c9942730, file "numpy\lib\_type_check_impl.py", line 70>:
+  70           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  71   L2:     FOR_ITER                70 (to L8)
+               STORE_FAST               1 (t)
+
+  70           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L6)
+       L3:     NOT_TAKEN
+       L4:     POP_TOP
+               LOAD_FAST                1 (t)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        32 (to L7)
+       L5:     NOT_TAKEN
+       L6:     POP_TOP
+               LOAD_GLOBAL              5 (asarray + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               CALL                     1
+               LOAD_ATTR                6 (dtype)
+               LOAD_ATTR                8 (char)
+       L7:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           72 (to L2)
+
+  71   L8:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L9:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L9 [0] lasti
+  L4 to L5 -> L9 [0] lasti
+  L6 to L9 -> L9 [0] lasti
+
+Disassembly of <code object _real_dispatcher at 0x7987c941d1b0, file "numpy\lib\_type_check_impl.py", line 80>:
+ 80           RESUME                   0
+
+ 81           LOAD_FAST_BORROW         0 (val)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object real at 0x7987c95816b0, file "numpy\lib\_type_check_impl.py", line 84>:
+  84           RESUME                   0
+
+ 121           NOP
+
+ 122   L1:     LOAD_FAST_BORROW         0 (val)
+               LOAD_ATTR                0 (real)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 123           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 124           LOAD_GLOBAL              5 (asanyarray + NULL)
+               LOAD_FAST                0 (val)
+               CALL                     1
+               LOAD_ATTR                0 (real)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 123   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _imag_dispatcher at 0x7987c941cff0, file "numpy\lib\_type_check_impl.py", line 127>:
+127           RESUME                   0
+
+128           LOAD_FAST_BORROW         0 (val)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object imag at 0x7987c95811b0, file "numpy\lib\_type_check_impl.py", line 131>:
+ 131           RESUME                   0
+
+ 165           NOP
+
+ 166   L1:     LOAD_FAST_BORROW         0 (val)
+               LOAD_ATTR                0 (imag)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 167           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 168           LOAD_GLOBAL              5 (asanyarray + NULL)
+               LOAD_FAST                0 (val)
+               CALL                     1
+               LOAD_ATTR                0 (imag)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 167   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _is_type_dispatcher at 0x7987c941d0d0, file "numpy\lib\_type_check_impl.py", line 171>:
+171           RESUME                   0
+
+172           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object iscomplex at 0x7987c992a4f0, file "numpy\lib\_type_check_impl.py", line 175>:
+175           RESUME                   0
+
+206           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               1 (ax)
+
+207           LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (type)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (complexfloating)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+
+208           LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR               12 (imag)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+209   L1:     LOAD_GLOBAL             15 (zeros + NULL)
+              LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR               16 (shape)
+              LOAD_GLOBAL             18 (bool)
+              CALL                     2
+              STORE_FAST               2 (res)
+
+210           LOAD_FAST_BORROW         2 (res)
+              LOAD_CONST               1 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object isreal at 0x7987c9486010, file "numpy\lib\_type_check_impl.py", line 213>:
+213           RESUME                   0
+
+267           LOAD_GLOBAL              1 (imag + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object iscomplexobj at 0x7987c98fa250, file "numpy\lib\_type_check_impl.py", line 270>:
+ 270           RESUME                   0
+
+ 304           NOP
+
+ 305   L1:     LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR                0 (dtype)
+               STORE_FAST               1 (dtype)
+
+ 306           LOAD_FAST_BORROW         1 (dtype)
+               LOAD_ATTR                2 (type)
+               STORE_FAST               2 (type_)
+
+ 309   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+               LOAD_FAST_BORROW         2 (type_)
+               LOAD_GLOBAL             10 (_nx)
+               LOAD_ATTR               12 (complexfloating)
+               CALL                     2
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 307           LOAD_GLOBAL              4 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       35 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 308           LOAD_GLOBAL              7 (asarray + NULL)
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR                0 (dtype)
+               LOAD_ATTR                2 (type)
+               STORE_FAST               2 (type_)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 70 (to L2)
+
+ 307   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object isrealobj at 0x7987c9553630, file "numpy\lib\_type_check_impl.py", line 312>:
+312           RESUME                   0
+
+359           LOAD_GLOBAL              1 (iscomplexobj + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object _getmaxmin at 0x7987c95839b0, file "numpy\lib\_type_check_impl.py", line 363>:
+363           RESUME                   0
+
+364           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('getlimits',))
+              IMPORT_NAME              0 (numpy._core)
+              IMPORT_FROM              1 (getlimits)
+              STORE_FAST               1 (getlimits)
+              POP_TOP
+
+365           LOAD_FAST_BORROW         1 (getlimits)
+              LOAD_ATTR                4 (finfo)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (t)
+              CALL                     1
+              STORE_FAST               2 (f)
+
+366           LOAD_FAST_BORROW         2 (f)
+              LOAD_ATTR                6 (max)
+              LOAD_FAST_BORROW         2 (f)
+              LOAD_ATTR                8 (min)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _nan_to_num_dispatcher at 0x7987c94d18b0, file "numpy\lib\_type_check_impl.py", line 369>:
+369           RESUME                   0
+
+370           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object nan_to_num at 0x129213f0, file "numpy\lib\_type_check_impl.py", line 373>:
+373           RESUME                   0
+
+458           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         1 (copy)
+              LOAD_CONST               2 (('subok', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               0 (x)
+
+459           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (type)
+              STORE_FAST               5 (xtype)
+
+461           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                8 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              STORE_FAST               6 (isscalar)
+
+463           LOAD_GLOBAL             11 (issubclass + NULL)
+              LOAD_FAST_BORROW         5 (xtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               12 (inexact)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L2)
+              NOT_TAKEN
+
+464           LOAD_FAST_BORROW         6 (isscalar)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+      L1:     LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+466   L2:     LOAD_GLOBAL             11 (issubclass + NULL)
+              LOAD_FAST_BORROW         5 (xtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               14 (complexfloating)
+              CALL                     2
+              STORE_FAST               7 (iscomplex)
+
+468           LOAD_FAST_BORROW         7 (iscomplex)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               16 (real)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               18 (imag)
+              BUILD_TUPLE              2
+              JUMP_FORWARD             2 (to L4)
+      L3:     LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+      L4:     STORE_FAST               8 (dest)
+
+469           LOAD_GLOBAL             21 (_getmaxmin + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               16 (real)
+              LOAD_ATTR                4 (dtype)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  154 (maxf, minf)
+
+470           LOAD_FAST_BORROW         3 (posinf)
+              POP_JUMP_IF_NONE         3 (to L5)
+              NOT_TAKEN
+
+471           LOAD_FAST                3 (posinf)
+              STORE_FAST               9 (maxf)
+
+472   L5:     LOAD_FAST_BORROW         4 (neginf)
+              POP_JUMP_IF_NONE         3 (to L6)
+              NOT_TAKEN
+
+473           LOAD_FAST                4 (neginf)
+              STORE_FAST              10 (minf)
+
+474   L6:     LOAD_FAST_BORROW         8 (dest)
+              GET_ITER
+      L7:     FOR_ITER               108 (to L8)
+              STORE_FAST              11 (d)
+
+475           LOAD_GLOBAL             23 (isnan + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              12 (idx_nan)
+
+476           LOAD_GLOBAL             25 (isposinf + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              13 (idx_posinf)
+
+477           LOAD_GLOBAL             27 (isneginf + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              14 (idx_neginf)
+
+478           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (d, nan)
+              LOAD_FAST_BORROW        12 (idx_nan)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+
+479           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (d, maxf)
+              LOAD_FAST_BORROW        13 (idx_posinf)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+
+480           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (d, minf)
+              LOAD_FAST_BORROW        14 (idx_neginf)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD          110 (to L7)
+
+474   L8:     END_FOR
+              POP_ITER
+
+481           LOAD_FAST_BORROW         6 (isscalar)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L9)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+      L9:     LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object _real_if_close_dispatcher at 0x7987c94d1df0, file "numpy\lib\_type_check_impl.py", line 485>:
+485           RESUME                   0
+
+486           LOAD_FAST_BORROW         0 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object real_if_close at 0x128dc890, file "numpy\lib\_type_check_impl.py", line 489>:
+489           RESUME                   0
+
+536           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+537           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR                4 (type)
+              STORE_FAST               2 (type_)
+
+538           LOAD_GLOBAL              7 (issubclass + NULL)
+              LOAD_FAST_BORROW         2 (type_)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (complexfloating)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+539           LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+540   L1:     LOAD_FAST_BORROW         1 (tol)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       42 (to L2)
+              NOT_TAKEN
+
+541           LOAD_GLOBAL             12 (getlimits)
+              LOAD_ATTR               14 (finfo)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (type_)
+              CALL                     1
+              STORE_FAST               3 (f)
+
+542           LOAD_FAST_BORROW         3 (f)
+              LOAD_ATTR               16 (eps)
+              LOAD_FAST_BORROW         1 (tol)
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (tol)
+
+543   L2:     LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               18 (all)
+              PUSH_NULL
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               20 (absolute)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               22 (imag)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (tol)
+              COMPARE_OP               2 (<)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+              NOT_TAKEN
+
+544           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               24 (real)
+              STORE_FAST               0 (a)
+
+545   L3:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+Disassembly of <code object typename at 0x7987c94866a0, file "numpy\lib\_type_check_impl.py", line 574>:
+574           RESUME                   0
+
+625           LOAD_GLOBAL              0 (_namefromtype)
+              LOAD_FAST_BORROW         0 (char)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object _common_type_dispatcher at 0x7987c94d1450, file "numpy\lib\_type_check_impl.py", line 642>:
+642           RESUME                   0
+
+643           LOAD_FAST_BORROW         0 (arrays)
+              RETURN_VALUE
+
+Disassembly of <code object common_type at 0x128de430, file "numpy\lib\_type_check_impl.py", line 646>:
+646           RESUME                   0
+
+683           LOAD_CONST               1 (False)
+              STORE_FAST               1 (is_complex)
+
+684           LOAD_SMALL_INT           0
+              STORE_FAST               2 (precision)
+
+685           LOAD_FAST_BORROW         0 (arrays)
+              GET_ITER
+      L1:     FOR_ITER               126 (to L5)
+              STORE_FAST               3 (a)
+
+686           LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR                0 (dtype)
+              LOAD_ATTR                2 (type)
+              STORE_FAST               4 (t)
+
+687           LOAD_GLOBAL              5 (iscomplexobj + NULL)
+              LOAD_FAST_BORROW         3 (a)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+688           LOAD_CONST               2 (True)
+              STORE_FAST               1 (is_complex)
+
+689   L2:     LOAD_GLOBAL              7 (issubclass + NULL)
+              LOAD_FAST_BORROW         4 (t)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L3)
+              NOT_TAKEN
+
+690           LOAD_SMALL_INT           2
+              STORE_FAST               5 (p)
+              JUMP_FORWARD            36 (to L4)
+
+692   L3:     LOAD_GLOBAL             12 (array_precision)
+              LOAD_ATTR               15 (get + NULL|self)
+              LOAD_FAST_BORROW         4 (t)
+              CALL                     1
+              STORE_FAST               5 (p)
+
+693           LOAD_FAST_BORROW         5 (p)
+              POP_JUMP_IF_NOT_NONE    12 (to L4)
+              NOT_TAKEN
+
+694           LOAD_GLOBAL             17 (TypeError + NULL)
+              LOAD_CONST               3 ("can't get common type for non-numeric array")
+              CALL                     1
+              RAISE_VARARGS            1
+
+695   L4:     LOAD_GLOBAL             19 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (precision, p)
+              CALL                     2
+              STORE_FAST               2 (precision)
+              JUMP_BACKWARD          128 (to L1)
+
+685   L5:     END_FOR
+              POP_ITER
+
+696           LOAD_FAST_BORROW         1 (is_complex)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L6)
+              NOT_TAKEN
+
+697           LOAD_GLOBAL             20 (array_type)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (precision)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+699   L6:     LOAD_GLOBAL             20 (array_type)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (precision)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = mintypecode (file: numpy\lib\_type_check_impl.py) ---
+
+  25           RESUME                   0
+
+  70           LOAD_CONST               1 (<code object <genexpr> at 0x7987c9942730, file "numpy\lib\_type_check_impl.py", line 70>)
+               MAKE_FUNCTION
+
+  71           LOAD_FAST_BORROW         0 (typechars)
+               GET_ITER
+
+  70           CALL                     0
+               STORE_FAST               3 (typecodes)
+
+  72           LOAD_FAST_BORROW         3 (typecodes)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (t)
+               SWAP                     2
+       L1:     BUILD_SET                0
+               SWAP                     2
+       L2:     FOR_ITER                13 (to L5)
+               STORE_FAST_LOAD_FAST    68 (t, t)
+               LOAD_FAST_BORROW         1 (typeset)
+               CONTAINS_OP              0 (in)
+       L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           11 (to L2)
+       L4:     LOAD_FAST_BORROW         4 (t)
+               SET_ADD                  2
+               JUMP_BACKWARD           15 (to L2)
+       L5:     END_FOR
+               POP_ITER
+       L6:     STORE_FAST               5 (intersection)
+               STORE_FAST               4 (t)
+
+  73           LOAD_FAST_BORROW         5 (intersection)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L7)
+               NOT_TAKEN
+
+  74           LOAD_FAST_BORROW         2 (default)
+               RETURN_VALUE
+
+  75   L7:     LOAD_CONST               2 ('F')
+               LOAD_FAST_BORROW         5 (intersection)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_CONST               3 ('d')
+               LOAD_FAST_BORROW         5 (intersection)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOT_TAKEN
+
+  76           LOAD_CONST               4 ('D')
+               RETURN_VALUE
+
+  77   L8:     LOAD_GLOBAL              1 (min + NULL)
+               LOAD_FAST_BORROW         5 (intersection)
+               LOAD_GLOBAL              2 (_typecodes_by_elsize)
+               LOAD_ATTR                4 (index)
+               LOAD_CONST               5 (('key',))
+               CALL_KW                  2
+               RETURN_VALUE
+
+  --   L9:     SWAP                     2
+               POP_TOP
+
+  72           SWAP                     2
+               STORE_FAST               4 (t)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L9 [2]
+  L4 to L6 -> L9 [2]
+
+Disassembly of <code object <genexpr> at 0x7987c9942730, file "numpy\lib\_type_check_impl.py", line 70>:
+  70           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  71   L2:     FOR_ITER                70 (to L8)
+               STORE_FAST               1 (t)
+
+  70           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L6)
+       L3:     NOT_TAKEN
+       L4:     POP_TOP
+               LOAD_FAST                1 (t)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        32 (to L7)
+       L5:     NOT_TAKEN
+       L6:     POP_TOP
+               LOAD_GLOBAL              5 (asarray + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               CALL                     1
+               LOAD_ATTR                6 (dtype)
+               LOAD_ATTR                8 (char)
+       L7:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           72 (to L2)
+
+  71   L8:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L9:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L9 [0] lasti
+  L4 to L5 -> L9 [0] lasti
+  L6 to L9 -> L9 [0] lasti
+
+
+# --- Nested code: const[11] = _real_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+ 80           RESUME                   0
+
+ 81           LOAD_FAST_BORROW         0 (val)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = real (file: numpy\lib\_type_check_impl.py) ---
+
+  84           RESUME                   0
+
+ 121           NOP
+
+ 122   L1:     LOAD_FAST_BORROW         0 (val)
+               LOAD_ATTR                0 (real)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 123           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 124           LOAD_GLOBAL              5 (asanyarray + NULL)
+               LOAD_FAST                0 (val)
+               CALL                     1
+               LOAD_ATTR                0 (real)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 123   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[13] = _imag_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+127           RESUME                   0
+
+128           LOAD_FAST_BORROW         0 (val)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = imag (file: numpy\lib\_type_check_impl.py) ---
+
+ 131           RESUME                   0
+
+ 165           NOP
+
+ 166   L1:     LOAD_FAST_BORROW         0 (val)
+               LOAD_ATTR                0 (imag)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 167           LOAD_GLOBAL              2 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       25 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 168           LOAD_GLOBAL              5 (asanyarray + NULL)
+               LOAD_FAST                0 (val)
+               CALL                     1
+               LOAD_ATTR                0 (imag)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 167   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[15] = _is_type_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+171           RESUME                   0
+
+172           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = iscomplex (file: numpy\lib\_type_check_impl.py) ---
+
+175           RESUME                   0
+
+206           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               1 (ax)
+
+207           LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (type)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (complexfloating)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+
+208           LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR               12 (imag)
+              LOAD_SMALL_INT           0
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+209   L1:     LOAD_GLOBAL             15 (zeros + NULL)
+              LOAD_FAST_BORROW         1 (ax)
+              LOAD_ATTR               16 (shape)
+              LOAD_GLOBAL             18 (bool)
+              CALL                     2
+              STORE_FAST               2 (res)
+
+210           LOAD_FAST_BORROW         2 (res)
+              LOAD_CONST               1 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = isreal (file: numpy\lib\_type_check_impl.py) ---
+
+213           RESUME                   0
+
+267           LOAD_GLOBAL              1 (imag + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = iscomplexobj (file: numpy\lib\_type_check_impl.py) ---
+
+ 270           RESUME                   0
+
+ 304           NOP
+
+ 305   L1:     LOAD_FAST_BORROW         0 (x)
+               LOAD_ATTR                0 (dtype)
+               STORE_FAST               1 (dtype)
+
+ 306           LOAD_FAST_BORROW         1 (dtype)
+               LOAD_ATTR                2 (type)
+               STORE_FAST               2 (type_)
+
+ 309   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+               LOAD_FAST_BORROW         2 (type_)
+               LOAD_GLOBAL             10 (_nx)
+               LOAD_ATTR               12 (complexfloating)
+               CALL                     2
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 307           LOAD_GLOBAL              4 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       35 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+ 308           LOAD_GLOBAL              7 (asarray + NULL)
+               LOAD_FAST                0 (x)
+               CALL                     1
+               LOAD_ATTR                0 (dtype)
+               LOAD_ATTR                2 (type)
+               STORE_FAST               2 (type_)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 70 (to L2)
+
+ 307   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+
+# --- Nested code: const[19] = isrealobj (file: numpy\lib\_type_check_impl.py) ---
+
+312           RESUME                   0
+
+359           LOAD_GLOBAL              1 (iscomplexobj + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = _getmaxmin (file: numpy\lib\_type_check_impl.py) ---
+
+363           RESUME                   0
+
+364           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('getlimits',))
+              IMPORT_NAME              0 (numpy._core)
+              IMPORT_FROM              1 (getlimits)
+              STORE_FAST               1 (getlimits)
+              POP_TOP
+
+365           LOAD_FAST_BORROW         1 (getlimits)
+              LOAD_ATTR                4 (finfo)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (t)
+              CALL                     1
+              STORE_FAST               2 (f)
+
+366           LOAD_FAST_BORROW         2 (f)
+              LOAD_ATTR                6 (max)
+              LOAD_FAST_BORROW         2 (f)
+              LOAD_ATTR                8 (min)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = _nan_to_num_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+369           RESUME                   0
+
+370           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = nan_to_num (file: numpy\lib\_type_check_impl.py) ---
+
+373           RESUME                   0
+
+458           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR                2 (array)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               1 (True)
+              LOAD_FAST_BORROW         1 (copy)
+              LOAD_CONST               2 (('subok', 'copy'))
+              CALL_KW                  3
+              STORE_FAST               0 (x)
+
+459           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (type)
+              STORE_FAST               5 (xtype)
+
+461           LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR                8 (ndim)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              STORE_FAST               6 (isscalar)
+
+463           LOAD_GLOBAL             11 (issubclass + NULL)
+              LOAD_FAST_BORROW         5 (xtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               12 (inexact)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L2)
+              NOT_TAKEN
+
+464           LOAD_FAST_BORROW         6 (isscalar)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+      L1:     LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+466   L2:     LOAD_GLOBAL             11 (issubclass + NULL)
+              LOAD_FAST_BORROW         5 (xtype)
+              LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               14 (complexfloating)
+              CALL                     2
+              STORE_FAST               7 (iscomplex)
+
+468           LOAD_FAST_BORROW         7 (iscomplex)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L3)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               16 (real)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               18 (imag)
+              BUILD_TUPLE              2
+              JUMP_FORWARD             2 (to L4)
+      L3:     LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+      L4:     STORE_FAST               8 (dest)
+
+469           LOAD_GLOBAL             21 (_getmaxmin + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_ATTR               16 (real)
+              LOAD_ATTR                4 (dtype)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  154 (maxf, minf)
+
+470           LOAD_FAST_BORROW         3 (posinf)
+              POP_JUMP_IF_NONE         3 (to L5)
+              NOT_TAKEN
+
+471           LOAD_FAST                3 (posinf)
+              STORE_FAST               9 (maxf)
+
+472   L5:     LOAD_FAST_BORROW         4 (neginf)
+              POP_JUMP_IF_NONE         3 (to L6)
+              NOT_TAKEN
+
+473           LOAD_FAST                4 (neginf)
+              STORE_FAST              10 (minf)
+
+474   L6:     LOAD_FAST_BORROW         8 (dest)
+              GET_ITER
+      L7:     FOR_ITER               108 (to L8)
+              STORE_FAST              11 (d)
+
+475           LOAD_GLOBAL             23 (isnan + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              12 (idx_nan)
+
+476           LOAD_GLOBAL             25 (isposinf + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              13 (idx_posinf)
+
+477           LOAD_GLOBAL             27 (isneginf + NULL)
+              LOAD_FAST_BORROW        11 (d)
+              CALL                     1
+              STORE_FAST              14 (idx_neginf)
+
+478           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (d, nan)
+              LOAD_FAST_BORROW        12 (idx_nan)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+
+479           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 185 (d, maxf)
+              LOAD_FAST_BORROW        13 (idx_posinf)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+
+480           LOAD_GLOBAL              0 (_nx)
+              LOAD_ATTR               28 (copyto)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 186 (d, minf)
+              LOAD_FAST_BORROW        14 (idx_neginf)
+              LOAD_CONST               3 (('where',))
+              CALL_KW                  3
+              POP_TOP
+              JUMP_BACKWARD          110 (to L7)
+
+474   L8:     END_FOR
+              POP_ITER
+
+481           LOAD_FAST_BORROW         6 (isscalar)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L9)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (())
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+      L9:     LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+
+# --- Nested code: const[23] = _real_if_close_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+485           RESUME                   0
+
+486           LOAD_FAST_BORROW         0 (a)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[24] = real_if_close (file: numpy\lib\_type_check_impl.py) ---
+
+489           RESUME                   0
+
+536           LOAD_GLOBAL              1 (asanyarray + NULL)
+              LOAD_FAST_BORROW         0 (a)
+              CALL                     1
+              STORE_FAST               0 (a)
+
+537           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR                4 (type)
+              STORE_FAST               2 (type_)
+
+538           LOAD_GLOBAL              7 (issubclass + NULL)
+              LOAD_FAST_BORROW         2 (type_)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (complexfloating)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+539           LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+540   L1:     LOAD_FAST_BORROW         1 (tol)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       42 (to L2)
+              NOT_TAKEN
+
+541           LOAD_GLOBAL             12 (getlimits)
+              LOAD_ATTR               14 (finfo)
+              PUSH_NULL
+              LOAD_FAST_BORROW         2 (type_)
+              CALL                     1
+              STORE_FAST               3 (f)
+
+542           LOAD_FAST_BORROW         3 (f)
+              LOAD_ATTR               16 (eps)
+              LOAD_FAST_BORROW         1 (tol)
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (tol)
+
+543   L2:     LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               18 (all)
+              PUSH_NULL
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               20 (absolute)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               22 (imag)
+              CALL                     1
+              LOAD_FAST_BORROW         1 (tol)
+              COMPARE_OP               2 (<)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+              NOT_TAKEN
+
+544           LOAD_FAST_BORROW         0 (a)
+              LOAD_ATTR               24 (real)
+              STORE_FAST               0 (a)
+
+545   L3:     LOAD_FAST_BORROW         0 (a)
+              RETURN_VALUE
+
+
+# --- Nested code: const[68] = typename (file: numpy\lib\_type_check_impl.py) ---
+
+574           RESUME                   0
+
+625           LOAD_GLOBAL              0 (_namefromtype)
+              LOAD_FAST_BORROW         0 (char)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+
+# --- Nested code: const[69] = _common_type_dispatcher (file: numpy\lib\_type_check_impl.py) ---
+
+642           RESUME                   0
+
+643           LOAD_FAST_BORROW         0 (arrays)
+              RETURN_VALUE
+
+
+# --- Nested code: const[70] = common_type (file: numpy\lib\_type_check_impl.py) ---
+
+646           RESUME                   0
+
+683           LOAD_CONST               1 (False)
+              STORE_FAST               1 (is_complex)
+
+684           LOAD_SMALL_INT           0
+              STORE_FAST               2 (precision)
+
+685           LOAD_FAST_BORROW         0 (arrays)
+              GET_ITER
+      L1:     FOR_ITER               126 (to L5)
+              STORE_FAST               3 (a)
+
+686           LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR                0 (dtype)
+              LOAD_ATTR                2 (type)
+              STORE_FAST               4 (t)
+
+687           LOAD_GLOBAL              5 (iscomplexobj + NULL)
+              LOAD_FAST_BORROW         3 (a)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+688           LOAD_CONST               2 (True)
+              STORE_FAST               1 (is_complex)
+
+689   L2:     LOAD_GLOBAL              7 (issubclass + NULL)
+              LOAD_FAST_BORROW         4 (t)
+              LOAD_GLOBAL              8 (_nx)
+              LOAD_ATTR               10 (integer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L3)
+              NOT_TAKEN
+
+690           LOAD_SMALL_INT           2
+              STORE_FAST               5 (p)
+              JUMP_FORWARD            36 (to L4)
+
+692   L3:     LOAD_GLOBAL             12 (array_precision)
+              LOAD_ATTR               15 (get + NULL|self)
+              LOAD_FAST_BORROW         4 (t)
+              CALL                     1
+              STORE_FAST               5 (p)
+
+693           LOAD_FAST_BORROW         5 (p)
+              POP_JUMP_IF_NOT_NONE    12 (to L4)
+              NOT_TAKEN
+
+694           LOAD_GLOBAL             17 (TypeError + NULL)
+              LOAD_CONST               3 ("can't get common type for non-numeric array")
+              CALL                     1
+              RAISE_VARARGS            1
+
+695   L4:     LOAD_GLOBAL             19 (max + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 37 (precision, p)
+              CALL                     2
+              STORE_FAST               2 (precision)
+              JUMP_BACKWARD          128 (to L1)
+
+685   L5:     END_FOR
+              POP_ITER
+
+696           LOAD_FAST_BORROW         1 (is_complex)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L6)
+              NOT_TAKEN
+
+697           LOAD_GLOBAL             20 (array_type)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (precision)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+699   L6:     LOAD_GLOBAL             20 (array_type)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_FAST_BORROW         2 (precision)
+              BINARY_OP               26 ([])
+              RETURN_VALUE

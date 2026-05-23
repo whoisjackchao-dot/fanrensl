@@ -1,0 +1,261 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/mixins.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\mixins.py
+
+# Constants:
+#   0: 'Event loop mixins.'
+#   1: None
+#   2: ('events',)
+#   3: <code object _LoopBoundMixin at 0x7987c9553330, file "asyncio\mixins.py", line 9>
+#   4: '_LoopBoundMixin'
+
+# Names:
+#   0: __doc__
+#   1: threading
+#   2: 
+#   3: events
+#   4: Lock
+#   5: _global_lock
+#   6: _LoopBoundMixin
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Event loop mixins.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (threading)
+              STORE_NAME               1 (threading)
+
+  4           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('events',))
+              IMPORT_NAME              2
+              IMPORT_FROM              3 (events)
+              STORE_NAME               3 (events)
+              POP_TOP
+
+  6           LOAD_NAME                1 (threading)
+              LOAD_ATTR                8 (Lock)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               5 (_global_lock)
+
+  9           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               3 (<code object _LoopBoundMixin at 0x7987c9553330, file "asyncio\mixins.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('_LoopBoundMixin')
+              CALL                     2
+              STORE_NAME               6 (_LoopBoundMixin)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _LoopBoundMixin at 0x7987c9553330, file "asyncio\mixins.py", line 9>:
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_LoopBoundMixin')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 (None)
+               STORE_NAME               4 (_loop)
+
+  12           LOAD_CONST               2 (<code object _get_loop at 0x7987c994fe10, file "asyncio\mixins.py", line 12>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_get_loop)
+               LOAD_CONST               3 (('_loop',))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _get_loop at 0x7987c994fe10, file "asyncio\mixins.py", line 12>:
+  12           RESUME                   0
+
+  13           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (_get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               1 (loop)
+
+  15           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (_loop)
+               POP_JUMP_IF_NOT_NONE    44 (to L3)
+               NOT_TAKEN
+
+  16           LOAD_GLOBAL              6 (_global_lock)
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     POP_TOP
+
+  17           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (_loop)
+               POP_JUMP_IF_NOT_NONE     7 (to L2)
+               NOT_TAKEN
+
+  18           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+               STORE_ATTR               2 (_loop)
+
+  16   L2:     LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     3
+               POP_TOP
+
+  19   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+               LOAD_ATTR                4 (_loop)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE       16 (to L4)
+               NOT_TAKEN
+
+  20           LOAD_GLOBAL              9 (RuntimeError + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 (' is bound to a different event loop')
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+  21   L4:     LOAD_FAST_BORROW         1 (loop)
+               RETURN_VALUE
+
+  16   L5:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L6)
+               NOT_TAKEN
+               RERAISE                  2
+       L6:     POP_TOP
+       L7:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 48 (to L3)
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [2] lasti
+  L5 to L7 -> L8 [4] lasti
+
+
+# --- Nested code: const[3] = _LoopBoundMixin (file: asyncio\mixins.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_LoopBoundMixin')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 (None)
+               STORE_NAME               4 (_loop)
+
+  12           LOAD_CONST               2 (<code object _get_loop at 0x7987c994fe10, file "asyncio\mixins.py", line 12>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_get_loop)
+               LOAD_CONST               3 (('_loop',))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _get_loop at 0x7987c994fe10, file "asyncio\mixins.py", line 12>:
+  12           RESUME                   0
+
+  13           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (_get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               1 (loop)
+
+  15           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (_loop)
+               POP_JUMP_IF_NOT_NONE    44 (to L3)
+               NOT_TAKEN
+
+  16           LOAD_GLOBAL              6 (_global_lock)
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     POP_TOP
+
+  17           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                4 (_loop)
+               POP_JUMP_IF_NOT_NONE     7 (to L2)
+               NOT_TAKEN
+
+  18           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+               STORE_ATTR               2 (_loop)
+
+  16   L2:     LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     3
+               POP_TOP
+
+  19   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (loop, self)
+               LOAD_ATTR                4 (_loop)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE       16 (to L4)
+               NOT_TAKEN
+
+  20           LOAD_GLOBAL              9 (RuntimeError + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 (' is bound to a different event loop')
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+  21   L4:     LOAD_FAST_BORROW         1 (loop)
+               RETURN_VALUE
+
+  16   L5:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L6)
+               NOT_TAKEN
+               RERAISE                  2
+       L6:     POP_TOP
+       L7:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 48 (to L3)
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [2] lasti
+  L5 to L7 -> L8 [4] lasti

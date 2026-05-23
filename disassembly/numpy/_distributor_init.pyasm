@@ -1,0 +1,57 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_distributor_init.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_distributor_init.py
+
+# Constants:
+#   0: 'Distributor init file\n\nDistributors: you can add custom code here to support particular distribution...'
+#   1: ('_distributor_init_local',)
+#   2: None
+
+# Names:
+#   0: __doc__
+#   1: 
+#   2: _distributor_init_local
+#   3: ImportError
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Distributor init file\n\nDistributors: you can add custom code here to support particular distributions\nof numpy.\n\nFor example, this is a good place to put any BLAS/LAPACK initialization code.\n\nThe numpy standard source distribution will not put code in this file, so you\ncan safely replace this file with your own version.\n')
+               STORE_NAME               0 (__doc__)
+
+  12           NOP
+
+  13   L1:     LOAD_SMALL_INT           1
+               LOAD_CONST               1 (('_distributor_init_local',))
+               IMPORT_NAME              1
+               IMPORT_FROM              2 (_distributor_init_local)
+               STORE_NAME               2 (_distributor_init_local)
+               POP_TOP
+       L2:     LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  14           LOAD_NAME                3 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+  15   L4:     POP_EXCEPT
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  14   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti

@@ -1,0 +1,1682 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_exceptions.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_exceptions.py
+
+# Constants:
+#   0: "\nVarious richly-typed exceptions, that also help us deal with string formatting\nin python where it's..."
+#   1: <code object _unpack_tuple at 0x7987c95cfaa0, file "numpy\_core\_exceptions.py", line 9>
+#   2: <code object _display_as_base at 0x7987c95816b0, file "numpy\_core\_exceptions.py", line 16>
+#   3: <code object UFuncTypeError at 0x7987c9553430, file "numpy\_core\_exceptions.py", line 31>
+#   4: 'UFuncTypeError'
+#   5: <code object _UFuncNoLoopError at 0x7987c95cc030, file "numpy\_core\_exceptions.py", line 37>
+#   6: '_UFuncNoLoopError'
+#   7: <code object _UFuncBinaryResolutionError at 0x7987c95cf220, file "numpy\_core\_exceptions.py", line 52>
+#   8: '_UFuncBinaryResolutionError'
+#   9: <code object _UFuncCastingError at 0x7987c95cc580, file "numpy\_core\_exceptions.py", line 67>
+#   10: '_UFuncCastingError'
+#   11: <code object _UFuncInputCastingError at 0x7987c94bd680, file "numpy\_core\_exceptions.py", line 76>
+#   12: '_UFuncInputCastingError'
+#   13: <code object _UFuncOutputCastingError at 0x7987c94be340, file "numpy\_core\_exceptions.py", line 92>
+#   14: '_UFuncOutputCastingError'
+#   15: <code object _ArrayMemoryError at 0x7987c95769d0, file "numpy\_core\_exceptions.py", line 108>
+#   16: '_ArrayMemoryError'
+#   17: None
+
+# Names:
+#   0: __doc__
+#   1: _unpack_tuple
+#   2: _display_as_base
+#   3: TypeError
+#   4: UFuncTypeError
+#   5: _UFuncNoLoopError
+#   6: _UFuncBinaryResolutionError
+#   7: _UFuncCastingError
+#   8: _UFuncInputCastingError
+#   9: _UFuncOutputCastingError
+#   10: MemoryError
+#   11: _ArrayMemoryError
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("\nVarious richly-typed exceptions, that also help us deal with string formatting\nin python where it's easier.\n\nBy putting the formatting in `__str__`, we also avoid paying the cost for\nusers who silence the exceptions.\n")
+              STORE_NAME               0 (__doc__)
+
+  9           LOAD_CONST               1 (<code object _unpack_tuple at 0x7987c95cfaa0, file "numpy\_core\_exceptions.py", line 9>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (_unpack_tuple)
+
+ 16           LOAD_CONST               2 (<code object _display_as_base at 0x7987c95816b0, file "numpy\_core\_exceptions.py", line 16>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (_display_as_base)
+
+ 31           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               3 (<code object UFuncTypeError at 0x7987c9553430, file "numpy\_core\_exceptions.py", line 31>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('UFuncTypeError')
+              LOAD_NAME                3 (TypeError)
+              CALL                     3
+              STORE_NAME               4 (UFuncTypeError)
+
+ 37           LOAD_NAME                2 (_display_as_base)
+
+ 38           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object _UFuncNoLoopError at 0x7987c95cc030, file "numpy\_core\_exceptions.py", line 37>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('_UFuncNoLoopError')
+              LOAD_NAME                4 (UFuncTypeError)
+              CALL                     3
+
+ 37           CALL                     0
+
+ 38           STORE_NAME               5 (_UFuncNoLoopError)
+
+ 52           LOAD_NAME                2 (_display_as_base)
+
+ 53           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object _UFuncBinaryResolutionError at 0x7987c95cf220, file "numpy\_core\_exceptions.py", line 52>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('_UFuncBinaryResolutionError')
+              LOAD_NAME                5 (_UFuncNoLoopError)
+              CALL                     3
+
+ 52           CALL                     0
+
+ 53           STORE_NAME               6 (_UFuncBinaryResolutionError)
+
+ 67           LOAD_NAME                2 (_display_as_base)
+
+ 68           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object _UFuncCastingError at 0x7987c95cc580, file "numpy\_core\_exceptions.py", line 67>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('_UFuncCastingError')
+              LOAD_NAME                4 (UFuncTypeError)
+              CALL                     3
+
+ 67           CALL                     0
+
+ 68           STORE_NAME               7 (_UFuncCastingError)
+
+ 76           LOAD_NAME                2 (_display_as_base)
+
+ 77           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object _UFuncInputCastingError at 0x7987c94bd680, file "numpy\_core\_exceptions.py", line 76>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('_UFuncInputCastingError')
+              LOAD_NAME                7 (_UFuncCastingError)
+              CALL                     3
+
+ 76           CALL                     0
+
+ 77           STORE_NAME               8 (_UFuncInputCastingError)
+
+ 92           LOAD_NAME                2 (_display_as_base)
+
+ 93           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object _UFuncOutputCastingError at 0x7987c94be340, file "numpy\_core\_exceptions.py", line 92>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('_UFuncOutputCastingError')
+              LOAD_NAME                7 (_UFuncCastingError)
+              CALL                     3
+
+ 92           CALL                     0
+
+ 93           STORE_NAME               9 (_UFuncOutputCastingError)
+
+108           LOAD_NAME                2 (_display_as_base)
+
+109           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object _ArrayMemoryError at 0x7987c95769d0, file "numpy\_core\_exceptions.py", line 108>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('_ArrayMemoryError')
+              LOAD_NAME               10 (MemoryError)
+              CALL                     3
+
+108           CALL                     0
+
+109           STORE_NAME              11 (_ArrayMemoryError)
+              LOAD_CONST              17 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _unpack_tuple at 0x7987c95cfaa0, file "numpy\_core\_exceptions.py", line 9>:
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 11           LOAD_FAST_BORROW         0 (tup)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+ 13   L1:     LOAD_FAST_BORROW         0 (tup)
+              RETURN_VALUE
+
+Disassembly of <code object _display_as_base at 0x7987c95816b0, file "numpy\_core\_exceptions.py", line 16>:
+ 16           RESUME                   0
+
+ 26           LOAD_GLOBAL              1 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (cls)
+              LOAD_GLOBAL              2 (Exception)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+ 27   L1:     LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                4 (__base__)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST_BORROW         0 (cls)
+              STORE_ATTR               3 (__name__)
+
+ 28           LOAD_FAST_BORROW         0 (cls)
+              RETURN_VALUE
+
+Disassembly of <code object UFuncTypeError at 0x7987c9553430, file "numpy\_core\_exceptions.py", line 31>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('UFuncTypeError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  32           LOAD_CONST               1 ('Base class for all ufunc exceptions ')
+               STORE_NAME               4 (__doc__)
+
+  33           LOAD_CONST               2 (<code object __init__ at 0x7987c9486010, file "numpy\_core\_exceptions.py", line 33>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+               LOAD_CONST               3 (('ufunc',))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9486010, file "numpy\_core\_exceptions.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (ufunc, self)
+              STORE_ATTR               0 (ufunc)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _UFuncNoLoopError at 0x7987c95cc030, file "numpy\_core\_exceptions.py", line 37>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  37           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncNoLoopError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          37
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  39           LOAD_CONST               1 ('Thrown when a ufunc loop cannot be found ')
+               STORE_NAME               4 (__doc__)
+
+  40           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c9920930, file "numpy\_core\_exceptions.py", line 40>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  44           LOAD_CONST               3 (<code object __str__ at 0x7987c992a4f0, file "numpy\_core\_exceptions.py", line 44>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('dtypes',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9920930, file "numpy\_core\_exceptions.py", line 40>:
+  --           COPY_FREE_VARS           1
+
+  40           RESUME                   0
+
+  41           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (ufunc)
+               CALL                     1
+               POP_TOP
+
+  42           LOAD_GLOBAL              5 (tuple + NULL)
+               LOAD_FAST_BORROW         2 (dtypes)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (dtypes)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c992a4f0, file "numpy\_core\_exceptions.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_CONST               0 ('ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' did not contain a loop with signature matching types ')
+
+ 47           LOAD_GLOBAL              5 (_unpack_tuple + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                8 (nin)
+              BINARY_SLICE
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' -> ')
+
+ 48           LOAD_GLOBAL              5 (_unpack_tuple + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                8 (nin)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+ 46           BUILD_STRING             6
+
+ 45           RETURN_VALUE
+
+Disassembly of <code object _UFuncBinaryResolutionError at 0x7987c95cf220, file "numpy\_core\_exceptions.py", line 52>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  52           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncBinaryResolutionError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          52
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  54           LOAD_CONST               1 ('Thrown when a binary resolution fails ')
+               STORE_NAME               4 (__doc__)
+
+  55           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c997bcc0, file "numpy\_core\_exceptions.py", line 55>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  59           LOAD_CONST               3 (<code object __str__ at 0x7987c95811b0, file "numpy\_core\_exceptions.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (())
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997bcc0, file "numpy\_core\_exceptions.py", line 55>:
+  --           COPY_FREE_VARS           1
+
+  55           RESUME                   0
+
+  56           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, dtypes)
+               CALL                     2
+               POP_TOP
+
+  57           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (dtypes)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c95811b0, file "numpy\_core\_exceptions.py", line 59>:
+ 59           RESUME                   0
+
+ 61           LOAD_CONST               0 ('ufunc {!r} cannot use operands with types {!r} and {!r}')
+
+ 62           LOAD_ATTR                0 (format)
+
+ 60           PUSH_NULL
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ufunc)
+              LOAD_ATTR                4 (__name__)
+
+ 60           BUILD_LIST               1
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+
+ 60           LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              RETURN_VALUE
+
+Disassembly of <code object _UFuncCastingError at 0x7987c95cc580, file "numpy\_core\_exceptions.py", line 67>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  67           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          67
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  69           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x7987c95771b0, file "numpy\_core\_exceptions.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+               LOAD_CONST               2 (('casting', 'from_', 'to'))
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               7 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95771b0, file "numpy\_core\_exceptions.py", line 69>:
+  --           COPY_FREE_VARS           1
+
+  69           RESUME                   0
+
+  70           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (ufunc)
+               CALL                     1
+               POP_TOP
+
+  71           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (casting, self)
+               STORE_ATTR               2 (casting)
+
+  72           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (from_, self)
+               STORE_ATTR               3 (from_)
+
+  73           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (to, self)
+               STORE_ATTR               4 (to)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _UFuncInputCastingError at 0x7987c94bd680, file "numpy\_core\_exceptions.py", line 76>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  76           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncInputCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          76
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  78           LOAD_CONST               1 ('Thrown when a ufunc input cannot be casted ')
+               STORE_NAME               4 (__doc__)
+
+  79           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c95cce00, file "numpy\_core\_exceptions.py", line 79>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  83           LOAD_CONST               3 (<code object __str__ at 0x7987c949c8f0, file "numpy\_core\_exceptions.py", line 83>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('in_i',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95cce00, file "numpy\_core\_exceptions.py", line 79>:
+  --           COPY_FREE_VARS           1
+
+  79           RESUME                   0
+
+  80           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               6 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, casting)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (from_, to)
+               CALL                     4
+               POP_TOP
+
+  81           LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (i, self)
+               STORE_ATTR               2 (in_i)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c949c8f0, file "numpy\_core\_exceptions.py", line 83>:
+ 83           RESUME                   0
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (nin)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (in_i)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              BUILD_STRING             2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               2 ('')
+      L2:     STORE_FAST               1 (i_str)
+
+ 87           LOAD_CONST               3 ('Cannot cast ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                6 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' input ')
+              LOAD_FAST_BORROW         1 (i_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('from ')
+
+ 88           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (from_)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (' to ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (to)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (' with casting rule ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (casting)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+ 87           BUILD_STRING            10
+
+ 86           RETURN_VALUE
+
+Disassembly of <code object _UFuncOutputCastingError at 0x7987c94be340, file "numpy\_core\_exceptions.py", line 92>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  92           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncOutputCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          92
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  94           LOAD_CONST               1 ('Thrown when a ufunc output cannot be casted ')
+               STORE_NAME               4 (__doc__)
+
+  95           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c94bd790, file "numpy\_core\_exceptions.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  99           LOAD_CONST               3 (<code object __str__ at 0x7987c949cab0, file "numpy\_core\_exceptions.py", line 99>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('out_i',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94bd790, file "numpy\_core\_exceptions.py", line 95>:
+  --           COPY_FREE_VARS           1
+
+  95           RESUME                   0
+
+  96           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               6 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, casting)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (from_, to)
+               CALL                     4
+               POP_TOP
+
+  97           LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (i, self)
+               STORE_ATTR               2 (out_i)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c949cab0, file "numpy\_core\_exceptions.py", line 99>:
+ 99           RESUME                   0
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (nout)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (out_i)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              BUILD_STRING             2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               2 ('')
+      L2:     STORE_FAST               1 (i_str)
+
+103           LOAD_CONST               3 ('Cannot cast ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                6 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' output ')
+              LOAD_FAST_BORROW         1 (i_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('from ')
+
+104           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (from_)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (' to ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (to)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (' with casting rule ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (casting)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+103           BUILD_STRING            10
+
+102           RETURN_VALUE
+
+Disassembly of <code object _ArrayMemoryError at 0x7987c95769d0, file "numpy\_core\_exceptions.py", line 108>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 108           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_ArrayMemoryError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         108
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 110           LOAD_CONST               1 ('Thrown when an array cannot be allocated')
+               STORE_NAME               4 (__doc__)
+
+ 111           LOAD_CONST               2 (<code object __init__ at 0x7987c94863d0, file "numpy\_core\_exceptions.py", line 111>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+ 115           LOAD_NAME                6 (property)
+
+ 116           LOAD_CONST               3 (<code object _total_size at 0x7987c95834b0, file "numpy\_core\_exceptions.py", line 115>)
+               MAKE_FUNCTION
+
+ 115           CALL                     0
+
+ 116           STORE_NAME               7 (_total_size)
+
+ 122           LOAD_NAME                8 (staticmethod)
+
+ 123           LOAD_CONST               4 (<code object _size_to_string at 0x12759350, file "numpy\_core\_exceptions.py", line 122>)
+               MAKE_FUNCTION
+
+ 122           CALL                     0
+
+ 123           STORE_NAME               9 (_size_to_string)
+
+ 159           LOAD_CONST               5 (<code object __str__ at 0x7987c9595290, file "numpy\_core\_exceptions.py", line 159>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__str__)
+               LOAD_CONST               6 (('dtype', 'shape'))
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94863d0, file "numpy\_core\_exceptions.py", line 111>:
+111           RESUME                   0
+
+112           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (shape, self)
+              STORE_ATTR               0 (shape)
+
+113           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (dtype, self)
+              STORE_ATTR               1 (dtype)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _total_size at 0x7987c95834b0, file "numpy\_core\_exceptions.py", line 115>:
+115           RESUME                   0
+
+117           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (dtype)
+              LOAD_ATTR                2 (itemsize)
+              STORE_FAST               1 (num_bytes)
+
+118           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (shape)
+              GET_ITER
+      L1:     FOR_ITER                11 (to L2)
+              STORE_FAST               2 (dim)
+
+119           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (num_bytes, dim)
+              BINARY_OP               18 (*=)
+              STORE_FAST               1 (num_bytes)
+              JUMP_BACKWARD           13 (to L1)
+
+118   L2:     END_FOR
+              POP_ITER
+
+120           LOAD_FAST_BORROW         1 (num_bytes)
+              RETURN_VALUE
+
+Disassembly of <code object _size_to_string at 0x12759350, file "numpy\_core\_exceptions.py", line 122>:
+122           RESUME                   0
+
+127           LOAD_SMALL_INT          10
+              STORE_FAST               1 (LOG2_STEP)
+
+128           LOAD_CONST               1 (1024)
+              STORE_FAST               2 (STEP)
+
+129           BUILD_LIST               0
+              LOAD_CONST               7 (('bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'))
+              LIST_EXTEND              1
+              STORE_FAST               3 (units)
+
+131           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST_BORROW         0 (num_bytes)
+              LOAD_ATTR                3 (bit_length + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           1
+              CALL                     2
+              LOAD_FAST_BORROW         1 (LOG2_STEP)
+              BINARY_OP                2 (//)
+              STORE_FAST               4 (unit_i)
+
+132           LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (unit_i, LOG2_STEP)
+              BINARY_OP                5 (*)
+              BINARY_OP                3 (<<)
+              STORE_FAST               5 (unit_val)
+
+133           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (num_bytes, unit_val)
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (n_units)
+
+134           DELETE_FAST              5 (unit_val)
+
+137           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST_BORROW         6 (n_units)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (STEP)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+138           LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (unit_i)
+
+139           LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (n_units, STEP)
+              BINARY_OP               24 (/=)
+              STORE_FAST               6 (n_units)
+
+142   L1:     LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         3 (units)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       50 (to L2)
+              NOT_TAKEN
+
+143           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         3 (units)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (new_unit_i)
+
+144           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 71 (unit_i, new_unit_i)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         1 (LOG2_STEP)
+              BINARY_OP                5 (*)
+              BINARY_OP                3 (<<)
+              BINARY_OP               18 (*=)
+              STORE_FAST               6 (n_units)
+
+145           LOAD_FAST                7 (new_unit_i)
+              STORE_FAST               4 (unit_i)
+
+147   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (units, unit_i)
+              BINARY_OP               26 ([])
+              STORE_FAST               8 (unit_name)
+
+149           LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        9 (to L3)
+              NOT_TAKEN
+
+151           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               2 ('.0f')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+152   L3:     LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST_BORROW         6 (n_units)
+              CALL                     1
+              LOAD_CONST               4 (1000)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        9 (to L4)
+              NOT_TAKEN
+
+154           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               5 ('#.3g')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+157   L4:     LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               6 ('#.0f')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9595290, file "numpy\_core\_exceptions.py", line 159>:
+159           RESUME                   0
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_size_to_string + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_total_size)
+              CALL                     1
+              STORE_FAST               1 (size_str)
+
+161           LOAD_CONST               0 ('Unable to allocate ')
+              LOAD_FAST_BORROW         1 (size_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' for an array with shape ')
+
+162           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (shape)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' and data type ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtype)
+              FORMAT_SIMPLE
+
+161           BUILD_STRING             6
+              RETURN_VALUE
+
+
+# --- Nested code: const[1] = _unpack_tuple (file: numpy\_core\_exceptions.py) ---
+
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (tup)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 11           LOAD_FAST_BORROW         0 (tup)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+ 13   L1:     LOAD_FAST_BORROW         0 (tup)
+              RETURN_VALUE
+
+
+# --- Nested code: const[2] = _display_as_base (file: numpy\_core\_exceptions.py) ---
+
+ 16           RESUME                   0
+
+ 26           LOAD_GLOBAL              1 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (cls)
+              LOAD_GLOBAL              2 (Exception)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     0 (AssertionError)
+              RAISE_VARARGS            1
+
+ 27   L1:     LOAD_FAST_BORROW         0 (cls)
+              LOAD_ATTR                4 (__base__)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST_BORROW         0 (cls)
+              STORE_ATTR               3 (__name__)
+
+ 28           LOAD_FAST_BORROW         0 (cls)
+              RETURN_VALUE
+
+
+# --- Nested code: const[3] = UFuncTypeError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  31           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('UFuncTypeError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          31
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  32           LOAD_CONST               1 ('Base class for all ufunc exceptions ')
+               STORE_NAME               4 (__doc__)
+
+  33           LOAD_CONST               2 (<code object __init__ at 0x7987c9486010, file "numpy\_core\_exceptions.py", line 33>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+               LOAD_CONST               3 (('ufunc',))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9486010, file "numpy\_core\_exceptions.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (ufunc, self)
+              STORE_ATTR               0 (ufunc)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = _UFuncNoLoopError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  37           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncNoLoopError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          37
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  39           LOAD_CONST               1 ('Thrown when a ufunc loop cannot be found ')
+               STORE_NAME               4 (__doc__)
+
+  40           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c9920930, file "numpy\_core\_exceptions.py", line 40>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  44           LOAD_CONST               3 (<code object __str__ at 0x7987c992a4f0, file "numpy\_core\_exceptions.py", line 44>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('dtypes',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9920930, file "numpy\_core\_exceptions.py", line 40>:
+  --           COPY_FREE_VARS           1
+
+  40           RESUME                   0
+
+  41           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (ufunc)
+               CALL                     1
+               POP_TOP
+
+  42           LOAD_GLOBAL              5 (tuple + NULL)
+               LOAD_FAST_BORROW         2 (dtypes)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (dtypes)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c992a4f0, file "numpy\_core\_exceptions.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_CONST               0 ('ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' did not contain a loop with signature matching types ')
+
+ 47           LOAD_GLOBAL              5 (_unpack_tuple + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+              LOAD_CONST               2 (None)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                8 (nin)
+              BINARY_SLICE
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' -> ')
+
+ 48           LOAD_GLOBAL              5 (_unpack_tuple + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                8 (nin)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+ 46           BUILD_STRING             6
+
+ 45           RETURN_VALUE
+
+
+# --- Nested code: const[7] = _UFuncBinaryResolutionError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  52           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncBinaryResolutionError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          52
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  54           LOAD_CONST               1 ('Thrown when a binary resolution fails ')
+               STORE_NAME               4 (__doc__)
+
+  55           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c997bcc0, file "numpy\_core\_exceptions.py", line 55>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  59           LOAD_CONST               3 (<code object __str__ at 0x7987c95811b0, file "numpy\_core\_exceptions.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (())
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c997bcc0, file "numpy\_core\_exceptions.py", line 55>:
+  --           COPY_FREE_VARS           1
+
+  55           RESUME                   0
+
+  56           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, dtypes)
+               CALL                     2
+               POP_TOP
+
+  57           LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (dtypes)
+               CALL                     1
+               LOAD_SMALL_INT           2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     0 (AssertionError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c95811b0, file "numpy\_core\_exceptions.py", line 59>:
+ 59           RESUME                   0
+
+ 61           LOAD_CONST               0 ('ufunc {!r} cannot use operands with types {!r} and {!r}')
+
+ 62           LOAD_ATTR                0 (format)
+
+ 60           PUSH_NULL
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (ufunc)
+              LOAD_ATTR                4 (__name__)
+
+ 60           BUILD_LIST               1
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtypes)
+
+ 60           LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              PUSH_NULL
+              CALL_FUNCTION_EX
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = _UFuncCastingError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  67           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          67
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  69           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __init__ at 0x7987c95771b0, file "numpy\_core\_exceptions.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+               LOAD_CONST               2 (('casting', 'from_', 'to'))
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               7 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95771b0, file "numpy\_core\_exceptions.py", line 69>:
+  --           COPY_FREE_VARS           1
+
+  69           RESUME                   0
+
+  70           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW         1 (ufunc)
+               CALL                     1
+               POP_TOP
+
+  71           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (casting, self)
+               STORE_ATTR               2 (casting)
+
+  72           LOAD_FAST_BORROW_LOAD_FAST_BORROW 48 (from_, self)
+               STORE_ATTR               3 (from_)
+
+  73           LOAD_FAST_BORROW_LOAD_FAST_BORROW 64 (to, self)
+               STORE_ATTR               4 (to)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+
+# --- Nested code: const[11] = _UFuncInputCastingError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  76           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncInputCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          76
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  78           LOAD_CONST               1 ('Thrown when a ufunc input cannot be casted ')
+               STORE_NAME               4 (__doc__)
+
+  79           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c95cce00, file "numpy\_core\_exceptions.py", line 79>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  83           LOAD_CONST               3 (<code object __str__ at 0x7987c949c8f0, file "numpy\_core\_exceptions.py", line 83>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('in_i',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c95cce00, file "numpy\_core\_exceptions.py", line 79>:
+  --           COPY_FREE_VARS           1
+
+  79           RESUME                   0
+
+  80           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               6 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, casting)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (from_, to)
+               CALL                     4
+               POP_TOP
+
+  81           LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (i, self)
+               STORE_ATTR               2 (in_i)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c949c8f0, file "numpy\_core\_exceptions.py", line 83>:
+ 83           RESUME                   0
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (nin)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (in_i)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              BUILD_STRING             2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               2 ('')
+      L2:     STORE_FAST               1 (i_str)
+
+ 87           LOAD_CONST               3 ('Cannot cast ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                6 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' input ')
+              LOAD_FAST_BORROW         1 (i_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('from ')
+
+ 88           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (from_)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (' to ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (to)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (' with casting rule ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (casting)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+ 87           BUILD_STRING            10
+
+ 86           RETURN_VALUE
+
+
+# --- Nested code: const[13] = _UFuncOutputCastingError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  92           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_UFuncOutputCastingError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          92
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  94           LOAD_CONST               1 ('Thrown when a ufunc output cannot be casted ')
+               STORE_NAME               4 (__doc__)
+
+  95           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x7987c94bd790, file "numpy\_core\_exceptions.py", line 95>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  99           LOAD_CONST               3 (<code object __str__ at 0x7987c949cab0, file "numpy\_core\_exceptions.py", line 99>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               4 (('out_i',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               8 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94bd790, file "numpy\_core\_exceptions.py", line 95>:
+  --           COPY_FREE_VARS           1
+
+  95           RESUME                   0
+
+  96           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               6 (__class__)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ufunc, casting)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (from_, to)
+               CALL                     4
+               POP_TOP
+
+  97           LOAD_FAST_BORROW_LOAD_FAST_BORROW 80 (i, self)
+               STORE_ATTR               2 (out_i)
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c949cab0, file "numpy\_core\_exceptions.py", line 99>:
+ 99           RESUME                   0
+
+101           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                2 (nout)
+              LOAD_SMALL_INT           1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (out_i)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              BUILD_STRING             2
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               2 ('')
+      L2:     STORE_FAST               1 (i_str)
+
+103           LOAD_CONST               3 ('Cannot cast ufunc ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (ufunc)
+              LOAD_ATTR                6 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' output ')
+              LOAD_FAST_BORROW         1 (i_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('from ')
+
+104           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (from_)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (' to ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (to)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (' with casting rule ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (casting)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+103           BUILD_STRING            10
+
+102           RETURN_VALUE
+
+
+# --- Nested code: const[15] = _ArrayMemoryError (file: numpy\_core\_exceptions.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 108           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_ArrayMemoryError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         108
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 110           LOAD_CONST               1 ('Thrown when an array cannot be allocated')
+               STORE_NAME               4 (__doc__)
+
+ 111           LOAD_CONST               2 (<code object __init__ at 0x7987c94863d0, file "numpy\_core\_exceptions.py", line 111>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+ 115           LOAD_NAME                6 (property)
+
+ 116           LOAD_CONST               3 (<code object _total_size at 0x7987c95834b0, file "numpy\_core\_exceptions.py", line 115>)
+               MAKE_FUNCTION
+
+ 115           CALL                     0
+
+ 116           STORE_NAME               7 (_total_size)
+
+ 122           LOAD_NAME                8 (staticmethod)
+
+ 123           LOAD_CONST               4 (<code object _size_to_string at 0x12759350, file "numpy\_core\_exceptions.py", line 122>)
+               MAKE_FUNCTION
+
+ 122           CALL                     0
+
+ 123           STORE_NAME               9 (_size_to_string)
+
+ 159           LOAD_CONST               5 (<code object __str__ at 0x7987c9595290, file "numpy\_core\_exceptions.py", line 159>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__str__)
+               LOAD_CONST               6 (('dtype', 'shape'))
+               STORE_NAME              11 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              12 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c94863d0, file "numpy\_core\_exceptions.py", line 111>:
+111           RESUME                   0
+
+112           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (shape, self)
+              STORE_ATTR               0 (shape)
+
+113           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (dtype, self)
+              STORE_ATTR               1 (dtype)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _total_size at 0x7987c95834b0, file "numpy\_core\_exceptions.py", line 115>:
+115           RESUME                   0
+
+117           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (dtype)
+              LOAD_ATTR                2 (itemsize)
+              STORE_FAST               1 (num_bytes)
+
+118           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (shape)
+              GET_ITER
+      L1:     FOR_ITER                11 (to L2)
+              STORE_FAST               2 (dim)
+
+119           LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (num_bytes, dim)
+              BINARY_OP               18 (*=)
+              STORE_FAST               1 (num_bytes)
+              JUMP_BACKWARD           13 (to L1)
+
+118   L2:     END_FOR
+              POP_ITER
+
+120           LOAD_FAST_BORROW         1 (num_bytes)
+              RETURN_VALUE
+
+Disassembly of <code object _size_to_string at 0x12759350, file "numpy\_core\_exceptions.py", line 122>:
+122           RESUME                   0
+
+127           LOAD_SMALL_INT          10
+              STORE_FAST               1 (LOG2_STEP)
+
+128           LOAD_CONST               1 (1024)
+              STORE_FAST               2 (STEP)
+
+129           BUILD_LIST               0
+              LOAD_CONST               7 (('bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'))
+              LIST_EXTEND              1
+              STORE_FAST               3 (units)
+
+131           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST_BORROW         0 (num_bytes)
+              LOAD_ATTR                3 (bit_length + NULL|self)
+              CALL                     0
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT           1
+              CALL                     2
+              LOAD_FAST_BORROW         1 (LOG2_STEP)
+              BINARY_OP                2 (//)
+              STORE_FAST               4 (unit_i)
+
+132           LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (unit_i, LOG2_STEP)
+              BINARY_OP                5 (*)
+              BINARY_OP                3 (<<)
+              STORE_FAST               5 (unit_val)
+
+133           LOAD_FAST_BORROW_LOAD_FAST_BORROW 5 (num_bytes, unit_val)
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (n_units)
+
+134           DELETE_FAST              5 (unit_val)
+
+137           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST_BORROW         6 (n_units)
+              CALL                     1
+              LOAD_FAST_BORROW         2 (STEP)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+              NOT_TAKEN
+
+138           LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (unit_i)
+
+139           LOAD_FAST_BORROW_LOAD_FAST_BORROW 98 (n_units, STEP)
+              BINARY_OP               24 (/=)
+              STORE_FAST               6 (n_units)
+
+142   L1:     LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         3 (units)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       50 (to L2)
+              NOT_TAKEN
+
+143           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST_BORROW         3 (units)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (new_unit_i)
+
+144           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 71 (unit_i, new_unit_i)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW         1 (LOG2_STEP)
+              BINARY_OP                5 (*)
+              BINARY_OP                3 (<<)
+              BINARY_OP               18 (*=)
+              STORE_FAST               6 (n_units)
+
+145           LOAD_FAST                7 (new_unit_i)
+              STORE_FAST               4 (unit_i)
+
+147   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (units, unit_i)
+              BINARY_OP               26 ([])
+              STORE_FAST               8 (unit_name)
+
+149           LOAD_FAST_BORROW         4 (unit_i)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        9 (to L3)
+              NOT_TAKEN
+
+151           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               2 ('.0f')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+152   L3:     LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST_BORROW         6 (n_units)
+              CALL                     1
+              LOAD_CONST               4 (1000)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        9 (to L4)
+              NOT_TAKEN
+
+154           LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               5 ('#.3g')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+157   L4:     LOAD_FAST_BORROW         6 (n_units)
+              LOAD_CONST               6 ('#.0f')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               3 (' ')
+              LOAD_FAST_BORROW         8 (unit_name)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x7987c9595290, file "numpy\_core\_exceptions.py", line 159>:
+159           RESUME                   0
+
+160           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_size_to_string + NULL|self)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_total_size)
+              CALL                     1
+              STORE_FAST               1 (size_str)
+
+161           LOAD_CONST               0 ('Unable to allocate ')
+              LOAD_FAST_BORROW         1 (size_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' for an array with shape ')
+
+162           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (shape)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' and data type ')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (dtype)
+              FORMAT_SIMPLE
+
+161           BUILD_STRING             6
+              RETURN_VALUE

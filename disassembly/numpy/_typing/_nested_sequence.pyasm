@@ -1,0 +1,621 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_typing/_nested_sequence.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\_typing\_nested_sequence.py
+
+# Constants:
+#   0: 'A module containing the `_NestedSequence` protocol.'
+#   1: ('TYPE_CHECKING', 'Any', 'Protocol', 'TypeVar', 'runtime_checkable')
+#   2: ('Iterator',)
+#   3: '_NestedSequence'
+#   4: '_T_co'
+#   5: True
+#   6: ('covariant',)
+#   7: <code object _NestedSequence at 0x7987c9942730, file "numpy\_typing\_nested_sequence.py", line 13>
+#   8: None
+
+# Names:
+#   0: __doc__
+#   1: typing
+#   2: TYPE_CHECKING
+#   3: Any
+#   4: Protocol
+#   5: TypeVar
+#   6: runtime_checkable
+#   7: collections.abc
+#   8: Iterator
+#   9: __all__
+#   10: _T_co
+#   11: _NestedSequence
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A module containing the `_NestedSequence` protocol.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('TYPE_CHECKING', 'Any', 'Protocol', 'TypeVar', 'runtime_checkable'))
+              IMPORT_NAME              1 (typing)
+              IMPORT_FROM              2 (TYPE_CHECKING)
+              STORE_NAME               2 (TYPE_CHECKING)
+              IMPORT_FROM              3 (Any)
+              STORE_NAME               3 (Any)
+              IMPORT_FROM              4 (Protocol)
+              STORE_NAME               4 (Protocol)
+              IMPORT_FROM              5 (TypeVar)
+              STORE_NAME               5 (TypeVar)
+              IMPORT_FROM              6 (runtime_checkable)
+              STORE_NAME               6 (runtime_checkable)
+              POP_TOP
+
+  5           LOAD_NAME                2 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              NOT_TAKEN
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('Iterator',))
+              IMPORT_NAME              7 (collections.abc)
+              IMPORT_FROM              8 (Iterator)
+              STORE_NAME               8 (Iterator)
+              POP_TOP
+
+  8   L1:     LOAD_CONST               3 ('_NestedSequence')
+              BUILD_LIST               1
+              STORE_NAME               9 (__all__)
+
+ 10           LOAD_NAME                5 (TypeVar)
+              PUSH_NULL
+              LOAD_CONST               4 ('_T_co')
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('covariant',))
+              CALL_KW                  2
+              STORE_NAME              10 (_T_co)
+
+ 13           LOAD_NAME                6 (runtime_checkable)
+
+ 14           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object _NestedSequence at 0x7987c9942730, file "numpy\_typing\_nested_sequence.py", line 13>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('_NestedSequence')
+              LOAD_NAME                4 (Protocol)
+              LOAD_NAME               10 (_T_co)
+              BINARY_OP               26 ([])
+              CALL                     3
+
+ 13           CALL                     0
+
+ 14           STORE_NAME              11 (_NestedSequence)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _NestedSequence at 0x7987c9942730, file "numpy\_typing\_nested_sequence.py", line 13>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  13           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_NestedSequence')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          13
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  15           LOAD_CONST               1 ('A protocol for representing nested sequences.\n\nWarning\n-------\n`_NestedSequence` currently does not work in combination with typevars,\n*e.g.* ``def func(a: _NestedSequnce[T]) -> T: ...``.\n\nSee Also\n--------\ncollections.abc.Sequence\n    ABCs for read-only and mutable :term:`sequences`.\n\nExamples\n--------\n.. code-block:: python\n\n    >>> from typing import TYPE_CHECKING\n    >>> import numpy as np\n    >>> from numpy._typing import _NestedSequence\n\n    >>> def get_dtype(seq: _NestedSequence[float]) -> np.dtype[np.float64]:\n    ...     return np.asarray(seq).dtype\n\n    >>> a = get_dtype([1.0])\n    >>> b = get_dtype([[1.0]])\n    >>> c = get_dtype([[[1.0]]])\n    >>> d = get_dtype([[[[1.0]]]])\n\n    >>> if TYPE_CHECKING:\n    ...     reveal_locals()\n    ...     # note: Revealed local types are:\n    ...     # note:     a: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     b: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     c: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     d: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n\n')
+               STORE_NAME               4 (__doc__)
+
+  53           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_nested_sequence.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __len__ at 0x7987c958edb0, file "numpy\_typing\_nested_sequence.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__len__)
+
+  57           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_nested_sequence.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object __getitem__ at 0x7987c941cff0, file "numpy\_typing\_nested_sequence.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (__getitem__)
+
+  61           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_nested_sequence.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object __contains__ at 0x7987c941d0d0, file "numpy\_typing\_nested_sequence.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (__contains__)
+
+  65           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94864c0, file "numpy\_typing\_nested_sequence.py", line 65>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object __iter__ at 0x7987c941d1b0, file "numpy\_typing\_nested_sequence.py", line 65>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (__iter__)
+
+  69           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c9486010, file "numpy\_typing\_nested_sequence.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object __reversed__ at 0x7987c94d1a70, file "numpy\_typing\_nested_sequence.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (__reversed__)
+
+  73           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c9551b30, file "numpy\_typing\_nested_sequence.py", line 73>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object count at 0x7987c94d11b0, file "numpy\_typing\_nested_sequence.py", line 73>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (count)
+
+  77           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9553630, file "numpy\_typing\_nested_sequence.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object index at 0x7987c94d18b0, file "numpy\_typing\_nested_sequence.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (index)
+               LOAD_CONST              16 (())
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST              17 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_nested_sequence.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __len__ at 0x7987c958edb0, file "numpy\_typing\_nested_sequence.py", line 53>:
+ 53           RESUME                   0
+
+ 55           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_nested_sequence.py", line 57>:
+  --           COPY_FREE_VARS           1
+
+  57           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('index')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 ('_T_co | _NestedSequence[_T_co]')
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x7987c941cff0, file "numpy\_typing\_nested_sequence.py", line 57>:
+ 57           RESUME                   0
+
+ 59           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_nested_sequence.py", line 61>:
+  --           COPY_FREE_VARS           1
+
+  61           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('x')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (object)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (bool)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __contains__ at 0x7987c941d0d0, file "numpy\_typing\_nested_sequence.py", line 61>:
+ 61           RESUME                   0
+
+ 63           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "numpy\_typing\_nested_sequence.py", line 65>:
+  --           COPY_FREE_VARS           1
+
+  65           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Iterator[_T_co | _NestedSequence[_T_co]]')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x7987c941d1b0, file "numpy\_typing\_nested_sequence.py", line 65>:
+ 65           RESUME                   0
+
+ 67           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "numpy\_typing\_nested_sequence.py", line 69>:
+  --           COPY_FREE_VARS           1
+
+  69           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Iterator[_T_co | _NestedSequence[_T_co]]')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __reversed__ at 0x7987c94d1a70, file "numpy\_typing\_nested_sequence.py", line 69>:
+ 69           RESUME                   0
+
+ 71           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "numpy\_typing\_nested_sequence.py", line 73>:
+  --           COPY_FREE_VARS           1
+
+  73           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('value')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Any)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object count at 0x7987c94d11b0, file "numpy\_typing\_nested_sequence.py", line 73>:
+ 73           RESUME                   0
+
+ 75           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "numpy\_typing\_nested_sequence.py", line 77>:
+  --           COPY_FREE_VARS           1
+
+  77           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('value')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Any)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object index at 0x7987c94d18b0, file "numpy\_typing\_nested_sequence.py", line 77>:
+ 77           RESUME                   0
+
+ 79           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[7] = _NestedSequence (file: numpy\_typing\_nested_sequence.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  13           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_NestedSequence')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          13
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  15           LOAD_CONST               1 ('A protocol for representing nested sequences.\n\nWarning\n-------\n`_NestedSequence` currently does not work in combination with typevars,\n*e.g.* ``def func(a: _NestedSequnce[T]) -> T: ...``.\n\nSee Also\n--------\ncollections.abc.Sequence\n    ABCs for read-only and mutable :term:`sequences`.\n\nExamples\n--------\n.. code-block:: python\n\n    >>> from typing import TYPE_CHECKING\n    >>> import numpy as np\n    >>> from numpy._typing import _NestedSequence\n\n    >>> def get_dtype(seq: _NestedSequence[float]) -> np.dtype[np.float64]:\n    ...     return np.asarray(seq).dtype\n\n    >>> a = get_dtype([1.0])\n    >>> b = get_dtype([[1.0]])\n    >>> c = get_dtype([[[1.0]]])\n    >>> d = get_dtype([[[[1.0]]]])\n\n    >>> if TYPE_CHECKING:\n    ...     reveal_locals()\n    ...     # note: Revealed local types are:\n    ...     # note:     a: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     b: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     c: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n    ...     # note:     d: numpy.dtype[numpy.floating[numpy._typing._64Bit]]\n\n')
+               STORE_NAME               4 (__doc__)
+
+  53           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_nested_sequence.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               3 (<code object __len__ at 0x7987c958edb0, file "numpy\_typing\_nested_sequence.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               5 (__len__)
+
+  57           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_nested_sequence.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               5 (<code object __getitem__ at 0x7987c941cff0, file "numpy\_typing\_nested_sequence.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               6 (__getitem__)
+
+  61           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_nested_sequence.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               7 (<code object __contains__ at 0x7987c941d0d0, file "numpy\_typing\_nested_sequence.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               7 (__contains__)
+
+  65           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object __annotate__ at 0x7987c94864c0, file "numpy\_typing\_nested_sequence.py", line 65>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               9 (<code object __iter__ at 0x7987c941d1b0, file "numpy\_typing\_nested_sequence.py", line 65>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               8 (__iter__)
+
+  69           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object __annotate__ at 0x7987c9486010, file "numpy\_typing\_nested_sequence.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              11 (<code object __reversed__ at 0x7987c94d1a70, file "numpy\_typing\_nested_sequence.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME               9 (__reversed__)
+
+  73           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object __annotate__ at 0x7987c9551b30, file "numpy\_typing\_nested_sequence.py", line 73>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              13 (<code object count at 0x7987c94d11b0, file "numpy\_typing\_nested_sequence.py", line 73>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              10 (count)
+
+  77           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST              14 (<code object __annotate__ at 0x7987c9553630, file "numpy\_typing\_nested_sequence.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST              15 (<code object index at 0x7987c94d18b0, file "numpy\_typing\_nested_sequence.py", line 77>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+               STORE_NAME              11 (index)
+               LOAD_CONST              16 (())
+               STORE_NAME              12 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              13 (__classdictcell__)
+               LOAD_CONST              17 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_nested_sequence.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __len__ at 0x7987c958edb0, file "numpy\_typing\_nested_sequence.py", line 53>:
+ 53           RESUME                   0
+
+ 55           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553130, file "numpy\_typing\_nested_sequence.py", line 57>:
+  --           COPY_FREE_VARS           1
+
+  57           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('index')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (int)
+               LOAD_CONST               2 ('return')
+               LOAD_CONST               3 ('_T_co | _NestedSequence[_T_co]')
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x7987c941cff0, file "numpy\_typing\_nested_sequence.py", line 57>:
+ 57           RESUME                   0
+
+ 59           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_nested_sequence.py", line 61>:
+  --           COPY_FREE_VARS           1
+
+  61           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('x')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (object)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (bool)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object __contains__ at 0x7987c941d0d0, file "numpy\_typing\_nested_sequence.py", line 61>:
+ 61           RESUME                   0
+
+ 63           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c94864c0, file "numpy\_typing\_nested_sequence.py", line 65>:
+  --           COPY_FREE_VARS           1
+
+  65           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Iterator[_T_co | _NestedSequence[_T_co]]')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x7987c941d1b0, file "numpy\_typing\_nested_sequence.py", line 65>:
+ 65           RESUME                   0
+
+ 67           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9486010, file "numpy\_typing\_nested_sequence.py", line 69>:
+  --           COPY_FREE_VARS           1
+
+  69           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_CONST               2 ('Iterator[_T_co | _NestedSequence[_T_co]]')
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object __reversed__ at 0x7987c94d1a70, file "numpy\_typing\_nested_sequence.py", line 69>:
+ 69           RESUME                   0
+
+ 71           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9551b30, file "numpy\_typing\_nested_sequence.py", line 73>:
+  --           COPY_FREE_VARS           1
+
+  73           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('value')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Any)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object count at 0x7987c94d11b0, file "numpy\_typing\_nested_sequence.py", line 73>:
+ 73           RESUME                   0
+
+ 75           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7987c9553630, file "numpy\_typing\_nested_sequence.py", line 77>:
+  --           COPY_FREE_VARS           1
+
+  77           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('value')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Any)
+               LOAD_CONST               2 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BUILD_MAP                2
+               RETURN_VALUE
+
+Disassembly of <code object index at 0x7987c94d18b0, file "numpy\_typing\_nested_sequence.py", line 77>:
+ 77           RESUME                   0
+
+ 79           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1

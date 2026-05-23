@@ -1,0 +1,968 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_scimath_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_scimath_impl.py
+
+# Constants:
+#   0: '\nWrapper functions to more user-friendly calling of certain math functions\nwhose output data-type is...'
+#   1: None
+#   2: ('any', 'asarray')
+#   3: ('array_function_dispatch', 'set_module')
+#   4: ('isreal',)
+#   5: 2.0
+#   6: <code object _tocomplex at 0x128ed070, file "numpy\lib\_scimath_impl.py", line 32>
+#   7: <code object _fix_real_lt_zero at 0x7987c9595290, file "numpy\lib\_scimath_impl.py", line 96>
+#   8: <code object _fix_int_lt_zero at 0x7987c9596e20, file "numpy\lib\_scimath_impl.py", line 125>
+#   9: <code object _fix_real_abs_gt_1 at 0x7987c98fd370, file "numpy\lib\_scimath_impl.py", line 153>
+#   10: <code object _unary_dispatcher at 0x7987c958edb0, file "numpy\lib\_scimath_impl.py", line 181>
+#   11: 'numpy.lib.scimath'
+#   12: <code object sqrt at 0x7987c9920930, file "numpy\lib\_scimath_impl.py", line 185>
+#   13: <code object log at 0x7987c9576c10, file "numpy\lib\_scimath_impl.py", line 241>
+#   14: <code object log10 at 0x7987c9576e50, file "numpy\lib\_scimath_impl.py", line 291>
+#   15: <code object _logn_dispatcher at 0x7987c941d0d0, file "numpy\lib\_scimath_impl.py", line 343>
+#   16: <code object logn at 0x7987c98ff470, file "numpy\lib\_scimath_impl.py", line 347>
+#   17: <code object log2 at 0x7987c95771b0, file "numpy\lib\_scimath_impl.py", line 385>
+#   18: <code object _power_dispatcher at 0x7987c941d1b0, file "numpy\lib\_scimath_impl.py", line 435>
+#   19: <code object power at 0x7987c997bcc0, file "numpy\lib\_scimath_impl.py", line 439>
+#   20: <code object arccos at 0x7987c9577090, file "numpy\lib\_scimath_impl.py", line 494>
+#   21: <code object arcsin at 0x7987c95769d0, file "numpy\lib\_scimath_impl.py", line 541>
+#   22: <code object arctanh at 0x7987c94cbbd0, file "numpy\lib\_scimath_impl.py", line 589>
+#   23: ('sqrt', 'log', 'log2', 'logn', 'log10', 'power', 'arccos', 'arcsin', 'arctanh')
+
+# Names:
+#   0: __doc__
+#   1: numpy._core.numeric
+#   2: _core
+#   3: numeric
+#   4: nx
+#   5: numpy._core.numerictypes
+#   6: numerictypes
+#   7: nt
+#   8: any
+#   9: asarray
+#   10: numpy._core.overrides
+#   11: array_function_dispatch
+#   12: set_module
+#   13: numpy.lib._type_check_impl
+#   14: isreal
+#   15: __all__
+#   16: log
+#   17: _ln2
+#   18: _tocomplex
+#   19: _fix_real_lt_zero
+#   20: _fix_int_lt_zero
+#   21: _fix_real_abs_gt_1
+#   22: _unary_dispatcher
+#   23: sqrt
+#   24: log10
+#   25: _logn_dispatcher
+#   26: logn
+#   27: log2
+#   28: _power_dispatcher
+#   29: power
+#   30: arccos
+#   31: arcsin
+#   32: arctanh
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nWrapper functions to more user-friendly calling of certain math functions\nwhose output data-type is different than the input data-type in certain\ndomains of the input.\n\nFor example, for functions like `log` with branch cuts, the versions in this\nmodule provide the mathematically valid answers in the complex plane::\n\n  >>> import math\n  >>> np.emath.log(-math.exp(1)) == (1+1j*math.pi)\n  True\n\nSimilarly, `sqrt`, other base logarithms, `power` and trig functions are\ncorrectly handled.  See their respective docstrings for specific examples.\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 17           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (numpy._core.numeric)
+              IMPORT_FROM              2 (_core)
+              SWAP                     2
+              POP_TOP
+              IMPORT_FROM              3 (numeric)
+              STORE_NAME               4 (nx)
+              POP_TOP
+
+ 18           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (numpy._core.numerictypes)
+              IMPORT_FROM              2 (_core)
+              SWAP                     2
+              POP_TOP
+              IMPORT_FROM              6 (numerictypes)
+              STORE_NAME               7 (nt)
+              POP_TOP
+
+ 19           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('any', 'asarray'))
+              IMPORT_NAME              1 (numpy._core.numeric)
+              IMPORT_FROM              8 (any)
+              STORE_NAME               8 (any)
+              IMPORT_FROM              9 (asarray)
+              STORE_NAME               9 (asarray)
+              POP_TOP
+
+ 20           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('array_function_dispatch', 'set_module'))
+              IMPORT_NAME             10 (numpy._core.overrides)
+              IMPORT_FROM             11 (array_function_dispatch)
+              STORE_NAME              11 (array_function_dispatch)
+              IMPORT_FROM             12 (set_module)
+              STORE_NAME              12 (set_module)
+              POP_TOP
+
+ 21           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('isreal',))
+              IMPORT_NAME             13 (numpy.lib._type_check_impl)
+              IMPORT_FROM             14 (isreal)
+              STORE_NAME              14 (isreal)
+              POP_TOP
+
+ 23           BUILD_LIST               0
+              LOAD_CONST              23 (('sqrt', 'log', 'log2', 'logn', 'log10', 'power', 'arccos', 'arcsin', 'arctanh'))
+              LIST_EXTEND              1
+              STORE_NAME              15 (__all__)
+
+ 29           LOAD_NAME                4 (nx)
+              LOAD_ATTR               32 (log)
+              PUSH_NULL
+              LOAD_CONST               5 (2.0)
+              CALL                     1
+              STORE_NAME              17 (_ln2)
+
+ 32           LOAD_CONST               6 (<code object _tocomplex at 0x128ed070, file "numpy\lib\_scimath_impl.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_tocomplex)
+
+ 96           LOAD_CONST               7 (<code object _fix_real_lt_zero at 0x7987c9595290, file "numpy\lib\_scimath_impl.py", line 96>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_fix_real_lt_zero)
+
+125           LOAD_CONST               8 (<code object _fix_int_lt_zero at 0x7987c9596e20, file "numpy\lib\_scimath_impl.py", line 125>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_fix_int_lt_zero)
+
+153           LOAD_CONST               9 (<code object _fix_real_abs_gt_1 at 0x7987c98fd370, file "numpy\lib\_scimath_impl.py", line 153>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (_fix_real_abs_gt_1)
+
+181           LOAD_CONST              10 (<code object _unary_dispatcher at 0x7987c958edb0, file "numpy\lib\_scimath_impl.py", line 181>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (_unary_dispatcher)
+
+185           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+186           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+187           LOAD_CONST              12 (<code object sqrt at 0x7987c9920930, file "numpy\lib\_scimath_impl.py", line 185>)
+              MAKE_FUNCTION
+
+186           CALL                     0
+
+185           CALL                     0
+
+187           STORE_NAME              23 (sqrt)
+
+241           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+242           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+243           LOAD_CONST              13 (<code object log at 0x7987c9576c10, file "numpy\lib\_scimath_impl.py", line 241>)
+              MAKE_FUNCTION
+
+242           CALL                     0
+
+241           CALL                     0
+
+243           STORE_NAME              16 (log)
+
+291           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+292           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+293           LOAD_CONST              14 (<code object log10 at 0x7987c9576e50, file "numpy\lib\_scimath_impl.py", line 291>)
+              MAKE_FUNCTION
+
+292           CALL                     0
+
+291           CALL                     0
+
+293           STORE_NAME              24 (log10)
+
+343           LOAD_CONST              15 (<code object _logn_dispatcher at 0x7987c941d0d0, file "numpy\lib\_scimath_impl.py", line 343>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (_logn_dispatcher)
+
+347           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+348           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               25 (_logn_dispatcher)
+              CALL                     1
+
+349           LOAD_CONST              16 (<code object logn at 0x7987c98ff470, file "numpy\lib\_scimath_impl.py", line 347>)
+              MAKE_FUNCTION
+
+348           CALL                     0
+
+347           CALL                     0
+
+349           STORE_NAME              26 (logn)
+
+385           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+386           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+387           LOAD_CONST              17 (<code object log2 at 0x7987c95771b0, file "numpy\lib\_scimath_impl.py", line 385>)
+              MAKE_FUNCTION
+
+386           CALL                     0
+
+385           CALL                     0
+
+387           STORE_NAME              27 (log2)
+
+435           LOAD_CONST              18 (<code object _power_dispatcher at 0x7987c941d1b0, file "numpy\lib\_scimath_impl.py", line 435>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_power_dispatcher)
+
+439           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+440           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               28 (_power_dispatcher)
+              CALL                     1
+
+441           LOAD_CONST              19 (<code object power at 0x7987c997bcc0, file "numpy\lib\_scimath_impl.py", line 439>)
+              MAKE_FUNCTION
+
+440           CALL                     0
+
+439           CALL                     0
+
+441           STORE_NAME              29 (power)
+
+494           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+495           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+496           LOAD_CONST              20 (<code object arccos at 0x7987c9577090, file "numpy\lib\_scimath_impl.py", line 494>)
+              MAKE_FUNCTION
+
+495           CALL                     0
+
+494           CALL                     0
+
+496           STORE_NAME              30 (arccos)
+
+541           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+542           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+543           LOAD_CONST              21 (<code object arcsin at 0x7987c95769d0, file "numpy\lib\_scimath_impl.py", line 541>)
+              MAKE_FUNCTION
+
+542           CALL                     0
+
+541           CALL                     0
+
+543           STORE_NAME              31 (arcsin)
+
+589           LOAD_NAME               12 (set_module)
+              PUSH_NULL
+              LOAD_CONST              11 ('numpy.lib.scimath')
+              CALL                     1
+
+590           LOAD_NAME               11 (array_function_dispatch)
+              PUSH_NULL
+              LOAD_NAME               22 (_unary_dispatcher)
+              CALL                     1
+
+591           LOAD_CONST              22 (<code object arctanh at 0x7987c94cbbd0, file "numpy\lib\_scimath_impl.py", line 589>)
+              MAKE_FUNCTION
+
+590           CALL                     0
+
+589           CALL                     0
+
+591           STORE_NAME              32 (arctanh)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _tocomplex at 0x128ed070, file "numpy\lib\_scimath_impl.py", line 32>:
+ 32           RESUME                   0
+
+ 89           LOAD_GLOBAL              1 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR                4 (type)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR                8 (single)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               10 (byte)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               12 (short)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               14 (ubyte)
+
+ 90           LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               16 (ushort)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               18 (csingle)
+
+ 89           BUILD_TUPLE              6
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               21 (astype + NULL|self)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               18 (csingle)
+              CALL                     1
+              RETURN_VALUE
+
+ 93   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               21 (astype + NULL|self)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               22 (cdouble)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _fix_real_lt_zero at 0x7987c9595290, file "numpy\lib\_scimath_impl.py", line 96>:
+ 96           RESUME                   0
+
+119           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+120           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+121           LOAD_GLOBAL              7 (_tocomplex + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+122   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object _fix_int_lt_zero at 0x7987c9596e20, file "numpy\lib\_scimath_impl.py", line 125>:
+125           RESUME                   0
+
+147           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+148           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+149           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               1 (1.0)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (x)
+
+150   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object _fix_real_abs_gt_1 at 0x7987c98fd370, file "numpy\lib\_scimath_impl.py", line 153>:
+153           RESUME                   0
+
+175           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+176           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              7 (abs + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP             132 (>)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+177           LOAD_GLOBAL              9 (_tocomplex + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+178   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object _unary_dispatcher at 0x7987c958edb0, file "numpy\lib\_scimath_impl.py", line 181>:
+181           RESUME                   0
+
+182           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object sqrt at 0x7987c9920930, file "numpy\lib\_scimath_impl.py", line 185>:
+185           RESUME                   0
+
+237           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+238           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object log at 0x7987c9576c10, file "numpy\lib\_scimath_impl.py", line 241>:
+241           RESUME                   0
+
+287           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+288           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object log10 at 0x7987c9576e50, file "numpy\lib\_scimath_impl.py", line 291>:
+291           RESUME                   0
+
+339           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+340           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log10)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _logn_dispatcher at 0x7987c941d0d0, file "numpy\lib\_scimath_impl.py", line 343>:
+343           RESUME                   0
+
+344           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (n, x)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object logn at 0x7987c98ff470, file "numpy\lib\_scimath_impl.py", line 347>:
+347           RESUME                   0
+
+380           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         1 (x)
+              CALL                     1
+              STORE_FAST               1 (x)
+
+381           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (n)
+              CALL                     1
+              STORE_FAST               0 (n)
+
+382           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (n)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object log2 at 0x7987c95771b0, file "numpy\lib\_scimath_impl.py", line 385>:
+385           RESUME                   0
+
+431           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+432           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _power_dispatcher at 0x7987c941d1b0, file "numpy\lib\_scimath_impl.py", line 435>:
+435           RESUME                   0
+
+436           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, p)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object power at 0x7987c997bcc0, file "numpy\lib\_scimath_impl.py", line 439>:
+439           RESUME                   0
+
+489           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+490           LOAD_GLOBAL              3 (_fix_int_lt_zero + NULL)
+              LOAD_FAST_BORROW         1 (p)
+              CALL                     1
+              STORE_FAST               1 (p)
+
+491           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (power)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, p)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object arccos at 0x7987c9577090, file "numpy\lib\_scimath_impl.py", line 494>:
+494           RESUME                   0
+
+537           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+538           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arccos)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object arcsin at 0x7987c95769d0, file "numpy\lib\_scimath_impl.py", line 541>:
+541           RESUME                   0
+
+585           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+586           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arcsin)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object arctanh at 0x7987c94cbbd0, file "numpy\lib\_scimath_impl.py", line 589>:
+589           RESUME                   0
+
+641           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+642           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arctanh)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _tocomplex (file: numpy\lib\_scimath_impl.py) ---
+
+ 32           RESUME                   0
+
+ 89           LOAD_GLOBAL              1 (issubclass + NULL)
+              LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR                2 (dtype)
+              LOAD_ATTR                4 (type)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR                8 (single)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               10 (byte)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               12 (short)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               14 (ubyte)
+
+ 90           LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               16 (ushort)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               18 (csingle)
+
+ 89           BUILD_TUPLE              6
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               21 (astype + NULL|self)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               18 (csingle)
+              CALL                     1
+              RETURN_VALUE
+
+ 93   L1:     LOAD_FAST_BORROW         0 (arr)
+              LOAD_ATTR               21 (astype + NULL|self)
+              LOAD_GLOBAL              6 (nt)
+              LOAD_ATTR               22 (cdouble)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _fix_real_lt_zero (file: numpy\lib\_scimath_impl.py) ---
+
+ 96           RESUME                   0
+
+119           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+120           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+121           LOAD_GLOBAL              7 (_tocomplex + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+122   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _fix_int_lt_zero (file: numpy\lib\_scimath_impl.py) ---
+
+125           RESUME                   0
+
+147           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+148           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+149           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               1 (1.0)
+              BINARY_OP                5 (*)
+              STORE_FAST               0 (x)
+
+150   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = _fix_real_abs_gt_1 (file: numpy\lib\_scimath_impl.py) ---
+
+153           RESUME                   0
+
+175           LOAD_GLOBAL              1 (asarray + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+176           LOAD_GLOBAL              3 (any + NULL)
+              LOAD_GLOBAL              5 (isreal + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_GLOBAL              7 (abs + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              LOAD_SMALL_INT           1
+              COMPARE_OP             132 (>)
+              BINARY_OP                1 (&)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+177           LOAD_GLOBAL              9 (_tocomplex + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+178   L1:     LOAD_FAST_BORROW         0 (x)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = _unary_dispatcher (file: numpy\lib\_scimath_impl.py) ---
+
+181           RESUME                   0
+
+182           LOAD_FAST_BORROW         0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = sqrt (file: numpy\lib\_scimath_impl.py) ---
+
+185           RESUME                   0
+
+237           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+238           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = log (file: numpy\lib\_scimath_impl.py) ---
+
+241           RESUME                   0
+
+287           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+288           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = log10 (file: numpy\lib\_scimath_impl.py) ---
+
+291           RESUME                   0
+
+339           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+340           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log10)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = _logn_dispatcher (file: numpy\lib\_scimath_impl.py) ---
+
+343           RESUME                   0
+
+344           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (n, x)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = logn (file: numpy\lib\_scimath_impl.py) ---
+
+347           RESUME                   0
+
+380           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         1 (x)
+              CALL                     1
+              STORE_FAST               1 (x)
+
+381           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (n)
+              CALL                     1
+              STORE_FAST               0 (n)
+
+382           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (x)
+              CALL                     1
+              LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (n)
+              CALL                     1
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = log2 (file: numpy\lib\_scimath_impl.py) ---
+
+385           RESUME                   0
+
+431           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+432           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (log2)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = _power_dispatcher (file: numpy\lib\_scimath_impl.py) ---
+
+435           RESUME                   0
+
+436           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, p)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = power (file: numpy\lib\_scimath_impl.py) ---
+
+439           RESUME                   0
+
+489           LOAD_GLOBAL              1 (_fix_real_lt_zero + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+490           LOAD_GLOBAL              3 (_fix_int_lt_zero + NULL)
+              LOAD_FAST_BORROW         1 (p)
+              CALL                     1
+              STORE_FAST               1 (p)
+
+491           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (power)
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (x, p)
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = arccos (file: numpy\lib\_scimath_impl.py) ---
+
+494           RESUME                   0
+
+537           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+538           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arccos)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = arcsin (file: numpy\lib\_scimath_impl.py) ---
+
+541           RESUME                   0
+
+585           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+586           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arcsin)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[22] = arctanh (file: numpy\lib\_scimath_impl.py) ---
+
+589           RESUME                   0
+
+641           LOAD_GLOBAL              1 (_fix_real_abs_gt_1 + NULL)
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+642           LOAD_GLOBAL              2 (nx)
+              LOAD_ATTR                4 (arctanh)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (x)
+              CALL                     1
+              RETURN_VALUE

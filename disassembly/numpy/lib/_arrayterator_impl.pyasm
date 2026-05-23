@@ -1,0 +1,1792 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_arrayterator_impl.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_arrayterator_impl.py
+
+# Constants:
+#   0: '\nA buffered iterator for big arrays.\n\nThis module solves the problem of iterating over a big file-ba...'
+#   1: ('reduce',)
+#   2: ('mul',)
+#   3: 'Arrayterator'
+#   4: <code object Arrayterator at 0x7987c95816b0, file "numpy\lib\_arrayterator_impl.py", line 16>
+#   5: None
+
+# Names:
+#   0: __doc__
+#   1: functools
+#   2: reduce
+#   3: operator
+#   4: mul
+#   5: __all__
+#   6: Arrayterator
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nA buffered iterator for big arrays.\n\nThis module solves the problem of iterating over a big file-based array\nwithout having to read it into memory. The `Arrayterator` class wraps\nan array object, and when iterated it will return sub-arrays with at most\na user-specified number of elements.\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('reduce',))
+              IMPORT_NAME              1 (functools)
+              IMPORT_FROM              2 (reduce)
+              STORE_NAME               2 (reduce)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('mul',))
+              IMPORT_NAME              3 (operator)
+              IMPORT_FROM              4 (mul)
+              STORE_NAME               4 (mul)
+              POP_TOP
+
+ 13           LOAD_CONST               3 ('Arrayterator')
+              BUILD_LIST               1
+              STORE_NAME               5 (__all__)
+
+ 16           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object Arrayterator at 0x7987c95816b0, file "numpy\lib\_arrayterator_impl.py", line 16>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('Arrayterator')
+              CALL                     2
+              STORE_NAME               6 (Arrayterator)
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Arrayterator at 0x7987c95816b0, file "numpy\lib\_arrayterator_impl.py", line 16>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  16           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Arrayterator')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          16
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  17           LOAD_CONST               1 ('\nBuffered iterator for big arrays.\n\n`Arrayterator` creates a buffered iterator for reading big arrays in small\ncontiguous blocks. The class is useful for objects stored in the\nfile system. It allows iteration over the object *without* reading\neverything in memory; instead, small blocks are read and iterated over.\n\n`Arrayterator` can be used with any object that supports multidimensional\nslices. This includes NumPy arrays, but also variables from\nScientific.IO.NetCDF or pynetcdf for example.\n\nParameters\n----------\nvar : array_like\n    The object to iterate over.\nbuf_size : int, optional\n    The buffer size. If `buf_size` is supplied, the maximum amount of\n    data that will be read into memory is `buf_size` elements.\n    Default is None, which will read as many element as possible\n    into memory.\n\nAttributes\n----------\nvar\nbuf_size\nstart\nstop\nstep\nshape\nflat\n\nSee Also\n--------\nnumpy.ndenumerate : Multidimensional array iterator.\nnumpy.flatiter : Flat array iterator.\nnumpy.memmap : Create a memory-map to an array stored\n               in a binary file on disk.\n\nNotes\n-----\nThe algorithm works by first finding a "running dimension", along which\nthe blocks will be extracted. Given an array of dimensions\n``(d1, d2, ..., dn)``, e.g. if `buf_size` is smaller than ``d1``, the\nfirst dimension will be used. If, on the other hand,\n``d1 < buf_size < d1*d2`` the second dimension will be used, and so on.\nBlocks are extracted along this dimension, and when the last block is\nreturned the process continues from the next dimension, until all\nelements have been read.\n\nExamples\n--------\n>>> import numpy as np\n>>> a = np.arange(3 * 4 * 5 * 6).reshape(3, 4, 5, 6)\n>>> a_itor = np.lib.Arrayterator(a, 2)\n>>> a_itor.shape\n(3, 4, 5, 6)\n\nNow we can iterate over ``a_itor``, and it will return arrays of size\ntwo. Since `buf_size` was smaller than any dimension, the first\ndimension will be iterated over first:\n\n>>> for subarr in a_itor:\n...     if not subarr.all():\n...         print(subarr, subarr.shape) # doctest: +SKIP\n>>> # [[[[0 1]]]] (1, 1, 1, 2)\n\n')
+               STORE_NAME               4 (__doc__)
+
+  86           LOAD_CONST               2 ('numpy.lib')
+               STORE_NAME               1 (__module__)
+
+  88           LOAD_CONST              12 ((None,))
+               LOAD_CONST               4 (<code object __init__ at 0x7987c992a4f0, file "numpy\lib\_arrayterator_impl.py", line 88>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+  96           LOAD_CONST               5 (<code object __getattr__ at 0x7987c9553430, file "numpy\lib\_arrayterator_impl.py", line 96>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__getattr__)
+
+  99           LOAD_CONST               6 (<code object __getitem__ at 0x128dea60, file "numpy\lib\_arrayterator_impl.py", line 99>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__getitem__)
+
+ 131           LOAD_CONST              13 ((None, None))
+               LOAD_CONST               7 (<code object __array__ at 0x7987c98e7030, file "numpy\lib\_arrayterator_impl.py", line 131>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (__array__)
+
+ 140           LOAD_NAME                9 (property)
+
+ 141           LOAD_CONST               8 (<code object flat at 0x7987c9920930, file "numpy\lib\_arrayterator_impl.py", line 140>)
+               MAKE_FUNCTION
+
+ 140           CALL                     0
+
+ 141           STORE_NAME              10 (flat)
+
+ 169           LOAD_NAME                9 (property)
+
+ 170           LOAD_CONST               9 (<code object shape at 0x7987c98db690, file "numpy\lib\_arrayterator_impl.py", line 169>)
+               MAKE_FUNCTION
+
+ 169           CALL                     0
+
+ 170           STORE_NAME              11 (shape)
+
+ 180           LOAD_CONST              10 (<code object __iter__ at 0x12912af0, file "numpy\lib\_arrayterator_impl.py", line 180>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__iter__)
+               LOAD_CONST              11 (('buf_size', 'start', 'step', 'stop', 'var'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c992a4f0, file "numpy\lib\_arrayterator_impl.py", line 88>:
+  88            RESUME                   0
+
+  89            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (var, self)
+                STORE_ATTR               0 (var)
+
+  90            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (buf_size, self)
+                STORE_ATTR               1 (buf_size)
+
+  92            LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (dim)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+        L2:     FOR_ITER                 5 (to L3)
+                STORE_FAST               3 (dim)
+                LOAD_SMALL_INT           0
+                LIST_APPEND              2
+                JUMP_BACKWARD            7 (to L2)
+        L3:     END_FOR
+                POP_ITER
+        L4:     SWAP                     2
+                STORE_FAST               3 (dim)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               3 (start)
+
+  93            LOAD_GLOBAL              9 (list + NULL)
+                LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (stop)
+
+  94            LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (dim)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+        L6:     FOR_ITER                 5 (to L7)
+                STORE_FAST               3 (dim)
+                LOAD_SMALL_INT           1
+                LIST_APPEND              2
+                JUMP_BACKWARD            7 (to L6)
+        L7:     END_FOR
+                POP_ITER
+        L8:     SWAP                     2
+                STORE_FAST               3 (dim)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               6 (step)
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+  92            SWAP                     2
+                STORE_FAST               3 (dim)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  94            SWAP                     2
+                STORE_FAST               3 (dim)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L9 [2]
+  L5 to L8 -> L10 [2]
+
+Disassembly of <code object __getattr__ at 0x7987c9553430, file "numpy\lib\_arrayterator_impl.py", line 96>:
+ 96           RESUME                   0
+
+ 97           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (var)
+              LOAD_FAST_BORROW         1 (attr)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x128dea60, file "numpy\lib\_arrayterator_impl.py", line 99>:
+ 99            RESUME                   0
+
+105            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               LOAD_GLOBAL              2 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L1)
+               NOT_TAKEN
+
+106            LOAD_FAST_BORROW         1 (index)
+               BUILD_TUPLE              1
+               STORE_FAST               1 (index)
+
+107    L1:     BUILD_LIST               0
+               STORE_FAST               2 (fixed)
+
+108            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (ndim)
+               STORE_FAST_STORE_FAST   67 (dims, length)
+
+109            LOAD_FAST_BORROW         1 (index)
+               GET_ITER
+       L2:     FOR_ITER               148 (to L5)
+               STORE_FAST               5 (slice_)
+
+110            LOAD_FAST_BORROW         5 (slice_)
+               LOAD_GLOBAL              8 (Ellipsis)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       61 (to L3)
+               NOT_TAKEN
+
+111            LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               11 (extend + NULL|self)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_CONST               1 (None)
+               CALL                     1
+               BUILD_LIST               1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (dims, length)
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+112            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         2 (fixed)
+               CALL                     1
+               STORE_FAST               3 (length)
+               JUMP_BACKWARD           73 (to L2)
+
+113    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         5 (slice_)
+               LOAD_GLOBAL             14 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+114            LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 85 (slice_, slice_)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               CALL                     3
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          131 (to L2)
+
+116    L4:     LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST_BORROW         5 (slice_)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          150 (to L2)
+
+109    L5:     END_FOR
+               POP_ITER
+
+117            LOAD_GLOBAL              3 (tuple + NULL)
+               LOAD_FAST_BORROW         2 (fixed)
+               CALL                     1
+               STORE_FAST               1 (index)
+
+118            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               LOAD_FAST_BORROW         4 (dims)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       43 (to L6)
+               NOT_TAKEN
+
+119            LOAD_FAST_BORROW         1 (index)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_CONST               1 (None)
+               CALL                     1
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         4 (dims)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (index)
+
+122    L6:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               19 (__class__ + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               20 (var)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (buf_size)
+               CALL                     2
+               STORE_FAST               6 (out)
+
+123            LOAD_GLOBAL             25 (enumerate + NULL)
+
+124            LOAD_GLOBAL             27 (zip + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               28 (start)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               32 (step)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     4
+
+123            CALL                     1
+               GET_ITER
+       L7:     FOR_ITER               179 (to L11)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               7 (i)
+               UNPACK_SEQUENCE          4
+               STORE_FAST_STORE_FAST  137 (start, stop)
+               STORE_FAST_STORE_FAST  165 (step, slice_)
+
+125            LOAD_FAST_LOAD_FAST    133 (start, slice_)
+               LOAD_ATTR               28 (start)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L8)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_SMALL_INT           0
+       L8:     BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               28 (start)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+126            LOAD_FAST_LOAD_FAST    165 (step, slice_)
+               LOAD_ATTR               32 (step)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L9)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_SMALL_INT           1
+       L9:     BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               32 (step)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+127            LOAD_FAST_LOAD_FAST    133 (start, slice_)
+               LOAD_ATTR               30 (stop)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         9 (to L10)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 152 (stop, start)
+               BINARY_OP               10 (-)
+      L10:     BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+128            LOAD_GLOBAL             35 (min + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (stop, out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               BINARY_OP               26 ([])
+               CALL                     2
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+               JUMP_BACKWARD          181 (to L7)
+
+123   L11:     END_FOR
+               POP_ITER
+
+129            LOAD_FAST_BORROW         6 (out)
+               RETURN_VALUE
+
+Disassembly of <code object __array__ at 0x7987c98e7030, file "numpy\lib\_arrayterator_impl.py", line 131>:
+131           RESUME                   0
+
+136           LOAD_GLOBAL              0 (tuple)
+              COPY                     1
+              LOAD_COMMON_CONSTANT     2 (tuple)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL              3 (zip + NULL)
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+
+136           CALL                     3
+              GET_ITER
+              CALL                     0
+      L1:     FOR_ITER                 3 (to L2)
+              LIST_APPEND              2
+              JUMP_BACKWARD            5 (to L1)
+      L2:     END_FOR
+              POP_ITER
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              JUMP_FORWARD            54 (to L4)
+      L3:     PUSH_NULL
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL              3 (zip + NULL)
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+
+136           CALL                     3
+              GET_ITER
+              CALL                     0
+              CALL                     1
+      L4:     STORE_FAST               3 (slice_)
+
+138           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (var)
+              LOAD_FAST_BORROW         3 (slice_)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>:
+ 136           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (t)
+               LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object flat at 0x7987c9920930, file "numpy\lib\_arrayterator_impl.py", line 140>:
+ 140            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 166            LOAD_FAST_BORROW         0 (self)
+                GET_ITER
+        L2:     FOR_ITER                23 (to L7)
+                STORE_FAST               1 (block)
+
+ 167            LOAD_FAST_BORROW         1 (block)
+                LOAD_ATTR                0 (flat)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD           25 (to L2)
+
+ 166    L7:     END_FOR
+                POP_ITER
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 167    L8:     CLEANUP_THROW
+        L9:     JUMP_BACKWARD_NO_INTERRUPT 10 (to L6)
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L10 [0] lasti
+  L4 to L5 -> L8 [3]
+  L5 to L9 -> L10 [0] lasti
+
+Disassembly of <code object shape at 0x7987c98db690, file "numpy\lib\_arrayterator_impl.py", line 169>:
+169           RESUME                   0
+
+177           LOAD_GLOBAL              0 (tuple)
+              COPY                     1
+              LOAD_COMMON_CONSTANT     2 (tuple)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>)
+              MAKE_FUNCTION
+
+178           LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+              CALL                     3
+              GET_ITER
+
+177           CALL                     0
+      L1:     FOR_ITER                 3 (to L2)
+              LIST_APPEND              2
+              JUMP_BACKWARD            5 (to L1)
+      L2:     END_FOR
+              POP_ITER
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              RETURN_VALUE
+      L3:     PUSH_NULL
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>)
+              MAKE_FUNCTION
+
+178           LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+              CALL                     3
+              GET_ITER
+
+177           CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>:
+ 177           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 178   L2:     FOR_ITER                37 (to L3)
+
+ 177           UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (start, stop)
+               STORE_FAST_LOAD_FAST    50 (step, stop)
+               LOAD_FAST_BORROW         1 (start)
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         3 (step)
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           39 (to L2)
+
+ 178   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __iter__ at 0x12912af0, file "numpy\lib\_arrayterator_impl.py", line 180>:
+ 180            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 182            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (dim)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                13 (to L6)
+                STORE_FAST_LOAD_FAST    17 (dim, dim)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              58 (bool(<=))
+        L4:     POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L3)
+        L5:     LOAD_FAST_BORROW         1 (dim)
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L3)
+        L6:     END_FOR
+                POP_ITER
+        L7:     SWAP                     2
+                STORE_FAST               1 (dim)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L10)
+        L8:     NOT_TAKEN
+
+ 183    L9:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 185   L10:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (start)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               2 (start)
+
+ 186            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (stop)
+
+ 187            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (step)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               4 (step)
+
+ 188            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (var)
+                LOAD_ATTR               10 (ndim)
+                STORE_FAST               5 (ndims)
+
+ 190   L11:     NOP
+
+ 191            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (buf_size)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        27 (to L14)
+       L12:     NOT_TAKEN
+       L13:     POP_TOP
+                LOAD_GLOBAL             15 (reduce + NULL)
+                LOAD_GLOBAL             16 (mul)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (shape)
+                CALL                     2
+       L14:     STORE_FAST               6 (count)
+
+ 196            LOAD_SMALL_INT           0
+                STORE_FAST               7 (rundim)
+
+ 197            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (ndims)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_CONST               4 (-1)
+                LOAD_CONST               4 (-1)
+                CALL                     3
+                GET_ITER
+       L15:     FOR_ITER               167 (to L19)
+                STORE_FAST               8 (i)
+
+ 200            LOAD_FAST_BORROW         6 (count)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       19 (to L16)
+                NOT_TAKEN
+
+ 201            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+                JUMP_FORWARD            77 (to L18)
+
+ 202   L16:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (count, self)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       34 (to L17)
+                NOT_TAKEN
+
+ 204            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 100 (count, step)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 205            LOAD_FAST                8 (i)
+                STORE_FAST               7 (rundim)
+                JUMP_FORWARD            21 (to L18)
+
+ 208   L17:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 209   L18:     LOAD_GLOBAL             21 (min + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                BINARY_OP               26 ([])
+                CALL                     2
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 210            LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (count, self)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                BINARY_OP                2 (//)
+                STORE_FAST               6 (count)
+                JUMP_BACKWARD          169 (to L15)
+
+ 197   L19:     END_FOR
+                POP_ITER
+
+ 213            LOAD_GLOBAL             22 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       30 (to L24)
+       L20:     NOT_TAKEN
+       L21:     POP_TOP
+                BUILD_LIST               0
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             25 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (start, stop)
+                LOAD_FAST_BORROW         4 (step)
+                CALL                     3
+                GET_ITER
+                CALL                     0
+       L22:     FOR_ITER                 3 (to L23)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L22)
+       L23:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            23 (to L25)
+       L24:     PUSH_NULL
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             25 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (start, stop)
+                LOAD_FAST_BORROW         4 (step)
+                CALL                     3
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L25:     STORE_FAST               9 (slice_)
+
+ 214            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (var)
+                LOAD_FAST_BORROW         9 (slice_)
+                BINARY_OP               26 ([])
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 218            LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (stop, rundim)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (start, rundim)
+                STORE_SUBSCR
+
+ 219            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (ndims)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           0
+                LOAD_CONST               4 (-1)
+                CALL                     3
+                GET_ITER
+       L26:     FOR_ITER               107 (to L29)
+                STORE_FAST               8 (i)
+
+ 220            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                COMPARE_OP             188 (bool(>=))
+       L27:     POP_JUMP_IF_TRUE         3 (to L28)
+                NOT_TAKEN
+                JUMP_BACKWARD           35 (to L26)
+
+ 221   L28:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (start)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                STORE_SUBSCR
+
+ 222            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (step)
+                LOAD_FAST_BORROW         8 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                BINARY_OP               26 ([])
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD          109 (to L26)
+
+ 219   L29:     END_FOR
+                POP_ITER
+
+ 223            LOAD_FAST_BORROW         2 (start)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                COMPARE_OP             188 (bool(>=))
+       L30:     POP_JUMP_IF_TRUE         4 (to L31)
+                NOT_TAKEN
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          500 (to L11)
+
+ 224   L31:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 182            SWAP                     2
+                STORE_FAST               1 (dim)
+                RERAISE                  0
+
+  --   L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L33 [0] lasti
+  L2 to L4 -> L32 [2]
+  L5 to L7 -> L32 [2]
+  L7 to L8 -> L33 [0] lasti
+  L9 to L12 -> L33 [0] lasti
+  L13 to L20 -> L33 [0] lasti
+  L21 to L27 -> L33 [0] lasti
+  L28 to L30 -> L33 [0] lasti
+  L31 to L33 -> L33 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>:
+ 213           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (t)
+               LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[4] = Arrayterator (file: numpy\lib\_arrayterator_impl.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  16           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Arrayterator')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          16
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  17           LOAD_CONST               1 ('\nBuffered iterator for big arrays.\n\n`Arrayterator` creates a buffered iterator for reading big arrays in small\ncontiguous blocks. The class is useful for objects stored in the\nfile system. It allows iteration over the object *without* reading\neverything in memory; instead, small blocks are read and iterated over.\n\n`Arrayterator` can be used with any object that supports multidimensional\nslices. This includes NumPy arrays, but also variables from\nScientific.IO.NetCDF or pynetcdf for example.\n\nParameters\n----------\nvar : array_like\n    The object to iterate over.\nbuf_size : int, optional\n    The buffer size. If `buf_size` is supplied, the maximum amount of\n    data that will be read into memory is `buf_size` elements.\n    Default is None, which will read as many element as possible\n    into memory.\n\nAttributes\n----------\nvar\nbuf_size\nstart\nstop\nstep\nshape\nflat\n\nSee Also\n--------\nnumpy.ndenumerate : Multidimensional array iterator.\nnumpy.flatiter : Flat array iterator.\nnumpy.memmap : Create a memory-map to an array stored\n               in a binary file on disk.\n\nNotes\n-----\nThe algorithm works by first finding a "running dimension", along which\nthe blocks will be extracted. Given an array of dimensions\n``(d1, d2, ..., dn)``, e.g. if `buf_size` is smaller than ``d1``, the\nfirst dimension will be used. If, on the other hand,\n``d1 < buf_size < d1*d2`` the second dimension will be used, and so on.\nBlocks are extracted along this dimension, and when the last block is\nreturned the process continues from the next dimension, until all\nelements have been read.\n\nExamples\n--------\n>>> import numpy as np\n>>> a = np.arange(3 * 4 * 5 * 6).reshape(3, 4, 5, 6)\n>>> a_itor = np.lib.Arrayterator(a, 2)\n>>> a_itor.shape\n(3, 4, 5, 6)\n\nNow we can iterate over ``a_itor``, and it will return arrays of size\ntwo. Since `buf_size` was smaller than any dimension, the first\ndimension will be iterated over first:\n\n>>> for subarr in a_itor:\n...     if not subarr.all():\n...         print(subarr, subarr.shape) # doctest: +SKIP\n>>> # [[[[0 1]]]] (1, 1, 1, 2)\n\n')
+               STORE_NAME               4 (__doc__)
+
+  86           LOAD_CONST               2 ('numpy.lib')
+               STORE_NAME               1 (__module__)
+
+  88           LOAD_CONST              12 ((None,))
+               LOAD_CONST               4 (<code object __init__ at 0x7987c992a4f0, file "numpy\lib\_arrayterator_impl.py", line 88>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+  96           LOAD_CONST               5 (<code object __getattr__ at 0x7987c9553430, file "numpy\lib\_arrayterator_impl.py", line 96>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__getattr__)
+
+  99           LOAD_CONST               6 (<code object __getitem__ at 0x128dea60, file "numpy\lib\_arrayterator_impl.py", line 99>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__getitem__)
+
+ 131           LOAD_CONST              13 ((None, None))
+               LOAD_CONST               7 (<code object __array__ at 0x7987c98e7030, file "numpy\lib\_arrayterator_impl.py", line 131>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               8 (__array__)
+
+ 140           LOAD_NAME                9 (property)
+
+ 141           LOAD_CONST               8 (<code object flat at 0x7987c9920930, file "numpy\lib\_arrayterator_impl.py", line 140>)
+               MAKE_FUNCTION
+
+ 140           CALL                     0
+
+ 141           STORE_NAME              10 (flat)
+
+ 169           LOAD_NAME                9 (property)
+
+ 170           LOAD_CONST               9 (<code object shape at 0x7987c98db690, file "numpy\lib\_arrayterator_impl.py", line 169>)
+               MAKE_FUNCTION
+
+ 169           CALL                     0
+
+ 170           STORE_NAME              11 (shape)
+
+ 180           LOAD_CONST              10 (<code object __iter__ at 0x12912af0, file "numpy\lib\_arrayterator_impl.py", line 180>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__iter__)
+               LOAD_CONST              11 (('buf_size', 'start', 'step', 'stop', 'var'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c992a4f0, file "numpy\lib\_arrayterator_impl.py", line 88>:
+  88            RESUME                   0
+
+  89            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (var, self)
+                STORE_ATTR               0 (var)
+
+  90            LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (buf_size, self)
+                STORE_ATTR               1 (buf_size)
+
+  92            LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (dim)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+        L2:     FOR_ITER                 5 (to L3)
+                STORE_FAST               3 (dim)
+                LOAD_SMALL_INT           0
+                LIST_APPEND              2
+                JUMP_BACKWARD            7 (to L2)
+        L3:     END_FOR
+                POP_ITER
+        L4:     SWAP                     2
+                STORE_FAST               3 (dim)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               3 (start)
+
+  93            LOAD_GLOBAL              9 (list + NULL)
+                LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (stop)
+
+  94            LOAD_FAST_BORROW         1 (var)
+                LOAD_ATTR                4 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (dim)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+        L6:     FOR_ITER                 5 (to L7)
+                STORE_FAST               3 (dim)
+                LOAD_SMALL_INT           1
+                LIST_APPEND              2
+                JUMP_BACKWARD            7 (to L6)
+        L7:     END_FOR
+                POP_ITER
+        L8:     SWAP                     2
+                STORE_FAST               3 (dim)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               6 (step)
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+  92            SWAP                     2
+                STORE_FAST               3 (dim)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  94            SWAP                     2
+                STORE_FAST               3 (dim)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L9 [2]
+  L5 to L8 -> L10 [2]
+
+Disassembly of <code object __getattr__ at 0x7987c9553430, file "numpy\lib\_arrayterator_impl.py", line 96>:
+ 96           RESUME                   0
+
+ 97           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (var)
+              LOAD_FAST_BORROW         1 (attr)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x128dea60, file "numpy\lib\_arrayterator_impl.py", line 99>:
+ 99            RESUME                   0
+
+105            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               LOAD_GLOBAL              2 (tuple)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L1)
+               NOT_TAKEN
+
+106            LOAD_FAST_BORROW         1 (index)
+               BUILD_TUPLE              1
+               STORE_FAST               1 (index)
+
+107    L1:     BUILD_LIST               0
+               STORE_FAST               2 (fixed)
+
+108            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (ndim)
+               STORE_FAST_STORE_FAST   67 (dims, length)
+
+109            LOAD_FAST_BORROW         1 (index)
+               GET_ITER
+       L2:     FOR_ITER               148 (to L5)
+               STORE_FAST               5 (slice_)
+
+110            LOAD_FAST_BORROW         5 (slice_)
+               LOAD_GLOBAL              8 (Ellipsis)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       61 (to L3)
+               NOT_TAKEN
+
+111            LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               11 (extend + NULL|self)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_CONST               1 (None)
+               CALL                     1
+               BUILD_LIST               1
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 67 (dims, length)
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+112            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         2 (fixed)
+               CALL                     1
+               STORE_FAST               3 (length)
+               JUMP_BACKWARD           73 (to L2)
+
+113    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST_BORROW         5 (slice_)
+               LOAD_GLOBAL             14 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L4)
+               NOT_TAKEN
+
+114            LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 85 (slice_, slice_)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               LOAD_SMALL_INT           1
+               CALL                     3
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          131 (to L2)
+
+116    L4:     LOAD_FAST_BORROW         2 (fixed)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST_BORROW         5 (slice_)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          150 (to L2)
+
+109    L5:     END_FOR
+               POP_ITER
+
+117            LOAD_GLOBAL              3 (tuple + NULL)
+               LOAD_FAST_BORROW         2 (fixed)
+               CALL                     1
+               STORE_FAST               1 (index)
+
+118            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               LOAD_FAST_BORROW         4 (dims)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       43 (to L6)
+               NOT_TAKEN
+
+119            LOAD_FAST_BORROW         1 (index)
+               LOAD_GLOBAL             13 (slice + NULL)
+               LOAD_CONST               1 (None)
+               CALL                     1
+               BUILD_TUPLE              1
+               LOAD_FAST_BORROW         4 (dims)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (index)
+
+122    L6:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               19 (__class__ + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               20 (var)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (buf_size)
+               CALL                     2
+               STORE_FAST               6 (out)
+
+123            LOAD_GLOBAL             25 (enumerate + NULL)
+
+124            LOAD_GLOBAL             27 (zip + NULL)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               28 (start)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               32 (step)
+               LOAD_FAST_BORROW         1 (index)
+               CALL                     4
+
+123            CALL                     1
+               GET_ITER
+       L7:     FOR_ITER               179 (to L11)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               7 (i)
+               UNPACK_SEQUENCE          4
+               STORE_FAST_STORE_FAST  137 (start, stop)
+               STORE_FAST_STORE_FAST  165 (step, slice_)
+
+125            LOAD_FAST_LOAD_FAST    133 (start, slice_)
+               LOAD_ATTR               28 (start)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L8)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_SMALL_INT           0
+       L8:     BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               28 (start)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+126            LOAD_FAST_LOAD_FAST    165 (step, slice_)
+               LOAD_ATTR               32 (step)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L9)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_SMALL_INT           1
+       L9:     BINARY_OP                5 (*)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               32 (step)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+127            LOAD_FAST_LOAD_FAST    133 (start, slice_)
+               LOAD_ATTR               30 (stop)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         9 (to L10)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 152 (stop, start)
+               BINARY_OP               10 (-)
+      L10:     BINARY_OP                0 (+)
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+
+128            LOAD_GLOBAL             35 (min + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 150 (stop, out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               BINARY_OP               26 ([])
+               CALL                     2
+               LOAD_FAST_BORROW         6 (out)
+               LOAD_ATTR               30 (stop)
+               LOAD_FAST_BORROW         7 (i)
+               STORE_SUBSCR
+               JUMP_BACKWARD          181 (to L7)
+
+123   L11:     END_FOR
+               POP_ITER
+
+129            LOAD_FAST_BORROW         6 (out)
+               RETURN_VALUE
+
+Disassembly of <code object __array__ at 0x7987c98e7030, file "numpy\lib\_arrayterator_impl.py", line 131>:
+131           RESUME                   0
+
+136           LOAD_GLOBAL              0 (tuple)
+              COPY                     1
+              LOAD_COMMON_CONSTANT     2 (tuple)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL              3 (zip + NULL)
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+
+136           CALL                     3
+              GET_ITER
+              CALL                     0
+      L1:     FOR_ITER                 3 (to L2)
+              LIST_APPEND              2
+              JUMP_BACKWARD            5 (to L1)
+      L2:     END_FOR
+              POP_ITER
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              JUMP_FORWARD            54 (to L4)
+      L3:     PUSH_NULL
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL              3 (zip + NULL)
+
+137           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+
+136           CALL                     3
+              GET_ITER
+              CALL                     0
+              CALL                     1
+      L4:     STORE_FAST               3 (slice_)
+
+138           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               10 (var)
+              LOAD_FAST_BORROW         3 (slice_)
+              BINARY_OP               26 ([])
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c942cad0, file "numpy\lib\_arrayterator_impl.py", line 136>:
+ 136           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (t)
+               LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object flat at 0x7987c9920930, file "numpy\lib\_arrayterator_impl.py", line 140>:
+ 140            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 166            LOAD_FAST_BORROW         0 (self)
+                GET_ITER
+        L2:     FOR_ITER                23 (to L7)
+                STORE_FAST               1 (block)
+
+ 167            LOAD_FAST_BORROW         1 (block)
+                LOAD_ATTR                0 (flat)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               1 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD           25 (to L2)
+
+ 166    L7:     END_FOR
+                POP_ITER
+                LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 167    L8:     CLEANUP_THROW
+        L9:     JUMP_BACKWARD_NO_INTERRUPT 10 (to L6)
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L10 [0] lasti
+  L4 to L5 -> L8 [3]
+  L5 to L9 -> L10 [0] lasti
+
+Disassembly of <code object shape at 0x7987c98db690, file "numpy\lib\_arrayterator_impl.py", line 169>:
+169           RESUME                   0
+
+177           LOAD_GLOBAL              0 (tuple)
+              COPY                     1
+              LOAD_COMMON_CONSTANT     2 (tuple)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE       61 (to L3)
+              NOT_TAKEN
+              POP_TOP
+              BUILD_LIST               0
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>)
+              MAKE_FUNCTION
+
+178           LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+              CALL                     3
+              GET_ITER
+
+177           CALL                     0
+      L1:     FOR_ITER                 3 (to L2)
+              LIST_APPEND              2
+              JUMP_BACKWARD            5 (to L1)
+      L2:     END_FOR
+              POP_ITER
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              RETURN_VALUE
+      L3:     PUSH_NULL
+              LOAD_CONST               1 (<code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>)
+              MAKE_FUNCTION
+
+178           LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (start)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (stop)
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                8 (step)
+              CALL                     3
+              GET_ITER
+
+177           CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c95811b0, file "numpy\lib\_arrayterator_impl.py", line 177>:
+ 177           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 178   L2:     FOR_ITER                37 (to L3)
+
+ 177           UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (start, stop)
+               STORE_FAST_LOAD_FAST    50 (step, stop)
+               LOAD_FAST_BORROW         1 (start)
+               BINARY_OP               10 (-)
+               LOAD_SMALL_INT           1
+               BINARY_OP               10 (-)
+               LOAD_FAST_BORROW         3 (step)
+               BINARY_OP                2 (//)
+               LOAD_SMALL_INT           1
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           39 (to L2)
+
+ 178   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __iter__ at 0x12912af0, file "numpy\lib\_arrayterator_impl.py", line 180>:
+ 180            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 182            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (shape)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (dim)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                13 (to L6)
+                STORE_FAST_LOAD_FAST    17 (dim, dim)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              58 (bool(<=))
+        L4:     POP_JUMP_IF_TRUE         3 (to L5)
+                NOT_TAKEN
+                JUMP_BACKWARD           11 (to L3)
+        L5:     LOAD_FAST_BORROW         1 (dim)
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L3)
+        L6:     END_FOR
+                POP_ITER
+        L7:     SWAP                     2
+                STORE_FAST               1 (dim)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L10)
+        L8:     NOT_TAKEN
+
+ 183    L9:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+ 185   L10:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (start)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               2 (start)
+
+ 186            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               3 (stop)
+
+ 187            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (step)
+                LOAD_CONST               2 (slice(None, None, None))
+                BINARY_OP               26 ([])
+                STORE_FAST               4 (step)
+
+ 188            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (var)
+                LOAD_ATTR               10 (ndim)
+                STORE_FAST               5 (ndims)
+
+ 190   L11:     NOP
+
+ 191            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               12 (buf_size)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        27 (to L14)
+       L12:     NOT_TAKEN
+       L13:     POP_TOP
+                LOAD_GLOBAL             15 (reduce + NULL)
+                LOAD_GLOBAL             16 (mul)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                0 (shape)
+                CALL                     2
+       L14:     STORE_FAST               6 (count)
+
+ 196            LOAD_SMALL_INT           0
+                STORE_FAST               7 (rundim)
+
+ 197            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (ndims)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_CONST               4 (-1)
+                LOAD_CONST               4 (-1)
+                CALL                     3
+                GET_ITER
+       L15:     FOR_ITER               167 (to L19)
+                STORE_FAST               8 (i)
+
+ 200            LOAD_FAST_BORROW         6 (count)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       19 (to L16)
+                NOT_TAKEN
+
+ 201            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_SMALL_INT           1
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+                JUMP_FORWARD            77 (to L18)
+
+ 202   L16:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (count, self)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       34 (to L17)
+                NOT_TAKEN
+
+ 204            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 100 (count, step)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 205            LOAD_FAST                8 (i)
+                STORE_FAST               7 (rundim)
+                JUMP_FORWARD            21 (to L18)
+
+ 208   L17:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 209   L18:     LOAD_GLOBAL             21 (min + NULL)
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                BINARY_OP               26 ([])
+                CALL                     2
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 56 (stop, i)
+                STORE_SUBSCR
+
+ 210            LOAD_FAST_BORROW_LOAD_FAST_BORROW 96 (count, self)
+                LOAD_ATTR                0 (shape)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                BINARY_OP                2 (//)
+                STORE_FAST               6 (count)
+                JUMP_BACKWARD          169 (to L15)
+
+ 197   L19:     END_FOR
+                POP_ITER
+
+ 213            LOAD_GLOBAL             22 (tuple)
+                COPY                     1
+                LOAD_COMMON_CONSTANT     2 (tuple)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       30 (to L24)
+       L20:     NOT_TAKEN
+       L21:     POP_TOP
+                BUILD_LIST               0
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             25 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (start, stop)
+                LOAD_FAST_BORROW         4 (step)
+                CALL                     3
+                GET_ITER
+                CALL                     0
+       L22:     FOR_ITER                 3 (to L23)
+                LIST_APPEND              2
+                JUMP_BACKWARD            5 (to L22)
+       L23:     END_FOR
+                POP_ITER
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                JUMP_FORWARD            23 (to L25)
+       L24:     PUSH_NULL
+                LOAD_CONST               3 (<code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>)
+                MAKE_FUNCTION
+                LOAD_GLOBAL             25 (zip + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (start, stop)
+                LOAD_FAST_BORROW         4 (step)
+                CALL                     3
+                GET_ITER
+                CALL                     0
+                CALL                     1
+       L25:     STORE_FAST               9 (slice_)
+
+ 214            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                8 (var)
+                LOAD_FAST_BORROW         9 (slice_)
+                BINARY_OP               26 ([])
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 218            LOAD_FAST_BORROW_LOAD_FAST_BORROW 55 (stop, rundim)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (start, rundim)
+                STORE_SUBSCR
+
+ 219            LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST_BORROW         5 (ndims)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                LOAD_SMALL_INT           0
+                LOAD_CONST               4 (-1)
+                CALL                     3
+                GET_ITER
+       L26:     FOR_ITER               107 (to L29)
+                STORE_FAST               8 (i)
+
+ 220            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                COMPARE_OP             188 (bool(>=))
+       L27:     POP_JUMP_IF_TRUE         3 (to L28)
+                NOT_TAKEN
+                JUMP_BACKWARD           35 (to L26)
+
+ 221   L28:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                2 (start)
+                LOAD_FAST_BORROW         8 (i)
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                STORE_SUBSCR
+
+ 222            LOAD_FAST_BORROW_LOAD_FAST_BORROW 40 (start, i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                COPY                     2
+                COPY                     2
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                6 (step)
+                LOAD_FAST_BORROW         8 (i)
+                LOAD_SMALL_INT           1
+                BINARY_OP               10 (-)
+                BINARY_OP               26 ([])
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD          109 (to L26)
+
+ 219   L29:     END_FOR
+                POP_ITER
+
+ 223            LOAD_FAST_BORROW         2 (start)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                4 (stop)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                COMPARE_OP             188 (bool(>=))
+       L30:     POP_JUMP_IF_TRUE         4 (to L31)
+                NOT_TAKEN
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          500 (to L11)
+
+ 224   L31:     LOAD_CONST               1 (None)
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 182            SWAP                     2
+                STORE_FAST               1 (dim)
+                RERAISE                  0
+
+  --   L33:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L33 [0] lasti
+  L2 to L4 -> L32 [2]
+  L5 to L7 -> L32 [2]
+  L7 to L8 -> L33 [0] lasti
+  L9 to L12 -> L33 [0] lasti
+  L13 to L20 -> L33 [0] lasti
+  L21 to L27 -> L33 [0] lasti
+  L28 to L30 -> L33 [0] lasti
+  L31 to L33 -> L33 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c95cce00, file "numpy\lib\_arrayterator_impl.py", line 213>:
+ 213           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (t)
+               LOAD_GLOBAL              1 (slice + NULL)
+               LOAD_FAST_BORROW         1 (t)
+               PUSH_NULL
+               CALL_FUNCTION_EX
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

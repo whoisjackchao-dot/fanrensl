@@ -1,0 +1,1248 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_add_newdocs_scalars.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_add_newdocs_scalars.py
+
+# Constants:
+#   0: '\nThis file is separate from ``_add_newdocs.py`` so that it can be mocked out by\nour sphinx ``conf.py...'
+#   1: None
+#   2: ('dtype',)
+#   3: ('numerictypes',)
+#   4: ('add_newdoc',)
+#   5: <code object numeric_type_aliases at 0x7987c9553430, file "numpy\_core\_add_newdocs_scalars.py", line 19>
+#   6: <code object _get_platform_and_machine at 0x7987c98e6a30, file "numpy\_core\_add_newdocs_scalars.py", line 55>
+#   7: ':Alias on this platform ('
+#   8: ' '
+#   9: '):'
+#   10: <code object add_newdoc_for_scalar_type at 0x128c1a50, file "numpy\_core\_add_newdocs_scalars.py", line 72>
+#   11: '\n    Boolean type (True or False), stored as a byte.\n\n    .. warning::\n\n       The :class:`bool` typ...'
+#   12: 'bool'
+#   13: 'bool_'
+#   14: 'byte'
+#   15: '\n    Signed integer type, compatible with C ``char``.\n    '
+#   16: 'short'
+#   17: '\n    Signed integer type, compatible with C ``short``.\n    '
+#   18: 'intc'
+#   19: '\n    Signed integer type, compatible with C ``int``.\n    '
+#   20: 'int_'
+#   21: '\n    Default signed integer type, 64bit on 64bit systems and 32bit on 32bit\n    systems.\n    '
+#   22: 'longlong'
+#   23: '\n    Signed integer type, compatible with C ``long long``.\n    '
+#   24: 'ubyte'
+#   25: '\n    Unsigned integer type, compatible with C ``unsigned char``.\n    '
+#   26: 'ushort'
+#   27: '\n    Unsigned integer type, compatible with C ``unsigned short``.\n    '
+#   28: 'uintc'
+#   29: '\n    Unsigned integer type, compatible with C ``unsigned int``.\n    '
+#   30: 'uint'
+#   31: '\n    Unsigned signed integer type, 64bit on 64bit systems and 32bit on 32bit\n    systems.\n    '
+#   32: 'ulonglong'
+#   33: '\n    Signed integer type, compatible with C ``unsigned long long``.\n    '
+#   34: 'half'
+#   35: '\n    Half-precision floating-point number type.\n    '
+#   36: 'single'
+#   37: '\n    Single-precision floating-point number type, compatible with C ``float``.\n    '
+#   38: 'double'
+#   39: '\n    Double-precision floating-point number type, compatible with Python\n    :class:`float` and C ``...'
+#   40: 'longdouble'
+#   41: '\n    Extended-precision floating-point number type, compatible with C\n    ``long double`` but not ne...'
+#   42: 'csingle'
+#   43: '\n    Complex number type composed of two single-precision floating-point\n    numbers.\n    '
+#   44: 'cdouble'
+#   45: '\n    Complex number type composed of two double-precision floating-point\n    numbers, compatible wit...'
+#   46: 'clongdouble'
+#   47: '\n    Complex number type composed of two extended-precision floating-point\n    numbers.\n    '
+#   48: 'object_'
+#   49: '\n    Any Python object.\n    '
+#   50: 'str_'
+#   51: '\n    A unicode string.\n\n    This type strips trailing null codepoints.\n\n    >>> s = np.str_("abc\\x00...'
+#   52: 'bytes_'
+#   53: '\n    A byte string.\n\n    When used in arrays, this type strips trailing null bytes.\n    '
+#   54: 'void'
+#   55: '\n    np.void(length_or_data, /, dtype=None)\n\n    Create a new structured or unstructured void scalar...'
+#   56: 'datetime64'
+#   57: '\n    If created from a 64-bit integer, it represents an offset from\n    ``1970-01-01T00:00:00``.\n   ...'
+#   58: 'timedelta64'
+#   59: '\n    A timedelta stored as a 64-bit integer.\n\n    See :ref:`arrays.datetime` for more information.\n ...'
+#   60: 'numpy._core.numerictypes'
+#   61: 'integer'
+#   62: 'is_integer'
+#   63: 'as_integer_ratio'
+#   64: '\n        '
+#   65: '.as_integer_ratio() -> (int, int)\n\n        Return a pair of integers, whose ratio is exactly equal t...'
+#   66: '(10.0).as_integer_ratio()\n        (10, 1)\n        >>> np.'
+#   67: '(0.0).as_integer_ratio()\n        (0, 1)\n        >>> np.'
+#   68: '(-.25).as_integer_ratio()\n        (-1, 4)\n        '
+#   69: '.is_integer() -> bool\n\n        Return ``True`` if the floating point number is finite with integral\n...'
+#   70: '(-2.0).is_integer()\n        True\n        >>> np.'
+#   71: '(3.2).is_integer()\n        False\n        '
+#   72: 'bit_count'
+#   73: '.bit_count() -> int\n\n        Computes the number of 1-bits in the absolute value of the input.\n     ...'
+#   74: '(127).bit_count()\n        7'
+#   75: '\n        >>> np.'
+#   76: '(-127).bit_count()\n        7\n        '
+#   77: ''
+#   78: (('int8', '8-bit signed integer (``-128`` to ``127``)'), ('int16', '16-bit signed integer (``-32_768`` to ``32_767``)'), ('int32', '32-bit signed integer (``-2_147_483_648`` to ``2_147_483_647``)'), ('int64', '64-bit signed integer (``-9_223_372_036_854_775_808`` to ``9_223_372_036_854_775_807``)'), ('intp', 'Signed integer large enough to fit pointer, compatible with C ``intptr_t``'), ('uint8', '8-bit unsigned integer (``0`` to ``255``)'), ('uint16', '16-bit unsigned integer (``0`` to ``65_535``)'), ('uint32', '32-bit unsigned integer (``0`` to ``4_294_967_295``)'), ('uint64', '64-bit unsigned integer (``0`` to ``18_446_744_073_709_551_615``)'), ('uintp', 'Unsigned integer large enough to fit pointer, compatible with C ``uintptr_t``'), ('float16', '16-bit-precision floating-point number type: sign bit, 5 bits exponent, 10 bits mantissa'), ('float32', '32-bit-precision floating-point number type: sign bit, 8 bits exponent, 23 bits mantissa'), ('float64', '64-bit precision floating-point number type: sign bit, 11 bits exponent, 52 bits mantissa'), ('float96', '96-bit extended-precision floating-point number type'), ('float128', '128-bit extended-precision floating-point number type'), ('complex64', 'Complex number type composed of 2 32-bit-precision floating-point numbers'), ('complex128', 'Complex number type composed of 2 64-bit-precision floating-point numbers'), ('complex192', 'Complex number type composed of 2 96-bit extended-precision floating-point numbers'), ('complex256', 'Complex number type composed of 2 128-bit extended-precision floating-point numbers'))
+#   79: ('is_integer', '\n    integer.is_integer() -> bool\n\n    Return ``True`` if the number is finite with integral value.\n\n    .. versionadded:: 1.22\n\n    Examples\n    --------\n    >>> import numpy as np\n    >>> np.int64(-2).is_integer()\n    True\n    >>> np.uint32(5).is_integer()\n    True\n    ')
+#   80: ('half', 'single', 'double', 'longdouble')
+#   81: ('int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64', 'uint64', 'int64', 'uint64', 'int64', 'uint64')
+
+# Names:
+#   0: __doc__
+#   1: os
+#   2: sys
+#   3: numpy._core
+#   4: dtype
+#   5: numerictypes
+#   6: _numerictypes
+#   7: numpy._core.function_base
+#   8: add_newdoc
+#   9: numeric_type_aliases
+#   10: possible_aliases
+#   11: _get_platform_and_machine
+#   12: _system
+#   13: _machine
+#   14: _doc_alias_string
+#   15: add_newdoc_for_scalar_type
+#   16: _bool_docstring
+#   17: float_name
+#   18: int_name
+#   19: char
+#   20: islower
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nThis file is separate from ``_add_newdocs.py`` so that it can be mocked out by\nour sphinx ``conf.py`` during doc builds, where we want to avoid showing\nplatform-dependent information.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('dtype',))
+              IMPORT_NAME              3 (numpy._core)
+              IMPORT_FROM              4 (dtype)
+              STORE_NAME               4 (dtype)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('numerictypes',))
+              IMPORT_NAME              3 (numpy._core)
+              IMPORT_FROM              5 (numerictypes)
+              STORE_NAME               6 (_numerictypes)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('add_newdoc',))
+              IMPORT_NAME              7 (numpy._core.function_base)
+              IMPORT_FROM              8 (add_newdoc)
+              STORE_NAME               8 (add_newdoc)
+              POP_TOP
+
+ 19           LOAD_CONST               5 (<code object numeric_type_aliases at 0x7987c9553430, file "numpy\_core\_add_newdocs_scalars.py", line 19>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (numeric_type_aliases)
+
+ 32           LOAD_NAME                9 (numeric_type_aliases)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST              78 ((('int8', '8-bit signed integer (``-128`` to ``127``)'), ('int16', '16-bit signed integer (``-32_768`` to ``32_767``)'), ('int32', '32-bit signed integer (``-2_147_483_648`` to ``2_147_483_647``)'), ('int64', '64-bit signed integer (``-9_223_372_036_854_775_808`` to ``9_223_372_036_854_775_807``)'), ('intp', 'Signed integer large enough to fit pointer, compatible with C ``intptr_t``'), ('uint8', '8-bit unsigned integer (``0`` to ``255``)'), ('uint16', '16-bit unsigned integer (``0`` to ``65_535``)'), ('uint32', '32-bit unsigned integer (``0`` to ``4_294_967_295``)'), ('uint64', '64-bit unsigned integer (``0`` to ``18_446_744_073_709_551_615``)'), ('uintp', 'Unsigned integer large enough to fit pointer, compatible with C ``uintptr_t``'), ('float16', '16-bit-precision floating-point number type: sign bit, 5 bits exponent, 10 bits mantissa'), ('float32', '32-bit-precision floating-point number type: sign bit, 8 bits exponent, 23 bits mantissa'), ('float64', '64-bit precision floating-point number type: sign bit, 11 bits exponent, 52 bits mantissa'), ('float96', '96-bit extended-precision floating-point number type'), ('float128', '128-bit extended-precision floating-point number type'), ('complex64', 'Complex number type composed of 2 32-bit-precision floating-point numbers'), ('complex128', 'Complex number type composed of 2 64-bit-precision floating-point numbers'), ('complex192', 'Complex number type composed of 2 96-bit extended-precision floating-point numbers'), ('complex256', 'Complex number type composed of 2 128-bit extended-precision floating-point numbers')))
+              LIST_EXTEND              1
+              CALL                     1
+              STORE_NAME              10 (possible_aliases)
+
+ 55           LOAD_CONST               6 (<code object _get_platform_and_machine at 0x7987c98e6a30, file "numpy\_core\_add_newdocs_scalars.py", line 55>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_get_platform_and_machine)
+
+ 68           LOAD_NAME               11 (_get_platform_and_machine)
+              PUSH_NULL
+              CALL                     0
+              UNPACK_SEQUENCE          2
+              STORE_NAME              12 (_system)
+              STORE_NAME              13 (_machine)
+
+ 69           LOAD_CONST               7 (':Alias on this platform (')
+              LOAD_NAME               12 (_system)
+              FORMAT_SIMPLE
+              LOAD_CONST               8 (' ')
+              LOAD_NAME               13 (_machine)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 ('):')
+              BUILD_STRING             5
+              STORE_NAME              14 (_doc_alias_string)
+
+ 72           LOAD_CONST              10 (<code object add_newdoc_for_scalar_type at 0x128c1a50, file "numpy\_core\_add_newdocs_scalars.py", line 72>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (add_newdoc_for_scalar_type)
+
+ 98           LOAD_CONST              11 ("\n    Boolean type (True or False), stored as a byte.\n\n    .. warning::\n\n       The :class:`bool` type is not a subclass of the :class:`int_` type\n       (the :class:`bool` is not even a number type). This is different\n       than Python's default implementation of :class:`bool` as a\n       sub-class of :class:`int`.\n    ")
+
+ 97           STORE_NAME              16 (_bool_docstring)
+
+110           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              12 ('bool')
+              BUILD_LIST               0
+              LOAD_NAME               16 (_bool_docstring)
+              CALL                     3
+              POP_TOP
+
+112           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              13 ('bool_')
+              BUILD_LIST               0
+              LOAD_NAME               16 (_bool_docstring)
+              CALL                     3
+              POP_TOP
+
+114           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              14 ('byte')
+              BUILD_LIST               0
+
+115           LOAD_CONST              15 ('\n    Signed integer type, compatible with C ``char``.\n    ')
+
+114           CALL                     3
+              POP_TOP
+
+119           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              16 ('short')
+              BUILD_LIST               0
+
+120           LOAD_CONST              17 ('\n    Signed integer type, compatible with C ``short``.\n    ')
+
+119           CALL                     3
+              POP_TOP
+
+124           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              18 ('intc')
+              BUILD_LIST               0
+
+125           LOAD_CONST              19 ('\n    Signed integer type, compatible with C ``int``.\n    ')
+
+124           CALL                     3
+              POP_TOP
+
+131           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              20 ('int_')
+              BUILD_LIST               0
+
+132           LOAD_CONST              21 ('\n    Default signed integer type, 64bit on 64bit systems and 32bit on 32bit\n    systems.\n    ')
+
+131           CALL                     3
+              POP_TOP
+
+137           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              22 ('longlong')
+              BUILD_LIST               0
+
+138           LOAD_CONST              23 ('\n    Signed integer type, compatible with C ``long long``.\n    ')
+
+137           CALL                     3
+              POP_TOP
+
+142           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              24 ('ubyte')
+              BUILD_LIST               0
+
+143           LOAD_CONST              25 ('\n    Unsigned integer type, compatible with C ``unsigned char``.\n    ')
+
+142           CALL                     3
+              POP_TOP
+
+147           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              26 ('ushort')
+              BUILD_LIST               0
+
+148           LOAD_CONST              27 ('\n    Unsigned integer type, compatible with C ``unsigned short``.\n    ')
+
+147           CALL                     3
+              POP_TOP
+
+152           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              28 ('uintc')
+              BUILD_LIST               0
+
+153           LOAD_CONST              29 ('\n    Unsigned integer type, compatible with C ``unsigned int``.\n    ')
+
+152           CALL                     3
+              POP_TOP
+
+157           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              30 ('uint')
+              BUILD_LIST               0
+
+158           LOAD_CONST              31 ('\n    Unsigned signed integer type, 64bit on 64bit systems and 32bit on 32bit\n    systems.\n    ')
+
+157           CALL                     3
+              POP_TOP
+
+163           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              32 ('ulonglong')
+              BUILD_LIST               0
+
+164           LOAD_CONST              33 ('\n    Signed integer type, compatible with C ``unsigned long long``.\n    ')
+
+163           CALL                     3
+              POP_TOP
+
+168           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              34 ('half')
+              BUILD_LIST               0
+
+169           LOAD_CONST              35 ('\n    Half-precision floating-point number type.\n    ')
+
+168           CALL                     3
+              POP_TOP
+
+173           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              36 ('single')
+              BUILD_LIST               0
+
+174           LOAD_CONST              37 ('\n    Single-precision floating-point number type, compatible with C ``float``.\n    ')
+
+173           CALL                     3
+              POP_TOP
+
+178           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              38 ('double')
+              BUILD_LIST               0
+
+179           LOAD_CONST              39 ('\n    Double-precision floating-point number type, compatible with Python\n    :class:`float` and C ``double``.\n    ')
+
+178           CALL                     3
+              POP_TOP
+
+184           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              40 ('longdouble')
+              BUILD_LIST               0
+
+185           LOAD_CONST              41 ('\n    Extended-precision floating-point number type, compatible with C\n    ``long double`` but not necessarily with IEEE 754 quadruple-precision.\n    ')
+
+184           CALL                     3
+              POP_TOP
+
+190           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              42 ('csingle')
+              BUILD_LIST               0
+
+191           LOAD_CONST              43 ('\n    Complex number type composed of two single-precision floating-point\n    numbers.\n    ')
+
+190           CALL                     3
+              POP_TOP
+
+196           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              44 ('cdouble')
+              BUILD_LIST               0
+
+197           LOAD_CONST              45 ('\n    Complex number type composed of two double-precision floating-point\n    numbers, compatible with Python :class:`complex`.\n    ')
+
+196           CALL                     3
+              POP_TOP
+
+202           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              46 ('clongdouble')
+              BUILD_LIST               0
+
+203           LOAD_CONST              47 ('\n    Complex number type composed of two extended-precision floating-point\n    numbers.\n    ')
+
+202           CALL                     3
+              POP_TOP
+
+208           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              48 ('object_')
+              BUILD_LIST               0
+
+209           LOAD_CONST              49 ('\n    Any Python object.\n    ')
+
+208           CALL                     3
+              POP_TOP
+
+213           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              50 ('str_')
+              BUILD_LIST               0
+
+214           LOAD_CONST              51 ('\n    A unicode string.\n\n    This type strips trailing null codepoints.\n\n    >>> s = np.str_("abc\\x00")\n    >>> s\n    \'abc\'\n\n    Unlike the builtin :class:`str`, this supports the\n    :ref:`python:bufferobjects`, exposing its contents as UCS4:\n\n    >>> m = memoryview(np.str_("abc"))\n    >>> m.format\n    \'3w\'\n    >>> m.tobytes()\n    b\'a\\x00\\x00\\x00b\\x00\\x00\\x00c\\x00\\x00\\x00\'\n    ')
+
+213           CALL                     3
+              POP_TOP
+
+233           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              52 ('bytes_')
+              BUILD_LIST               0
+
+234           LOAD_CONST              53 ('\n    A byte string.\n\n    When used in arrays, this type strips trailing null bytes.\n    ')
+
+233           CALL                     3
+              POP_TOP
+
+240           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              54 ('void')
+              BUILD_LIST               0
+
+241           LOAD_CONST              55 ('\n    np.void(length_or_data, /, dtype=None)\n\n    Create a new structured or unstructured void scalar.\n\n    Parameters\n    ----------\n    length_or_data : int, array-like, bytes-like, object\n       One of multiple meanings (see notes).  The length or\n       bytes data of an unstructured void.  Or alternatively,\n       the data to be stored in the new scalar when `dtype`\n       is provided.\n       This can be an array-like, in which case an array may\n       be returned.\n    dtype : dtype, optional\n       If provided the dtype of the new scalar.  This dtype must\n       be "void" dtype (i.e. a structured or unstructured void,\n       see also :ref:`defining-structured-types`).\n\n       .. versionadded:: 1.24\n\n    Notes\n    -----\n    For historical reasons and because void scalars can represent both\n    arbitrary byte data and structured dtypes, the void constructor\n    has three calling conventions:\n\n    1. ``np.void(5)`` creates a ``dtype="V5"`` scalar filled with five\n       ``\\0`` bytes.  The 5 can be a Python or NumPy integer.\n    2. ``np.void(b"bytes-like")`` creates a void scalar from the byte string.\n       The dtype itemsize will match the byte string length, here ``"V10"``.\n    3. When a ``dtype=`` is passed the call is roughly the same as an\n       array creation.  However, a void scalar rather than array is returned.\n\n    Please see the examples which show all three different conventions.\n\n    Examples\n    --------\n    >>> np.void(5)\n    np.void(b\'\\x00\\x00\\x00\\x00\\x00\')\n    >>> np.void(b\'abcd\')\n    np.void(b\'\\x61\\x62\\x63\\x64\')\n    >>> np.void((3.2, b\'eggs\'), dtype="d,S5")\n    np.void((3.2, b\'eggs\'), dtype=[(\'f0\', \'<f8\'), (\'f1\', \'S5\')])\n    >>> np.void(3, dtype=[(\'x\', np.int8), (\'y\', np.int8)])\n    np.void((3, 3), dtype=[(\'x\', \'i1\'), (\'y\', \'i1\')])\n\n    ')
+
+240           CALL                     3
+              POP_TOP
+
+290           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              56 ('datetime64')
+              BUILD_LIST               0
+
+291           LOAD_CONST              57 ("\n    If created from a 64-bit integer, it represents an offset from\n    ``1970-01-01T00:00:00``.\n    If created from string, the string can be in ISO 8601 date\n    or datetime format.\n\n    When parsing a string to create a datetime object, if the string contains\n    a trailing timezone (A 'Z' or a timezone offset), the timezone will be\n    dropped and a User Warning is given.\n\n    Datetime64 objects should be considered to be UTC and therefore have an\n    offset of +0000.\n\n    >>> np.datetime64(10, 'Y')\n    np.datetime64('1980')\n    >>> np.datetime64('1980', 'Y')\n    np.datetime64('1980')\n    >>> np.datetime64(10, 'D')\n    np.datetime64('1970-01-11')\n\n    See :ref:`arrays.datetime` for more information.\n    ")
+
+290           CALL                     3
+              POP_TOP
+
+314           LOAD_NAME               15 (add_newdoc_for_scalar_type)
+              PUSH_NULL
+              LOAD_CONST              58 ('timedelta64')
+              BUILD_LIST               0
+
+315           LOAD_CONST              59 ('\n    A timedelta stored as a 64-bit integer.\n\n    See :ref:`arrays.datetime` for more information.\n    ')
+
+314           CALL                     3
+              POP_TOP
+
+321           LOAD_NAME                8 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              60 ('numpy._core.numerictypes')
+              LOAD_CONST              61 ('integer')
+              LOAD_CONST              79 (('is_integer', '\n    integer.is_integer() -> bool\n\n    Return ``True`` if the number is finite with integral value.\n\n    .. versionadded:: 1.22\n\n    Examples\n    --------\n    >>> import numpy as np\n    >>> np.int64(-2).is_integer()\n    True\n    >>> np.uint32(5).is_integer()\n    True\n    '))
+              CALL                     3
+              POP_TOP
+
+339           LOAD_CONST              80 (('half', 'single', 'double', 'longdouble'))
+              GET_ITER
+      L1:     FOR_ITER                50 (to L2)
+              STORE_NAME              17 (float_name)
+
+340           LOAD_NAME                8 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              60 ('numpy._core.numerictypes')
+              LOAD_NAME               17 (float_name)
+              LOAD_CONST              63 ('as_integer_ratio')
+
+341           LOAD_CONST              64 ('\n        ')
+
+342           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              65 ('.as_integer_ratio() -> (int, int)\n\n        Return a pair of integers, whose ratio is exactly equal to the original\n        floating point number, and with a positive denominator.\n        Raise `OverflowError` on infinities and a `ValueError` on NaNs.\n\n        >>> np.')
+
+348           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              66 ('(10.0).as_integer_ratio()\n        (10, 1)\n        >>> np.')
+
+350           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              67 ('(0.0).as_integer_ratio()\n        (0, 1)\n        >>> np.')
+
+352           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              68 ('(-.25).as_integer_ratio()\n        (-1, 4)\n        ')
+
+341           BUILD_STRING             9
+
+340           BUILD_TUPLE              2
+              CALL                     3
+              POP_TOP
+
+356           LOAD_NAME                8 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              60 ('numpy._core.numerictypes')
+              LOAD_NAME               17 (float_name)
+              LOAD_CONST              62 ('is_integer')
+
+357           LOAD_CONST              64 ('\n        ')
+
+358           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              69 ('.is_integer() -> bool\n\n        Return ``True`` if the floating point number is finite with integral\n        value, and ``False`` otherwise.\n\n        .. versionadded:: 1.22\n\n        Examples\n        --------\n        >>> np.')
+
+367           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              70 ('(-2.0).is_integer()\n        True\n        >>> np.')
+
+369           LOAD_NAME               17 (float_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              71 ('(3.2).is_integer()\n        False\n        ')
+
+357           BUILD_STRING             7
+
+356           BUILD_TUPLE              2
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           52 (to L1)
+
+339   L2:     END_FOR
+              POP_ITER
+
+373           LOAD_CONST              81 (('int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64', 'uint64', 'int64', 'uint64', 'int64', 'uint64'))
+              GET_ITER
+      L3:     FOR_ITER                73 (to L6)
+              STORE_NAME              18 (int_name)
+
+376           LOAD_NAME                8 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              60 ('numpy._core.numerictypes')
+              LOAD_NAME               18 (int_name)
+              LOAD_CONST              72 ('bit_count')
+
+377           LOAD_CONST              64 ('\n        ')
+
+378           LOAD_NAME               18 (int_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              73 ('.bit_count() -> int\n\n        Computes the number of 1-bits in the absolute value of the input.\n        Analogous to the builtin `int.bit_count` or ``popcount`` in C++.\n\n        Examples\n        --------\n        >>> np.')
+
+385           LOAD_NAME               18 (int_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              74 ('(127).bit_count()\n        7')
+
+377           BUILD_STRING             5
+
+390           LOAD_NAME                4 (dtype)
+              PUSH_NULL
+              LOAD_NAME               18 (int_name)
+              CALL                     1
+              LOAD_ATTR               38 (char)
+              LOAD_ATTR               41 (islower + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L4)
+              NOT_TAKEN
+
+387           LOAD_CONST              75 ('\n        >>> np.')
+
+388           LOAD_NAME               18 (int_name)
+              FORMAT_SIMPLE
+              LOAD_CONST              76 ('(-127).bit_count()\n        7\n        ')
+
+387           BUILD_STRING             3
+              JUMP_FORWARD             1 (to L5)
+
+390   L4:     LOAD_CONST              77 ('')
+
+377   L5:     BINARY_OP                0 (+)
+
+376           BUILD_TUPLE              2
+              CALL                     3
+              POP_TOP
+              JUMP_BACKWARD           75 (to L3)
+
+373   L6:     END_FOR
+              POP_ITER
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object numeric_type_aliases at 0x7987c9553430, file "numpy\_core\_add_newdocs_scalars.py", line 19>:
+  --           MAKE_CELL                0 (aliases)
+
+  19           RESUME                   0
+
+  20           LOAD_FAST_BORROW         0 (aliases)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object type_aliases_gen at 0x7987c9595290, file "numpy\_core\_add_newdocs_scalars.py", line 20>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (type_aliases_gen)
+
+  29           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         1 (type_aliases_gen)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object type_aliases_gen at 0x7987c9595290, file "numpy\_core\_add_newdocs_scalars.py", line 20>:
+  --            COPY_FREE_VARS           1
+
+  20            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  21            LOAD_DEREF               3 (aliases)
+                GET_ITER
+        L2:     FOR_ITER                28 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST    1 (alias, doc)
+
+  22    L3:     NOP
+
+  23    L4:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_GLOBAL              2 (_numerictypes)
+                LOAD_FAST_BORROW         0 (alias)
+                CALL                     2
+                STORE_FAST               2 (alias_type)
+
+  28    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (alias_type, alias)
+                LOAD_FAST_BORROW         1 (doc)
+                BUILD_TUPLE              3
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           30 (to L2)
+
+  21    L6:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+  24            LOAD_GLOBAL              4 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+  26    L8:     POP_EXCEPT
+                JUMP_BACKWARD           48 (to L2)
+
+  24    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L11 [0] lasti
+  L4 to L5 -> L7 [1]
+  L5 to L7 -> L11 [0] lasti
+  L7 to L8 -> L10 [2] lasti
+  L8 to L9 -> L11 [0] lasti
+  L9 to L10 -> L10 [2] lasti
+  L10 to L11 -> L11 [0] lasti
+
+Disassembly of <code object _get_platform_and_machine at 0x7987c98e6a30, file "numpy\_core\_add_newdocs_scalars.py", line 55>:
+  55            RESUME                   0
+
+  56            NOP
+
+  57    L1:     LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (uname)
+                PUSH_NULL
+                CALL                     0
+                UNPACK_SEQUENCE          5
+                STORE_FAST               0 (system)
+                POP_TOP
+                POP_TOP
+                STORE_FAST_STORE_FAST   18 (_, machine)
+
+  65    L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  58            LOAD_GLOBAL              4 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      107 (to L10)
+                NOT_TAKEN
+                POP_TOP
+
+  59            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (platform)
+                STORE_FAST               0 (system)
+
+  60            LOAD_FAST                0 (system)
+                LOAD_CONST               0 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       77 (to L8)
+                NOT_TAKEN
+
+  61            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               10 (environ)
+                LOAD_ATTR               13 (get + NULL|self)
+                LOAD_CONST               1 ('PROCESSOR_ARCHITEW6432')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        33 (to L6)
+        L4:     NOT_TAKEN
+        L5:     POP_TOP
+
+  62            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               10 (environ)
+                LOAD_ATTR               13 (get + NULL|self)
+                LOAD_CONST               3 ('PROCESSOR_ARCHITECTURE')
+                LOAD_CONST               2 ('')
+                CALL                     2
+
+  61    L6:     STORE_FAST               2 (machine)
+        L7:     POP_EXCEPT
+
+  65            LOAD_FAST_LOAD_FAST      2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  64    L8:     LOAD_CONST               4 ('unknown')
+                STORE_FAST               2 (machine)
+        L9:     POP_EXCEPT
+
+  65            LOAD_FAST_LOAD_FAST      2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  58   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L11 [1] lasti
+  L5 to L7 -> L11 [1] lasti
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object add_newdoc_for_scalar_type at 0x128c1a50, file "numpy\_core\_add_newdocs_scalars.py", line 72>:
+  --           MAKE_CELL                7 (o)
+
+  72           RESUME                   0
+
+  74           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_GLOBAL              2 (_numerictypes)
+               LOAD_FAST_BORROW         0 (obj)
+               CALL                     2
+               STORE_DEREF              7 (o)
+
+  76           LOAD_GLOBAL              5 (dtype + NULL)
+               LOAD_DEREF               7 (o)
+               CALL                     1
+               LOAD_ATTR                6 (char)
+               STORE_FAST               3 (character_code)
+
+  77           LOAD_FAST_BORROW         0 (obj)
+               LOAD_DEREF               7 (o)
+               LOAD_ATTR                8 (__name__)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_CONST               0 ('')
+               JUMP_FORWARD             5 (to L2)
+
+  78   L1:     LOAD_CONST               1 (':Canonical name: `numpy.')
+               LOAD_FAST_BORROW         0 (obj)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('`\n    ')
+               BUILD_STRING             3
+
+  77   L2:     STORE_FAST               4 (canonical_name_doc)
+
+  79           LOAD_FAST_BORROW         1 (fixed_aliases)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       26 (to L3)
+               NOT_TAKEN
+
+  80           LOAD_CONST               0 ('')
+               LOAD_ATTR               11 (join + NULL|self)
+               LOAD_CONST               3 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_add_newdocs_scalars.py", line 80>)
+               MAKE_FUNCTION
+
+  81           LOAD_FAST_BORROW         1 (fixed_aliases)
+               GET_ITER
+
+  80           CALL                     0
+               CALL                     1
+               STORE_FAST               5 (alias_doc)
+               JUMP_FORWARD             2 (to L4)
+
+  83   L3:     LOAD_CONST               0 ('')
+               STORE_FAST               5 (alias_doc)
+
+  84   L4:     LOAD_FAST_BORROW         5 (alias_doc)
+               LOAD_CONST               0 ('')
+               LOAD_ATTR               11 (join + NULL|self)
+               LOAD_FAST_BORROW         7 (o)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object <genexpr> at 0x7987c997bcc0, file "numpy\_core\_add_newdocs_scalars.py", line 84>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  85           LOAD_GLOBAL             12 (possible_aliases)
+               GET_ITER
+
+  84           CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (alias_doc)
+
+  87           LOAD_CONST               5 ('\n    ')
+
+  88           LOAD_FAST_BORROW         2 (doc)
+               LOAD_ATTR               15 (strip + NULL|self)
+               CALL                     0
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ("\n\n    :Character code: ``'")
+
+  90           LOAD_FAST_BORROW         3 (character_code)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ("'``\n    ")
+
+  91           LOAD_FAST_BORROW         4 (canonical_name_doc)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         5 (alias_doc)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('\n    ')
+
+  87           BUILD_STRING             8
+               STORE_FAST               6 (docstring)
+
+  94           LOAD_GLOBAL             17 (add_newdoc + NULL)
+               LOAD_CONST               8 ('numpy._core.numerictypes')
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (obj, docstring)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9553630, file "numpy\_core\_add_newdocs_scalars.py", line 80>:
+  80           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  81   L2:     FOR_ITER                11 (to L3)
+               STORE_FAST               1 (alias)
+
+  80           LOAD_CONST               0 (':Alias: `numpy.')
+               LOAD_FAST_BORROW         1 (alias)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('`\n    ')
+               BUILD_STRING             3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           13 (to L2)
+
+  81   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c997bcc0, file "numpy\_core\_add_newdocs_scalars.py", line 84>:
+  --           COPY_FREE_VARS           1
+
+  84           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  85   L2:     FOR_ITER                30 (to L5)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (alias_type, alias)
+               STORE_FAST_LOAD_FAST    49 (doc, alias_type)
+               LOAD_DEREF               4 (o)
+               IS_OP                    0 (is)
+
+  84   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L2)
+       L4:     LOAD_GLOBAL              0 (_doc_alias_string)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 (' `numpy.')
+               LOAD_FAST_BORROW         2 (alias)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('`: ')
+               LOAD_FAST_BORROW         3 (doc)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('.\n    ')
+               BUILD_STRING             6
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           32 (to L2)
+
+  85   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+
+# --- Nested code: const[5] = numeric_type_aliases (file: numpy\_core\_add_newdocs_scalars.py) ---
+
+  --           MAKE_CELL                0 (aliases)
+
+  19           RESUME                   0
+
+  20           LOAD_FAST_BORROW         0 (aliases)
+               BUILD_TUPLE              1
+               LOAD_CONST               0 (<code object type_aliases_gen at 0x7987c9595290, file "numpy\_core\_add_newdocs_scalars.py", line 20>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (type_aliases_gen)
+
+  29           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST_BORROW         1 (type_aliases_gen)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object type_aliases_gen at 0x7987c9595290, file "numpy\_core\_add_newdocs_scalars.py", line 20>:
+  --            COPY_FREE_VARS           1
+
+  20            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  21            LOAD_DEREF               3 (aliases)
+                GET_ITER
+        L2:     FOR_ITER                28 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST    1 (alias, doc)
+
+  22    L3:     NOP
+
+  23    L4:     LOAD_GLOBAL              1 (getattr + NULL)
+                LOAD_GLOBAL              2 (_numerictypes)
+                LOAD_FAST_BORROW         0 (alias)
+                CALL                     2
+                STORE_FAST               2 (alias_type)
+
+  28    L5:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (alias_type, alias)
+                LOAD_FAST_BORROW         1 (doc)
+                BUILD_TUPLE              3
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           30 (to L2)
+
+  21    L6:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+  24            LOAD_GLOBAL              4 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+  26    L8:     POP_EXCEPT
+                JUMP_BACKWARD           48 (to L2)
+
+  24    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L11 [0] lasti
+  L4 to L5 -> L7 [1]
+  L5 to L7 -> L11 [0] lasti
+  L7 to L8 -> L10 [2] lasti
+  L8 to L9 -> L11 [0] lasti
+  L9 to L10 -> L10 [2] lasti
+  L10 to L11 -> L11 [0] lasti
+
+
+# --- Nested code: const[6] = _get_platform_and_machine (file: numpy\_core\_add_newdocs_scalars.py) ---
+
+  55            RESUME                   0
+
+  56            NOP
+
+  57    L1:     LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (uname)
+                PUSH_NULL
+                CALL                     0
+                UNPACK_SEQUENCE          5
+                STORE_FAST               0 (system)
+                POP_TOP
+                POP_TOP
+                STORE_FAST_STORE_FAST   18 (_, machine)
+
+  65    L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  58            LOAD_GLOBAL              4 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      107 (to L10)
+                NOT_TAKEN
+                POP_TOP
+
+  59            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (platform)
+                STORE_FAST               0 (system)
+
+  60            LOAD_FAST                0 (system)
+                LOAD_CONST               0 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       77 (to L8)
+                NOT_TAKEN
+
+  61            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               10 (environ)
+                LOAD_ATTR               13 (get + NULL|self)
+                LOAD_CONST               1 ('PROCESSOR_ARCHITEW6432')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        33 (to L6)
+        L4:     NOT_TAKEN
+        L5:     POP_TOP
+
+  62            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               10 (environ)
+                LOAD_ATTR               13 (get + NULL|self)
+                LOAD_CONST               3 ('PROCESSOR_ARCHITECTURE')
+                LOAD_CONST               2 ('')
+                CALL                     2
+
+  61    L6:     STORE_FAST               2 (machine)
+        L7:     POP_EXCEPT
+
+  65            LOAD_FAST_LOAD_FAST      2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  64    L8:     LOAD_CONST               4 ('unknown')
+                STORE_FAST               2 (machine)
+        L9:     POP_EXCEPT
+
+  65            LOAD_FAST_LOAD_FAST      2 (system, machine)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  58   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L11 [1] lasti
+  L5 to L7 -> L11 [1] lasti
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+
+# --- Nested code: const[10] = add_newdoc_for_scalar_type (file: numpy\_core\_add_newdocs_scalars.py) ---
+
+  --           MAKE_CELL                7 (o)
+
+  72           RESUME                   0
+
+  74           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_GLOBAL              2 (_numerictypes)
+               LOAD_FAST_BORROW         0 (obj)
+               CALL                     2
+               STORE_DEREF              7 (o)
+
+  76           LOAD_GLOBAL              5 (dtype + NULL)
+               LOAD_DEREF               7 (o)
+               CALL                     1
+               LOAD_ATTR                6 (char)
+               STORE_FAST               3 (character_code)
+
+  77           LOAD_FAST_BORROW         0 (obj)
+               LOAD_DEREF               7 (o)
+               LOAD_ATTR                8 (__name__)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_CONST               0 ('')
+               JUMP_FORWARD             5 (to L2)
+
+  78   L1:     LOAD_CONST               1 (':Canonical name: `numpy.')
+               LOAD_FAST_BORROW         0 (obj)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('`\n    ')
+               BUILD_STRING             3
+
+  77   L2:     STORE_FAST               4 (canonical_name_doc)
+
+  79           LOAD_FAST_BORROW         1 (fixed_aliases)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       26 (to L3)
+               NOT_TAKEN
+
+  80           LOAD_CONST               0 ('')
+               LOAD_ATTR               11 (join + NULL|self)
+               LOAD_CONST               3 (<code object <genexpr> at 0x7987c9553630, file "numpy\_core\_add_newdocs_scalars.py", line 80>)
+               MAKE_FUNCTION
+
+  81           LOAD_FAST_BORROW         1 (fixed_aliases)
+               GET_ITER
+
+  80           CALL                     0
+               CALL                     1
+               STORE_FAST               5 (alias_doc)
+               JUMP_FORWARD             2 (to L4)
+
+  83   L3:     LOAD_CONST               0 ('')
+               STORE_FAST               5 (alias_doc)
+
+  84   L4:     LOAD_FAST_BORROW         5 (alias_doc)
+               LOAD_CONST               0 ('')
+               LOAD_ATTR               11 (join + NULL|self)
+               LOAD_FAST_BORROW         7 (o)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object <genexpr> at 0x7987c997bcc0, file "numpy\_core\_add_newdocs_scalars.py", line 84>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  85           LOAD_GLOBAL             12 (possible_aliases)
+               GET_ITER
+
+  84           CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (alias_doc)
+
+  87           LOAD_CONST               5 ('\n    ')
+
+  88           LOAD_FAST_BORROW         2 (doc)
+               LOAD_ATTR               15 (strip + NULL|self)
+               CALL                     0
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ("\n\n    :Character code: ``'")
+
+  90           LOAD_FAST_BORROW         3 (character_code)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ("'``\n    ")
+
+  91           LOAD_FAST_BORROW         4 (canonical_name_doc)
+               FORMAT_SIMPLE
+               LOAD_FAST_BORROW         5 (alias_doc)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('\n    ')
+
+  87           BUILD_STRING             8
+               STORE_FAST               6 (docstring)
+
+  94           LOAD_GLOBAL             17 (add_newdoc + NULL)
+               LOAD_CONST               8 ('numpy._core.numerictypes')
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 6 (obj, docstring)
+               CALL                     3
+               POP_TOP
+               LOAD_CONST               9 (None)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x7987c9553630, file "numpy\_core\_add_newdocs_scalars.py", line 80>:
+  80           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  81   L2:     FOR_ITER                11 (to L3)
+               STORE_FAST               1 (alias)
+
+  80           LOAD_CONST               0 (':Alias: `numpy.')
+               LOAD_FAST_BORROW         1 (alias)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('`\n    ')
+               BUILD_STRING             3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           13 (to L2)
+
+  81   L3:     END_FOR
+               POP_ITER
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x7987c997bcc0, file "numpy\_core\_add_newdocs_scalars.py", line 84>:
+  --           COPY_FREE_VARS           1
+
+  84           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  85   L2:     FOR_ITER                30 (to L5)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (alias_type, alias)
+               STORE_FAST_LOAD_FAST    49 (doc, alias_type)
+               LOAD_DEREF               4 (o)
+               IS_OP                    0 (is)
+
+  84   L3:     POP_JUMP_IF_TRUE         3 (to L4)
+               NOT_TAKEN
+               JUMP_BACKWARD           13 (to L2)
+       L4:     LOAD_GLOBAL              0 (_doc_alias_string)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 (' `numpy.')
+               LOAD_FAST_BORROW         2 (alias)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 ('`: ')
+               LOAD_FAST_BORROW         3 (doc)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 ('.\n    ')
+               BUILD_STRING             6
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           32 (to L2)
+
+  85   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti

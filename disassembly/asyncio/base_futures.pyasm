@@ -1,0 +1,609 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/base_futures.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:53 2026
+# Code object: <module>
+# File: asyncio\base_futures.py
+
+# Constants:
+#   0: 0
+#   1: None
+#   2: ('format_helpers',)
+#   3: 'PENDING'
+#   4: 'CANCELLED'
+#   5: 'FINISHED'
+#   6: <code object isfuture at 0x7987c997bcc0, file "asyncio\base_futures.py", line 13>
+#   7: <code object _format_callbacks at 0x128dedd0, file "asyncio\base_futures.py", line 24>
+#   8: <code object _future_repr_info at 0x128bac50, file "asyncio\base_futures.py", line 44>
+#   9: <code object _future_repr at 0x7987c95811b0, file "asyncio\base_futures.py", line 64>
+#   10: ()
+
+# Names:
+#   0: __all__
+#   1: reprlib
+#   2: 
+#   3: format_helpers
+#   4: _PENDING
+#   5: _CANCELLED
+#   6: _FINISHED
+#   7: isfuture
+#   8: _format_callbacks
+#   9: _future_repr_info
+#   10: recursive_repr
+#   11: _future_repr
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST              10 (())
+              STORE_NAME               0 (__all__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (reprlib)
+              STORE_NAME               1 (reprlib)
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('format_helpers',))
+              IMPORT_NAME              2
+              IMPORT_FROM              3 (format_helpers)
+              STORE_NAME               3 (format_helpers)
+              POP_TOP
+
+  8           LOAD_CONST               3 ('PENDING')
+              STORE_NAME               4 (_PENDING)
+
+  9           LOAD_CONST               4 ('CANCELLED')
+              STORE_NAME               5 (_CANCELLED)
+
+ 10           LOAD_CONST               5 ('FINISHED')
+              STORE_NAME               6 (_FINISHED)
+
+ 13           LOAD_CONST               6 (<code object isfuture at 0x7987c997bcc0, file "asyncio\base_futures.py", line 13>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (isfuture)
+
+ 24           LOAD_CONST               7 (<code object _format_callbacks at 0x128dedd0, file "asyncio\base_futures.py", line 24>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_format_callbacks)
+
+ 44           LOAD_CONST               8 (<code object _future_repr_info at 0x128bac50, file "asyncio\base_futures.py", line 44>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_future_repr_info)
+
+ 64           LOAD_NAME                1 (reprlib)
+              LOAD_ATTR               20 (recursive_repr)
+              PUSH_NULL
+              CALL                     0
+
+ 65           LOAD_CONST               9 (<code object _future_repr at 0x7987c95811b0, file "asyncio\base_futures.py", line 64>)
+              MAKE_FUNCTION
+
+ 64           CALL                     0
+
+ 65           STORE_NAME              11 (_future_repr)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object isfuture at 0x7987c997bcc0, file "asyncio\base_futures.py", line 13>:
+ 13           RESUME                   0
+
+ 20           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              LOAD_ATTR                2 (__class__)
+              LOAD_CONST               1 ('_asyncio_future_blocking')
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 21           LOAD_FAST_BORROW         0 (obj)
+              LOAD_ATTR                4 (_asyncio_future_blocking)
+              LOAD_CONST               2 (None)
+              IS_OP                    1 (is not)
+
+ 20   L1:     RETURN_VALUE
+
+Disassembly of <code object _format_callbacks at 0x128dedd0, file "asyncio\base_futures.py", line 24>:
+ 24           RESUME                   0
+
+ 26           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (cb)
+              CALL                     1
+              STORE_FAST               1 (size)
+
+ 27           LOAD_FAST_BORROW         1 (size)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 28           LOAD_CONST               1 ('')
+              STORE_FAST               0 (cb)
+
+ 30   L1:     LOAD_CONST               2 (<code object format_cb at 0x7987c9553530, file "asyncio\base_futures.py", line 30>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (format_cb)
+
+ 33           LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L2)
+              NOT_TAKEN
+
+ 34           LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               0 (cb)
+              JUMP_FORWARD           139 (to L4)
+
+ 35   L2:     LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+
+ 36           LOAD_CONST               3 ('{}, {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              CALL                     2
+              STORE_FAST               0 (cb)
+              JUMP_FORWARD            73 (to L4)
+
+ 37   L3:     LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       67 (to L4)
+              NOT_TAKEN
+
+ 38           LOAD_CONST               4 ('{}, <{} more>, {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+
+ 39           LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+
+ 40           LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_CONST               7 (-1)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+
+ 38           CALL                     3
+              STORE_FAST               0 (cb)
+
+ 41   L4:     LOAD_CONST               5 ('cb=[')
+              LOAD_FAST_BORROW         0 (cb)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (']')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object format_cb at 0x7987c9553530, file "asyncio\base_futures.py", line 30>:
+ 30           RESUME                   0
+
+ 31           LOAD_GLOBAL              0 (format_helpers)
+              LOAD_ATTR                2 (_format_callback_source)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (callback)
+              LOAD_CONST               1 (())
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _future_repr_info at 0x128bac50, file "asyncio\base_futures.py", line 44>:
+ 44           RESUME                   0
+
+ 47           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 48           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              4 (_FINISHED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       99 (to L2)
+              NOT_TAKEN
+
+ 49           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                6 (_exception)
+              POP_JUMP_IF_NONE        33 (to L1)
+              NOT_TAKEN
+
+ 50           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               1 ('exception=')
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                6 (_exception)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            52 (to L2)
+
+ 54   L1:     LOAD_GLOBAL             10 (reprlib)
+              LOAD_ATTR               12 (repr)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               14 (_result)
+              CALL                     1
+              STORE_FAST               2 (result)
+
+ 55           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               2 ('result=')
+              LOAD_FAST_BORROW         2 (result)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 56   L2:     LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               16 (_callbacks)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L3)
+              NOT_TAKEN
+
+ 57           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_GLOBAL             19 (_format_callbacks + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               16 (_callbacks)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 58   L3:     LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               20 (_source_traceback)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       57 (to L4)
+              NOT_TAKEN
+
+ 59           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               20 (_source_traceback)
+              LOAD_CONST               5 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (frame)
+
+ 60           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               3 ('created at ')
+              LOAD_FAST_BORROW         3 (frame)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (':')
+              LOAD_FAST_BORROW         3 (frame)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+              CALL                     1
+              POP_TOP
+
+ 61   L4:     LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+Disassembly of <code object _future_repr at 0x7987c95811b0, file "asyncio\base_futures.py", line 64>:
+ 64           RESUME                   0
+
+ 66           LOAD_CONST               0 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              3 (_future_repr_info + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 67           LOAD_CONST               1 ('<')
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' ')
+              LOAD_FAST_BORROW         1 (info)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = isfuture (file: asyncio\base_futures.py) ---
+
+ 13           RESUME                   0
+
+ 20           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST_BORROW         0 (obj)
+              LOAD_ATTR                2 (__class__)
+              LOAD_CONST               1 ('_asyncio_future_blocking')
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+              NOT_TAKEN
+              POP_TOP
+
+ 21           LOAD_FAST_BORROW         0 (obj)
+              LOAD_ATTR                4 (_asyncio_future_blocking)
+              LOAD_CONST               2 (None)
+              IS_OP                    1 (is not)
+
+ 20   L1:     RETURN_VALUE
+
+
+# --- Nested code: const[7] = _format_callbacks (file: asyncio\base_futures.py) ---
+
+ 24           RESUME                   0
+
+ 26           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         0 (cb)
+              CALL                     1
+              STORE_FAST               1 (size)
+
+ 27           LOAD_FAST_BORROW         1 (size)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 28           LOAD_CONST               1 ('')
+              STORE_FAST               0 (cb)
+
+ 30   L1:     LOAD_CONST               2 (<code object format_cb at 0x7987c9553530, file "asyncio\base_futures.py", line 30>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (format_cb)
+
+ 33           LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L2)
+              NOT_TAKEN
+
+ 34           LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              STORE_FAST               0 (cb)
+              JUMP_FORWARD           139 (to L4)
+
+ 35   L2:     LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       60 (to L3)
+              NOT_TAKEN
+
+ 36           LOAD_CONST               3 ('{}, {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+              CALL                     2
+              STORE_FAST               0 (cb)
+              JUMP_FORWARD            73 (to L4)
+
+ 37   L3:     LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       67 (to L4)
+              NOT_TAKEN
+
+ 38           LOAD_CONST               4 ('{}, <{} more>, {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+
+ 39           LOAD_FAST_BORROW         1 (size)
+              LOAD_SMALL_INT           2
+              BINARY_OP               10 (-)
+
+ 40           LOAD_FAST_BORROW         2 (format_cb)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (cb)
+              LOAD_CONST               7 (-1)
+              BINARY_OP               26 ([])
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              CALL                     1
+
+ 38           CALL                     3
+              STORE_FAST               0 (cb)
+
+ 41   L4:     LOAD_CONST               5 ('cb=[')
+              LOAD_FAST_BORROW         0 (cb)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (']')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object format_cb at 0x7987c9553530, file "asyncio\base_futures.py", line 30>:
+ 30           RESUME                   0
+
+ 31           LOAD_GLOBAL              0 (format_helpers)
+              LOAD_ATTR                2 (_format_callback_source)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (callback)
+              LOAD_CONST               1 (())
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = _future_repr_info (file: asyncio\base_futures.py) ---
+
+ 44           RESUME                   0
+
+ 47           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                0 (_state)
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              BUILD_LIST               1
+              STORE_FAST               1 (info)
+
+ 48           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                0 (_state)
+              LOAD_GLOBAL              4 (_FINISHED)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       99 (to L2)
+              NOT_TAKEN
+
+ 49           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                6 (_exception)
+              POP_JUMP_IF_NONE        33 (to L1)
+              NOT_TAKEN
+
+ 50           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               1 ('exception=')
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                6 (_exception)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            52 (to L2)
+
+ 54   L1:     LOAD_GLOBAL             10 (reprlib)
+              LOAD_ATTR               12 (repr)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               14 (_result)
+              CALL                     1
+              STORE_FAST               2 (result)
+
+ 55           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               2 ('result=')
+              LOAD_FAST_BORROW         2 (result)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+ 56   L2:     LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               16 (_callbacks)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L3)
+              NOT_TAKEN
+
+ 57           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_GLOBAL             19 (_format_callbacks + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               16 (_callbacks)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 58   L3:     LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               20 (_source_traceback)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       57 (to L4)
+              NOT_TAKEN
+
+ 59           LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR               20 (_source_traceback)
+              LOAD_CONST               5 (-1)
+              BINARY_OP               26 ([])
+              STORE_FAST               3 (frame)
+
+ 60           LOAD_FAST_BORROW         1 (info)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_CONST               3 ('created at ')
+              LOAD_FAST_BORROW         3 (frame)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (':')
+              LOAD_FAST_BORROW         3 (frame)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+              CALL                     1
+              POP_TOP
+
+ 61   L4:     LOAD_FAST_BORROW         1 (info)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = _future_repr (file: asyncio\base_futures.py) ---
+
+ 64           RESUME                   0
+
+ 66           LOAD_CONST               0 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              3 (_future_repr_info + NULL)
+              LOAD_FAST_BORROW         0 (future)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               1 (info)
+
+ 67           LOAD_CONST               1 ('<')
+              LOAD_FAST_BORROW         0 (future)
+              LOAD_ATTR                4 (__class__)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' ')
+              LOAD_FAST_BORROW         1 (info)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             5
+              RETURN_VALUE

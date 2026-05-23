@@ -1,0 +1,475 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_core/_asarray.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_core\_asarray.py
+
+# Constants:
+#   0: '\nFunctions in the ``as*array`` family that promote array-likes into arrays.\n\n`require` fits this cat...'
+#   1: ('array', 'asanyarray')
+#   2: ('array_function_dispatch', 'finalize_array_function_like', 'set_module')
+#   3: 'require'
+#   4: 'C'
+#   5: 'C_CONTIGUOUS'
+#   6: 'CONTIGUOUS'
+#   7: 'F'
+#   8: 'F_CONTIGUOUS'
+#   9: 'FORTRAN'
+#   10: 'A'
+#   11: 'ALIGNED'
+#   12: 'W'
+#   13: 'WRITEABLE'
+#   14: 'O'
+#   15: 'OWNDATA'
+#   16: 'E'
+#   17: 'ENSUREARRAY'
+#   18: 'numpy'
+#   19: None
+#   20: 'like'
+#   21: <code object require at 0x12910fd0, file "numpy\_core\_asarray.py", line 26>
+#   22: (None, None)
+
+# Names:
+#   0: __doc__
+#   1: multiarray
+#   2: array
+#   3: asanyarray
+#   4: overrides
+#   5: array_function_dispatch
+#   6: finalize_array_function_like
+#   7: set_module
+#   8: __all__
+#   9: POSSIBLE_FLAGS
+#   10: require
+#   11: _require_with_like
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nFunctions in the ``as*array`` family that promote array-likes into arrays.\n\n`require` fits this category despite its name not matching this pattern.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               1 (('array', 'asanyarray'))
+              IMPORT_NAME              1 (multiarray)
+              IMPORT_FROM              2 (array)
+              STORE_NAME               2 (array)
+              IMPORT_FROM              3 (asanyarray)
+              STORE_NAME               3 (asanyarray)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('array_function_dispatch', 'finalize_array_function_like', 'set_module'))
+              IMPORT_NAME              4 (overrides)
+              IMPORT_FROM              5 (array_function_dispatch)
+              STORE_NAME               5 (array_function_dispatch)
+              IMPORT_FROM              6 (finalize_array_function_like)
+              STORE_NAME               6 (finalize_array_function_like)
+              IMPORT_FROM              7 (set_module)
+              STORE_NAME               7 (set_module)
+              POP_TOP
+
+ 13           LOAD_CONST               3 ('require')
+              BUILD_LIST               1
+              STORE_NAME               8 (__all__)
+
+ 17           LOAD_CONST               4 ('C')
+              LOAD_CONST               4 ('C')
+              LOAD_CONST               5 ('C_CONTIGUOUS')
+              LOAD_CONST               4 ('C')
+              LOAD_CONST               6 ('CONTIGUOUS')
+              LOAD_CONST               4 ('C')
+
+ 18           LOAD_CONST               7 ('F')
+              LOAD_CONST               7 ('F')
+              LOAD_CONST               8 ('F_CONTIGUOUS')
+              LOAD_CONST               7 ('F')
+              LOAD_CONST               9 ('FORTRAN')
+              LOAD_CONST               7 ('F')
+
+ 19           LOAD_CONST              10 ('A')
+              LOAD_CONST              10 ('A')
+              LOAD_CONST              11 ('ALIGNED')
+              LOAD_CONST              10 ('A')
+
+ 20           LOAD_CONST              12 ('W')
+              LOAD_CONST              12 ('W')
+              LOAD_CONST              13 ('WRITEABLE')
+              LOAD_CONST              12 ('W')
+
+ 21           LOAD_CONST              14 ('O')
+              LOAD_CONST              14 ('O')
+              LOAD_CONST              15 ('OWNDATA')
+              LOAD_CONST              14 ('O')
+
+ 22           LOAD_CONST              16 ('E')
+              LOAD_CONST              16 ('E')
+              LOAD_CONST              17 ('ENSUREARRAY')
+              LOAD_CONST              16 ('E')
+
+ 16           BUILD_MAP               14
+              STORE_NAME               9 (POSSIBLE_FLAGS)
+
+ 26           LOAD_NAME                6 (finalize_array_function_like)
+
+ 27           LOAD_NAME                7 (set_module)
+              PUSH_NULL
+              LOAD_CONST              18 ('numpy')
+              CALL                     1
+
+ 28           LOAD_CONST              22 ((None, None))
+              LOAD_CONST              20 ('like')
+              LOAD_CONST              19 (None)
+              BUILD_MAP                1
+              LOAD_CONST              21 (<code object require at 0x12910fd0, file "numpy\_core\_asarray.py", line 26>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 27           CALL                     0
+
+ 26           CALL                     0
+
+ 28           STORE_NAME              10 (require)
+
+134           LOAD_NAME                5 (array_function_dispatch)
+              PUSH_NULL
+              CALL                     0
+              PUSH_NULL
+              LOAD_NAME               10 (require)
+              CALL                     1
+              STORE_NAME              11 (_require_with_like)
+              LOAD_CONST              19 (None)
+              RETURN_VALUE
+
+Disassembly of <code object require at 0x12910fd0, file "numpy\_core\_asarray.py", line 26>:
+  26            RESUME                   0
+
+  97            LOAD_FAST_BORROW         3 (like)
+                POP_JUMP_IF_NONE        16 (to L1)
+                NOT_TAKEN
+
+  98            LOAD_GLOBAL              1 (_require_with_like + NULL)
+
+  99            LOAD_FAST_BORROW         3 (like)
+
+ 100            LOAD_FAST_BORROW         0 (a)
+
+ 101            LOAD_FAST_BORROW         1 (dtype)
+
+ 102            LOAD_FAST_BORROW         2 (requirements)
+
+  98            LOAD_CONST               2 (('dtype', 'requirements'))
+                CALL_KW                  4
+                RETURN_VALUE
+
+ 105    L1:     LOAD_FAST_BORROW         2 (requirements)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        13 (to L2)
+                NOT_TAKEN
+
+ 106            LOAD_GLOBAL              3 (asanyarray + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, dtype)
+                LOAD_CONST               3 (('dtype',))
+                CALL_KW                  2
+                RETURN_VALUE
+
+ 108    L2:     LOAD_FAST_BORROW         2 (requirements)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (x)
+                SWAP                     2
+        L3:     BUILD_SET                0
+                SWAP                     2
+        L4:     FOR_ITER                30 (to L5)
+                STORE_FAST               4 (x)
+                LOAD_GLOBAL              4 (POSSIBLE_FLAGS)
+                LOAD_FAST_BORROW         4 (x)
+                LOAD_ATTR                7 (upper + NULL|self)
+                CALL                     0
+                BINARY_OP               26 ([])
+                SET_ADD                  2
+                JUMP_BACKWARD           32 (to L4)
+        L5:     END_FOR
+                POP_ITER
+        L6:     STORE_FAST               2 (requirements)
+                STORE_FAST               4 (x)
+
+ 110            LOAD_CONST               4 ('E')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       21 (to L7)
+                NOT_TAKEN
+
+ 111            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               4 ('E')
+                CALL                     1
+                POP_TOP
+
+ 112            LOAD_CONST               5 (False)
+                STORE_FAST               5 (subok)
+                JUMP_FORWARD             2 (to L8)
+
+ 114    L7:     LOAD_CONST               6 (True)
+                STORE_FAST               5 (subok)
+
+ 116    L8:     LOAD_CONST               7 ('A')
+                STORE_FAST               6 (order)
+
+ 117            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_CONST               8 ('C')
+                LOAD_CONST               9 ('F')
+                BUILD_SET                2
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       12 (to L9)
+                NOT_TAKEN
+
+ 118            LOAD_GLOBAL             11 (ValueError + NULL)
+                LOAD_CONST              10 ('Cannot specify both "C" and "F" order')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 119    L9:     LOAD_CONST               9 ('F')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       21 (to L10)
+                NOT_TAKEN
+
+ 120            LOAD_CONST               9 ('F')
+                STORE_FAST               6 (order)
+
+ 121            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               9 ('F')
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            26 (to L11)
+
+ 122   L10:     LOAD_CONST               8 ('C')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+
+ 123            LOAD_CONST               8 ('C')
+                STORE_FAST               6 (order)
+
+ 124            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               8 ('C')
+                CALL                     1
+                POP_TOP
+
+ 126   L11:     LOAD_GLOBAL             13 (array + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, dtype)
+                LOAD_FAST_BORROW         6 (order)
+                LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW         5 (subok)
+                LOAD_CONST              11 (('dtype', 'order', 'copy', 'subok'))
+                CALL_KW                  5
+                STORE_FAST               7 (arr)
+
+ 128            LOAD_FAST_BORROW         2 (requirements)
+                GET_ITER
+       L12:     FOR_ITER                47 (to L14)
+                STORE_FAST               8 (prop)
+
+ 129            LOAD_FAST_BORROW         7 (arr)
+                LOAD_ATTR               14 (flags)
+                LOAD_FAST_BORROW         8 (prop)
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L13)
+                NOT_TAKEN
+                JUMP_BACKWARD           30 (to L12)
+
+ 130   L13:     LOAD_FAST_BORROW         7 (arr)
+                LOAD_ATTR               17 (copy + NULL|self)
+                LOAD_FAST_BORROW         6 (order)
+                CALL                     1
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 128   L14:     END_FOR
+                POP_ITER
+
+ 131            LOAD_FAST_BORROW         7 (arr)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+ 108            SWAP                     2
+                STORE_FAST               4 (x)
+                RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L15 [2]
+
+
+# --- Nested code: const[21] = require (file: numpy\_core\_asarray.py) ---
+
+  26            RESUME                   0
+
+  97            LOAD_FAST_BORROW         3 (like)
+                POP_JUMP_IF_NONE        16 (to L1)
+                NOT_TAKEN
+
+  98            LOAD_GLOBAL              1 (_require_with_like + NULL)
+
+  99            LOAD_FAST_BORROW         3 (like)
+
+ 100            LOAD_FAST_BORROW         0 (a)
+
+ 101            LOAD_FAST_BORROW         1 (dtype)
+
+ 102            LOAD_FAST_BORROW         2 (requirements)
+
+  98            LOAD_CONST               2 (('dtype', 'requirements'))
+                CALL_KW                  4
+                RETURN_VALUE
+
+ 105    L1:     LOAD_FAST_BORROW         2 (requirements)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        13 (to L2)
+                NOT_TAKEN
+
+ 106            LOAD_GLOBAL              3 (asanyarray + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, dtype)
+                LOAD_CONST               3 (('dtype',))
+                CALL_KW                  2
+                RETURN_VALUE
+
+ 108    L2:     LOAD_FAST_BORROW         2 (requirements)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (x)
+                SWAP                     2
+        L3:     BUILD_SET                0
+                SWAP                     2
+        L4:     FOR_ITER                30 (to L5)
+                STORE_FAST               4 (x)
+                LOAD_GLOBAL              4 (POSSIBLE_FLAGS)
+                LOAD_FAST_BORROW         4 (x)
+                LOAD_ATTR                7 (upper + NULL|self)
+                CALL                     0
+                BINARY_OP               26 ([])
+                SET_ADD                  2
+                JUMP_BACKWARD           32 (to L4)
+        L5:     END_FOR
+                POP_ITER
+        L6:     STORE_FAST               2 (requirements)
+                STORE_FAST               4 (x)
+
+ 110            LOAD_CONST               4 ('E')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       21 (to L7)
+                NOT_TAKEN
+
+ 111            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               4 ('E')
+                CALL                     1
+                POP_TOP
+
+ 112            LOAD_CONST               5 (False)
+                STORE_FAST               5 (subok)
+                JUMP_FORWARD             2 (to L8)
+
+ 114    L7:     LOAD_CONST               6 (True)
+                STORE_FAST               5 (subok)
+
+ 116    L8:     LOAD_CONST               7 ('A')
+                STORE_FAST               6 (order)
+
+ 117            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_CONST               8 ('C')
+                LOAD_CONST               9 ('F')
+                BUILD_SET                2
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       12 (to L9)
+                NOT_TAKEN
+
+ 118            LOAD_GLOBAL             11 (ValueError + NULL)
+                LOAD_CONST              10 ('Cannot specify both "C" and "F" order')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 119    L9:     LOAD_CONST               9 ('F')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       21 (to L10)
+                NOT_TAKEN
+
+ 120            LOAD_CONST               9 ('F')
+                STORE_FAST               6 (order)
+
+ 121            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               9 ('F')
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            26 (to L11)
+
+ 122   L10:     LOAD_CONST               8 ('C')
+                LOAD_FAST_BORROW         2 (requirements)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE       20 (to L11)
+                NOT_TAKEN
+
+ 123            LOAD_CONST               8 ('C')
+                STORE_FAST               6 (order)
+
+ 124            LOAD_FAST_BORROW         2 (requirements)
+                LOAD_ATTR                9 (remove + NULL|self)
+                LOAD_CONST               8 ('C')
+                CALL                     1
+                POP_TOP
+
+ 126   L11:     LOAD_GLOBAL             13 (array + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, dtype)
+                LOAD_FAST_BORROW         6 (order)
+                LOAD_CONST               1 (None)
+                LOAD_FAST_BORROW         5 (subok)
+                LOAD_CONST              11 (('dtype', 'order', 'copy', 'subok'))
+                CALL_KW                  5
+                STORE_FAST               7 (arr)
+
+ 128            LOAD_FAST_BORROW         2 (requirements)
+                GET_ITER
+       L12:     FOR_ITER                47 (to L14)
+                STORE_FAST               8 (prop)
+
+ 129            LOAD_FAST_BORROW         7 (arr)
+                LOAD_ATTR               14 (flags)
+                LOAD_FAST_BORROW         8 (prop)
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L13)
+                NOT_TAKEN
+                JUMP_BACKWARD           30 (to L12)
+
+ 130   L13:     LOAD_FAST_BORROW         7 (arr)
+                LOAD_ATTR               17 (copy + NULL|self)
+                LOAD_FAST_BORROW         6 (order)
+                CALL                     1
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 128   L14:     END_FOR
+                POP_ITER
+
+ 131            LOAD_FAST_BORROW         7 (arr)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+ 108            SWAP                     2
+                STORE_FAST               4 (x)
+                RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L15 [2]

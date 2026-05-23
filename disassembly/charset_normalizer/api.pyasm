@@ -1,0 +1,4600 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/charset_normalizer/api.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: charset_normalizer\api.py
+
+# Constants:
+#   0: 0
+#   1: ('annotations',)
+#   2: None
+#   3: ('PathLike',)
+#   4: ('BinaryIO',)
+#   5: ('coherence_ratio', 'encoding_languages', 'mb_encoding_languages', 'merge_coherence_ratios')
+#   6: ('IANA_SUPPORTED', 'TOO_BIG_SEQUENCE', 'TOO_SMALL_SEQUENCE', 'TRACE')
+#   7: ('mess_ratio',)
+#   8: ('CharsetMatch', 'CharsetMatches')
+#   9: ('any_specified_encoding', 'cut_sequence_chunks', 'iana_name', 'identify_sig_or_bom', 'is_cp_similar', 'is_multi_byte_encoding', 'should_strip_sig_or_bom')
+#   10: 'charset_normalizer'
+#   11: '%(asctime)s | %(levelname)s | %(message)s'
+#   12: <code object __annotate__ at 0x7987c9920930, file "charset_normalizer\api.py", line 33>
+#   13: <code object from_bytes at 0x128f8710, file "charset_normalizer\api.py", line 33>
+#   14: <code object __annotate__ at 0x7987c94cb750, file "charset_normalizer\api.py", line 545>
+#   15: <code object from_fp at 0x7987c94cbab0, file "charset_normalizer\api.py", line 545>
+#   16: <code object __annotate__ at 0x7987c94cb3f0, file "charset_normalizer\api.py", line 575>
+#   17: <code object from_path at 0x7987c98fd370, file "charset_normalizer\api.py", line 575>
+#   18: <code object __annotate__ at 0x7987c94cbbd0, file "charset_normalizer\api.py", line 606>
+#   19: <code object is_binary at 0x7987c99328e0, file "charset_normalizer\api.py", line 606>
+#   20: (5, 512, 0.2, None, None, True, False, 0.1, True)
+#   21: (5, 512, 0.2, None, None, True, False, 0.1, False)
+
+# Names:
+#   0: __future__
+#   1: annotations
+#   2: logging
+#   3: os
+#   4: PathLike
+#   5: typing
+#   6: BinaryIO
+#   7: cd
+#   8: coherence_ratio
+#   9: encoding_languages
+#   10: mb_encoding_languages
+#   11: merge_coherence_ratios
+#   12: constant
+#   13: IANA_SUPPORTED
+#   14: TOO_BIG_SEQUENCE
+#   15: TOO_SMALL_SEQUENCE
+#   16: TRACE
+#   17: md
+#   18: mess_ratio
+#   19: models
+#   20: CharsetMatch
+#   21: CharsetMatches
+#   22: utils
+#   23: any_specified_encoding
+#   24: cut_sequence_chunks
+#   25: iana_name
+#   26: identify_sig_or_bom
+#   27: is_cp_similar
+#   28: is_multi_byte_encoding
+#   29: should_strip_sig_or_bom
+#   30: getLogger
+#   31: logger
+#   32: StreamHandler
+#   33: explain_handler
+#   34: setFormatter
+#   35: Formatter
+#   36: from_bytes
+#   37: from_fp
+#   38: from_path
+#   39: is_binary
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (logging)
+              STORE_NAME               2 (logging)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('PathLike',))
+              IMPORT_NAME              3 (os)
+              IMPORT_FROM              4 (PathLike)
+              STORE_NAME               4 (PathLike)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('BinaryIO',))
+              IMPORT_NAME              5 (typing)
+              IMPORT_FROM              6 (BinaryIO)
+              STORE_NAME               6 (BinaryIO)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('coherence_ratio', 'encoding_languages', 'mb_encoding_languages', 'merge_coherence_ratios'))
+              IMPORT_NAME              7 (cd)
+              IMPORT_FROM              8 (coherence_ratio)
+              STORE_NAME               8 (coherence_ratio)
+              IMPORT_FROM              9 (encoding_languages)
+              STORE_NAME               9 (encoding_languages)
+              IMPORT_FROM             10 (mb_encoding_languages)
+              STORE_NAME              10 (mb_encoding_languages)
+              IMPORT_FROM             11 (merge_coherence_ratios)
+              STORE_NAME              11 (merge_coherence_ratios)
+              POP_TOP
+
+ 13           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('IANA_SUPPORTED', 'TOO_BIG_SEQUENCE', 'TOO_SMALL_SEQUENCE', 'TRACE'))
+              IMPORT_NAME             12 (constant)
+              IMPORT_FROM             13 (IANA_SUPPORTED)
+              STORE_NAME              13 (IANA_SUPPORTED)
+              IMPORT_FROM             14 (TOO_BIG_SEQUENCE)
+              STORE_NAME              14 (TOO_BIG_SEQUENCE)
+              IMPORT_FROM             15 (TOO_SMALL_SEQUENCE)
+              STORE_NAME              15 (TOO_SMALL_SEQUENCE)
+              IMPORT_FROM             16 (TRACE)
+              STORE_NAME              16 (TRACE)
+              POP_TOP
+
+ 14           LOAD_SMALL_INT           1
+              LOAD_CONST               7 (('mess_ratio',))
+              IMPORT_NAME             17 (md)
+              IMPORT_FROM             18 (mess_ratio)
+              STORE_NAME              18 (mess_ratio)
+              POP_TOP
+
+ 15           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('CharsetMatch', 'CharsetMatches'))
+              IMPORT_NAME             19 (models)
+              IMPORT_FROM             20 (CharsetMatch)
+              STORE_NAME              20 (CharsetMatch)
+              IMPORT_FROM             21 (CharsetMatches)
+              STORE_NAME              21 (CharsetMatches)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               9 (('any_specified_encoding', 'cut_sequence_chunks', 'iana_name', 'identify_sig_or_bom', 'is_cp_similar', 'is_multi_byte_encoding', 'should_strip_sig_or_bom'))
+              IMPORT_NAME             22 (utils)
+              IMPORT_FROM             23 (any_specified_encoding)
+              STORE_NAME              23 (any_specified_encoding)
+              IMPORT_FROM             24 (cut_sequence_chunks)
+              STORE_NAME              24 (cut_sequence_chunks)
+              IMPORT_FROM             25 (iana_name)
+              STORE_NAME              25 (iana_name)
+              IMPORT_FROM             26 (identify_sig_or_bom)
+              STORE_NAME              26 (identify_sig_or_bom)
+              IMPORT_FROM             27 (is_cp_similar)
+              STORE_NAME              27 (is_cp_similar)
+              IMPORT_FROM             28 (is_multi_byte_encoding)
+              STORE_NAME              28 (is_multi_byte_encoding)
+              IMPORT_FROM             29 (should_strip_sig_or_bom)
+              STORE_NAME              29 (should_strip_sig_or_bom)
+              POP_TOP
+
+ 26           LOAD_NAME                2 (logging)
+              LOAD_ATTR               60 (getLogger)
+              PUSH_NULL
+              LOAD_CONST              10 ('charset_normalizer')
+              CALL                     1
+              STORE_NAME              31 (logger)
+
+ 27           LOAD_NAME                2 (logging)
+              LOAD_ATTR               64 (StreamHandler)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              33 (explain_handler)
+
+ 28           LOAD_NAME               33 (explain_handler)
+              LOAD_ATTR               69 (setFormatter + NULL|self)
+
+ 29           LOAD_NAME                2 (logging)
+              LOAD_ATTR               70 (Formatter)
+              PUSH_NULL
+              LOAD_CONST              11 ('%(asctime)s | %(levelname)s | %(message)s')
+              CALL                     1
+
+ 28           CALL                     1
+              POP_TOP
+
+ 33           LOAD_CONST              20 ((5, 512, 0.2, None, None, True, False, 0.1, True))
+              LOAD_CONST              12 (<code object __annotate__ at 0x7987c9920930, file "charset_normalizer\api.py", line 33>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 (<code object from_bytes at 0x128f8710, file "charset_normalizer\api.py", line 33>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              36 (from_bytes)
+
+545           LOAD_CONST              20 ((5, 512, 0.2, None, None, True, False, 0.1, True))
+              LOAD_CONST              14 (<code object __annotate__ at 0x7987c94cb750, file "charset_normalizer\api.py", line 545>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 (<code object from_fp at 0x7987c94cbab0, file "charset_normalizer\api.py", line 545>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              37 (from_fp)
+
+575           LOAD_CONST              20 ((5, 512, 0.2, None, None, True, False, 0.1, True))
+              LOAD_CONST              16 (<code object __annotate__ at 0x7987c94cb3f0, file "charset_normalizer\api.py", line 575>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 (<code object from_path at 0x7987c98fd370, file "charset_normalizer\api.py", line 575>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              38 (from_path)
+
+606           LOAD_CONST              21 ((5, 512, 0.2, None, None, True, False, 0.1, False))
+              LOAD_CONST              18 (<code object __annotate__ at 0x7987c94cbbd0, file "charset_normalizer\api.py", line 606>)
+              MAKE_FUNCTION
+              LOAD_CONST              19 (<code object is_binary at 0x7987c99328e0, file "charset_normalizer\api.py", line 606>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              39 (is_binary)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9920930, file "charset_normalizer\api.py", line 33>:
+ 33           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('sequences')
+
+ 34           LOAD_CONST               2 ('bytes | bytearray')
+
+ 33           LOAD_CONST               3 ('steps')
+
+ 35           LOAD_CONST               4 ('int')
+
+ 33           LOAD_CONST               5 ('chunk_size')
+
+ 36           LOAD_CONST               4 ('int')
+
+ 33           LOAD_CONST               6 ('threshold')
+
+ 37           LOAD_CONST               7 ('float')
+
+ 33           LOAD_CONST               8 ('cp_isolation')
+
+ 38           LOAD_CONST               9 ('list[str] | None')
+
+ 33           LOAD_CONST              10 ('cp_exclusion')
+
+ 39           LOAD_CONST               9 ('list[str] | None')
+
+ 33           LOAD_CONST              11 ('preemptive_behaviour')
+
+ 40           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              13 ('explain')
+
+ 41           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              14 ('language_threshold')
+
+ 42           LOAD_CONST               7 ('float')
+
+ 33           LOAD_CONST              15 ('enable_fallback')
+
+ 43           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              16 ('return')
+
+ 44           LOAD_CONST              17 ('CharsetMatches')
+
+ 33           BUILD_MAP               11
+              RETURN_VALUE
+
+Disassembly of <code object from_bytes at 0x128f8710, file "charset_normalizer\api.py", line 33>:
+  33             RESUME                   0
+
+  63             LOAD_GLOBAL              1 (isinstance + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 LOAD_GLOBAL              2 (bytearray)
+                 LOAD_GLOBAL              4 (bytes)
+                 BUILD_TUPLE              2
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        36 (to L1)
+                 NOT_TAKEN
+
+  64             LOAD_GLOBAL              7 (TypeError + NULL)
+
+  65             LOAD_CONST               1 ('Expected object of type bytes or bytearray, got: {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+  66             LOAD_GLOBAL             11 (type + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+
+  65             CALL                     1
+
+  64             CALL                     1
+                 RAISE_VARARGS            1
+
+  70     L1:     LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       67 (to L2)
+                 NOT_TAKEN
+
+  71             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               14 (level)
+                 STORE_FAST              10 (previous_logger_level)
+
+  72             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               17 (addHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+  73             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_GLOBAL             22 (TRACE)
+                 CALL                     1
+                 POP_TOP
+
+  75     L2:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 STORE_FAST              11 (length)
+
+  77             LOAD_FAST_BORROW        11 (length)
+                 LOAD_SMALL_INT           0
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      126 (to L5)
+                 NOT_TAKEN
+
+  78             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST               2 ('Encoding detection on empty bytes, assuming utf_8 intention.')
+                 CALL                     1
+                 POP_TOP
+
+  79             LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       71 (to L4)
+                 NOT_TAKEN
+
+  80             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+  81             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        17 (to L3)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_GLOBAL             30 (logging)
+                 LOAD_ATTR               32 (WARNING)
+         L3:     CALL                     1
+                 POP_TOP
+
+  82     L4:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_GLOBAL             37 (CharsetMatch + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 LOAD_CONST               3 ('utf_8')
+                 LOAD_CONST               4 (0.0)
+                 LOAD_CONST               5 (False)
+                 BUILD_LIST               0
+                 LOAD_CONST               6 ('')
+                 CALL                     6
+                 BUILD_LIST               1
+                 CALL                     1
+                 RETURN_VALUE
+
+  84     L5:     LOAD_FAST_BORROW         4 (cp_isolation)
+                 POP_JUMP_IF_NONE        71 (to L10)
+                 NOT_TAKEN
+
+  85             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+  86             LOAD_GLOBAL             22 (TRACE)
+
+  87             LOAD_CONST               8 ('cp_isolation is set. use this flag for debugging purpose. limited list of encoding allowed : %s.')
+
+  89             LOAD_CONST               9 (', ')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST_BORROW         4 (cp_isolation)
+                 CALL                     1
+
+  85             CALL                     3
+                 POP_TOP
+
+  91             LOAD_FAST_BORROW         4 (cp_isolation)
+                 GET_ITER
+                 LOAD_FAST_AND_CLEAR     12 (cp)
+                 SWAP                     2
+         L6:     BUILD_LIST               0
+                 SWAP                     2
+         L7:     FOR_ITER                15 (to L8)
+                 STORE_FAST              12 (cp)
+                 LOAD_GLOBAL             43 (iana_name + NULL)
+                 LOAD_FAST_BORROW        12 (cp)
+                 LOAD_CONST               5 (False)
+                 CALL                     2
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           17 (to L7)
+         L8:     END_FOR
+                 POP_ITER
+         L9:     STORE_FAST               4 (cp_isolation)
+                 STORE_FAST              12 (cp)
+                 JUMP_FORWARD             2 (to L11)
+
+  93    L10:     BUILD_LIST               0
+                 STORE_FAST               4 (cp_isolation)
+
+  95    L11:     LOAD_FAST_BORROW         5 (cp_exclusion)
+                 POP_JUMP_IF_NONE        71 (to L16)
+                 NOT_TAKEN
+
+  96             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+  97             LOAD_GLOBAL             22 (TRACE)
+
+  98             LOAD_CONST              10 ('cp_exclusion is set. use this flag for debugging purpose. limited list of encoding excluded : %s.')
+
+ 100             LOAD_CONST               9 (', ')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST_BORROW         5 (cp_exclusion)
+                 CALL                     1
+
+  96             CALL                     3
+                 POP_TOP
+
+ 102             LOAD_FAST_BORROW         5 (cp_exclusion)
+                 GET_ITER
+                 LOAD_FAST_AND_CLEAR     12 (cp)
+                 SWAP                     2
+        L12:     BUILD_LIST               0
+                 SWAP                     2
+        L13:     FOR_ITER                15 (to L14)
+                 STORE_FAST              12 (cp)
+                 LOAD_GLOBAL             43 (iana_name + NULL)
+                 LOAD_FAST_BORROW        12 (cp)
+                 LOAD_CONST               5 (False)
+                 CALL                     2
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           17 (to L13)
+        L14:     END_FOR
+                 POP_ITER
+        L15:     STORE_FAST               5 (cp_exclusion)
+                 STORE_FAST              12 (cp)
+                 JUMP_FORWARD             2 (to L17)
+
+ 104    L16:     BUILD_LIST               0
+                 STORE_FAST               5 (cp_exclusion)
+
+ 106    L17:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (length, chunk_size)
+                 LOAD_FAST_BORROW         1 (steps)
+                 BINARY_OP                5 (*)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       34 (to L18)
+                 NOT_TAKEN
+
+ 107             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 108             LOAD_GLOBAL             22 (TRACE)
+
+ 109             LOAD_CONST              11 ('override steps (%i) and chunk_size (%i) as content does not fit (%i byte(s) given) parameters.')
+
+ 110             LOAD_FAST_BORROW         1 (steps)
+
+ 111             LOAD_FAST_BORROW         2 (chunk_size)
+
+ 112             LOAD_FAST_BORROW        11 (length)
+
+ 107             CALL                     5
+                 POP_TOP
+
+ 114             LOAD_SMALL_INT           1
+                 STORE_FAST               1 (steps)
+
+ 115             LOAD_FAST               11 (length)
+                 STORE_FAST               2 (chunk_size)
+
+ 117    L18:     LOAD_FAST_BORROW         1 (steps)
+                 LOAD_SMALL_INT           1
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       31 (to L19)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (length, steps)
+                 BINARY_OP               11 (/)
+                 LOAD_FAST_BORROW         2 (chunk_size)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       18 (to L19)
+                 NOT_TAKEN
+
+ 118             LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (length, steps)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 STORE_FAST               2 (chunk_size)
+
+ 120    L19:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 LOAD_GLOBAL             46 (TOO_SMALL_SEQUENCE)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              13 (is_too_small_sequence)
+
+ 121             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 LOAD_GLOBAL             48 (TOO_BIG_SEQUENCE)
+                 COMPARE_OP             172 (>=)
+                 STORE_FAST              14 (is_too_large_sequence)
+
+ 123             LOAD_FAST_BORROW        13 (is_too_small_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       43 (to L20)
+                 NOT_TAKEN
+
+ 124             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 125             LOAD_GLOBAL             22 (TRACE)
+
+ 126             LOAD_CONST              12 ('Trying to detect encoding from a tiny portion of ({}) byte(s).')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 127             LOAD_FAST_BORROW        11 (length)
+
+ 126             CALL                     1
+
+ 124             CALL                     2
+                 POP_TOP
+                 JUMP_FORWARD            49 (to L21)
+
+ 130    L20:     LOAD_FAST_BORROW        14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       42 (to L21)
+                 NOT_TAKEN
+
+ 131             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 132             LOAD_GLOBAL             22 (TRACE)
+
+ 133             LOAD_CONST              13 ('Using lazy str decoding because the payload is quite large, ({}) byte(s).')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 134             LOAD_FAST_BORROW        11 (length)
+
+ 133             CALL                     1
+
+ 131             CALL                     2
+                 POP_TOP
+
+ 138    L21:     BUILD_LIST               0
+                 STORE_FAST              15 (prioritized_encodings)
+
+ 141             LOAD_FAST_BORROW         6 (preemptive_behaviour)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L22)
+                 NOT_TAKEN
+                 LOAD_GLOBAL             51 (any_specified_encoding + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 JUMP_FORWARD             1 (to L23)
+        L22:     LOAD_CONST               7 (None)
+
+ 140    L23:     STORE_FAST              16 (specified_encoding)
+
+ 144             LOAD_FAST_BORROW        16 (specified_encoding)
+                 POP_JUMP_IF_NONE        45 (to L24)
+                 NOT_TAKEN
+
+ 145             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        16 (specified_encoding)
+                 CALL                     1
+                 POP_TOP
+
+ 146             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 147             LOAD_GLOBAL             22 (TRACE)
+
+ 148             LOAD_CONST              14 ('Detected declarative mark in sequence. Priority +1 given for %s.')
+
+ 149             LOAD_FAST_BORROW        16 (specified_encoding)
+
+ 146             CALL                     3
+                 POP_TOP
+
+ 152    L24:     LOAD_GLOBAL             55 (set + NULL)
+                 CALL                     0
+                 STORE_FAST              17 (tested)
+
+ 153             BUILD_LIST               0
+                 STORE_FAST              18 (tested_but_hard_failure)
+
+ 154             BUILD_LIST               0
+                 STORE_FAST              19 (tested_but_soft_failure)
+
+ 156             LOAD_CONST               7 (None)
+                 STORE_FAST              20 (fallback_ascii)
+
+ 157             LOAD_CONST               7 (None)
+                 STORE_FAST              21 (fallback_u8)
+
+ 158             LOAD_CONST               7 (None)
+                 STORE_FAST              22 (fallback_specified)
+
+ 160             LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 CALL                     0
+                 STORE_FAST              23 (results)
+
+ 162             LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 CALL                     0
+                 STORE_FAST              24 (early_stop_results)
+
+ 164             LOAD_GLOBAL             57 (identify_sig_or_bom + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              25 (sig_encoding)
+                 STORE_FAST              26 (sig_payload)
+
+ 166             LOAD_FAST_BORROW        25 (sig_encoding)
+                 POP_JUMP_IF_NONE        55 (to L25)
+                 NOT_TAKEN
+
+ 167             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        25 (sig_encoding)
+                 CALL                     1
+                 POP_TOP
+
+ 168             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 169             LOAD_GLOBAL             22 (TRACE)
+
+ 170             LOAD_CONST              15 ('Detected a SIG or BOM mark on first %i byte(s). Priority +1 given for %s.')
+
+ 171             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        26 (sig_payload)
+                 CALL                     1
+
+ 172             LOAD_FAST_BORROW        25 (sig_encoding)
+
+ 168             CALL                     4
+                 POP_TOP
+
+ 175    L25:     LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_CONST              16 ('ascii')
+                 CALL                     1
+                 POP_TOP
+
+ 177             LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 CONTAINS_OP              1 (not in)
+                 POP_JUMP_IF_FALSE       18 (to L26)
+                 NOT_TAKEN
+
+ 178             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_CONST               3 ('utf_8')
+                 CALL                     1
+                 POP_TOP
+
+ 180    L26:     LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_GLOBAL             58 (IANA_SUPPORTED)
+                 BINARY_OP                0 (+)
+                 GET_ITER
+        L27:     EXTENDED_ARG             6
+                 FOR_ITER              1663 (to L100)
+                 STORE_FAST              27 (encoding_iana)
+
+ 181             LOAD_FAST_BORROW         4 (cp_isolation)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       10 (to L28)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW         4 (cp_isolation)
+                 CONTAINS_OP              1 (not in)
+                 POP_JUMP_IF_FALSE        3 (to L28)
+                 NOT_TAKEN
+
+ 182             JUMP_BACKWARD           21 (to L27)
+
+ 184    L28:     LOAD_FAST_BORROW         5 (cp_exclusion)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       10 (to L29)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW         5 (cp_exclusion)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L29)
+                 NOT_TAKEN
+
+ 185             JUMP_BACKWARD           38 (to L27)
+
+ 187    L29:     LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW        17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L30)
+                 NOT_TAKEN
+
+ 188             JUMP_BACKWARD           47 (to L27)
+
+ 190    L30:     LOAD_FAST_BORROW        17 (tested)
+                 LOAD_ATTR               61 (add + NULL|self)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 192             LOAD_CONST               7 (None)
+                 STORE_FAST              28 (decoded_payload)
+
+ 193             LOAD_FAST_BORROW        25 (sig_encoding)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 COMPARE_OP              72 (==)
+                 STORE_FAST              29 (bom_or_sig_available)
+
+ 194             LOAD_FAST               29 (bom_or_sig_available)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L31)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_GLOBAL             63 (should_strip_sig_or_bom + NULL)
+
+ 195             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 194             CALL                     1
+        L31:     STORE_FAST              30 (strip_sig_or_bom)
+
+ 198             LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_CONST              49 (frozenset({'utf_16', 'utf_32'}))
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       38 (to L32)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        30 (to L32)
+                 NOT_TAKEN
+
+ 199             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 200             LOAD_GLOBAL             22 (TRACE)
+
+ 201             LOAD_CONST              19 ("Encoding %s won't be tested as-is because it require a BOM. Will try some sub-encoder LE/BE.")
+
+ 202             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 199             CALL                     3
+                 POP_TOP
+
+ 204             JUMP_BACKWARD          136 (to L27)
+
+ 205    L32:     LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_CONST              50 (frozenset({'utf_7'}))
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       38 (to L33)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        30 (to L33)
+                 NOT_TAKEN
+
+ 206             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 207             LOAD_GLOBAL             22 (TRACE)
+
+ 208             LOAD_CONST              20 ("Encoding %s won't be tested as-is because detection is unreliable without BOM/SIG.")
+
+ 209             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 206             CALL                     3
+                 POP_TOP
+
+ 211             JUMP_BACKWARD          180 (to L27)
+
+ 213    L33:     NOP
+
+ 214    L34:     LOAD_GLOBAL             65 (is_multi_byte_encoding + NULL)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              31 (is_multi_byte_decoder)
+
+ 223    L35:     NOP
+
+ 224    L36:     LOAD_FAST               14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       62 (to L42)
+        L37:     NOT_TAKEN
+        L38:     LOAD_FAST               31 (is_multi_byte_decoder)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE       56 (to L42)
+                 NOT_TAKEN
+
+ 225             LOAD_GLOBAL             71 (str + NULL)
+
+ 228             LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE       15 (to L39)
+                 NOT_TAKEN
+
+ 227             LOAD_FAST                0 (sequences)
+                 LOAD_CONST               7 (None)
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              22 (500000.0)
+                 CALL                     1
+                 BINARY_SLICE
+                 JUMP_FORWARD            22 (to L40)
+
+ 229    L39:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              22 (500000.0)
+                 CALL                     1
+                 BINARY_SLICE
+
+ 231    L40:     LOAD_FAST               27 (encoding_iana)
+
+ 225             LOAD_CONST              23 (('encoding',))
+                 CALL_KW                  2
+                 POP_TOP
+        L41:     JUMP_FORWARD            34 (to L46)
+
+ 234    L42:     LOAD_GLOBAL             71 (str + NULL)
+
+ 237             LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE        3 (to L43)
+                 NOT_TAKEN
+
+ 236             LOAD_FAST                0 (sequences)
+                 JUMP_FORWARD            13 (to L44)
+
+ 238    L43:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+                 LOAD_CONST               7 (None)
+                 BINARY_SLICE
+
+ 240    L44:     LOAD_FAST               27 (encoding_iana)
+
+ 234             LOAD_CONST              23 (('encoding',))
+                 CALL_KW                  2
+                 STORE_FAST              28 (decoded_payload)
+        L45:     NOP
+
+ 253    L46:     LOAD_CONST               5 (False)
+                 STORE_FAST              33 (similar_soft_failure_test)
+
+ 255             LOAD_FAST               19 (tested_but_soft_failure)
+                 GET_ITER
+        L47:     FOR_ITER                25 (to L49)
+                 STORE_FAST              34 (encoding_soft_failed)
+
+ 256             LOAD_GLOBAL             77 (is_cp_similar + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               34 (encoding_soft_failed)
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         3 (to L48)
+                 NOT_TAKEN
+                 JUMP_BACKWARD           23 (to L47)
+
+ 257    L48:     LOAD_CONST              25 (True)
+                 STORE_FAST              33 (similar_soft_failure_test)
+
+ 258             POP_TOP
+                 JUMP_FORWARD             2 (to L50)
+
+ 255    L49:     END_FOR
+                 POP_ITER
+
+ 260    L50:     LOAD_FAST               33 (similar_soft_failure_test)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       32 (to L51)
+                 NOT_TAKEN
+
+ 261             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 262             LOAD_GLOBAL             22 (TRACE)
+
+ 263             LOAD_CONST              26 ('%s is deemed too similar to code page %s and was consider unsuited already. Continuing!')
+
+ 264             LOAD_FAST               27 (encoding_iana)
+
+ 265             LOAD_FAST_CHECK         34 (encoding_soft_failed)
+
+ 261             CALL                     4
+                 POP_TOP
+
+ 267             EXTENDED_ARG             1
+                 JUMP_BACKWARD          368 (to L27)
+
+ 269    L51:     LOAD_GLOBAL             79 (range + NULL)
+
+ 270             LOAD_FAST               29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         3 (to L52)
+                 NOT_TAKEN
+                 LOAD_SMALL_INT           0
+                 JUMP_FORWARD            10 (to L53)
+        L52:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+
+ 271    L53:     LOAD_FAST               11 (length)
+
+ 272             LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_FAST_LOAD_FAST    177 (length, steps)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+
+ 269             CALL                     3
+                 STORE_FAST              35 (r_)
+
+ 276             LOAD_FAST               31 (is_multi_byte_decoder)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       27 (to L54)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 277             LOAD_FAST               28 (decoded_payload)
+                 LOAD_CONST               7 (None)
+                 IS_OP                    1 (is not)
+
+ 276             COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       15 (to L54)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 278             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               28 (decoded_payload)
+                 CALL                     1
+                 LOAD_FAST               11 (length)
+                 COMPARE_OP               2 (<)
+
+ 275    L54:     STORE_FAST              36 (multi_byte_bonus)
+
+ 281             LOAD_FAST               36 (multi_byte_bonus)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L55)
+                 NOT_TAKEN
+
+ 282             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 283             LOAD_GLOBAL             22 (TRACE)
+
+ 284             LOAD_CONST              27 ('Code page %s is a multi byte encoding table and it appear that at least one character was encoded using n-bytes.')
+
+ 286             LOAD_FAST               27 (encoding_iana)
+
+ 282             CALL                     3
+                 POP_TOP
+
+ 289    L55:     LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               35 (r_)
+                 CALL                     1
+                 LOAD_SMALL_INT           4
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 STORE_FAST              37 (max_chunk_gave_up)
+
+ 291             LOAD_GLOBAL             81 (max + NULL)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 LOAD_SMALL_INT           2
+                 CALL                     2
+                 STORE_FAST              37 (max_chunk_gave_up)
+
+ 292             LOAD_SMALL_INT           0
+                 STORE_FAST              38 (early_stop_count)
+
+ 293             LOAD_CONST               5 (False)
+                 STORE_FAST              39 (lazy_str_hard_failure)
+
+ 295             BUILD_LIST               0
+                 STORE_FAST              40 (md_chunks)
+
+ 296             BUILD_LIST               0
+                 STORE_FAST              41 (md_ratios)
+
+ 298             NOP
+
+ 299    L56:     LOAD_GLOBAL             83 (cut_sequence_chunks + NULL)
+
+ 300             LOAD_FAST                0 (sequences)
+
+ 301             LOAD_FAST               27 (encoding_iana)
+
+ 302             LOAD_FAST               35 (r_)
+
+ 303             LOAD_FAST                2 (chunk_size)
+
+ 304             LOAD_FAST               29 (bom_or_sig_available)
+
+ 305             LOAD_FAST               30 (strip_sig_or_bom)
+
+ 306             LOAD_FAST               26 (sig_payload)
+
+ 307             LOAD_FAST               31 (is_multi_byte_decoder)
+
+ 308             LOAD_FAST               28 (decoded_payload)
+
+ 299             CALL                     9
+                 GET_ITER
+        L57:     FOR_ITER               137 (to L68)
+                 STORE_FAST              42 (chunk)
+
+ 310             LOAD_FAST               40 (md_chunks)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               42 (chunk)
+                 CALL                     1
+                 POP_TOP
+
+ 312             LOAD_FAST               41 (md_ratios)
+                 LOAD_ATTR               53 (append + NULL|self)
+
+ 313             LOAD_GLOBAL             85 (mess_ratio + NULL)
+
+ 314             LOAD_FAST               42 (chunk)
+
+ 315             LOAD_FAST                3 (threshold)
+
+ 316             LOAD_FAST                7 (explain)
+                 LOAD_CONST              25 (True)
+                 IS_OP                    0 (is)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       32 (to L61)
+        L58:     NOT_TAKEN
+        L59:     POP_TOP
+                 LOAD_SMALL_INT           1
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST                4 (cp_isolation)
+                 CALL                     1
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              42 (<=)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        6 (to L60)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_SMALL_INT           2
+                 COMPARE_OP              42 (<=)
+                 JUMP_FORWARD             2 (to L61)
+        L60:     SWAP                     2
+                 POP_TOP
+
+ 313    L61:     CALL                     3
+
+ 312             CALL                     1
+                 POP_TOP
+
+ 320             LOAD_FAST               41 (md_ratios)
+                 LOAD_CONST              51 (-1)
+                 BINARY_OP               26 ([])
+                 LOAD_FAST                3 (threshold)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE       10 (to L62)
+                 NOT_TAKEN
+
+ 321             LOAD_FAST               38 (early_stop_count)
+                 LOAD_SMALL_INT           1
+                 BINARY_OP               13 (+=)
+                 STORE_FAST              38 (early_stop_count)
+
+ 323    L62:     LOAD_FAST               38 (early_stop_count)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_TRUE        19 (to L66)
+                 NOT_TAKEN
+
+ 324             LOAD_FAST               29 (bom_or_sig_available)
+                 TO_BOOL
+        L63:     POP_JUMP_IF_TRUE         3 (to L64)
+                 NOT_TAKEN
+                 JUMP_BACKWARD          129 (to L57)
+        L64:     LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+        L65:     POP_JUMP_IF_TRUE         3 (to L66)
+                 NOT_TAKEN
+                 JUMP_BACKWARD          137 (to L57)
+
+ 326    L66:     POP_TOP
+        L67:     JUMP_FORWARD             3 (to L70)
+
+ 299    L68:     END_FOR
+                 POP_ITER
+        L69:     NOP
+
+ 342    L70:     LOAD_FAST               39 (lazy_str_hard_failure)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        49 (to L72)
+                 NOT_TAKEN
+
+ 343             LOAD_FAST               14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       41 (to L72)
+                 NOT_TAKEN
+
+ 344             LOAD_FAST               31 (is_multi_byte_decoder)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        33 (to L72)
+                 NOT_TAKEN
+
+ 346             NOP
+
+ 347    L71:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              29 (50000.0)
+                 CALL                     1
+                 LOAD_CONST               7 (None)
+                 BINARY_SLICE
+                 LOAD_ATTR               87 (decode + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              30 ('strict')
+                 LOAD_CONST              31 (('errors',))
+                 CALL_KW                  2
+                 POP_TOP
+
+ 358    L72:     LOAD_FAST               41 (md_ratios)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L73)
+                 NOT_TAKEN
+                 LOAD_GLOBAL             89 (sum + NULL)
+                 LOAD_FAST               41 (md_ratios)
+                 CALL                     1
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               41 (md_ratios)
+                 CALL                     1
+                 BINARY_OP               11 (/)
+                 JUMP_FORWARD             1 (to L74)
+        L73:     LOAD_CONST               4 (0.0)
+        L74:     STORE_FAST              43 (mean_mess_ratio)
+
+ 359             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_FAST                3 (threshold)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_TRUE         8 (to L75)
+                 NOT_TAKEN
+                 LOAD_FAST               38 (early_stop_count)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE      136 (to L79)
+                 NOT_TAKEN
+
+ 360    L75:     LOAD_FAST               19 (tested_but_soft_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 361             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 362             LOAD_GLOBAL             22 (TRACE)
+
+ 363             LOAD_CONST              33 ('%s was excluded because of initial chaos probing. Gave up %i time(s). Computed mean chaos is %f %%.')
+
+ 365             LOAD_FAST               27 (encoding_iana)
+
+ 366             LOAD_FAST               38 (early_stop_count)
+
+ 367             LOAD_GLOBAL             91 (round + NULL)
+                 LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_SMALL_INT         100
+                 BINARY_OP                5 (*)
+                 LOAD_SMALL_INT           3
+                 LOAD_CONST              34 (('ndigits',))
+                 CALL_KW                  2
+
+ 361             CALL                     5
+                 POP_TOP
+
+ 371             LOAD_FAST                9 (enable_fallback)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       61 (to L78)
+                 NOT_TAKEN
+
+ 372             LOAD_FAST               27 (encoding_iana)
+
+ 373             LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              17 ('utf_16')
+                 LOAD_CONST              18 ('utf_32')
+                 BUILD_TUPLE              5
+
+ 372             CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       49 (to L78)
+                 NOT_TAKEN
+
+ 374             LOAD_FAST               39 (lazy_str_hard_failure)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        41 (to L78)
+                 NOT_TAKEN
+
+ 376             LOAD_GLOBAL             37 (CharsetMatch + NULL)
+
+ 377             LOAD_FAST                0 (sequences)
+
+ 378             LOAD_FAST               27 (encoding_iana)
+
+ 379             LOAD_FAST                3 (threshold)
+
+ 380             LOAD_FAST               29 (bom_or_sig_available)
+
+ 381             BUILD_LIST               0
+
+ 382             LOAD_FAST               28 (decoded_payload)
+
+ 383             LOAD_FAST               16 (specified_encoding)
+
+ 376             LOAD_CONST              35 (('preemptive_declaration',))
+                 CALL_KW                  7
+                 STORE_FAST              44 (fallback_entry)
+
+ 385             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        4 (to L76)
+                 NOT_TAKEN
+
+ 386             LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              22 (fallback_specified)
+                 JUMP_FORWARD            12 (to L78)
+
+ 387    L76:     LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              16 ('ascii')
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        4 (to L77)
+                 NOT_TAKEN
+
+ 388             LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              20 (fallback_ascii)
+                 JUMP_FORWARD             2 (to L78)
+
+ 390    L77:     LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              21 (fallback_u8)
+
+ 391    L78:     EXTENDED_ARG             3
+                 JUMP_BACKWARD          937 (to L27)
+
+ 393    L79:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 394             LOAD_GLOBAL             22 (TRACE)
+
+ 395             LOAD_CONST              36 ('%s passed initial chaos probing. Mean measured chaos is %f %%')
+
+ 396             LOAD_FAST               27 (encoding_iana)
+
+ 397             LOAD_GLOBAL             91 (round + NULL)
+                 LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_SMALL_INT         100
+                 BINARY_OP                5 (*)
+                 LOAD_SMALL_INT           3
+                 LOAD_CONST              34 (('ndigits',))
+                 CALL_KW                  2
+
+ 393             CALL                     4
+                 POP_TOP
+
+ 400             LOAD_FAST               31 (is_multi_byte_decoder)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        13 (to L80)
+                 NOT_TAKEN
+
+ 401             LOAD_GLOBAL             93 (encoding_languages + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              45 (target_languages)
+                 JUMP_FORWARD            11 (to L81)
+
+ 403    L80:     LOAD_GLOBAL             95 (mb_encoding_languages + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              45 (target_languages)
+
+ 405    L81:     LOAD_FAST               45 (target_languages)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       52 (to L82)
+                 NOT_TAKEN
+
+ 406             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 407             LOAD_GLOBAL             22 (TRACE)
+
+ 408             LOAD_CONST              37 ('{} should target any language(s) of {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 409             LOAD_FAST               27 (encoding_iana)
+                 LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               45 (target_languages)
+                 CALL                     1
+
+ 408             CALL                     2
+
+ 406             CALL                     2
+                 POP_TOP
+
+ 413    L82:     BUILD_LIST               0
+                 STORE_FAST              46 (cd_ratios)
+
+ 417             LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              16 ('ascii')
+                 COMPARE_OP             119 (bool(!=))
+                 POP_JUMP_IF_FALSE       65 (to L87)
+                 NOT_TAKEN
+
+ 418             LOAD_FAST               40 (md_chunks)
+                 GET_ITER
+        L83:     FOR_ITER                58 (to L86)
+                 STORE_FAST              42 (chunk)
+
+ 419             LOAD_GLOBAL             97 (coherence_ratio + NULL)
+
+ 420             LOAD_FAST               42 (chunk)
+
+ 421             LOAD_FAST                8 (language_threshold)
+
+ 422             LOAD_FAST               45 (target_languages)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       18 (to L84)
+                 NOT_TAKEN
+                 LOAD_CONST              38 (',')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST               45 (target_languages)
+                 CALL                     1
+                 JUMP_FORWARD             1 (to L85)
+        L84:     LOAD_CONST               7 (None)
+
+ 419    L85:     CALL                     3
+                 STORE_FAST              47 (chunk_languages)
+
+ 425             LOAD_FAST               46 (cd_ratios)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               47 (chunk_languages)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           60 (to L83)
+
+ 418    L86:     END_FOR
+                 POP_ITER
+
+ 427    L87:     LOAD_GLOBAL             99 (merge_coherence_ratios + NULL)
+                 LOAD_FAST               46 (cd_ratios)
+                 CALL                     1
+                 STORE_FAST              48 (cd_ratios_merged)
+
+ 429             LOAD_FAST               48 (cd_ratios_merged)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       43 (to L88)
+                 NOT_TAKEN
+
+ 430             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 431             LOAD_GLOBAL             22 (TRACE)
+
+ 432             LOAD_CONST              39 ('We detected language {} using {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 433             LOAD_FAST               48 (cd_ratios_merged)
+                 LOAD_FAST               27 (encoding_iana)
+
+ 432             CALL                     2
+
+ 430             CALL                     2
+                 POP_TOP
+
+ 437    L88:     LOAD_GLOBAL             37 (CharsetMatch + NULL)
+
+ 438             LOAD_FAST                0 (sequences)
+
+ 439             LOAD_FAST               27 (encoding_iana)
+
+ 440             LOAD_FAST               43 (mean_mess_ratio)
+
+ 441             LOAD_FAST               29 (bom_or_sig_available)
+
+ 442             LOAD_FAST               48 (cd_ratios_merged)
+
+ 446             LOAD_FAST               14 (is_too_large_sequence)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_TRUE        11 (to L89)
+                 NOT_TAKEN
+
+ 447             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 BUILD_TUPLE              3
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L90)
+                 NOT_TAKEN
+
+ 444    L89:     LOAD_FAST               28 (decoded_payload)
+                 JUMP_FORWARD             1 (to L91)
+
+ 449    L90:     LOAD_CONST               7 (None)
+
+ 451    L91:     LOAD_FAST               16 (specified_encoding)
+
+ 437             LOAD_CONST              35 (('preemptive_declaration',))
+                 CALL_KW                  7
+                 STORE_FAST              49 (current_match)
+
+ 454             LOAD_FAST               23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               49 (current_match)
+                 CALL                     1
+                 POP_TOP
+
+ 457             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 BUILD_TUPLE              3
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      132 (to L94)
+                 NOT_TAKEN
+
+ 458             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_CONST              40 (0.1)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE      125 (to L94)
+                 NOT_TAKEN
+
+ 461             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_CONST               4 (0.0)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      101 (to L93)
+                 NOT_TAKEN
+
+ 462             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 463             LOAD_CONST              41 ('Encoding detection: %s is most likely the one.')
+
+ 464             LOAD_FAST               49 (current_match)
+                 LOAD_ATTR              100 (encoding)
+
+ 462             CALL                     2
+                 POP_TOP
+
+ 466             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L92)
+                 NOT_TAKEN
+
+ 467             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 468             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 469    L92:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               49 (current_match)
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 471    L93:     LOAD_FAST               24 (early_stop_results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               49 (current_match)
+                 CALL                     1
+                 POP_TOP
+
+ 474    L94:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               24 (early_stop_results)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      142 (to L97)
+                 NOT_TAKEN
+
+ 475             LOAD_FAST               16 (specified_encoding)
+                 POP_JUMP_IF_NONE         8 (to L95)
+                 NOT_TAKEN
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      131 (to L97)
+                 NOT_TAKEN
+
+ 476    L95:     LOAD_CONST              16 ('ascii')
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      124 (to L97)
+                 NOT_TAKEN
+
+ 477             LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      117 (to L97)
+                 NOT_TAKEN
+
+ 479             LOAD_FAST               24 (early_stop_results)
+                 LOAD_ATTR              103 (best + NULL|self)
+                 CALL                     0
+                 STORE_FAST              50 (probable_result)
+
+ 480             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 481             LOAD_CONST              41 ('Encoding detection: %s is most likely the one.')
+
+ 482             LOAD_FAST               50 (probable_result)
+                 LOAD_ATTR              100 (encoding)
+
+ 480             CALL                     2
+                 POP_TOP
+
+ 484             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L96)
+                 NOT_TAKEN
+
+ 485             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 486             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 488    L96:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               50 (probable_result)
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 490    L97:     LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               25 (sig_encoding)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_TRUE         4 (to L98)
+                 NOT_TAKEN
+                 EXTENDED_ARG             6
+                 JUMP_BACKWARD         1569 (to L27)
+
+ 491    L98:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 492             LOAD_CONST              42 ('Encoding detection: %s is most likely the one as we detected a BOM or SIG within the beginning of the sequence.')
+
+ 494             LOAD_FAST               27 (encoding_iana)
+
+ 491             CALL                     2
+                 POP_TOP
+
+ 496             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L99)
+                 NOT_TAKEN
+
+ 497             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 498             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 499    L99:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               23 (results)
+                 LOAD_FAST               27 (encoding_iana)
+                 BINARY_OP               26 ([])
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 180   L100:     END_FOR
+                 POP_ITER
+
+ 501             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        23 (results)
+                 CALL                     1
+                 LOAD_SMALL_INT           0
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      253 (to L108)
+                 NOT_TAKEN
+
+ 502             LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        17 (to L101)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         9 (to L101)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        22 (fallback_specified)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       27 (to L102)
+                 NOT_TAKEN
+
+ 503   L101:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 504             LOAD_GLOBAL             22 (TRACE)
+
+ 505             LOAD_CONST              43 ('Nothing got out of the detection process. Using ASCII/UTF-8/Specified fallback.')
+
+ 503             CALL                     2
+                 POP_TOP
+
+ 508   L102:     LOAD_FAST_BORROW        22 (fallback_specified)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       51 (to L103)
+                 NOT_TAKEN
+
+ 509             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 510             LOAD_CONST              44 ('Encoding detection: %s will be used as a fallback match')
+
+ 511             LOAD_FAST_BORROW        22 (fallback_specified)
+                 LOAD_ATTR              100 (encoding)
+
+ 509             CALL                     2
+                 POP_TOP
+
+ 513             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        22 (fallback_specified)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_FORWARD           144 (to L108)
+
+ 515   L103:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        5 (to L104)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 POP_JUMP_IF_NONE        48 (to L106)
+                 NOT_TAKEN
+
+ 517   L104:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       36 (to L105)
+                 NOT_TAKEN
+
+ 518             LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L105)
+                 NOT_TAKEN
+
+ 519             LOAD_FAST_BORROW        21 (fallback_u8)
+                 LOAD_ATTR              104 (fingerprint)
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 LOAD_ATTR              104 (fingerprint)
+                 COMPARE_OP             119 (bool(!=))
+                 POP_JUMP_IF_TRUE         5 (to L106)
+                 NOT_TAKEN
+
+ 521   L105:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 POP_JUMP_IF_NONE        40 (to L107)
+                 NOT_TAKEN
+
+ 523   L106:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              45 ('Encoding detection: utf_8 will be used as a fallback match')
+                 CALL                     1
+                 POP_TOP
+
+ 524             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        21 (fallback_u8)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_FORWARD            46 (to L108)
+
+ 525   L107:     LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       39 (to L108)
+                 NOT_TAKEN
+
+ 526             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              46 ('Encoding detection: ascii will be used as a fallback match')
+                 CALL                     1
+                 POP_TOP
+
+ 527             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 CALL                     1
+                 POP_TOP
+
+ 529   L108:     LOAD_FAST_BORROW        23 (results)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       65 (to L109)
+                 NOT_TAKEN
+
+ 530             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 531             LOAD_CONST              47 ('Encoding detection: Found %s as plausible (best-candidate) for content. With %i alternatives.')
+
+ 532             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR              103 (best + NULL|self)
+                 CALL                     0
+                 LOAD_ATTR              100 (encoding)
+
+ 533             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        23 (results)
+                 CALL                     1
+                 LOAD_SMALL_INT           1
+                 BINARY_OP               10 (-)
+
+ 530             CALL                     3
+                 POP_TOP
+                 JUMP_FORWARD            21 (to L110)
+
+ 536   L109:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              48 ('Encoding detection: Unable to determine any suitable charset.')
+                 CALL                     1
+                 POP_TOP
+
+ 538   L110:     LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L111)
+                 NOT_TAKEN
+
+ 539             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 540             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 542   L111:     LOAD_FAST_BORROW        23 (results)
+                 RETURN_VALUE
+
+  --   L112:     SWAP                     2
+                 POP_TOP
+
+  91             SWAP                     2
+                 STORE_FAST              12 (cp)
+                 RERAISE                  0
+
+  --   L113:     SWAP                     2
+                 POP_TOP
+
+ 102             SWAP                     2
+                 STORE_FAST              12 (cp)
+                 RERAISE                  0
+
+  --   L114:     PUSH_EXC_INFO
+
+ 215             LOAD_GLOBAL             66 (ModuleNotFoundError)
+                 LOAD_GLOBAL             68 (ImportError)
+                 BUILD_TUPLE              2
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       33 (to L116)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 216             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 217             LOAD_GLOBAL             22 (TRACE)
+
+ 218             LOAD_CONST              21 ('Encoding %s does not provide an IncrementalDecoder')
+
+ 219             LOAD_FAST               27 (encoding_iana)
+
+ 216             CALL                     3
+                 POP_TOP
+
+ 221   L115:     POP_EXCEPT
+                 EXTENDED_ARG             8
+                 JUMP_BACKWARD         2143 (to L27)
+
+ 215   L116:     RERAISE                  0
+
+  --   L117:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L118:     PUSH_EXC_INFO
+
+ 242             LOAD_GLOBAL             72 (UnicodeDecodeError)
+                 LOAD_GLOBAL             74 (LookupError)
+                 BUILD_TUPLE              2
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       89 (to L123)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 243   L119:     LOAD_GLOBAL              1 (isinstance + NULL)
+                 LOAD_FAST               32 (e)
+                 LOAD_GLOBAL             74 (LookupError)
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        38 (to L120)
+                 NOT_TAKEN
+
+ 244             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 245             LOAD_GLOBAL             22 (TRACE)
+
+ 246             LOAD_CONST              24 ('Code page %s does not fit given bytes sequence at ALL. %s')
+
+ 247             LOAD_FAST               27 (encoding_iana)
+
+ 248             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 244             CALL                     4
+                 POP_TOP
+
+ 250   L120:     LOAD_FAST               18 (tested_but_hard_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 251   L121:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             8
+                 JUMP_BACKWARD         2247 (to L27)
+
+  --   L122:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 242   L123:     RERAISE                  0
+
+  --   L124:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L125:     PUSH_EXC_INFO
+
+ 328             LOAD_GLOBAL             72 (UnicodeDecodeError)
+
+ 327             CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       53 (to L129)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 330   L126:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 331             LOAD_GLOBAL             22 (TRACE)
+
+ 332             LOAD_CONST              28 ('LazyStr Loading: After MD chunk decode, code page %s does not fit given bytes sequence at ALL. %s')
+
+ 333             LOAD_FAST               27 (encoding_iana)
+
+ 334             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 330             CALL                     4
+                 POP_TOP
+
+ 336             LOAD_FAST               37 (max_chunk_gave_up)
+                 STORE_FAST              38 (early_stop_count)
+
+ 337             LOAD_CONST              25 (True)
+                 STORE_FAST              39 (lazy_str_hard_failure)
+       L127:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             6
+                 JUMP_BACKWARD_NO_INTERRUPT 1618 (to L70)
+
+  --   L128:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 327   L129:     RERAISE                  0
+
+  --   L130:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L131:     PUSH_EXC_INFO
+
+ 348             LOAD_GLOBAL             72 (UnicodeDecodeError)
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       67 (to L135)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 349   L132:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 350             LOAD_GLOBAL             22 (TRACE)
+
+ 351             LOAD_CONST              32 ('LazyStr Loading: After final lookup, code page %s does not fit given bytes sequence at ALL. %s')
+
+ 352             LOAD_FAST               27 (encoding_iana)
+
+ 353             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 349             CALL                     4
+                 POP_TOP
+
+ 355             LOAD_FAST               18 (tested_but_hard_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 356   L133:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             9
+                 JUMP_BACKWARD         2393 (to L27)
+
+  --   L134:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 348   L135:     RERAISE                  0
+
+  --   L136:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+ExceptionTable:
+  L6 to L9 -> L112 [2]
+  L12 to L15 -> L113 [2]
+  L34 to L35 -> L114 [1]
+  L36 to L37 -> L118 [1]
+  L38 to L41 -> L118 [1]
+  L42 to L45 -> L118 [1]
+  L56 to L58 -> L125 [1]
+  L59 to L63 -> L125 [1]
+  L64 to L65 -> L125 [1]
+  L66 to L67 -> L125 [1]
+  L68 to L69 -> L125 [1]
+  L71 to L72 -> L131 [1]
+  L114 to L115 -> L117 [2] lasti
+  L116 to L117 -> L117 [2] lasti
+  L118 to L119 -> L124 [2] lasti
+  L119 to L121 -> L122 [2] lasti
+  L122 to L124 -> L124 [2] lasti
+  L125 to L126 -> L130 [2] lasti
+  L126 to L127 -> L128 [2] lasti
+  L128 to L130 -> L130 [2] lasti
+  L131 to L132 -> L136 [2] lasti
+  L132 to L133 -> L134 [2] lasti
+  L134 to L136 -> L136 [2] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c94cb750, file "charset_normalizer\api.py", line 545>:
+545           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('fp')
+
+546           LOAD_CONST               2 ('BinaryIO')
+
+545           LOAD_CONST               3 ('steps')
+
+547           LOAD_CONST               4 ('int')
+
+545           LOAD_CONST               5 ('chunk_size')
+
+548           LOAD_CONST               4 ('int')
+
+545           LOAD_CONST               6 ('threshold')
+
+549           LOAD_CONST               7 ('float')
+
+545           LOAD_CONST               8 ('cp_isolation')
+
+550           LOAD_CONST               9 ('list[str] | None')
+
+545           LOAD_CONST              10 ('cp_exclusion')
+
+551           LOAD_CONST               9 ('list[str] | None')
+
+545           LOAD_CONST              11 ('preemptive_behaviour')
+
+552           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              13 ('explain')
+
+553           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              14 ('language_threshold')
+
+554           LOAD_CONST               7 ('float')
+
+545           LOAD_CONST              15 ('enable_fallback')
+
+555           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              16 ('return')
+
+556           LOAD_CONST              17 ('CharsetMatches')
+
+545           BUILD_MAP               11
+              RETURN_VALUE
+
+Disassembly of <code object from_fp at 0x7987c94cbab0, file "charset_normalizer\api.py", line 545>:
+545           RESUME                   0
+
+561           LOAD_GLOBAL              1 (from_bytes + NULL)
+
+562           LOAD_FAST_BORROW         0 (fp)
+              LOAD_ATTR                3 (read + NULL|self)
+              CALL                     0
+
+563           LOAD_FAST_BORROW         1 (steps)
+
+564           LOAD_FAST_BORROW         2 (chunk_size)
+
+565           LOAD_FAST_BORROW         3 (threshold)
+
+566           LOAD_FAST_BORROW         4 (cp_isolation)
+
+567           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+568           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+569           LOAD_FAST_BORROW         7 (explain)
+
+570           LOAD_FAST_BORROW         8 (language_threshold)
+
+571           LOAD_FAST_BORROW         9 (enable_fallback)
+
+561           CALL                    10
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94cb3f0, file "charset_normalizer\api.py", line 575>:
+575           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('path')
+
+576           LOAD_CONST               2 ('str | bytes | PathLike')
+
+575           LOAD_CONST               3 ('steps')
+
+577           LOAD_CONST               4 ('int')
+
+575           LOAD_CONST               5 ('chunk_size')
+
+578           LOAD_CONST               4 ('int')
+
+575           LOAD_CONST               6 ('threshold')
+
+579           LOAD_CONST               7 ('float')
+
+575           LOAD_CONST               8 ('cp_isolation')
+
+580           LOAD_CONST               9 ('list[str] | None')
+
+575           LOAD_CONST              10 ('cp_exclusion')
+
+581           LOAD_CONST               9 ('list[str] | None')
+
+575           LOAD_CONST              11 ('preemptive_behaviour')
+
+582           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              13 ('explain')
+
+583           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              14 ('language_threshold')
+
+584           LOAD_CONST               7 ('float')
+
+575           LOAD_CONST              15 ('enable_fallback')
+
+585           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              16 ('return')
+
+586           LOAD_CONST              17 ('CharsetMatches')
+
+575           BUILD_MAP               11
+              RETURN_VALUE
+
+Disassembly of <code object from_path at 0x7987c98fd370, file "charset_normalizer\api.py", line 575>:
+ 575           RESUME                   0
+
+ 591           LOAD_GLOBAL              1 (open + NULL)
+               LOAD_FAST_BORROW         0 (path)
+               LOAD_CONST               1 ('rb')
+               CALL                     2
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     STORE_FAST              10 (fp)
+
+ 592           LOAD_GLOBAL              3 (from_fp + NULL)
+
+ 593           LOAD_FAST_BORROW        10 (fp)
+
+ 594           LOAD_FAST_BORROW         1 (steps)
+
+ 595           LOAD_FAST_BORROW         2 (chunk_size)
+
+ 596           LOAD_FAST_BORROW         3 (threshold)
+
+ 597           LOAD_FAST_BORROW         4 (cp_isolation)
+
+ 598           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+ 599           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+ 600           LOAD_FAST_BORROW         7 (explain)
+
+ 601           LOAD_FAST_BORROW         8 (language_threshold)
+
+ 602           LOAD_FAST_BORROW         9 (enable_fallback)
+
+ 592           CALL                    10
+
+ 591   L2:     SWAP                     3
+               SWAP                     2
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               CALL                     3
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+Disassembly of <code object __annotate__ at 0x7987c94cbbd0, file "charset_normalizer\api.py", line 606>:
+606           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('fp_or_path_or_payload')
+
+607           LOAD_CONST               2 ('PathLike | str | BinaryIO | bytes')
+
+606           LOAD_CONST               3 ('steps')
+
+608           LOAD_CONST               4 ('int')
+
+606           LOAD_CONST               5 ('chunk_size')
+
+609           LOAD_CONST               4 ('int')
+
+606           LOAD_CONST               6 ('threshold')
+
+610           LOAD_CONST               7 ('float')
+
+606           LOAD_CONST               8 ('cp_isolation')
+
+611           LOAD_CONST               9 ('list[str] | None')
+
+606           LOAD_CONST              10 ('cp_exclusion')
+
+612           LOAD_CONST               9 ('list[str] | None')
+
+606           LOAD_CONST              11 ('preemptive_behaviour')
+
+613           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              13 ('explain')
+
+614           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              14 ('language_threshold')
+
+615           LOAD_CONST               7 ('float')
+
+606           LOAD_CONST              15 ('enable_fallback')
+
+616           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              16 ('return')
+
+617           LOAD_CONST              12 ('bool')
+
+606           BUILD_MAP               11
+              RETURN_VALUE
+
+Disassembly of <code object is_binary at 0x7987c99328e0, file "charset_normalizer\api.py", line 606>:
+606           RESUME                   0
+
+623           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+              LOAD_GLOBAL              2 (str)
+              LOAD_GLOBAL              4 (PathLike)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L1)
+              NOT_TAKEN
+
+624           LOAD_GLOBAL              7 (from_path + NULL)
+
+625           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+626           LOAD_FAST_BORROW         1 (steps)
+
+627           LOAD_FAST_BORROW         2 (chunk_size)
+
+628           LOAD_FAST_BORROW         3 (threshold)
+
+629           LOAD_FAST_BORROW         4 (cp_isolation)
+
+630           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+631           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+632           LOAD_FAST_BORROW         7 (explain)
+
+633           LOAD_FAST_BORROW         8 (language_threshold)
+
+634           LOAD_FAST_BORROW         9 (enable_fallback)
+
+624           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+636   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+
+637           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+639           LOAD_GLOBAL              8 (bytes)
+
+640           LOAD_GLOBAL             10 (bytearray)
+
+638           BUILD_TUPLE              2
+
+636           CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+
+643           LOAD_GLOBAL             13 (from_bytes + NULL)
+
+644           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+645           LOAD_FAST_BORROW         1 (steps)
+
+646           LOAD_FAST_BORROW         2 (chunk_size)
+
+647           LOAD_FAST_BORROW         3 (threshold)
+
+648           LOAD_FAST_BORROW         4 (cp_isolation)
+
+649           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+650           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+651           LOAD_FAST_BORROW         7 (explain)
+
+652           LOAD_FAST_BORROW         8 (language_threshold)
+
+653           LOAD_FAST_BORROW         9 (enable_fallback)
+
+643           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+656   L2:     LOAD_GLOBAL             15 (from_fp + NULL)
+
+657           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+658           LOAD_FAST_BORROW         1 (steps)
+
+659           LOAD_FAST_BORROW         2 (chunk_size)
+
+660           LOAD_FAST_BORROW         3 (threshold)
+
+661           LOAD_FAST_BORROW         4 (cp_isolation)
+
+662           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+663           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+664           LOAD_FAST_BORROW         7 (explain)
+
+665           LOAD_FAST_BORROW         8 (language_threshold)
+
+666           LOAD_FAST_BORROW         9 (enable_fallback)
+
+656           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = __annotate__ (file: charset_normalizer\api.py) ---
+
+ 33           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('sequences')
+
+ 34           LOAD_CONST               2 ('bytes | bytearray')
+
+ 33           LOAD_CONST               3 ('steps')
+
+ 35           LOAD_CONST               4 ('int')
+
+ 33           LOAD_CONST               5 ('chunk_size')
+
+ 36           LOAD_CONST               4 ('int')
+
+ 33           LOAD_CONST               6 ('threshold')
+
+ 37           LOAD_CONST               7 ('float')
+
+ 33           LOAD_CONST               8 ('cp_isolation')
+
+ 38           LOAD_CONST               9 ('list[str] | None')
+
+ 33           LOAD_CONST              10 ('cp_exclusion')
+
+ 39           LOAD_CONST               9 ('list[str] | None')
+
+ 33           LOAD_CONST              11 ('preemptive_behaviour')
+
+ 40           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              13 ('explain')
+
+ 41           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              14 ('language_threshold')
+
+ 42           LOAD_CONST               7 ('float')
+
+ 33           LOAD_CONST              15 ('enable_fallback')
+
+ 43           LOAD_CONST              12 ('bool')
+
+ 33           LOAD_CONST              16 ('return')
+
+ 44           LOAD_CONST              17 ('CharsetMatches')
+
+ 33           BUILD_MAP               11
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = from_bytes (file: charset_normalizer\api.py) ---
+
+  33             RESUME                   0
+
+  63             LOAD_GLOBAL              1 (isinstance + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 LOAD_GLOBAL              2 (bytearray)
+                 LOAD_GLOBAL              4 (bytes)
+                 BUILD_TUPLE              2
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        36 (to L1)
+                 NOT_TAKEN
+
+  64             LOAD_GLOBAL              7 (TypeError + NULL)
+
+  65             LOAD_CONST               1 ('Expected object of type bytes or bytearray, got: {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+  66             LOAD_GLOBAL             11 (type + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+
+  65             CALL                     1
+
+  64             CALL                     1
+                 RAISE_VARARGS            1
+
+  70     L1:     LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       67 (to L2)
+                 NOT_TAKEN
+
+  71             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               14 (level)
+                 STORE_FAST              10 (previous_logger_level)
+
+  72             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               17 (addHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+  73             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_GLOBAL             22 (TRACE)
+                 CALL                     1
+                 POP_TOP
+
+  75     L2:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 STORE_FAST              11 (length)
+
+  77             LOAD_FAST_BORROW        11 (length)
+                 LOAD_SMALL_INT           0
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      126 (to L5)
+                 NOT_TAKEN
+
+  78             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST               2 ('Encoding detection on empty bytes, assuming utf_8 intention.')
+                 CALL                     1
+                 POP_TOP
+
+  79             LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       71 (to L4)
+                 NOT_TAKEN
+
+  80             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+  81             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        17 (to L3)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_GLOBAL             30 (logging)
+                 LOAD_ATTR               32 (WARNING)
+         L3:     CALL                     1
+                 POP_TOP
+
+  82     L4:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_GLOBAL             37 (CharsetMatch + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 LOAD_CONST               3 ('utf_8')
+                 LOAD_CONST               4 (0.0)
+                 LOAD_CONST               5 (False)
+                 BUILD_LIST               0
+                 LOAD_CONST               6 ('')
+                 CALL                     6
+                 BUILD_LIST               1
+                 CALL                     1
+                 RETURN_VALUE
+
+  84     L5:     LOAD_FAST_BORROW         4 (cp_isolation)
+                 POP_JUMP_IF_NONE        71 (to L10)
+                 NOT_TAKEN
+
+  85             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+  86             LOAD_GLOBAL             22 (TRACE)
+
+  87             LOAD_CONST               8 ('cp_isolation is set. use this flag for debugging purpose. limited list of encoding allowed : %s.')
+
+  89             LOAD_CONST               9 (', ')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST_BORROW         4 (cp_isolation)
+                 CALL                     1
+
+  85             CALL                     3
+                 POP_TOP
+
+  91             LOAD_FAST_BORROW         4 (cp_isolation)
+                 GET_ITER
+                 LOAD_FAST_AND_CLEAR     12 (cp)
+                 SWAP                     2
+         L6:     BUILD_LIST               0
+                 SWAP                     2
+         L7:     FOR_ITER                15 (to L8)
+                 STORE_FAST              12 (cp)
+                 LOAD_GLOBAL             43 (iana_name + NULL)
+                 LOAD_FAST_BORROW        12 (cp)
+                 LOAD_CONST               5 (False)
+                 CALL                     2
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           17 (to L7)
+         L8:     END_FOR
+                 POP_ITER
+         L9:     STORE_FAST               4 (cp_isolation)
+                 STORE_FAST              12 (cp)
+                 JUMP_FORWARD             2 (to L11)
+
+  93    L10:     BUILD_LIST               0
+                 STORE_FAST               4 (cp_isolation)
+
+  95    L11:     LOAD_FAST_BORROW         5 (cp_exclusion)
+                 POP_JUMP_IF_NONE        71 (to L16)
+                 NOT_TAKEN
+
+  96             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+  97             LOAD_GLOBAL             22 (TRACE)
+
+  98             LOAD_CONST              10 ('cp_exclusion is set. use this flag for debugging purpose. limited list of encoding excluded : %s.')
+
+ 100             LOAD_CONST               9 (', ')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST_BORROW         5 (cp_exclusion)
+                 CALL                     1
+
+  96             CALL                     3
+                 POP_TOP
+
+ 102             LOAD_FAST_BORROW         5 (cp_exclusion)
+                 GET_ITER
+                 LOAD_FAST_AND_CLEAR     12 (cp)
+                 SWAP                     2
+        L12:     BUILD_LIST               0
+                 SWAP                     2
+        L13:     FOR_ITER                15 (to L14)
+                 STORE_FAST              12 (cp)
+                 LOAD_GLOBAL             43 (iana_name + NULL)
+                 LOAD_FAST_BORROW        12 (cp)
+                 LOAD_CONST               5 (False)
+                 CALL                     2
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           17 (to L13)
+        L14:     END_FOR
+                 POP_ITER
+        L15:     STORE_FAST               5 (cp_exclusion)
+                 STORE_FAST              12 (cp)
+                 JUMP_FORWARD             2 (to L17)
+
+ 104    L16:     BUILD_LIST               0
+                 STORE_FAST               5 (cp_exclusion)
+
+ 106    L17:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 178 (length, chunk_size)
+                 LOAD_FAST_BORROW         1 (steps)
+                 BINARY_OP                5 (*)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       34 (to L18)
+                 NOT_TAKEN
+
+ 107             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 108             LOAD_GLOBAL             22 (TRACE)
+
+ 109             LOAD_CONST              11 ('override steps (%i) and chunk_size (%i) as content does not fit (%i byte(s) given) parameters.')
+
+ 110             LOAD_FAST_BORROW         1 (steps)
+
+ 111             LOAD_FAST_BORROW         2 (chunk_size)
+
+ 112             LOAD_FAST_BORROW        11 (length)
+
+ 107             CALL                     5
+                 POP_TOP
+
+ 114             LOAD_SMALL_INT           1
+                 STORE_FAST               1 (steps)
+
+ 115             LOAD_FAST               11 (length)
+                 STORE_FAST               2 (chunk_size)
+
+ 117    L18:     LOAD_FAST_BORROW         1 (steps)
+                 LOAD_SMALL_INT           1
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       31 (to L19)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (length, steps)
+                 BINARY_OP               11 (/)
+                 LOAD_FAST_BORROW         2 (chunk_size)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       18 (to L19)
+                 NOT_TAKEN
+
+ 118             LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_FAST_BORROW_LOAD_FAST_BORROW 177 (length, steps)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 STORE_FAST               2 (chunk_size)
+
+ 120    L19:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 LOAD_GLOBAL             46 (TOO_SMALL_SEQUENCE)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              13 (is_too_small_sequence)
+
+ 121             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 LOAD_GLOBAL             48 (TOO_BIG_SEQUENCE)
+                 COMPARE_OP             172 (>=)
+                 STORE_FAST              14 (is_too_large_sequence)
+
+ 123             LOAD_FAST_BORROW        13 (is_too_small_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       43 (to L20)
+                 NOT_TAKEN
+
+ 124             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 125             LOAD_GLOBAL             22 (TRACE)
+
+ 126             LOAD_CONST              12 ('Trying to detect encoding from a tiny portion of ({}) byte(s).')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 127             LOAD_FAST_BORROW        11 (length)
+
+ 126             CALL                     1
+
+ 124             CALL                     2
+                 POP_TOP
+                 JUMP_FORWARD            49 (to L21)
+
+ 130    L20:     LOAD_FAST_BORROW        14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       42 (to L21)
+                 NOT_TAKEN
+
+ 131             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 132             LOAD_GLOBAL             22 (TRACE)
+
+ 133             LOAD_CONST              13 ('Using lazy str decoding because the payload is quite large, ({}) byte(s).')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 134             LOAD_FAST_BORROW        11 (length)
+
+ 133             CALL                     1
+
+ 131             CALL                     2
+                 POP_TOP
+
+ 138    L21:     BUILD_LIST               0
+                 STORE_FAST              15 (prioritized_encodings)
+
+ 141             LOAD_FAST_BORROW         6 (preemptive_behaviour)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L22)
+                 NOT_TAKEN
+                 LOAD_GLOBAL             51 (any_specified_encoding + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 JUMP_FORWARD             1 (to L23)
+        L22:     LOAD_CONST               7 (None)
+
+ 140    L23:     STORE_FAST              16 (specified_encoding)
+
+ 144             LOAD_FAST_BORROW        16 (specified_encoding)
+                 POP_JUMP_IF_NONE        45 (to L24)
+                 NOT_TAKEN
+
+ 145             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        16 (specified_encoding)
+                 CALL                     1
+                 POP_TOP
+
+ 146             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 147             LOAD_GLOBAL             22 (TRACE)
+
+ 148             LOAD_CONST              14 ('Detected declarative mark in sequence. Priority +1 given for %s.')
+
+ 149             LOAD_FAST_BORROW        16 (specified_encoding)
+
+ 146             CALL                     3
+                 POP_TOP
+
+ 152    L24:     LOAD_GLOBAL             55 (set + NULL)
+                 CALL                     0
+                 STORE_FAST              17 (tested)
+
+ 153             BUILD_LIST               0
+                 STORE_FAST              18 (tested_but_hard_failure)
+
+ 154             BUILD_LIST               0
+                 STORE_FAST              19 (tested_but_soft_failure)
+
+ 156             LOAD_CONST               7 (None)
+                 STORE_FAST              20 (fallback_ascii)
+
+ 157             LOAD_CONST               7 (None)
+                 STORE_FAST              21 (fallback_u8)
+
+ 158             LOAD_CONST               7 (None)
+                 STORE_FAST              22 (fallback_specified)
+
+ 160             LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 CALL                     0
+                 STORE_FAST              23 (results)
+
+ 162             LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 CALL                     0
+                 STORE_FAST              24 (early_stop_results)
+
+ 164             LOAD_GLOBAL             57 (identify_sig_or_bom + NULL)
+                 LOAD_FAST_BORROW         0 (sequences)
+                 CALL                     1
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              25 (sig_encoding)
+                 STORE_FAST              26 (sig_payload)
+
+ 166             LOAD_FAST_BORROW        25 (sig_encoding)
+                 POP_JUMP_IF_NONE        55 (to L25)
+                 NOT_TAKEN
+
+ 167             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        25 (sig_encoding)
+                 CALL                     1
+                 POP_TOP
+
+ 168             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 169             LOAD_GLOBAL             22 (TRACE)
+
+ 170             LOAD_CONST              15 ('Detected a SIG or BOM mark on first %i byte(s). Priority +1 given for %s.')
+
+ 171             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        26 (sig_payload)
+                 CALL                     1
+
+ 172             LOAD_FAST_BORROW        25 (sig_encoding)
+
+ 168             CALL                     4
+                 POP_TOP
+
+ 175    L25:     LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_CONST              16 ('ascii')
+                 CALL                     1
+                 POP_TOP
+
+ 177             LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 CONTAINS_OP              1 (not in)
+                 POP_JUMP_IF_FALSE       18 (to L26)
+                 NOT_TAKEN
+
+ 178             LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_CONST               3 ('utf_8')
+                 CALL                     1
+                 POP_TOP
+
+ 180    L26:     LOAD_FAST_BORROW        15 (prioritized_encodings)
+                 LOAD_GLOBAL             58 (IANA_SUPPORTED)
+                 BINARY_OP                0 (+)
+                 GET_ITER
+        L27:     EXTENDED_ARG             6
+                 FOR_ITER              1663 (to L100)
+                 STORE_FAST              27 (encoding_iana)
+
+ 181             LOAD_FAST_BORROW         4 (cp_isolation)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       10 (to L28)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW         4 (cp_isolation)
+                 CONTAINS_OP              1 (not in)
+                 POP_JUMP_IF_FALSE        3 (to L28)
+                 NOT_TAKEN
+
+ 182             JUMP_BACKWARD           21 (to L27)
+
+ 184    L28:     LOAD_FAST_BORROW         5 (cp_exclusion)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       10 (to L29)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW         5 (cp_exclusion)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L29)
+                 NOT_TAKEN
+
+ 185             JUMP_BACKWARD           38 (to L27)
+
+ 187    L29:     LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_FAST_BORROW        17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L30)
+                 NOT_TAKEN
+
+ 188             JUMP_BACKWARD           47 (to L27)
+
+ 190    L30:     LOAD_FAST_BORROW        17 (tested)
+                 LOAD_ATTR               61 (add + NULL|self)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 192             LOAD_CONST               7 (None)
+                 STORE_FAST              28 (decoded_payload)
+
+ 193             LOAD_FAST_BORROW        25 (sig_encoding)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 COMPARE_OP              72 (==)
+                 STORE_FAST              29 (bom_or_sig_available)
+
+ 194             LOAD_FAST               29 (bom_or_sig_available)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L31)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_GLOBAL             63 (should_strip_sig_or_bom + NULL)
+
+ 195             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 194             CALL                     1
+        L31:     STORE_FAST              30 (strip_sig_or_bom)
+
+ 198             LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_CONST              49 (frozenset({'utf_16', 'utf_32'}))
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       38 (to L32)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        30 (to L32)
+                 NOT_TAKEN
+
+ 199             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 200             LOAD_GLOBAL             22 (TRACE)
+
+ 201             LOAD_CONST              19 ("Encoding %s won't be tested as-is because it require a BOM. Will try some sub-encoder LE/BE.")
+
+ 202             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 199             CALL                     3
+                 POP_TOP
+
+ 204             JUMP_BACKWARD          136 (to L27)
+
+ 205    L32:     LOAD_FAST_BORROW        27 (encoding_iana)
+                 LOAD_CONST              50 (frozenset({'utf_7'}))
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       38 (to L33)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        30 (to L33)
+                 NOT_TAKEN
+
+ 206             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 207             LOAD_GLOBAL             22 (TRACE)
+
+ 208             LOAD_CONST              20 ("Encoding %s won't be tested as-is because detection is unreliable without BOM/SIG.")
+
+ 209             LOAD_FAST_BORROW        27 (encoding_iana)
+
+ 206             CALL                     3
+                 POP_TOP
+
+ 211             JUMP_BACKWARD          180 (to L27)
+
+ 213    L33:     NOP
+
+ 214    L34:     LOAD_GLOBAL             65 (is_multi_byte_encoding + NULL)
+                 LOAD_FAST_BORROW        27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              31 (is_multi_byte_decoder)
+
+ 223    L35:     NOP
+
+ 224    L36:     LOAD_FAST               14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       62 (to L42)
+        L37:     NOT_TAKEN
+        L38:     LOAD_FAST               31 (is_multi_byte_decoder)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE       56 (to L42)
+                 NOT_TAKEN
+
+ 225             LOAD_GLOBAL             71 (str + NULL)
+
+ 228             LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE       15 (to L39)
+                 NOT_TAKEN
+
+ 227             LOAD_FAST                0 (sequences)
+                 LOAD_CONST               7 (None)
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              22 (500000.0)
+                 CALL                     1
+                 BINARY_SLICE
+                 JUMP_FORWARD            22 (to L40)
+
+ 229    L39:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              22 (500000.0)
+                 CALL                     1
+                 BINARY_SLICE
+
+ 231    L40:     LOAD_FAST               27 (encoding_iana)
+
+ 225             LOAD_CONST              23 (('encoding',))
+                 CALL_KW                  2
+                 POP_TOP
+        L41:     JUMP_FORWARD            34 (to L46)
+
+ 234    L42:     LOAD_GLOBAL             71 (str + NULL)
+
+ 237             LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_FALSE        3 (to L43)
+                 NOT_TAKEN
+
+ 236             LOAD_FAST                0 (sequences)
+                 JUMP_FORWARD            13 (to L44)
+
+ 238    L43:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+                 LOAD_CONST               7 (None)
+                 BINARY_SLICE
+
+ 240    L44:     LOAD_FAST               27 (encoding_iana)
+
+ 234             LOAD_CONST              23 (('encoding',))
+                 CALL_KW                  2
+                 STORE_FAST              28 (decoded_payload)
+        L45:     NOP
+
+ 253    L46:     LOAD_CONST               5 (False)
+                 STORE_FAST              33 (similar_soft_failure_test)
+
+ 255             LOAD_FAST               19 (tested_but_soft_failure)
+                 GET_ITER
+        L47:     FOR_ITER                25 (to L49)
+                 STORE_FAST              34 (encoding_soft_failed)
+
+ 256             LOAD_GLOBAL             77 (is_cp_similar + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               34 (encoding_soft_failed)
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         3 (to L48)
+                 NOT_TAKEN
+                 JUMP_BACKWARD           23 (to L47)
+
+ 257    L48:     LOAD_CONST              25 (True)
+                 STORE_FAST              33 (similar_soft_failure_test)
+
+ 258             POP_TOP
+                 JUMP_FORWARD             2 (to L50)
+
+ 255    L49:     END_FOR
+                 POP_ITER
+
+ 260    L50:     LOAD_FAST               33 (similar_soft_failure_test)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       32 (to L51)
+                 NOT_TAKEN
+
+ 261             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 262             LOAD_GLOBAL             22 (TRACE)
+
+ 263             LOAD_CONST              26 ('%s is deemed too similar to code page %s and was consider unsuited already. Continuing!')
+
+ 264             LOAD_FAST               27 (encoding_iana)
+
+ 265             LOAD_FAST_CHECK         34 (encoding_soft_failed)
+
+ 261             CALL                     4
+                 POP_TOP
+
+ 267             EXTENDED_ARG             1
+                 JUMP_BACKWARD          368 (to L27)
+
+ 269    L51:     LOAD_GLOBAL             79 (range + NULL)
+
+ 270             LOAD_FAST               29 (bom_or_sig_available)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         3 (to L52)
+                 NOT_TAKEN
+                 LOAD_SMALL_INT           0
+                 JUMP_FORWARD            10 (to L53)
+        L52:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               26 (sig_payload)
+                 CALL                     1
+
+ 271    L53:     LOAD_FAST               11 (length)
+
+ 272             LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_FAST_LOAD_FAST    177 (length, steps)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+
+ 269             CALL                     3
+                 STORE_FAST              35 (r_)
+
+ 276             LOAD_FAST               31 (is_multi_byte_decoder)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       27 (to L54)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 277             LOAD_FAST               28 (decoded_payload)
+                 LOAD_CONST               7 (None)
+                 IS_OP                    1 (is not)
+
+ 276             COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       15 (to L54)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 278             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               28 (decoded_payload)
+                 CALL                     1
+                 LOAD_FAST               11 (length)
+                 COMPARE_OP               2 (<)
+
+ 275    L54:     STORE_FAST              36 (multi_byte_bonus)
+
+ 281             LOAD_FAST               36 (multi_byte_bonus)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L55)
+                 NOT_TAKEN
+
+ 282             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 283             LOAD_GLOBAL             22 (TRACE)
+
+ 284             LOAD_CONST              27 ('Code page %s is a multi byte encoding table and it appear that at least one character was encoded using n-bytes.')
+
+ 286             LOAD_FAST               27 (encoding_iana)
+
+ 282             CALL                     3
+                 POP_TOP
+
+ 289    L55:     LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               35 (r_)
+                 CALL                     1
+                 LOAD_SMALL_INT           4
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 STORE_FAST              37 (max_chunk_gave_up)
+
+ 291             LOAD_GLOBAL             81 (max + NULL)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 LOAD_SMALL_INT           2
+                 CALL                     2
+                 STORE_FAST              37 (max_chunk_gave_up)
+
+ 292             LOAD_SMALL_INT           0
+                 STORE_FAST              38 (early_stop_count)
+
+ 293             LOAD_CONST               5 (False)
+                 STORE_FAST              39 (lazy_str_hard_failure)
+
+ 295             BUILD_LIST               0
+                 STORE_FAST              40 (md_chunks)
+
+ 296             BUILD_LIST               0
+                 STORE_FAST              41 (md_ratios)
+
+ 298             NOP
+
+ 299    L56:     LOAD_GLOBAL             83 (cut_sequence_chunks + NULL)
+
+ 300             LOAD_FAST                0 (sequences)
+
+ 301             LOAD_FAST               27 (encoding_iana)
+
+ 302             LOAD_FAST               35 (r_)
+
+ 303             LOAD_FAST                2 (chunk_size)
+
+ 304             LOAD_FAST               29 (bom_or_sig_available)
+
+ 305             LOAD_FAST               30 (strip_sig_or_bom)
+
+ 306             LOAD_FAST               26 (sig_payload)
+
+ 307             LOAD_FAST               31 (is_multi_byte_decoder)
+
+ 308             LOAD_FAST               28 (decoded_payload)
+
+ 299             CALL                     9
+                 GET_ITER
+        L57:     FOR_ITER               137 (to L68)
+                 STORE_FAST              42 (chunk)
+
+ 310             LOAD_FAST               40 (md_chunks)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               42 (chunk)
+                 CALL                     1
+                 POP_TOP
+
+ 312             LOAD_FAST               41 (md_ratios)
+                 LOAD_ATTR               53 (append + NULL|self)
+
+ 313             LOAD_GLOBAL             85 (mess_ratio + NULL)
+
+ 314             LOAD_FAST               42 (chunk)
+
+ 315             LOAD_FAST                3 (threshold)
+
+ 316             LOAD_FAST                7 (explain)
+                 LOAD_CONST              25 (True)
+                 IS_OP                    0 (is)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       32 (to L61)
+        L58:     NOT_TAKEN
+        L59:     POP_TOP
+                 LOAD_SMALL_INT           1
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST                4 (cp_isolation)
+                 CALL                     1
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              42 (<=)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        6 (to L60)
+                 NOT_TAKEN
+                 POP_TOP
+                 LOAD_SMALL_INT           2
+                 COMPARE_OP              42 (<=)
+                 JUMP_FORWARD             2 (to L61)
+        L60:     SWAP                     2
+                 POP_TOP
+
+ 313    L61:     CALL                     3
+
+ 312             CALL                     1
+                 POP_TOP
+
+ 320             LOAD_FAST               41 (md_ratios)
+                 LOAD_CONST              51 (-1)
+                 BINARY_OP               26 ([])
+                 LOAD_FAST                3 (threshold)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE       10 (to L62)
+                 NOT_TAKEN
+
+ 321             LOAD_FAST               38 (early_stop_count)
+                 LOAD_SMALL_INT           1
+                 BINARY_OP               13 (+=)
+                 STORE_FAST              38 (early_stop_count)
+
+ 323    L62:     LOAD_FAST               38 (early_stop_count)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_TRUE        19 (to L66)
+                 NOT_TAKEN
+
+ 324             LOAD_FAST               29 (bom_or_sig_available)
+                 TO_BOOL
+        L63:     POP_JUMP_IF_TRUE         3 (to L64)
+                 NOT_TAKEN
+                 JUMP_BACKWARD          129 (to L57)
+        L64:     LOAD_FAST               30 (strip_sig_or_bom)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+        L65:     POP_JUMP_IF_TRUE         3 (to L66)
+                 NOT_TAKEN
+                 JUMP_BACKWARD          137 (to L57)
+
+ 326    L66:     POP_TOP
+        L67:     JUMP_FORWARD             3 (to L70)
+
+ 299    L68:     END_FOR
+                 POP_ITER
+        L69:     NOP
+
+ 342    L70:     LOAD_FAST               39 (lazy_str_hard_failure)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        49 (to L72)
+                 NOT_TAKEN
+
+ 343             LOAD_FAST               14 (is_too_large_sequence)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       41 (to L72)
+                 NOT_TAKEN
+
+ 344             LOAD_FAST               31 (is_multi_byte_decoder)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        33 (to L72)
+                 NOT_TAKEN
+
+ 346             NOP
+
+ 347    L71:     LOAD_FAST                0 (sequences)
+                 LOAD_GLOBAL             45 (int + NULL)
+                 LOAD_CONST              29 (50000.0)
+                 CALL                     1
+                 LOAD_CONST               7 (None)
+                 BINARY_SLICE
+                 LOAD_ATTR               87 (decode + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              30 ('strict')
+                 LOAD_CONST              31 (('errors',))
+                 CALL_KW                  2
+                 POP_TOP
+
+ 358    L72:     LOAD_FAST               41 (md_ratios)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L73)
+                 NOT_TAKEN
+                 LOAD_GLOBAL             89 (sum + NULL)
+                 LOAD_FAST               41 (md_ratios)
+                 CALL                     1
+                 LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               41 (md_ratios)
+                 CALL                     1
+                 BINARY_OP               11 (/)
+                 JUMP_FORWARD             1 (to L74)
+        L73:     LOAD_CONST               4 (0.0)
+        L74:     STORE_FAST              43 (mean_mess_ratio)
+
+ 359             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_FAST                3 (threshold)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_TRUE         8 (to L75)
+                 NOT_TAKEN
+                 LOAD_FAST               38 (early_stop_count)
+                 LOAD_FAST               37 (max_chunk_gave_up)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE      136 (to L79)
+                 NOT_TAKEN
+
+ 360    L75:     LOAD_FAST               19 (tested_but_soft_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 361             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 362             LOAD_GLOBAL             22 (TRACE)
+
+ 363             LOAD_CONST              33 ('%s was excluded because of initial chaos probing. Gave up %i time(s). Computed mean chaos is %f %%.')
+
+ 365             LOAD_FAST               27 (encoding_iana)
+
+ 366             LOAD_FAST               38 (early_stop_count)
+
+ 367             LOAD_GLOBAL             91 (round + NULL)
+                 LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_SMALL_INT         100
+                 BINARY_OP                5 (*)
+                 LOAD_SMALL_INT           3
+                 LOAD_CONST              34 (('ndigits',))
+                 CALL_KW                  2
+
+ 361             CALL                     5
+                 POP_TOP
+
+ 371             LOAD_FAST                9 (enable_fallback)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       61 (to L78)
+                 NOT_TAKEN
+
+ 372             LOAD_FAST               27 (encoding_iana)
+
+ 373             LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              17 ('utf_16')
+                 LOAD_CONST              18 ('utf_32')
+                 BUILD_TUPLE              5
+
+ 372             CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE       49 (to L78)
+                 NOT_TAKEN
+
+ 374             LOAD_FAST               39 (lazy_str_hard_failure)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        41 (to L78)
+                 NOT_TAKEN
+
+ 376             LOAD_GLOBAL             37 (CharsetMatch + NULL)
+
+ 377             LOAD_FAST                0 (sequences)
+
+ 378             LOAD_FAST               27 (encoding_iana)
+
+ 379             LOAD_FAST                3 (threshold)
+
+ 380             LOAD_FAST               29 (bom_or_sig_available)
+
+ 381             BUILD_LIST               0
+
+ 382             LOAD_FAST               28 (decoded_payload)
+
+ 383             LOAD_FAST               16 (specified_encoding)
+
+ 376             LOAD_CONST              35 (('preemptive_declaration',))
+                 CALL_KW                  7
+                 STORE_FAST              44 (fallback_entry)
+
+ 385             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        4 (to L76)
+                 NOT_TAKEN
+
+ 386             LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              22 (fallback_specified)
+                 JUMP_FORWARD            12 (to L78)
+
+ 387    L76:     LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              16 ('ascii')
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        4 (to L77)
+                 NOT_TAKEN
+
+ 388             LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              20 (fallback_ascii)
+                 JUMP_FORWARD             2 (to L78)
+
+ 390    L77:     LOAD_FAST               44 (fallback_entry)
+                 STORE_FAST              21 (fallback_u8)
+
+ 391    L78:     EXTENDED_ARG             3
+                 JUMP_BACKWARD          937 (to L27)
+
+ 393    L79:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 394             LOAD_GLOBAL             22 (TRACE)
+
+ 395             LOAD_CONST              36 ('%s passed initial chaos probing. Mean measured chaos is %f %%')
+
+ 396             LOAD_FAST               27 (encoding_iana)
+
+ 397             LOAD_GLOBAL             91 (round + NULL)
+                 LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_SMALL_INT         100
+                 BINARY_OP                5 (*)
+                 LOAD_SMALL_INT           3
+                 LOAD_CONST              34 (('ndigits',))
+                 CALL_KW                  2
+
+ 393             CALL                     4
+                 POP_TOP
+
+ 400             LOAD_FAST               31 (is_multi_byte_decoder)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        13 (to L80)
+                 NOT_TAKEN
+
+ 401             LOAD_GLOBAL             93 (encoding_languages + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              45 (target_languages)
+                 JUMP_FORWARD            11 (to L81)
+
+ 403    L80:     LOAD_GLOBAL             95 (mb_encoding_languages + NULL)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 STORE_FAST              45 (target_languages)
+
+ 405    L81:     LOAD_FAST               45 (target_languages)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       52 (to L82)
+                 NOT_TAKEN
+
+ 406             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 407             LOAD_GLOBAL             22 (TRACE)
+
+ 408             LOAD_CONST              37 ('{} should target any language(s) of {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 409             LOAD_FAST               27 (encoding_iana)
+                 LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               45 (target_languages)
+                 CALL                     1
+
+ 408             CALL                     2
+
+ 406             CALL                     2
+                 POP_TOP
+
+ 413    L82:     BUILD_LIST               0
+                 STORE_FAST              46 (cd_ratios)
+
+ 417             LOAD_FAST               27 (encoding_iana)
+                 LOAD_CONST              16 ('ascii')
+                 COMPARE_OP             119 (bool(!=))
+                 POP_JUMP_IF_FALSE       65 (to L87)
+                 NOT_TAKEN
+
+ 418             LOAD_FAST               40 (md_chunks)
+                 GET_ITER
+        L83:     FOR_ITER                58 (to L86)
+                 STORE_FAST              42 (chunk)
+
+ 419             LOAD_GLOBAL             97 (coherence_ratio + NULL)
+
+ 420             LOAD_FAST               42 (chunk)
+
+ 421             LOAD_FAST                8 (language_threshold)
+
+ 422             LOAD_FAST               45 (target_languages)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       18 (to L84)
+                 NOT_TAKEN
+                 LOAD_CONST              38 (',')
+                 LOAD_ATTR               41 (join + NULL|self)
+                 LOAD_FAST               45 (target_languages)
+                 CALL                     1
+                 JUMP_FORWARD             1 (to L85)
+        L84:     LOAD_CONST               7 (None)
+
+ 419    L85:     CALL                     3
+                 STORE_FAST              47 (chunk_languages)
+
+ 425             LOAD_FAST               46 (cd_ratios)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               47 (chunk_languages)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           60 (to L83)
+
+ 418    L86:     END_FOR
+                 POP_ITER
+
+ 427    L87:     LOAD_GLOBAL             99 (merge_coherence_ratios + NULL)
+                 LOAD_FAST               46 (cd_ratios)
+                 CALL                     1
+                 STORE_FAST              48 (cd_ratios_merged)
+
+ 429             LOAD_FAST               48 (cd_ratios_merged)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       43 (to L88)
+                 NOT_TAKEN
+
+ 430             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 431             LOAD_GLOBAL             22 (TRACE)
+
+ 432             LOAD_CONST              39 ('We detected language {} using {}')
+                 LOAD_ATTR                9 (format + NULL|self)
+
+ 433             LOAD_FAST               48 (cd_ratios_merged)
+                 LOAD_FAST               27 (encoding_iana)
+
+ 432             CALL                     2
+
+ 430             CALL                     2
+                 POP_TOP
+
+ 437    L88:     LOAD_GLOBAL             37 (CharsetMatch + NULL)
+
+ 438             LOAD_FAST                0 (sequences)
+
+ 439             LOAD_FAST               27 (encoding_iana)
+
+ 440             LOAD_FAST               43 (mean_mess_ratio)
+
+ 441             LOAD_FAST               29 (bom_or_sig_available)
+
+ 442             LOAD_FAST               48 (cd_ratios_merged)
+
+ 446             LOAD_FAST               14 (is_too_large_sequence)
+                 LOAD_CONST               5 (False)
+                 IS_OP                    0 (is)
+                 POP_JUMP_IF_TRUE        11 (to L89)
+                 NOT_TAKEN
+
+ 447             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 BUILD_TUPLE              3
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE        3 (to L90)
+                 NOT_TAKEN
+
+ 444    L89:     LOAD_FAST               28 (decoded_payload)
+                 JUMP_FORWARD             1 (to L91)
+
+ 449    L90:     LOAD_CONST               7 (None)
+
+ 451    L91:     LOAD_FAST               16 (specified_encoding)
+
+ 437             LOAD_CONST              35 (('preemptive_declaration',))
+                 CALL_KW                  7
+                 STORE_FAST              49 (current_match)
+
+ 454             LOAD_FAST               23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               49 (current_match)
+                 CALL                     1
+                 POP_TOP
+
+ 457             LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_CONST              16 ('ascii')
+                 LOAD_CONST               3 ('utf_8')
+                 BUILD_TUPLE              3
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      132 (to L94)
+                 NOT_TAKEN
+
+ 458             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_CONST              40 (0.1)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE      125 (to L94)
+                 NOT_TAKEN
+
+ 461             LOAD_FAST               43 (mean_mess_ratio)
+                 LOAD_CONST               4 (0.0)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      101 (to L93)
+                 NOT_TAKEN
+
+ 462             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 463             LOAD_CONST              41 ('Encoding detection: %s is most likely the one.')
+
+ 464             LOAD_FAST               49 (current_match)
+                 LOAD_ATTR              100 (encoding)
+
+ 462             CALL                     2
+                 POP_TOP
+
+ 466             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L92)
+                 NOT_TAKEN
+
+ 467             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 468             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 469    L92:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               49 (current_match)
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 471    L93:     LOAD_FAST               24 (early_stop_results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               49 (current_match)
+                 CALL                     1
+                 POP_TOP
+
+ 474    L94:     LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST               24 (early_stop_results)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      142 (to L97)
+                 NOT_TAKEN
+
+ 475             LOAD_FAST               16 (specified_encoding)
+                 POP_JUMP_IF_NONE         8 (to L95)
+                 NOT_TAKEN
+                 LOAD_FAST               16 (specified_encoding)
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      131 (to L97)
+                 NOT_TAKEN
+
+ 476    L95:     LOAD_CONST              16 ('ascii')
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      124 (to L97)
+                 NOT_TAKEN
+
+ 477             LOAD_CONST               3 ('utf_8')
+                 LOAD_FAST               17 (tested)
+                 CONTAINS_OP              0 (in)
+                 POP_JUMP_IF_FALSE      117 (to L97)
+                 NOT_TAKEN
+
+ 479             LOAD_FAST               24 (early_stop_results)
+                 LOAD_ATTR              103 (best + NULL|self)
+                 CALL                     0
+                 STORE_FAST              50 (probable_result)
+
+ 480             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 481             LOAD_CONST              41 ('Encoding detection: %s is most likely the one.')
+
+ 482             LOAD_FAST               50 (probable_result)
+                 LOAD_ATTR              100 (encoding)
+
+ 480             CALL                     2
+                 POP_TOP
+
+ 484             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L96)
+                 NOT_TAKEN
+
+ 485             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 486             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 488    L96:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               50 (probable_result)
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 490    L97:     LOAD_FAST               27 (encoding_iana)
+                 LOAD_FAST               25 (sig_encoding)
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_TRUE         4 (to L98)
+                 NOT_TAKEN
+                 EXTENDED_ARG             6
+                 JUMP_BACKWARD         1569 (to L27)
+
+ 491    L98:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 492             LOAD_CONST              42 ('Encoding detection: %s is most likely the one as we detected a BOM or SIG within the beginning of the sequence.')
+
+ 494             LOAD_FAST               27 (encoding_iana)
+
+ 491             CALL                     2
+                 POP_TOP
+
+ 496             LOAD_FAST                7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L99)
+                 NOT_TAKEN
+
+ 497             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 498             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 499    L99:     LOAD_GLOBAL             35 (CharsetMatches + NULL)
+                 LOAD_FAST               23 (results)
+                 LOAD_FAST               27 (encoding_iana)
+                 BINARY_OP               26 ([])
+                 BUILD_LIST               1
+                 CALL                     1
+                 SWAP                     2
+                 POP_TOP
+                 RETURN_VALUE
+
+ 180   L100:     END_FOR
+                 POP_ITER
+
+ 501             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        23 (results)
+                 CALL                     1
+                 LOAD_SMALL_INT           0
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE      253 (to L108)
+                 NOT_TAKEN
+
+ 502             LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        17 (to L101)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         9 (to L101)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        22 (fallback_specified)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       27 (to L102)
+                 NOT_TAKEN
+
+ 503   L101:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 504             LOAD_GLOBAL             22 (TRACE)
+
+ 505             LOAD_CONST              43 ('Nothing got out of the detection process. Using ASCII/UTF-8/Specified fallback.')
+
+ 503             CALL                     2
+                 POP_TOP
+
+ 508   L102:     LOAD_FAST_BORROW        22 (fallback_specified)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       51 (to L103)
+                 NOT_TAKEN
+
+ 509             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 510             LOAD_CONST              44 ('Encoding detection: %s will be used as a fallback match')
+
+ 511             LOAD_FAST_BORROW        22 (fallback_specified)
+                 LOAD_ATTR              100 (encoding)
+
+ 509             CALL                     2
+                 POP_TOP
+
+ 513             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        22 (fallback_specified)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_FORWARD           144 (to L108)
+
+ 515   L103:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        5 (to L104)
+                 NOT_TAKEN
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 POP_JUMP_IF_NONE        48 (to L106)
+                 NOT_TAKEN
+
+ 517   L104:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       36 (to L105)
+                 NOT_TAKEN
+
+ 518             LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       28 (to L105)
+                 NOT_TAKEN
+
+ 519             LOAD_FAST_BORROW        21 (fallback_u8)
+                 LOAD_ATTR              104 (fingerprint)
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 LOAD_ATTR              104 (fingerprint)
+                 COMPARE_OP             119 (bool(!=))
+                 POP_JUMP_IF_TRUE         5 (to L106)
+                 NOT_TAKEN
+
+ 521   L105:     LOAD_FAST_BORROW        21 (fallback_u8)
+                 POP_JUMP_IF_NONE        40 (to L107)
+                 NOT_TAKEN
+
+ 523   L106:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              45 ('Encoding detection: utf_8 will be used as a fallback match')
+                 CALL                     1
+                 POP_TOP
+
+ 524             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        21 (fallback_u8)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_FORWARD            46 (to L108)
+
+ 525   L107:     LOAD_FAST_BORROW        20 (fallback_ascii)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       39 (to L108)
+                 NOT_TAKEN
+
+ 526             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              46 ('Encoding detection: ascii will be used as a fallback match')
+                 CALL                     1
+                 POP_TOP
+
+ 527             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST_BORROW        20 (fallback_ascii)
+                 CALL                     1
+                 POP_TOP
+
+ 529   L108:     LOAD_FAST_BORROW        23 (results)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       65 (to L109)
+                 NOT_TAKEN
+
+ 530             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+
+ 531             LOAD_CONST              47 ('Encoding detection: Found %s as plausible (best-candidate) for content. With %i alternatives.')
+
+ 532             LOAD_FAST_BORROW        23 (results)
+                 LOAD_ATTR              103 (best + NULL|self)
+                 CALL                     0
+                 LOAD_ATTR              100 (encoding)
+
+ 533             LOAD_GLOBAL             25 (len + NULL)
+                 LOAD_FAST_BORROW        23 (results)
+                 CALL                     1
+                 LOAD_SMALL_INT           1
+                 BINARY_OP               10 (-)
+
+ 530             CALL                     3
+                 POP_TOP
+                 JUMP_FORWARD            21 (to L110)
+
+ 536   L109:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               27 (debug + NULL|self)
+                 LOAD_CONST              48 ('Encoding detection: Unable to determine any suitable charset.')
+                 CALL                     1
+                 POP_TOP
+
+ 538   L110:     LOAD_FAST_BORROW         7 (explain)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       47 (to L111)
+                 NOT_TAKEN
+
+ 539             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               29 (removeHandler + NULL|self)
+                 LOAD_GLOBAL             18 (explain_handler)
+                 CALL                     1
+                 POP_TOP
+
+ 540             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               21 (setLevel + NULL|self)
+                 LOAD_FAST_CHECK         10 (previous_logger_level)
+                 CALL                     1
+                 POP_TOP
+
+ 542   L111:     LOAD_FAST_BORROW        23 (results)
+                 RETURN_VALUE
+
+  --   L112:     SWAP                     2
+                 POP_TOP
+
+  91             SWAP                     2
+                 STORE_FAST              12 (cp)
+                 RERAISE                  0
+
+  --   L113:     SWAP                     2
+                 POP_TOP
+
+ 102             SWAP                     2
+                 STORE_FAST              12 (cp)
+                 RERAISE                  0
+
+  --   L114:     PUSH_EXC_INFO
+
+ 215             LOAD_GLOBAL             66 (ModuleNotFoundError)
+                 LOAD_GLOBAL             68 (ImportError)
+                 BUILD_TUPLE              2
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       33 (to L116)
+                 NOT_TAKEN
+                 POP_TOP
+
+ 216             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 217             LOAD_GLOBAL             22 (TRACE)
+
+ 218             LOAD_CONST              21 ('Encoding %s does not provide an IncrementalDecoder')
+
+ 219             LOAD_FAST               27 (encoding_iana)
+
+ 216             CALL                     3
+                 POP_TOP
+
+ 221   L115:     POP_EXCEPT
+                 EXTENDED_ARG             8
+                 JUMP_BACKWARD         2143 (to L27)
+
+ 215   L116:     RERAISE                  0
+
+  --   L117:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L118:     PUSH_EXC_INFO
+
+ 242             LOAD_GLOBAL             72 (UnicodeDecodeError)
+                 LOAD_GLOBAL             74 (LookupError)
+                 BUILD_TUPLE              2
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       89 (to L123)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 243   L119:     LOAD_GLOBAL              1 (isinstance + NULL)
+                 LOAD_FAST               32 (e)
+                 LOAD_GLOBAL             74 (LookupError)
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        38 (to L120)
+                 NOT_TAKEN
+
+ 244             LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 245             LOAD_GLOBAL             22 (TRACE)
+
+ 246             LOAD_CONST              24 ('Code page %s does not fit given bytes sequence at ALL. %s')
+
+ 247             LOAD_FAST               27 (encoding_iana)
+
+ 248             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 244             CALL                     4
+                 POP_TOP
+
+ 250   L120:     LOAD_FAST               18 (tested_but_hard_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 251   L121:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             8
+                 JUMP_BACKWARD         2247 (to L27)
+
+  --   L122:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 242   L123:     RERAISE                  0
+
+  --   L124:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L125:     PUSH_EXC_INFO
+
+ 328             LOAD_GLOBAL             72 (UnicodeDecodeError)
+
+ 327             CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       53 (to L129)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 330   L126:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 331             LOAD_GLOBAL             22 (TRACE)
+
+ 332             LOAD_CONST              28 ('LazyStr Loading: After MD chunk decode, code page %s does not fit given bytes sequence at ALL. %s')
+
+ 333             LOAD_FAST               27 (encoding_iana)
+
+ 334             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 330             CALL                     4
+                 POP_TOP
+
+ 336             LOAD_FAST               37 (max_chunk_gave_up)
+                 STORE_FAST              38 (early_stop_count)
+
+ 337             LOAD_CONST              25 (True)
+                 STORE_FAST              39 (lazy_str_hard_failure)
+       L127:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             6
+                 JUMP_BACKWARD_NO_INTERRUPT 1618 (to L70)
+
+  --   L128:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 327   L129:     RERAISE                  0
+
+  --   L130:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L131:     PUSH_EXC_INFO
+
+ 348             LOAD_GLOBAL             72 (UnicodeDecodeError)
+                 CHECK_EXC_MATCH
+                 POP_JUMP_IF_FALSE       67 (to L135)
+                 NOT_TAKEN
+                 STORE_FAST              32 (e)
+
+ 349   L132:     LOAD_GLOBAL             12 (logger)
+                 LOAD_ATTR               39 (log + NULL|self)
+
+ 350             LOAD_GLOBAL             22 (TRACE)
+
+ 351             LOAD_CONST              32 ('LazyStr Loading: After final lookup, code page %s does not fit given bytes sequence at ALL. %s')
+
+ 352             LOAD_FAST               27 (encoding_iana)
+
+ 353             LOAD_GLOBAL             71 (str + NULL)
+                 LOAD_FAST               32 (e)
+                 CALL                     1
+
+ 349             CALL                     4
+                 POP_TOP
+
+ 355             LOAD_FAST               18 (tested_but_hard_failure)
+                 LOAD_ATTR               53 (append + NULL|self)
+                 LOAD_FAST               27 (encoding_iana)
+                 CALL                     1
+                 POP_TOP
+
+ 356   L133:     POP_EXCEPT
+                 LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 EXTENDED_ARG             9
+                 JUMP_BACKWARD         2393 (to L27)
+
+  --   L134:     LOAD_CONST               7 (None)
+                 STORE_FAST              32 (e)
+                 DELETE_FAST             32 (e)
+                 RERAISE                  1
+
+ 348   L135:     RERAISE                  0
+
+  --   L136:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+ExceptionTable:
+  L6 to L9 -> L112 [2]
+  L12 to L15 -> L113 [2]
+  L34 to L35 -> L114 [1]
+  L36 to L37 -> L118 [1]
+  L38 to L41 -> L118 [1]
+  L42 to L45 -> L118 [1]
+  L56 to L58 -> L125 [1]
+  L59 to L63 -> L125 [1]
+  L64 to L65 -> L125 [1]
+  L66 to L67 -> L125 [1]
+  L68 to L69 -> L125 [1]
+  L71 to L72 -> L131 [1]
+  L114 to L115 -> L117 [2] lasti
+  L116 to L117 -> L117 [2] lasti
+  L118 to L119 -> L124 [2] lasti
+  L119 to L121 -> L122 [2] lasti
+  L122 to L124 -> L124 [2] lasti
+  L125 to L126 -> L130 [2] lasti
+  L126 to L127 -> L128 [2] lasti
+  L128 to L130 -> L130 [2] lasti
+  L131 to L132 -> L136 [2] lasti
+  L132 to L133 -> L134 [2] lasti
+  L134 to L136 -> L136 [2] lasti
+
+
+# --- Nested code: const[14] = __annotate__ (file: charset_normalizer\api.py) ---
+
+545           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('fp')
+
+546           LOAD_CONST               2 ('BinaryIO')
+
+545           LOAD_CONST               3 ('steps')
+
+547           LOAD_CONST               4 ('int')
+
+545           LOAD_CONST               5 ('chunk_size')
+
+548           LOAD_CONST               4 ('int')
+
+545           LOAD_CONST               6 ('threshold')
+
+549           LOAD_CONST               7 ('float')
+
+545           LOAD_CONST               8 ('cp_isolation')
+
+550           LOAD_CONST               9 ('list[str] | None')
+
+545           LOAD_CONST              10 ('cp_exclusion')
+
+551           LOAD_CONST               9 ('list[str] | None')
+
+545           LOAD_CONST              11 ('preemptive_behaviour')
+
+552           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              13 ('explain')
+
+553           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              14 ('language_threshold')
+
+554           LOAD_CONST               7 ('float')
+
+545           LOAD_CONST              15 ('enable_fallback')
+
+555           LOAD_CONST              12 ('bool')
+
+545           LOAD_CONST              16 ('return')
+
+556           LOAD_CONST              17 ('CharsetMatches')
+
+545           BUILD_MAP               11
+              RETURN_VALUE
+
+
+# --- Nested code: const[15] = from_fp (file: charset_normalizer\api.py) ---
+
+545           RESUME                   0
+
+561           LOAD_GLOBAL              1 (from_bytes + NULL)
+
+562           LOAD_FAST_BORROW         0 (fp)
+              LOAD_ATTR                3 (read + NULL|self)
+              CALL                     0
+
+563           LOAD_FAST_BORROW         1 (steps)
+
+564           LOAD_FAST_BORROW         2 (chunk_size)
+
+565           LOAD_FAST_BORROW         3 (threshold)
+
+566           LOAD_FAST_BORROW         4 (cp_isolation)
+
+567           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+568           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+569           LOAD_FAST_BORROW         7 (explain)
+
+570           LOAD_FAST_BORROW         8 (language_threshold)
+
+571           LOAD_FAST_BORROW         9 (enable_fallback)
+
+561           CALL                    10
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = __annotate__ (file: charset_normalizer\api.py) ---
+
+575           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('path')
+
+576           LOAD_CONST               2 ('str | bytes | PathLike')
+
+575           LOAD_CONST               3 ('steps')
+
+577           LOAD_CONST               4 ('int')
+
+575           LOAD_CONST               5 ('chunk_size')
+
+578           LOAD_CONST               4 ('int')
+
+575           LOAD_CONST               6 ('threshold')
+
+579           LOAD_CONST               7 ('float')
+
+575           LOAD_CONST               8 ('cp_isolation')
+
+580           LOAD_CONST               9 ('list[str] | None')
+
+575           LOAD_CONST              10 ('cp_exclusion')
+
+581           LOAD_CONST               9 ('list[str] | None')
+
+575           LOAD_CONST              11 ('preemptive_behaviour')
+
+582           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              13 ('explain')
+
+583           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              14 ('language_threshold')
+
+584           LOAD_CONST               7 ('float')
+
+575           LOAD_CONST              15 ('enable_fallback')
+
+585           LOAD_CONST              12 ('bool')
+
+575           LOAD_CONST              16 ('return')
+
+586           LOAD_CONST              17 ('CharsetMatches')
+
+575           BUILD_MAP               11
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = from_path (file: charset_normalizer\api.py) ---
+
+ 575           RESUME                   0
+
+ 591           LOAD_GLOBAL              1 (open + NULL)
+               LOAD_FAST_BORROW         0 (path)
+               LOAD_CONST               1 ('rb')
+               CALL                     2
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L1:     STORE_FAST              10 (fp)
+
+ 592           LOAD_GLOBAL              3 (from_fp + NULL)
+
+ 593           LOAD_FAST_BORROW        10 (fp)
+
+ 594           LOAD_FAST_BORROW         1 (steps)
+
+ 595           LOAD_FAST_BORROW         2 (chunk_size)
+
+ 596           LOAD_FAST_BORROW         3 (threshold)
+
+ 597           LOAD_FAST_BORROW         4 (cp_isolation)
+
+ 598           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+ 599           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+ 600           LOAD_FAST_BORROW         7 (explain)
+
+ 601           LOAD_FAST_BORROW         8 (language_threshold)
+
+ 602           LOAD_FAST_BORROW         9 (enable_fallback)
+
+ 592           CALL                    10
+
+ 591   L2:     SWAP                     3
+               SWAP                     2
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               CALL                     3
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               NOT_TAKEN
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [2] lasti
+  L3 to L5 -> L6 [4] lasti
+
+
+# --- Nested code: const[18] = __annotate__ (file: charset_normalizer\api.py) ---
+
+606           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('fp_or_path_or_payload')
+
+607           LOAD_CONST               2 ('PathLike | str | BinaryIO | bytes')
+
+606           LOAD_CONST               3 ('steps')
+
+608           LOAD_CONST               4 ('int')
+
+606           LOAD_CONST               5 ('chunk_size')
+
+609           LOAD_CONST               4 ('int')
+
+606           LOAD_CONST               6 ('threshold')
+
+610           LOAD_CONST               7 ('float')
+
+606           LOAD_CONST               8 ('cp_isolation')
+
+611           LOAD_CONST               9 ('list[str] | None')
+
+606           LOAD_CONST              10 ('cp_exclusion')
+
+612           LOAD_CONST               9 ('list[str] | None')
+
+606           LOAD_CONST              11 ('preemptive_behaviour')
+
+613           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              13 ('explain')
+
+614           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              14 ('language_threshold')
+
+615           LOAD_CONST               7 ('float')
+
+606           LOAD_CONST              15 ('enable_fallback')
+
+616           LOAD_CONST              12 ('bool')
+
+606           LOAD_CONST              16 ('return')
+
+617           LOAD_CONST              12 ('bool')
+
+606           BUILD_MAP               11
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = is_binary (file: charset_normalizer\api.py) ---
+
+606           RESUME                   0
+
+623           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+              LOAD_GLOBAL              2 (str)
+              LOAD_GLOBAL              4 (PathLike)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L1)
+              NOT_TAKEN
+
+624           LOAD_GLOBAL              7 (from_path + NULL)
+
+625           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+626           LOAD_FAST_BORROW         1 (steps)
+
+627           LOAD_FAST_BORROW         2 (chunk_size)
+
+628           LOAD_FAST_BORROW         3 (threshold)
+
+629           LOAD_FAST_BORROW         4 (cp_isolation)
+
+630           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+631           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+632           LOAD_FAST_BORROW         7 (explain)
+
+633           LOAD_FAST_BORROW         8 (language_threshold)
+
+634           LOAD_FAST_BORROW         9 (enable_fallback)
+
+624           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+636   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+
+637           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+639           LOAD_GLOBAL              8 (bytes)
+
+640           LOAD_GLOBAL             10 (bytearray)
+
+638           BUILD_TUPLE              2
+
+636           CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L2)
+              NOT_TAKEN
+
+643           LOAD_GLOBAL             13 (from_bytes + NULL)
+
+644           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+645           LOAD_FAST_BORROW         1 (steps)
+
+646           LOAD_FAST_BORROW         2 (chunk_size)
+
+647           LOAD_FAST_BORROW         3 (threshold)
+
+648           LOAD_FAST_BORROW         4 (cp_isolation)
+
+649           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+650           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+651           LOAD_FAST_BORROW         7 (explain)
+
+652           LOAD_FAST_BORROW         8 (language_threshold)
+
+653           LOAD_FAST_BORROW         9 (enable_fallback)
+
+643           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+656   L2:     LOAD_GLOBAL             15 (from_fp + NULL)
+
+657           LOAD_FAST_BORROW         0 (fp_or_path_or_payload)
+
+658           LOAD_FAST_BORROW         1 (steps)
+
+659           LOAD_FAST_BORROW         2 (chunk_size)
+
+660           LOAD_FAST_BORROW         3 (threshold)
+
+661           LOAD_FAST_BORROW         4 (cp_isolation)
+
+662           LOAD_FAST_BORROW         5 (cp_exclusion)
+
+663           LOAD_FAST_BORROW         6 (preemptive_behaviour)
+
+664           LOAD_FAST_BORROW         7 (explain)
+
+665           LOAD_FAST_BORROW         8 (language_threshold)
+
+666           LOAD_FAST_BORROW         9 (enable_fallback)
+
+656           LOAD_CONST               1 (('steps', 'chunk_size', 'threshold', 'cp_isolation', 'cp_exclusion', 'preemptive_behaviour', 'explain', 'language_threshold', 'enable_fallback'))
+              CALL_KW                 10
+              STORE_FAST              10 (guesses)
+
+669           LOAD_FAST_BORROW        10 (guesses)
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE

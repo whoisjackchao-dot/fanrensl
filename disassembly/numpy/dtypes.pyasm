@@ -1,0 +1,138 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/dtypes.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\dtypes.py
+
+# Constants:
+#   0: '\nThis module is home to specific dtypes related functionality and their classes.\nFor more general in...'
+#   1: <code object _add_dtype_helper at 0x7987c98dbc00, file "numpy\dtypes.py", line 30>
+#   2: None
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: _add_dtype_helper
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nThis module is home to specific dtypes related functionality and their classes.\nFor more general information about dtypes, also see `numpy.dtype` and\n:ref:`arrays.dtypes`.\n\nSimilar to the builtin ``types`` module, this submodule defines types (classes)\nthat are not widely used directly.\n\n.. versionadded:: NumPy 1.25\n\n    The dtypes module is new in NumPy 1.25.  Previously DType classes were\n    only accessible indirectly.\n\n\nDType classes\n-------------\n\nThe following are the classes of the corresponding NumPy dtype instances and\nNumPy scalar types.  The classes can be used in ``isinstance`` checks and can\nalso be instantiated or used directly.  Direct use of these classes is not\ntypical, since their scalar counterparts (e.g. ``np.float64``) or strings\nlike ``"float64"`` can be used.\n')
+              STORE_NAME               0 (__doc__)
+
+ 27           BUILD_LIST               0
+              STORE_NAME               1 (__all__)
+
+ 30           LOAD_CONST               1 (<code object _add_dtype_helper at 0x7987c98dbc00, file "numpy\dtypes.py", line 30>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (_add_dtype_helper)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _add_dtype_helper at 0x7987c98dbc00, file "numpy\dtypes.py", line 30>:
+ 30           RESUME                   0
+
+ 33           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('dtypes',))
+              IMPORT_NAME              0 (numpy)
+              IMPORT_FROM              1 (dtypes)
+              STORE_FAST               2 (dtypes)
+              POP_TOP
+
+ 35           LOAD_GLOBAL              5 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (dtypes, DType)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST_BORROW         0 (DType)
+              CALL                     3
+              POP_TOP
+
+ 36           LOAD_GLOBAL              8 (__all__)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         0 (DType)
+              LOAD_ATTR                6 (__name__)
+              CALL                     1
+              POP_TOP
+
+ 38           LOAD_FAST_BORROW         1 (alias)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L1)
+              NOT_TAKEN
+
+ 39           LOAD_FAST_BORROW         1 (alias)
+              LOAD_ATTR               13 (removeprefix + NULL|self)
+              LOAD_CONST               2 ('numpy.dtypes.')
+              CALL                     1
+              STORE_FAST               1 (alias)
+
+ 40           LOAD_GLOBAL              5 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (dtypes, alias)
+              LOAD_FAST_BORROW         0 (DType)
+              CALL                     3
+              POP_TOP
+
+ 41           LOAD_GLOBAL              8 (__all__)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (alias)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 38   L1:     LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[1] = _add_dtype_helper (file: numpy\dtypes.py) ---
+
+ 30           RESUME                   0
+
+ 33           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('dtypes',))
+              IMPORT_NAME              0 (numpy)
+              IMPORT_FROM              1 (dtypes)
+              STORE_FAST               2 (dtypes)
+              POP_TOP
+
+ 35           LOAD_GLOBAL              5 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (dtypes, DType)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST_BORROW         0 (DType)
+              CALL                     3
+              POP_TOP
+
+ 36           LOAD_GLOBAL              8 (__all__)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         0 (DType)
+              LOAD_ATTR                6 (__name__)
+              CALL                     1
+              POP_TOP
+
+ 38           LOAD_FAST_BORROW         1 (alias)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L1)
+              NOT_TAKEN
+
+ 39           LOAD_FAST_BORROW         1 (alias)
+              LOAD_ATTR               13 (removeprefix + NULL|self)
+              LOAD_CONST               2 ('numpy.dtypes.')
+              CALL                     1
+              STORE_FAST               1 (alias)
+
+ 40           LOAD_GLOBAL              5 (setattr + NULL)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (dtypes, alias)
+              LOAD_FAST_BORROW         0 (DType)
+              CALL                     3
+              POP_TOP
+
+ 41           LOAD_GLOBAL              8 (__all__)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST_BORROW         1 (alias)
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 38   L1:     LOAD_CONST               3 (None)
+              RETURN_VALUE

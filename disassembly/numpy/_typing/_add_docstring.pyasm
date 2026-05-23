@@ -1,0 +1,547 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_typing/_add_docstring.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\_typing\_add_docstring.py
+
+# Constants:
+#   0: 'A module for creating docstrings for sphinx ``data`` domains.'
+#   1: None
+#   2: ('NDArray',)
+#   3: <code object __annotate__ at 0x7987c942d8a0, file "numpy\_typing\_add_docstring.py", line 11>
+#   4: <code object add_newdoc at 0x7987c95cc030, file "numpy\_typing\_add_docstring.py", line 11>
+#   5: <code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_add_docstring.py", line 27>
+#   6: <code object _parse_docstrings at 0x129213f0, file "numpy\_typing\_add_docstring.py", line 27>
+#   7: 'ArrayLike'
+#   8: 'typing.Union[...]'
+#   9: '\n    A `~typing.Union` representing objects that can be coerced\n    into an `~numpy.ndarray`.\n\n    A...'
+#   10: 'DTypeLike'
+#   11: '\n    A `~typing.Union` representing objects that can be coerced\n    into a `~numpy.dtype`.\n\n    Amon...'
+#   12: 'NDArray'
+#   13: '\n    A `np.ndarray[tuple[Any, ...], np.dtype[ScalarT]] <numpy.ndarray>`\n    type alias :term:`generi...'
+
+# Names:
+#   0: __doc__
+#   1: re
+#   2: textwrap
+#   3: _array_like
+#   4: NDArray
+#   5: _docstrings_list
+#   6: add_newdoc
+#   7: _parse_docstrings
+#   8: repr
+#   9: _docstrings
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A module for creating docstrings for sphinx ``data`` domains.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (textwrap)
+              STORE_NAME               2 (textwrap)
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('NDArray',))
+              IMPORT_NAME              3 (_array_like)
+              IMPORT_FROM              4 (NDArray)
+              STORE_NAME               4 (NDArray)
+              POP_TOP
+
+  8           BUILD_LIST               0
+              STORE_NAME               5 (_docstrings_list)
+
+ 11           LOAD_CONST               3 (<code object __annotate__ at 0x7987c942d8a0, file "numpy\_typing\_add_docstring.py", line 11>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 (<code object add_newdoc at 0x7987c95cc030, file "numpy\_typing\_add_docstring.py", line 11>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               6 (add_newdoc)
+
+ 27           LOAD_CONST               5 (<code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_add_docstring.py", line 27>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 (<code object _parse_docstrings at 0x129213f0, file "numpy\_typing\_add_docstring.py", line 27>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               7 (_parse_docstrings)
+
+ 60           LOAD_NAME                6 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST               7 ('ArrayLike')
+              LOAD_CONST               8 ('typing.Union[...]')
+
+ 61           LOAD_CONST               9 ('\n    A `~typing.Union` representing objects that can be coerced\n    into an `~numpy.ndarray`.\n\n    Among others this includes the likes of:\n\n    * Scalars.\n    * (Nested) sequences.\n    * Objects implementing the `~class.__array__` protocol.\n\n    .. versionadded:: 1.20\n\n    See Also\n    --------\n    :term:`array_like`:\n        Any scalar or sequence that can be interpreted as an ndarray.\n\n    Examples\n    --------\n    .. code-block:: python\n\n        >>> import numpy as np\n        >>> import numpy.typing as npt\n\n        >>> def as_array(a: npt.ArrayLike) -> np.ndarray:\n        ...     return np.array(a)\n\n    ')
+
+ 60           CALL                     3
+              POP_TOP
+
+ 90           LOAD_NAME                6 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              10 ('DTypeLike')
+              LOAD_CONST               8 ('typing.Union[...]')
+
+ 91           LOAD_CONST              11 ('\n    A `~typing.Union` representing objects that can be coerced\n    into a `~numpy.dtype`.\n\n    Among others this includes the likes of:\n\n    * :class:`type` objects.\n    * Character codes or the names of :class:`type` objects.\n    * Objects with the ``.dtype`` attribute.\n\n    .. versionadded:: 1.20\n\n    See Also\n    --------\n    :ref:`Specifying and constructing data types <arrays.dtypes.constructing>`\n        A comprehensive overview of all objects that can be coerced\n        into data types.\n\n    Examples\n    --------\n    .. code-block:: python\n\n        >>> import numpy as np\n        >>> import numpy.typing as npt\n\n        >>> def as_dtype(d: npt.DTypeLike) -> np.dtype:\n        ...     return np.dtype(d)\n\n    ')
+
+ 90           CALL                     3
+              POP_TOP
+
+121           LOAD_NAME                6 (add_newdoc)
+              PUSH_NULL
+              LOAD_CONST              12 ('NDArray')
+              LOAD_NAME                8 (repr)
+              PUSH_NULL
+              LOAD_NAME                4 (NDArray)
+              CALL                     1
+
+122           LOAD_CONST              13 ('\n    A `np.ndarray[tuple[Any, ...], np.dtype[ScalarT]] <numpy.ndarray>`\n    type alias :term:`generic <generic type>` w.r.t. its\n    `dtype.type <numpy.dtype.type>`.\n\n    Can be used during runtime for typing arrays with a given dtype\n    and unspecified shape.\n\n    .. versionadded:: 1.21\n\n    Examples\n    --------\n    .. code-block:: python\n\n        >>> import numpy as np\n        >>> import numpy.typing as npt\n\n        >>> print(npt.NDArray)\n        numpy.ndarray[tuple[typing.Any, ...], numpy.dtype[~_ScalarT]]\n\n        >>> print(npt.NDArray[np.float64])\n        numpy.ndarray[tuple[typing.Any, ...], numpy.dtype[numpy.float64]]\n\n        >>> NDArrayInt = npt.NDArray[np.int_]\n        >>> a: NDArrayInt = np.arange(10)\n\n        >>> def func(a: npt.ArrayLike) -> npt.NDArray[Any]:\n        ...     return np.array(a)\n\n    ')
+
+121           CALL                     3
+              POP_TOP
+
+153           LOAD_NAME                7 (_parse_docstrings)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               9 (_docstrings)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c942d8a0, file "numpy\_typing\_add_docstring.py", line 11>:
+ 11           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('name')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('value')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               3 ('doc')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               4 ('return')
+              LOAD_CONST               5 (None)
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object add_newdoc at 0x7987c95cc030, file "numpy\_typing\_add_docstring.py", line 11>:
+ 11           RESUME                   0
+
+ 24           LOAD_GLOBAL              0 (_docstrings_list)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, value)
+              LOAD_FAST_BORROW         2 (doc)
+              BUILD_TUPLE              3
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9553530, file "numpy\_typing\_add_docstring.py", line 27>:
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (str)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object _parse_docstrings at 0x129213f0, file "numpy\_typing\_add_docstring.py", line 27>:
+ 27           RESUME                   0
+
+ 32           BUILD_LIST               0
+              STORE_FAST               0 (type_list_ret)
+
+ 33           LOAD_GLOBAL              0 (_docstrings_list)
+              GET_ITER
+      L1:     EXTENDED_ARG             1
+              FOR_ITER               321 (to L7)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   18 (name, value)
+              STORE_FAST               3 (doc)
+
+ 34           LOAD_GLOBAL              2 (textwrap)
+              LOAD_ATTR                4 (dedent)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (doc)
+              CALL                     1
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               1 ('\n')
+              LOAD_CONST               2 ('\n    ')
+              CALL                     2
+              STORE_FAST               4 (s)
+
+ 37           LOAD_FAST_BORROW         4 (s)
+              LOAD_ATTR                9 (split + NULL|self)
+              LOAD_CONST               1 ('\n')
+              CALL                     1
+              STORE_FAST               5 (lines)
+
+ 38           BUILD_LIST               0
+              STORE_FAST               6 (new_lines)
+
+ 39           LOAD_CONST               3 ('')
+              STORE_FAST               7 (indent)
+
+ 40           LOAD_FAST_BORROW         5 (lines)
+              GET_ITER
+      L2:     FOR_ITER               204 (to L6)
+              STORE_FAST               8 (line)
+
+ 41           LOAD_GLOBAL             10 (re)
+              LOAD_ATTR               12 (match)
+              PUSH_NULL
+              LOAD_CONST               4 ('^(\\s+)[-=]+\\s*$')
+              LOAD_FAST_BORROW         8 (line)
+              CALL                     2
+              STORE_FAST               9 (m)
+
+ 42           LOAD_FAST_BORROW         9 (m)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      150 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         6 (new_lines)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      142 (to L5)
+              NOT_TAKEN
+
+ 43           LOAD_GLOBAL              2 (textwrap)
+              LOAD_ATTR                4 (dedent)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               15 (pop + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST              10 (prev)
+
+ 44           LOAD_FAST_BORROW        10 (prev)
+              LOAD_CONST               5 ('Examples')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       41 (to L3)
+              NOT_TAKEN
+
+ 45           LOAD_CONST               3 ('')
+              STORE_FAST               7 (indent)
+
+ 46           LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (m)
+              LOAD_ATTR               19 (group + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('.. rubric:: ')
+              LOAD_FAST_BORROW        10 (prev)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            39 (to L4)
+
+ 48   L3:     LOAD_CONST              10 ('    ')
+              STORE_FAST               7 (indent)
+
+ 49           LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (m)
+              LOAD_ATTR               19 (group + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               7 ('.. admonition:: ')
+              LOAD_FAST_BORROW        10 (prev)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+
+ 50   L4:     LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_CONST               3 ('')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          183 (to L2)
+
+ 52   L5:     LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         7 (indent)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         8 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          206 (to L2)
+
+ 40   L6:     END_FOR
+              POP_ITER
+
+ 54           LOAD_CONST               1 ('\n')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST_BORROW         6 (new_lines)
+              CALL                     1
+              STORE_FAST               4 (s)
+
+ 55           LOAD_CONST               8 ('.. data:: ')
+              LOAD_FAST_BORROW         1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 ('\n    :value: ')
+              LOAD_FAST_BORROW         2 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\n    ')
+              LOAD_FAST_BORROW         4 (s)
+              FORMAT_SIMPLE
+              BUILD_STRING             6
+              STORE_FAST              11 (s_block)
+
+ 56           LOAD_FAST_BORROW         0 (type_list_ret)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW        11 (s_block)
+              CALL                     1
+              POP_TOP
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          324 (to L1)
+
+ 33   L7:     END_FOR
+              POP_ITER
+
+ 57           LOAD_CONST               1 ('\n')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST_BORROW         0 (type_list_ret)
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[3] = __annotate__ (file: numpy\_typing\_add_docstring.py) ---
+
+ 11           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('name')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               2 ('value')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               3 ('doc')
+              LOAD_GLOBAL              0 (str)
+              LOAD_CONST               4 ('return')
+              LOAD_CONST               5 (None)
+              BUILD_MAP                4
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = add_newdoc (file: numpy\_typing\_add_docstring.py) ---
+
+ 11           RESUME                   0
+
+ 24           LOAD_GLOBAL              0 (_docstrings_list)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, value)
+              LOAD_FAST_BORROW         2 (doc)
+              BUILD_TUPLE              3
+              CALL                     1
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = __annotate__ (file: numpy\_typing\_add_docstring.py) ---
+
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (str)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = _parse_docstrings (file: numpy\_typing\_add_docstring.py) ---
+
+ 27           RESUME                   0
+
+ 32           BUILD_LIST               0
+              STORE_FAST               0 (type_list_ret)
+
+ 33           LOAD_GLOBAL              0 (_docstrings_list)
+              GET_ITER
+      L1:     EXTENDED_ARG             1
+              FOR_ITER               321 (to L7)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   18 (name, value)
+              STORE_FAST               3 (doc)
+
+ 34           LOAD_GLOBAL              2 (textwrap)
+              LOAD_ATTR                4 (dedent)
+              PUSH_NULL
+              LOAD_FAST_BORROW         3 (doc)
+              CALL                     1
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               1 ('\n')
+              LOAD_CONST               2 ('\n    ')
+              CALL                     2
+              STORE_FAST               4 (s)
+
+ 37           LOAD_FAST_BORROW         4 (s)
+              LOAD_ATTR                9 (split + NULL|self)
+              LOAD_CONST               1 ('\n')
+              CALL                     1
+              STORE_FAST               5 (lines)
+
+ 38           BUILD_LIST               0
+              STORE_FAST               6 (new_lines)
+
+ 39           LOAD_CONST               3 ('')
+              STORE_FAST               7 (indent)
+
+ 40           LOAD_FAST_BORROW         5 (lines)
+              GET_ITER
+      L2:     FOR_ITER               204 (to L6)
+              STORE_FAST               8 (line)
+
+ 41           LOAD_GLOBAL             10 (re)
+              LOAD_ATTR               12 (match)
+              PUSH_NULL
+              LOAD_CONST               4 ('^(\\s+)[-=]+\\s*$')
+              LOAD_FAST_BORROW         8 (line)
+              CALL                     2
+              STORE_FAST               9 (m)
+
+ 42           LOAD_FAST_BORROW         9 (m)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      150 (to L5)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         6 (new_lines)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      142 (to L5)
+              NOT_TAKEN
+
+ 43           LOAD_GLOBAL              2 (textwrap)
+              LOAD_ATTR                4 (dedent)
+              PUSH_NULL
+              LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               15 (pop + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST              10 (prev)
+
+ 44           LOAD_FAST_BORROW        10 (prev)
+              LOAD_CONST               5 ('Examples')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       41 (to L3)
+              NOT_TAKEN
+
+ 45           LOAD_CONST               3 ('')
+              STORE_FAST               7 (indent)
+
+ 46           LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (m)
+              LOAD_ATTR               19 (group + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('.. rubric:: ')
+              LOAD_FAST_BORROW        10 (prev)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            39 (to L4)
+
+ 48   L3:     LOAD_CONST              10 ('    ')
+              STORE_FAST               7 (indent)
+
+ 49           LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         9 (m)
+              LOAD_ATTR               19 (group + NULL|self)
+              LOAD_SMALL_INT           1
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               7 ('.. admonition:: ')
+              LOAD_FAST_BORROW        10 (prev)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+
+ 50   L4:     LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_CONST               3 ('')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          183 (to L2)
+
+ 52   L5:     LOAD_FAST_BORROW         6 (new_lines)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW         7 (indent)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         8 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          206 (to L2)
+
+ 40   L6:     END_FOR
+              POP_ITER
+
+ 54           LOAD_CONST               1 ('\n')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST_BORROW         6 (new_lines)
+              CALL                     1
+              STORE_FAST               4 (s)
+
+ 55           LOAD_CONST               8 ('.. data:: ')
+              LOAD_FAST_BORROW         1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 ('\n    :value: ')
+              LOAD_FAST_BORROW         2 (value)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('\n    ')
+              LOAD_FAST_BORROW         4 (s)
+              FORMAT_SIMPLE
+              BUILD_STRING             6
+              STORE_FAST              11 (s_block)
+
+ 56           LOAD_FAST_BORROW         0 (type_list_ret)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST_BORROW        11 (s_block)
+              CALL                     1
+              POP_TOP
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          324 (to L1)
+
+ 33   L7:     END_FOR
+              POP_ITER
+
+ 57           LOAD_CONST               1 ('\n')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST_BORROW         0 (type_list_ret)
+              CALL                     1
+              RETURN_VALUE

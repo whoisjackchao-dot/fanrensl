@@ -1,0 +1,383 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/random/_pickle.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\random\_pickle.py
+
+# Constants:
+#   0: 1
+#   1: ('Generator',)
+#   2: ('MT19937',)
+#   3: ('PCG64', 'PCG64DXSM')
+#   4: ('Philox',)
+#   5: ('SFC64',)
+#   6: ('BitGenerator',)
+#   7: ('RandomState',)
+#   8: 'MT19937'
+#   9: 'PCG64'
+#   10: 'PCG64DXSM'
+#   11: 'Philox'
+#   12: 'SFC64'
+#   13: <code object __annotate__ at 0x7987c9920930, file "numpy\random\_pickle.py", line 17>
+#   14: <code object __bit_generator_ctor at 0x7987c95fed80, file "numpy\random\_pickle.py", line 17>
+#   15: <code object __generator_ctor at 0x7987c95811b0, file "numpy\random\_pickle.py", line 43>
+#   16: <code object __randomstate_ctor at 0x7987c95816b0, file "numpy\random\_pickle.py", line 68>
+#   17: None
+
+# Names:
+#   0: _generator
+#   1: Generator
+#   2: _mt19937
+#   3: MT19937
+#   4: _pcg64
+#   5: PCG64
+#   6: PCG64DXSM
+#   7: _philox
+#   8: Philox
+#   9: _sfc64
+#   10: SFC64
+#   11: bit_generator
+#   12: BitGenerator
+#   13: mtrand
+#   14: RandomState
+#   15: BitGenerators
+#   16: __bit_generator_ctor
+#   17: __generator_ctor
+#   18: __randomstate_ctor
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           1
+              LOAD_CONST               1 (('Generator',))
+              IMPORT_NAME              0 (_generator)
+              IMPORT_FROM              1 (Generator)
+              STORE_NAME               1 (Generator)
+              POP_TOP
+
+  2           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('MT19937',))
+              IMPORT_NAME              2 (_mt19937)
+              IMPORT_FROM              3 (MT19937)
+              STORE_NAME               3 (MT19937)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('PCG64', 'PCG64DXSM'))
+              IMPORT_NAME              4 (_pcg64)
+              IMPORT_FROM              5 (PCG64)
+              STORE_NAME               5 (PCG64)
+              IMPORT_FROM              6 (PCG64DXSM)
+              STORE_NAME               6 (PCG64DXSM)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('Philox',))
+              IMPORT_NAME              7 (_philox)
+              IMPORT_FROM              8 (Philox)
+              STORE_NAME               8 (Philox)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('SFC64',))
+              IMPORT_NAME              9 (_sfc64)
+              IMPORT_FROM             10 (SFC64)
+              STORE_NAME              10 (SFC64)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('BitGenerator',))
+              IMPORT_NAME             11 (bit_generator)
+              IMPORT_FROM             12 (BitGenerator)
+              STORE_NAME              12 (BitGenerator)
+              POP_TOP
+
+  7           LOAD_SMALL_INT           1
+              LOAD_CONST               7 (('RandomState',))
+              IMPORT_NAME             13 (mtrand)
+              IMPORT_FROM             14 (RandomState)
+              STORE_NAME              14 (RandomState)
+              POP_TOP
+
+  9           LOAD_CONST               8 ('MT19937')
+              LOAD_NAME                3 (MT19937)
+
+ 10           LOAD_CONST               9 ('PCG64')
+              LOAD_NAME                5 (PCG64)
+
+ 11           LOAD_CONST              10 ('PCG64DXSM')
+              LOAD_NAME                6 (PCG64DXSM)
+
+ 12           LOAD_CONST              11 ('Philox')
+              LOAD_NAME                8 (Philox)
+
+ 13           LOAD_CONST              12 ('SFC64')
+              LOAD_NAME               10 (SFC64)
+
+  9           BUILD_MAP                5
+              STORE_NAME              15 (BitGenerators)
+
+ 17           LOAD_CONST               2 (('MT19937',))
+              LOAD_CONST              13 (<code object __annotate__ at 0x7987c9920930, file "numpy\random\_pickle.py", line 17>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 (<code object __bit_generator_ctor at 0x7987c95fed80, file "numpy\random\_pickle.py", line 17>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (__bit_generator_ctor)
+
+ 43           LOAD_CONST               8 ('MT19937')
+
+ 44           LOAD_NAME               16 (__bit_generator_ctor)
+
+ 43           BUILD_TUPLE              2
+              LOAD_CONST              15 (<code object __generator_ctor at 0x7987c95811b0, file "numpy\random\_pickle.py", line 43>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (__generator_ctor)
+
+ 68           LOAD_CONST               8 ('MT19937')
+
+ 69           LOAD_NAME               16 (__bit_generator_ctor)
+
+ 68           BUILD_TUPLE              2
+              LOAD_CONST              16 (<code object __randomstate_ctor at 0x7987c95816b0, file "numpy\random\_pickle.py", line 68>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (__randomstate_ctor)
+              LOAD_CONST              17 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c9920930, file "numpy\random\_pickle.py", line 17>:
+ 17           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('bit_generator')
+              LOAD_GLOBAL              0 (str)
+              LOAD_GLOBAL              2 (type)
+              LOAD_GLOBAL              4 (BitGenerator)
+              BINARY_OP               26 ([])
+              BINARY_OP                7 (|)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object __bit_generator_ctor at 0x7987c95fed80, file "numpy\random\_pickle.py", line 17>:
+ 17           RESUME                   0
+
+ 31           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              LOAD_GLOBAL              2 (type)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 32           LOAD_FAST                0 (bit_generator)
+              STORE_FAST               1 (bit_gen_class)
+
+ 40           LOAD_FAST_BORROW         1 (bit_gen_class)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+ 33   L1:     LOAD_FAST_BORROW         0 (bit_generator)
+              LOAD_GLOBAL              4 (BitGenerators)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       21 (to L2)
+              NOT_TAKEN
+
+ 34           LOAD_GLOBAL              4 (BitGenerators)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (bit_gen_class)
+
+ 40           LOAD_FAST_BORROW         1 (bit_gen_class)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+ 36   L2:     LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 37           LOAD_GLOBAL              9 (str + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              CALL                     1
+              LOAD_CONST               1 (' is not a known BitGenerator module.')
+              BINARY_OP                0 (+)
+
+ 36           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object __generator_ctor at 0x7987c95811b0, file "numpy\random\_pickle.py", line 43>:
+ 43           RESUME                   0
+
+ 62           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              LOAD_GLOBAL              2 (BitGenerator)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 63           LOAD_GLOBAL              5 (Generator + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              RETURN_VALUE
+
+ 65   L1:     LOAD_GLOBAL              5 (Generator + NULL)
+              LOAD_FAST_BORROW         1 (bit_generator_ctor)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __randomstate_ctor at 0x7987c95816b0, file "numpy\random\_pickle.py", line 68>:
+ 68           RESUME                   0
+
+ 86           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              LOAD_GLOBAL              2 (BitGenerator)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL              5 (RandomState + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              RETURN_VALUE
+
+ 88   L1:     LOAD_GLOBAL              5 (RandomState + NULL)
+              LOAD_FAST_BORROW         1 (bit_generator_ctor)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[13] = __annotate__ (file: numpy\random\_pickle.py) ---
+
+ 17           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('bit_generator')
+              LOAD_GLOBAL              0 (str)
+              LOAD_GLOBAL              2 (type)
+              LOAD_GLOBAL              4 (BitGenerator)
+              BINARY_OP               26 ([])
+              BINARY_OP                7 (|)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+
+# --- Nested code: const[14] = __bit_generator_ctor (file: numpy\random\_pickle.py) ---
+
+ 17           RESUME                   0
+
+ 31           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              LOAD_GLOBAL              2 (type)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+              NOT_TAKEN
+
+ 32           LOAD_FAST                0 (bit_generator)
+              STORE_FAST               1 (bit_gen_class)
+
+ 40           LOAD_FAST_BORROW         1 (bit_gen_class)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+ 33   L1:     LOAD_FAST_BORROW         0 (bit_generator)
+              LOAD_GLOBAL              4 (BitGenerators)
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE       21 (to L2)
+              NOT_TAKEN
+
+ 34           LOAD_GLOBAL              4 (BitGenerators)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              BINARY_OP               26 ([])
+              STORE_FAST               1 (bit_gen_class)
+
+ 40           LOAD_FAST_BORROW         1 (bit_gen_class)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+ 36   L2:     LOAD_GLOBAL              7 (ValueError + NULL)
+
+ 37           LOAD_GLOBAL              9 (str + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator)
+              CALL                     1
+              LOAD_CONST               1 (' is not a known BitGenerator module.')
+              BINARY_OP                0 (+)
+
+ 36           CALL                     1
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[15] = __generator_ctor (file: numpy\random\_pickle.py) ---
+
+ 43           RESUME                   0
+
+ 62           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              LOAD_GLOBAL              2 (BitGenerator)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 63           LOAD_GLOBAL              5 (Generator + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              RETURN_VALUE
+
+ 65   L1:     LOAD_GLOBAL              5 (Generator + NULL)
+              LOAD_FAST_BORROW         1 (bit_generator_ctor)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = __randomstate_ctor (file: numpy\random\_pickle.py) ---
+
+ 68           RESUME                   0
+
+ 86           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              LOAD_GLOBAL              2 (BitGenerator)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+              NOT_TAKEN
+
+ 87           LOAD_GLOBAL              5 (RandomState + NULL)
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              RETURN_VALUE
+
+ 88   L1:     LOAD_GLOBAL              5 (RandomState + NULL)
+              LOAD_FAST_BORROW         1 (bit_generator_ctor)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (bit_generator_name)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE

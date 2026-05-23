@@ -1,0 +1,1244 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_typing/_dtype_like.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:56 2026
+# Code object: <module>
+# File: numpy\_typing\_dtype_like.py
+
+# Constants:
+#   0: 0
+#   1: ('Sequence',)
+#   2: ('Any', 'Protocol', 'TypeAlias', 'TypedDict', 'TypeVar', 'runtime_checkable')
+#   3: None
+#   4: ('_BoolCodes', '_BytesCodes', '_ComplexFloatingCodes', '_DT64Codes', '_FloatingCodes', '_NumberCodes', '_ObjectCodes', '_SignedIntegerCodes', '_StrCodes', '_TD64Codes', '_UnsignedIntegerCodes', '_VoidCodes')
+#   5: '_ScalarT'
+#   6: ('bound',)
+#   7: '_DTypeT_co'
+#   8: True
+#   9: ('bound', 'covariant')
+#   10: <code object _DTypeDictBase at 0x7987c9553130, file "numpy\_typing\_dtype_like.py", line 35>
+#   11: '_DTypeDictBase'
+#   12: <code object _DTypeDict at 0x7987c9553530, file "numpy\_typing\_dtype_like.py", line 41>
+#   13: '_DTypeDict'
+#   14: False
+#   15: ('total',)
+#   16: <code object _SupportsDType at 0x7987c942d8a0, file "numpy\_typing\_dtype_like.py", line 51>
+#   17: '_SupportsDType'
+#   18: <code object __annotate__ at 0x12907560, file "numpy\_typing\_dtype_like.py", line 1>
+
+# Names:
+#   0: __conditional_annotations__
+#   1: collections.abc
+#   2: Sequence
+#   3: typing
+#   4: Any
+#   5: Protocol
+#   6: TypeAlias
+#   7: TypedDict
+#   8: TypeVar
+#   9: runtime_checkable
+#   10: numpy
+#   11: np
+#   12: _char_codes
+#   13: _BoolCodes
+#   14: _BytesCodes
+#   15: _ComplexFloatingCodes
+#   16: _DT64Codes
+#   17: _FloatingCodes
+#   18: _NumberCodes
+#   19: _ObjectCodes
+#   20: _SignedIntegerCodes
+#   21: _StrCodes
+#   22: _TD64Codes
+#   23: _UnsignedIntegerCodes
+#   24: _VoidCodes
+#   25: generic
+#   26: _ScalarT
+#   27: dtype
+#   28: _DTypeT_co
+#   29: _DTypeLikeNested
+#   30: _DTypeDictBase
+#   31: _DTypeDict
+#   32: _SupportsDType
+#   33: type
+#   34: _DTypeLike
+#   35: tuple
+#   36: list
+#   37: _VoidDTypeLike
+#   38: bool
+#   39: _DTypeLikeBool
+#   40: int
+#   41: signedinteger
+#   42: _DTypeLikeInt
+#   43: unsignedinteger
+#   44: _DTypeLikeUInt
+#   45: float
+#   46: floating
+#   47: _DTypeLikeFloat
+#   48: complex
+#   49: complexfloating
+#   50: _DTypeLikeComplex
+#   51: number
+#   52: _DTypeLikeComplex_co
+#   53: timedelta64
+#   54: _DTypeLikeDT64
+#   55: datetime64
+#   56: _DTypeLikeTD64
+#   57: bytes
+#   58: bytes_
+#   59: _DTypeLikeBytes
+#   60: str
+#   61: str_
+#   62: _DTypeLikeStr
+#   63: memoryview
+#   64: void
+#   65: _DTypeLikeVoid
+#   66: object
+#   67: object_
+#   68: _DTypeLikeObject
+#   69: DTypeLike
+#   70: __annotate__
+
+# Varnames:
+
+# Main bytecode:
+  --           MAKE_CELL                0 (__conditional_annotations__)
+
+   0           RESUME                   0
+
+   1           LOAD_CONST              18 (<code object __annotate__ at 0x12907560, file "numpy\_typing\_dtype_like.py", line 1>)
+               MAKE_FUNCTION
+               STORE_NAME              70 (__annotate__)
+               BUILD_SET                0
+               STORE_NAME               0 (__conditional_annotations__)
+               LOAD_SMALL_INT           0
+               LOAD_CONST               1 (('Sequence',))
+               IMPORT_NAME              1 (collections.abc)
+               IMPORT_FROM              2 (Sequence)
+               STORE_NAME               2 (Sequence)
+               POP_TOP
+
+   2           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('Any', 'Protocol', 'TypeAlias', 'TypedDict', 'TypeVar', 'runtime_checkable'))
+               IMPORT_NAME              3 (typing)
+               IMPORT_FROM              4 (Any)
+               STORE_NAME               4 (Any)
+               IMPORT_FROM              5 (Protocol)
+               STORE_NAME               5 (Protocol)
+               IMPORT_FROM              6 (TypeAlias)
+               STORE_NAME               6 (TypeAlias)
+               IMPORT_FROM              7 (TypedDict)
+               STORE_NAME               7 (TypedDict)
+               IMPORT_FROM              8 (TypeVar)
+               STORE_NAME               8 (TypeVar)
+               IMPORT_FROM              9 (runtime_checkable)
+               STORE_NAME               9 (runtime_checkable)
+               POP_TOP
+
+  11           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (None)
+               IMPORT_NAME             10 (numpy)
+               STORE_NAME              11 (np)
+
+  13           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('_BoolCodes', '_BytesCodes', '_ComplexFloatingCodes', '_DT64Codes', '_FloatingCodes', '_NumberCodes', '_ObjectCodes', '_SignedIntegerCodes', '_StrCodes', '_TD64Codes', '_UnsignedIntegerCodes', '_VoidCodes'))
+               IMPORT_NAME             12 (_char_codes)
+               IMPORT_FROM             13 (_BoolCodes)
+               STORE_NAME              13 (_BoolCodes)
+               IMPORT_FROM             14 (_BytesCodes)
+               STORE_NAME              14 (_BytesCodes)
+               IMPORT_FROM             15 (_ComplexFloatingCodes)
+               STORE_NAME              15 (_ComplexFloatingCodes)
+               IMPORT_FROM             16 (_DT64Codes)
+               STORE_NAME              16 (_DT64Codes)
+               IMPORT_FROM             17 (_FloatingCodes)
+               STORE_NAME              17 (_FloatingCodes)
+               IMPORT_FROM             18 (_NumberCodes)
+               STORE_NAME              18 (_NumberCodes)
+               IMPORT_FROM             19 (_ObjectCodes)
+               STORE_NAME              19 (_ObjectCodes)
+               IMPORT_FROM             20 (_SignedIntegerCodes)
+               STORE_NAME              20 (_SignedIntegerCodes)
+               IMPORT_FROM             21 (_StrCodes)
+               STORE_NAME              21 (_StrCodes)
+               IMPORT_FROM             22 (_TD64Codes)
+               STORE_NAME              22 (_TD64Codes)
+               IMPORT_FROM             23 (_UnsignedIntegerCodes)
+               STORE_NAME              23 (_UnsignedIntegerCodes)
+               IMPORT_FROM             24 (_VoidCodes)
+               STORE_NAME              24 (_VoidCodes)
+               POP_TOP
+
+  28           LOAD_NAME                8 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST               5 ('_ScalarT')
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               50 (generic)
+               LOAD_CONST               6 (('bound',))
+               CALL_KW                  2
+               STORE_NAME              26 (_ScalarT)
+
+  29           LOAD_NAME                8 (TypeVar)
+               PUSH_NULL
+               LOAD_CONST               7 ('_DTypeT_co')
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               54 (dtype)
+               LOAD_CONST               8 (True)
+               LOAD_CONST               9 (('bound', 'covariant'))
+               CALL_KW                  3
+               STORE_NAME              28 (_DTypeT_co)
+
+  31           LOAD_NAME                4 (Any)
+               STORE_NAME              29 (_DTypeLikeNested)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           0
+               SET_ADD                  1
+               POP_TOP
+
+  35           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              10 (<code object _DTypeDictBase at 0x7987c9553130, file "numpy\_typing\_dtype_like.py", line 35>)
+               MAKE_FUNCTION
+               LOAD_CONST              11 ('_DTypeDictBase')
+               LOAD_NAME                7 (TypedDict)
+               CALL                     3
+               STORE_NAME              30 (_DTypeDictBase)
+
+  41           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              12 (<code object _DTypeDict at 0x7987c9553530, file "numpy\_typing\_dtype_like.py", line 41>)
+               MAKE_FUNCTION
+               LOAD_CONST              13 ('_DTypeDict')
+               LOAD_NAME               30 (_DTypeDictBase)
+               LOAD_CONST              14 (False)
+               LOAD_CONST              15 (('total',))
+               CALL_KW                  4
+               STORE_NAME              31 (_DTypeDict)
+
+  51           LOAD_NAME                9 (runtime_checkable)
+
+  52           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              16 (<code object _SupportsDType at 0x7987c942d8a0, file "numpy\_typing\_dtype_like.py", line 51>)
+               MAKE_FUNCTION
+               LOAD_CONST              17 ('_SupportsDType')
+               LOAD_NAME                5 (Protocol)
+               LOAD_NAME               28 (_DTypeT_co)
+               BINARY_OP               26 ([])
+               CALL                     3
+
+  51           CALL                     0
+
+  52           STORE_NAME              32 (_SupportsDType)
+
+  58           LOAD_NAME               33 (type)
+               LOAD_NAME               26 (_ScalarT)
+               BINARY_OP               26 ([])
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               54 (dtype)
+               LOAD_NAME               26 (_ScalarT)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               32 (_SupportsDType)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               54 (dtype)
+               LOAD_NAME               26 (_ScalarT)
+               BINARY_OP               26 ([])
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               STORE_NAME              34 (_DTypeLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           1
+               SET_ADD                  1
+               POP_TOP
+
+  70           LOAD_NAME               35 (tuple)
+               LOAD_NAME               29 (_DTypeLikeNested)
+               LOAD_NAME               29 (_DTypeLikeNested)
+               BUILD_TUPLE              2
+               BINARY_OP               26 ([])
+
+  75           LOAD_NAME               36 (list)
+               LOAD_NAME                4 (Any)
+               BINARY_OP               26 ([])
+
+  70           BINARY_OP                7 (|)
+
+  78           LOAD_NAME               31 (_DTypeDict)
+
+  70           BINARY_OP                7 (|)
+
+  62           STORE_NAME              37 (_VoidDTypeLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           2
+               SET_ADD                  1
+               POP_TOP
+
+  83           LOAD_NAME               33 (type)
+               LOAD_NAME               38 (bool)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               76 (bool)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               13 (_BoolCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              39 (_DTypeLikeBool)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           3
+               SET_ADD                  1
+               POP_TOP
+
+  85           LOAD_NAME               33 (type)
+               LOAD_NAME               40 (int)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               82 (signedinteger)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               20 (_SignedIntegerCodes)
+               BINARY_OP                7 (|)
+
+  84           STORE_NAME              42 (_DTypeLikeInt)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           4
+               SET_ADD                  1
+               POP_TOP
+
+  87           LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               86 (unsignedinteger)
+               BINARY_OP               26 ([])
+               LOAD_NAME               23 (_UnsignedIntegerCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              44 (_DTypeLikeUInt)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           5
+               SET_ADD                  1
+               POP_TOP
+
+  88           LOAD_NAME               33 (type)
+               LOAD_NAME               45 (float)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               92 (floating)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               17 (_FloatingCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              47 (_DTypeLikeFloat)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           6
+               SET_ADD                  1
+               POP_TOP
+
+  90           LOAD_NAME               33 (type)
+               LOAD_NAME               48 (complex)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               98 (complexfloating)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               15 (_ComplexFloatingCodes)
+               BINARY_OP                7 (|)
+
+  89           STORE_NAME              50 (_DTypeLikeComplex)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           7
+               SET_ADD                  1
+               POP_TOP
+
+  93           LOAD_NAME               33 (type)
+               LOAD_NAME               48 (complex)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR               76 (bool)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              102 (number)
+               BINARY_OP                7 (|)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               13 (_BoolCodes)
+               BINARY_OP                7 (|)
+               LOAD_NAME               18 (_NumberCodes)
+               BINARY_OP                7 (|)
+
+  92           STORE_NAME              52 (_DTypeLikeComplex_co)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           8
+               SET_ADD                  1
+               POP_TOP
+
+  95           LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              106 (timedelta64)
+               BINARY_OP               26 ([])
+               LOAD_NAME               22 (_TD64Codes)
+               BINARY_OP                7 (|)
+               STORE_NAME              54 (_DTypeLikeDT64)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT           9
+               SET_ADD                  1
+               POP_TOP
+
+  96           LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              110 (datetime64)
+               BINARY_OP               26 ([])
+               LOAD_NAME               16 (_DT64Codes)
+               BINARY_OP                7 (|)
+               STORE_NAME              56 (_DTypeLikeTD64)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          10
+               SET_ADD                  1
+               POP_TOP
+
+  97           LOAD_NAME               33 (type)
+               LOAD_NAME               57 (bytes)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              116 (bytes_)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               14 (_BytesCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              59 (_DTypeLikeBytes)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          11
+               SET_ADD                  1
+               POP_TOP
+
+  98           LOAD_NAME               33 (type)
+               LOAD_NAME               60 (str)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              122 (str_)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               21 (_StrCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              62 (_DTypeLikeStr)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          12
+               SET_ADD                  1
+               POP_TOP
+
+ 100           LOAD_NAME               33 (type)
+               LOAD_NAME               63 (memoryview)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              128 (void)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               37 (_VoidDTypeLike)
+               BINARY_OP                7 (|)
+               LOAD_NAME               24 (_VoidCodes)
+               BINARY_OP                7 (|)
+
+  99           STORE_NAME              65 (_DTypeLikeVoid)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          13
+               SET_ADD                  1
+               POP_TOP
+
+ 102           LOAD_NAME               33 (type)
+               LOAD_NAME               66 (object)
+               BINARY_OP               26 ([])
+               LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME               11 (np)
+               LOAD_ATTR              134 (object_)
+               BINARY_OP               26 ([])
+               BINARY_OP                7 (|)
+               LOAD_NAME               19 (_ObjectCodes)
+               BINARY_OP                7 (|)
+               STORE_NAME              68 (_DTypeLikeObject)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          14
+               SET_ADD                  1
+               POP_TOP
+
+ 107           LOAD_NAME               34 (_DTypeLike)
+               LOAD_NAME                4 (Any)
+               BINARY_OP               26 ([])
+               LOAD_NAME               37 (_VoidDTypeLike)
+               BINARY_OP                7 (|)
+               LOAD_NAME               60 (str)
+               BINARY_OP                7 (|)
+               LOAD_CONST               3 (None)
+               BINARY_OP                7 (|)
+               STORE_NAME              69 (DTypeLike)
+               LOAD_NAME                0 (__conditional_annotations__)
+               LOAD_SMALL_INT          15
+               SET_ADD                  1
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _DTypeDictBase at 0x7987c9553130, file "numpy\_typing\_dtype_like.py", line 35>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  35           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_DTypeDictBase')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          35
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c997bcc0, file "numpy\_typing\_dtype_like.py", line 35>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c997bcc0, file "numpy\_typing\_dtype_like.py", line 35>:
+  --           COPY_FREE_VARS           1
+
+  35           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  36           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (str)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               1 ('names')
+
+  35           STORE_SUBSCR
+
+  37           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (_DTypeLikeNested)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('formats')
+
+  35           STORE_SUBSCR
+               RETURN_VALUE
+
+Disassembly of <code object _DTypeDict at 0x7987c9553530, file "numpy\_typing\_dtype_like.py", line 41>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  41           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_DTypeDict')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          41
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c95811b0, file "numpy\_typing\_dtype_like.py", line 41>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95811b0, file "numpy\_typing\_dtype_like.py", line 41>:
+  --           COPY_FREE_VARS           1
+
+  41           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  44           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               1 ('offsets')
+
+  41           STORE_SUBSCR
+
+  45           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Any)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('titles')
+
+  41           STORE_SUBSCR
+
+  46           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               COPY                     2
+               LOAD_CONST               3 ('itemsize')
+
+  41           STORE_SUBSCR
+
+  47           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (bool)
+               COPY                     2
+               LOAD_CONST               4 ('aligned')
+
+  41           STORE_SUBSCR
+               RETURN_VALUE
+
+Disassembly of <code object _SupportsDType at 0x7987c942d8a0, file "numpy\_typing\_dtype_like.py", line 51>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  51           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsDType')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          51
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  53           LOAD_NAME                4 (property)
+
+  54           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_dtype_like.py", line 54>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object dtype at 0x7987c958edb0, file "numpy\_typing\_dtype_like.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+  53           CALL                     0
+
+  54           STORE_NAME               5 (dtype)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_dtype_like.py", line 54>:
+  --           COPY_FREE_VARS           1
+
+  54           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (_DTypeT_co)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object dtype at 0x7987c958edb0, file "numpy\_typing\_dtype_like.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x12907560, file "numpy\_typing\_dtype_like.py", line 1>:
+  1            RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+ 31            LOAD_SMALL_INT           0
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               1 ('_DTypeLikeNested')
+
+  1            STORE_SUBSCR
+
+ 58    L2:     LOAD_SMALL_INT           1
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               2 ('_DTypeLike')
+
+  1            STORE_SUBSCR
+
+ 62    L3:     LOAD_SMALL_INT           2
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L4)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               3 ('_VoidDTypeLike')
+
+  1            STORE_SUBSCR
+
+ 83    L4:     LOAD_SMALL_INT           3
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               4 ('_DTypeLikeBool')
+
+  1            STORE_SUBSCR
+
+ 84    L5:     LOAD_SMALL_INT           4
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L6)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               5 ('_DTypeLikeInt')
+
+  1            STORE_SUBSCR
+
+ 87    L6:     LOAD_SMALL_INT           5
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L7)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               6 ('_DTypeLikeUInt')
+
+  1            STORE_SUBSCR
+
+ 88    L7:     LOAD_SMALL_INT           6
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               7 ('_DTypeLikeFloat')
+
+  1            STORE_SUBSCR
+
+ 89    L8:     LOAD_SMALL_INT           7
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               8 ('_DTypeLikeComplex')
+
+  1            STORE_SUBSCR
+
+ 92    L9:     LOAD_SMALL_INT           8
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               9 ('_DTypeLikeComplex_co')
+
+  1            STORE_SUBSCR
+
+ 95   L10:     LOAD_SMALL_INT           9
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              10 ('_DTypeLikeDT64')
+
+  1            STORE_SUBSCR
+
+ 96   L11:     LOAD_SMALL_INT          10
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              11 ('_DTypeLikeTD64')
+
+  1            STORE_SUBSCR
+
+ 97   L12:     LOAD_SMALL_INT          11
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L13)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              12 ('_DTypeLikeBytes')
+
+  1            STORE_SUBSCR
+
+ 98   L13:     LOAD_SMALL_INT          12
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L14)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              13 ('_DTypeLikeStr')
+
+  1            STORE_SUBSCR
+
+ 99   L14:     LOAD_SMALL_INT          13
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L15)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              14 ('_DTypeLikeVoid')
+
+  1            STORE_SUBSCR
+
+102   L15:     LOAD_SMALL_INT          14
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L16)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              15 ('_DTypeLikeObject')
+
+  1            STORE_SUBSCR
+
+107   L16:     LOAD_SMALL_INT          15
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L17)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              16 ('DTypeLike')
+
+  1            STORE_SUBSCR
+      L17:     RETURN_VALUE
+
+
+# --- Nested code: const[10] = _DTypeDictBase (file: numpy\_typing\_dtype_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  35           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_DTypeDictBase')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          35
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c997bcc0, file "numpy\_typing\_dtype_like.py", line 35>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c997bcc0, file "numpy\_typing\_dtype_like.py", line 35>:
+  --           COPY_FREE_VARS           1
+
+  35           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  36           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (str)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               1 ('names')
+
+  35           STORE_SUBSCR
+
+  37           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (_DTypeLikeNested)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('formats')
+
+  35           STORE_SUBSCR
+               RETURN_VALUE
+
+
+# --- Nested code: const[12] = _DTypeDict (file: numpy\_typing\_dtype_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  41           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_DTypeDict')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          41
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c95811b0, file "numpy\_typing\_dtype_like.py", line 41>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__annotate_func__)
+               LOAD_CONST               2 (())
+               STORE_NAME               5 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               6 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c95811b0, file "numpy\_typing\_dtype_like.py", line 41>:
+  --           COPY_FREE_VARS           1
+
+  41           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+  44           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               1 ('offsets')
+
+  41           STORE_SUBSCR
+
+  45           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (Sequence)
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 2 (Any)
+               BINARY_OP               26 ([])
+               COPY                     2
+               LOAD_CONST               2 ('titles')
+
+  41           STORE_SUBSCR
+
+  46           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 1 (int)
+               COPY                     2
+               LOAD_CONST               3 ('itemsize')
+
+  41           STORE_SUBSCR
+
+  47           LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 3 (bool)
+               COPY                     2
+               LOAD_CONST               4 ('aligned')
+
+  41           STORE_SUBSCR
+               RETURN_VALUE
+
+
+# --- Nested code: const[16] = _SupportsDType (file: numpy\_typing\_dtype_like.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  51           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_SupportsDType')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          51
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  53           LOAD_NAME                4 (property)
+
+  54           LOAD_FAST_BORROW         0 (__classdict__)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_dtype_like.py", line 54>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_CONST               2 (<code object dtype at 0x7987c958edb0, file "numpy\_typing\_dtype_like.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE  16 (annotate)
+
+  53           CALL                     0
+
+  54           STORE_NAME               5 (dtype)
+               LOAD_CONST               3 (())
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               7 (__classdictcell__)
+               LOAD_CONST               4 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7987c94866a0, file "numpy\_typing\_dtype_like.py", line 54>:
+  --           COPY_FREE_VARS           1
+
+  54           RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     LOAD_CONST               1 ('return')
+               LOAD_DEREF               1 (__classdict__)
+               LOAD_FROM_DICT_OR_GLOBALS 0 (_DTypeT_co)
+               BUILD_MAP                1
+               RETURN_VALUE
+
+Disassembly of <code object dtype at 0x7987c958edb0, file "numpy\_typing\_dtype_like.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = __annotate__ (file: numpy\_typing\_dtype_like.py) ---
+
+  1            RESUME                   0
+               LOAD_FAST_BORROW         0 (format)
+               LOAD_SMALL_INT           2
+               COMPARE_OP             132 (>)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+               LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+               RAISE_VARARGS            1
+       L1:     BUILD_MAP                0
+
+ 31            LOAD_SMALL_INT           0
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L2)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               1 ('_DTypeLikeNested')
+
+  1            STORE_SUBSCR
+
+ 58    L2:     LOAD_SMALL_INT           1
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L3)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               2 ('_DTypeLike')
+
+  1            STORE_SUBSCR
+
+ 62    L3:     LOAD_SMALL_INT           2
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L4)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               3 ('_VoidDTypeLike')
+
+  1            STORE_SUBSCR
+
+ 83    L4:     LOAD_SMALL_INT           3
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L5)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               4 ('_DTypeLikeBool')
+
+  1            STORE_SUBSCR
+
+ 84    L5:     LOAD_SMALL_INT           4
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L6)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               5 ('_DTypeLikeInt')
+
+  1            STORE_SUBSCR
+
+ 87    L6:     LOAD_SMALL_INT           5
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L7)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               6 ('_DTypeLikeUInt')
+
+  1            STORE_SUBSCR
+
+ 88    L7:     LOAD_SMALL_INT           6
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L8)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               7 ('_DTypeLikeFloat')
+
+  1            STORE_SUBSCR
+
+ 89    L8:     LOAD_SMALL_INT           7
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L9)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               8 ('_DTypeLikeComplex')
+
+  1            STORE_SUBSCR
+
+ 92    L9:     LOAD_SMALL_INT           8
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L10)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST               9 ('_DTypeLikeComplex_co')
+
+  1            STORE_SUBSCR
+
+ 95   L10:     LOAD_SMALL_INT           9
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L11)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              10 ('_DTypeLikeDT64')
+
+  1            STORE_SUBSCR
+
+ 96   L11:     LOAD_SMALL_INT          10
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L12)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              11 ('_DTypeLikeTD64')
+
+  1            STORE_SUBSCR
+
+ 97   L12:     LOAD_SMALL_INT          11
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L13)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              12 ('_DTypeLikeBytes')
+
+  1            STORE_SUBSCR
+
+ 98   L13:     LOAD_SMALL_INT          12
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L14)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              13 ('_DTypeLikeStr')
+
+  1            STORE_SUBSCR
+
+ 99   L14:     LOAD_SMALL_INT          13
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L15)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              14 ('_DTypeLikeVoid')
+
+  1            STORE_SUBSCR
+
+102   L15:     LOAD_SMALL_INT          14
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L16)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              15 ('_DTypeLikeObject')
+
+  1            STORE_SUBSCR
+
+107   L16:     LOAD_SMALL_INT          15
+               LOAD_GLOBAL              0 (__conditional_annotations__)
+               CONTAINS_OP              0 (in)
+               POP_JUMP_IF_FALSE       10 (to L17)
+               NOT_TAKEN
+               LOAD_GLOBAL              2 (TypeAlias)
+               COPY                     2
+               LOAD_CONST              16 ('DTypeLike')
+
+  1            STORE_SUBSCR
+      L17:     RETURN_VALUE

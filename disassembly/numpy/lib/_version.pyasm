@@ -1,0 +1,1198 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/lib/_version.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:55 2026
+# Code object: <module>
+# File: numpy\lib\_version.py
+
+# Constants:
+#   0: 'Utility to compare (NumPy) version strings.\n\nThe NumpyVersion class allows properly comparing numpy ...'
+#   1: None
+#   2: 'NumpyVersion'
+#   3: <code object NumpyVersion at 0x7987c95816b0, file "numpy\lib\_version.py", line 13>
+
+# Names:
+#   0: __doc__
+#   1: re
+#   2: __all__
+#   3: NumpyVersion
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("Utility to compare (NumPy) version strings.\n\nThe NumpyVersion class allows properly comparing numpy version strings.\nThe LooseVersion and StrictVersion classes that distutils provides don't\nwork; they don't recognize anything like alpha/beta/rc/dev versions.\n\n")
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 10           LOAD_CONST               2 ('NumpyVersion')
+              BUILD_LIST               1
+              STORE_NAME               2 (__all__)
+
+ 13           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               3 (<code object NumpyVersion at 0x7987c95816b0, file "numpy\lib\_version.py", line 13>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('NumpyVersion')
+              CALL                     2
+              STORE_NAME               3 (NumpyVersion)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object NumpyVersion at 0x7987c95816b0, file "numpy\lib\_version.py", line 13>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  13           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('NumpyVersion')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          13
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  14           LOAD_CONST               1 ('Parse and compare numpy version strings.\n\nNumPy has the following versioning scheme (numbers given are examples; they\ncan be > 9 in principle):\n\n- Released version: \'1.8.0\', \'1.8.1\', etc.\n- Alpha: \'1.8.0a1\', \'1.8.0a2\', etc.\n- Beta: \'1.8.0b1\', \'1.8.0b2\', etc.\n- Release candidates: \'1.8.0rc1\', \'1.8.0rc2\', etc.\n- Development versions: \'1.8.0.dev-f1234afa\' (git commit hash appended)\n- Development versions after a1: \'1.8.0a1.dev-f1234afa\',\n                                 \'1.8.0b2.dev-f1234afa\',\n                                 \'1.8.1rc1.dev-f1234afa\', etc.\n- Development versions (no git hash available): \'1.8.0.dev-Unknown\'\n\nComparing needs to be done against a valid version string or other\n`NumpyVersion` instance. Note that all development versions of the same\n(pre-)release compare equal.\n\nParameters\n----------\nvstring : str\n    NumPy version string (``np.__version__``).\n\nExamples\n--------\n>>> from numpy.lib import NumpyVersion\n>>> if NumpyVersion(np.__version__) < \'1.7.0\':\n...     print(\'skip\')\n>>> # skip\n\n>>> NumpyVersion(\'1.7\')  # raises ValueError, add ".0"\nTraceback (most recent call last):\n    ...\nValueError: Not a valid numpy version string\n\n')
+               STORE_NAME               4 (__doc__)
+
+  52           LOAD_CONST               2 ('numpy.lib')
+               STORE_NAME               1 (__module__)
+
+  54           LOAD_CONST               3 (<code object __init__ at 0x128e1df0, file "numpy\lib\_version.py", line 54>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+  77           LOAD_CONST               4 (<code object _compare_version at 0x128dc890, file "numpy\lib\_version.py", line 77>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_compare_version)
+
+  98           LOAD_CONST               5 (<code object _compare_pre_release at 0x7987c99837e0, file "numpy\lib\_version.py", line 98>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_compare_pre_release)
+
+ 113           LOAD_CONST               6 (<code object _compare at 0x1291deb0, file "numpy\lib\_version.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_compare)
+
+ 135           LOAD_CONST               7 (<code object __lt__ at 0x7987c9553630, file "numpy\lib\_version.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__lt__)
+
+ 138           LOAD_CONST               8 (<code object __le__ at 0x7987c9553430, file "numpy\lib\_version.py", line 138>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__le__)
+
+ 141           LOAD_CONST               9 (<code object __eq__ at 0x7987c9551b30, file "numpy\lib\_version.py", line 141>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__eq__)
+
+ 144           LOAD_CONST              10 (<code object __ne__ at 0x7987c9553330, file "numpy\lib\_version.py", line 144>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__ne__)
+
+ 147           LOAD_CONST              11 (<code object __gt__ at 0x7987c95d5630, file "numpy\lib\_version.py", line 147>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (__gt__)
+
+ 150           LOAD_CONST              12 (<code object __ge__ at 0x7987c95d6f30, file "numpy\lib\_version.py", line 150>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (__ge__)
+
+ 153           LOAD_CONST              13 (<code object __repr__ at 0x7987c95d5430, file "numpy\lib\_version.py", line 153>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (__repr__)
+               LOAD_CONST              14 (('bugfix', 'is_devversion', 'major', 'minor', 'pre_release', 'version', 'vstring'))
+               STORE_NAME              16 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              17 (__classdictcell__)
+               LOAD_CONST              15 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128e1df0, file "numpy\lib\_version.py", line 54>:
+  54            RESUME                   0
+
+  55            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (vstring, self)
+                STORE_ATTR               0 (vstring)
+
+  56            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               0 ('\\d+\\.\\d+\\.\\d+')
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     2
+                STORE_FAST               2 (ver_main)
+
+  57            LOAD_FAST_BORROW         2 (ver_main)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L1)
+                NOT_TAKEN
+
+  58            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               1 ('Not a valid numpy version string')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  60    L1:     LOAD_FAST_BORROW         2 (ver_main)
+                LOAD_ATTR                9 (group + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (version)
+
+  62            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (version)
+                LOAD_ATTR               13 (split + NULL|self)
+                LOAD_CONST               2 ('.')
+                CALL                     1
+                GET_ITER
+
+  61            LOAD_FAST_AND_CLEAR      3 (x)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+
+  62    L3:     FOR_ITER                14 (to L4)
+
+  61            STORE_FAST               3 (x)
+                LOAD_GLOBAL             15 (int + NULL)
+                LOAD_FAST_BORROW         3 (x)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L3)
+
+  62    L4:     END_FOR
+                POP_ITER
+
+  61    L5:     SWAP                     2
+                STORE_FAST               3 (x)
+                UNPACK_SEQUENCE          3
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               8 (major)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               9 (minor)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              10 (bugfix)
+
+  63            LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     1
+                LOAD_FAST_BORROW         2 (ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L6)
+                NOT_TAKEN
+
+  64            LOAD_CONST               3 ('final')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+                JUMP_FORWARD           185 (to L14)
+
+  66    L6:     LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               4 ('a\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               4 (alpha)
+
+  67            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               6 ('b\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               5 (beta)
+
+  68            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               7 ('rc\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               6 (rc)
+
+  69            LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (alpha, beta)
+                LOAD_FAST_BORROW         6 (rc)
+                BUILD_TUPLE              3
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      7 (m)
+                SWAP                     2
+        L7:     BUILD_LIST               0
+                SWAP                     2
+        L8:     FOR_ITER                10 (to L11)
+                STORE_FAST_LOAD_FAST   119 (m, m)
+        L9:     POP_JUMP_IF_NOT_NONE     3 (to L10)
+                NOT_TAKEN
+                JUMP_BACKWARD            8 (to L8)
+       L10:     LOAD_FAST_BORROW         7 (m)
+                LIST_APPEND              2
+                JUMP_BACKWARD           12 (to L8)
+       L11:     END_FOR
+                POP_ITER
+       L12:     STORE_FAST               8 (pre_rel)
+                STORE_FAST               7 (m)
+
+  70            LOAD_FAST_BORROW         8 (pre_rel)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L13)
+                NOT_TAKEN
+
+  71            LOAD_FAST_BORROW         8 (pre_rel)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_ATTR                9 (group + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+                JUMP_FORWARD             7 (to L14)
+
+  73   L13:     LOAD_CONST               8 ('')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+
+  75   L14:     LOAD_GLOBAL             29 (bool + NULL)
+                LOAD_GLOBAL              2 (re)
+                LOAD_ATTR               30 (search)
+                PUSH_NULL
+                LOAD_CONST               9 ('.dev')
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     2
+                CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              16 (is_devversion)
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+  61            SWAP                     2
+                STORE_FAST               3 (x)
+                RERAISE                  0
+
+  --   L16:     SWAP                     2
+                POP_TOP
+
+  69            SWAP                     2
+                STORE_FAST               7 (m)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L15 [2]
+  L7 to L9 -> L16 [2]
+  L10 to L12 -> L16 [2]
+
+Disassembly of <code object _compare_version at 0x128dc890, file "numpy\lib\_version.py", line 77>:
+ 77           RESUME                   0
+
+ 79           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (major)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (major)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      131 (to L5)
+              NOT_TAKEN
+
+ 80           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (minor)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                2 (minor)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       68 (to L3)
+              NOT_TAKEN
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (bugfix)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                4 (bugfix)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L1)
+              NOT_TAKEN
+
+ 82           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 83   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (bugfix)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                4 (bugfix)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 84           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 86   L2:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+              NOP
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 87   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (minor)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                2 (minor)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+ 88           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 90   L4:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+              NOP
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 91   L5:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (major)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (major)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L6)
+              NOT_TAKEN
+
+ 92           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 94   L6:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object _compare_pre_release at 0x7987c99837e0, file "numpy\lib\_version.py", line 98>:
+ 98           RESUME                   0
+
+100           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L1)
+              NOT_TAKEN
+
+101           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+102   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_CONST               1 ('final')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+103           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+104   L2:     LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_CONST               1 ('final')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+              NOT_TAKEN
+
+105           LOAD_CONST               2 (-1)
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+106   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+107           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+109   L4:     LOAD_CONST               2 (-1)
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object _compare at 0x1291deb0, file "numpy\lib\_version.py", line 113>:
+113           RESUME                   0
+
+114           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_GLOBAL              2 (str)
+              LOAD_GLOBAL              4 (NumpyVersion)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L1)
+              NOT_TAKEN
+
+115           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               0 ('Invalid object to compare with NumpyVersion.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+117   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+118           LOAD_GLOBAL              5 (NumpyVersion + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               1 (other)
+
+120   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_compare_version + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               2 (vercmp)
+
+121           LOAD_FAST_BORROW         2 (vercmp)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       79 (to L5)
+              NOT_TAKEN
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_compare_pre_release + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               2 (vercmp)
+
+124           LOAD_FAST_BORROW         2 (vercmp)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       55 (to L5)
+              NOT_TAKEN
+
+126           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (is_devversion)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR               12 (is_devversion)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE        5 (to L3)
+              NOT_TAKEN
+
+127           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+133           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+128   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (is_devversion)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+129           LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+
+133           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+131   L4:     LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+133   L5:     LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object __lt__ at 0x7987c9553630, file "numpy\lib\_version.py", line 135>:
+135           RESUME                   0
+
+136           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              RETURN_VALUE
+
+Disassembly of <code object __le__ at 0x7987c9553430, file "numpy\lib\_version.py", line 138>:
+138           RESUME                   0
+
+139           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              42 (<=)
+              RETURN_VALUE
+
+Disassembly of <code object __eq__ at 0x7987c9551b30, file "numpy\lib\_version.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object __ne__ at 0x7987c9553330, file "numpy\lib\_version.py", line 144>:
+144           RESUME                   0
+
+145           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+Disassembly of <code object __gt__ at 0x7987c95d5630, file "numpy\lib\_version.py", line 147>:
+147           RESUME                   0
+
+148           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             132 (>)
+              RETURN_VALUE
+
+Disassembly of <code object __ge__ at 0x7987c95d6f30, file "numpy\lib\_version.py", line 150>:
+150           RESUME                   0
+
+151           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             172 (>=)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95d5430, file "numpy\lib\_version.py", line 153>:
+153           RESUME                   0
+
+154           LOAD_CONST               0 ('NumpyVersion(')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (vstring)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (')')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+
+# --- Nested code: const[3] = NumpyVersion (file: numpy\lib\_version.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  13           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('NumpyVersion')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          13
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  14           LOAD_CONST               1 ('Parse and compare numpy version strings.\n\nNumPy has the following versioning scheme (numbers given are examples; they\ncan be > 9 in principle):\n\n- Released version: \'1.8.0\', \'1.8.1\', etc.\n- Alpha: \'1.8.0a1\', \'1.8.0a2\', etc.\n- Beta: \'1.8.0b1\', \'1.8.0b2\', etc.\n- Release candidates: \'1.8.0rc1\', \'1.8.0rc2\', etc.\n- Development versions: \'1.8.0.dev-f1234afa\' (git commit hash appended)\n- Development versions after a1: \'1.8.0a1.dev-f1234afa\',\n                                 \'1.8.0b2.dev-f1234afa\',\n                                 \'1.8.1rc1.dev-f1234afa\', etc.\n- Development versions (no git hash available): \'1.8.0.dev-Unknown\'\n\nComparing needs to be done against a valid version string or other\n`NumpyVersion` instance. Note that all development versions of the same\n(pre-)release compare equal.\n\nParameters\n----------\nvstring : str\n    NumPy version string (``np.__version__``).\n\nExamples\n--------\n>>> from numpy.lib import NumpyVersion\n>>> if NumpyVersion(np.__version__) < \'1.7.0\':\n...     print(\'skip\')\n>>> # skip\n\n>>> NumpyVersion(\'1.7\')  # raises ValueError, add ".0"\nTraceback (most recent call last):\n    ...\nValueError: Not a valid numpy version string\n\n')
+               STORE_NAME               4 (__doc__)
+
+  52           LOAD_CONST               2 ('numpy.lib')
+               STORE_NAME               1 (__module__)
+
+  54           LOAD_CONST               3 (<code object __init__ at 0x128e1df0, file "numpy\lib\_version.py", line 54>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+  77           LOAD_CONST               4 (<code object _compare_version at 0x128dc890, file "numpy\lib\_version.py", line 77>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_compare_version)
+
+  98           LOAD_CONST               5 (<code object _compare_pre_release at 0x7987c99837e0, file "numpy\lib\_version.py", line 98>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (_compare_pre_release)
+
+ 113           LOAD_CONST               6 (<code object _compare at 0x1291deb0, file "numpy\lib\_version.py", line 113>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_compare)
+
+ 135           LOAD_CONST               7 (<code object __lt__ at 0x7987c9553630, file "numpy\lib\_version.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__lt__)
+
+ 138           LOAD_CONST               8 (<code object __le__ at 0x7987c9553430, file "numpy\lib\_version.py", line 138>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__le__)
+
+ 141           LOAD_CONST               9 (<code object __eq__ at 0x7987c9551b30, file "numpy\lib\_version.py", line 141>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__eq__)
+
+ 144           LOAD_CONST              10 (<code object __ne__ at 0x7987c9553330, file "numpy\lib\_version.py", line 144>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__ne__)
+
+ 147           LOAD_CONST              11 (<code object __gt__ at 0x7987c95d5630, file "numpy\lib\_version.py", line 147>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (__gt__)
+
+ 150           LOAD_CONST              12 (<code object __ge__ at 0x7987c95d6f30, file "numpy\lib\_version.py", line 150>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (__ge__)
+
+ 153           LOAD_CONST              13 (<code object __repr__ at 0x7987c95d5430, file "numpy\lib\_version.py", line 153>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (__repr__)
+               LOAD_CONST              14 (('bugfix', 'is_devversion', 'major', 'minor', 'pre_release', 'version', 'vstring'))
+               STORE_NAME              16 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              17 (__classdictcell__)
+               LOAD_CONST              15 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x128e1df0, file "numpy\lib\_version.py", line 54>:
+  54            RESUME                   0
+
+  55            LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (vstring, self)
+                STORE_ATTR               0 (vstring)
+
+  56            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               0 ('\\d+\\.\\d+\\.\\d+')
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     2
+                STORE_FAST               2 (ver_main)
+
+  57            LOAD_FAST_BORROW         2 (ver_main)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L1)
+                NOT_TAKEN
+
+  58            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               1 ('Not a valid numpy version string')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  60    L1:     LOAD_FAST_BORROW         2 (ver_main)
+                LOAD_ATTR                9 (group + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               5 (version)
+
+  62            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               10 (version)
+                LOAD_ATTR               13 (split + NULL|self)
+                LOAD_CONST               2 ('.')
+                CALL                     1
+                GET_ITER
+
+  61            LOAD_FAST_AND_CLEAR      3 (x)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+
+  62    L3:     FOR_ITER                14 (to L4)
+
+  61            STORE_FAST               3 (x)
+                LOAD_GLOBAL             15 (int + NULL)
+                LOAD_FAST_BORROW         3 (x)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L3)
+
+  62    L4:     END_FOR
+                POP_ITER
+
+  61    L5:     SWAP                     2
+                STORE_FAST               3 (x)
+                UNPACK_SEQUENCE          3
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               8 (major)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR               9 (minor)
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              10 (bugfix)
+
+  63            LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     1
+                LOAD_FAST_BORROW         2 (ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L6)
+                NOT_TAKEN
+
+  64            LOAD_CONST               3 ('final')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+                JUMP_FORWARD           185 (to L14)
+
+  66    L6:     LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               4 ('a\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               4 (alpha)
+
+  67            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               6 ('b\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               5 (beta)
+
+  68            LOAD_GLOBAL              2 (re)
+                LOAD_ATTR                4 (match)
+                PUSH_NULL
+                LOAD_CONST               7 ('rc\\d')
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (vstring, ver_main)
+                LOAD_ATTR               25 (end + NULL|self)
+                CALL                     0
+                LOAD_CONST               5 (None)
+                BINARY_SLICE
+                CALL                     2
+                STORE_FAST               6 (rc)
+
+  69            LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (alpha, beta)
+                LOAD_FAST_BORROW         6 (rc)
+                BUILD_TUPLE              3
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      7 (m)
+                SWAP                     2
+        L7:     BUILD_LIST               0
+                SWAP                     2
+        L8:     FOR_ITER                10 (to L11)
+                STORE_FAST_LOAD_FAST   119 (m, m)
+        L9:     POP_JUMP_IF_NOT_NONE     3 (to L10)
+                NOT_TAKEN
+                JUMP_BACKWARD            8 (to L8)
+       L10:     LOAD_FAST_BORROW         7 (m)
+                LIST_APPEND              2
+                JUMP_BACKWARD           12 (to L8)
+       L11:     END_FOR
+                POP_ITER
+       L12:     STORE_FAST               8 (pre_rel)
+                STORE_FAST               7 (m)
+
+  70            LOAD_FAST_BORROW         8 (pre_rel)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L13)
+                NOT_TAKEN
+
+  71            LOAD_FAST_BORROW         8 (pre_rel)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_ATTR                9 (group + NULL|self)
+                CALL                     0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+                JUMP_FORWARD             7 (to L14)
+
+  73   L13:     LOAD_CONST               8 ('')
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              13 (pre_release)
+
+  75   L14:     LOAD_GLOBAL             29 (bool + NULL)
+                LOAD_GLOBAL              2 (re)
+                LOAD_ATTR               30 (search)
+                PUSH_NULL
+                LOAD_CONST               9 ('.dev')
+                LOAD_FAST_BORROW         1 (vstring)
+                CALL                     2
+                CALL                     1
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              16 (is_devversion)
+                LOAD_CONST               5 (None)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+  61            SWAP                     2
+                STORE_FAST               3 (x)
+                RERAISE                  0
+
+  --   L16:     SWAP                     2
+                POP_TOP
+
+  69            SWAP                     2
+                STORE_FAST               7 (m)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L15 [2]
+  L7 to L9 -> L16 [2]
+  L10 to L12 -> L16 [2]
+
+Disassembly of <code object _compare_version at 0x128dc890, file "numpy\lib\_version.py", line 77>:
+ 77           RESUME                   0
+
+ 79           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (major)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (major)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      131 (to L5)
+              NOT_TAKEN
+
+ 80           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (minor)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                2 (minor)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       68 (to L3)
+              NOT_TAKEN
+
+ 81           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (bugfix)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                4 (bugfix)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L1)
+              NOT_TAKEN
+
+ 82           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 83   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                4 (bugfix)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                4 (bugfix)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+ 84           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 86   L2:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+              NOP
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 87   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (minor)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                2 (minor)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+ 88           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 90   L4:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+              NOP
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 91   L5:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (major)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (major)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L6)
+              NOT_TAKEN
+
+ 92           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+ 94   L6:     LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+
+ 96           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object _compare_pre_release at 0x7987c99837e0, file "numpy\lib\_version.py", line 98>:
+ 98           RESUME                   0
+
+100           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L1)
+              NOT_TAKEN
+
+101           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+102   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_CONST               1 ('final')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              NOT_TAKEN
+
+103           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+104   L2:     LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_CONST               1 ('final')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+              NOT_TAKEN
+
+105           LOAD_CONST               2 (-1)
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+106   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (pre_release)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR                0 (pre_release)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+107           LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+109   L4:     LOAD_CONST               2 (-1)
+              STORE_FAST               2 (vercmp)
+
+111           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object _compare at 0x1291deb0, file "numpy\lib\_version.py", line 113>:
+113           RESUME                   0
+
+114           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_GLOBAL              2 (str)
+              LOAD_GLOBAL              4 (NumpyVersion)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L1)
+              NOT_TAKEN
+
+115           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               0 ('Invalid object to compare with NumpyVersion.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+117   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+              NOT_TAKEN
+
+118           LOAD_GLOBAL              5 (NumpyVersion + NULL)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               1 (other)
+
+120   L2:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                9 (_compare_version + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               2 (vercmp)
+
+121           LOAD_FAST_BORROW         2 (vercmp)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       79 (to L5)
+              NOT_TAKEN
+
+123           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               11 (_compare_pre_release + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              STORE_FAST               2 (vercmp)
+
+124           LOAD_FAST_BORROW         2 (vercmp)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       55 (to L5)
+              NOT_TAKEN
+
+126           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (is_devversion)
+              LOAD_FAST_BORROW         1 (other)
+              LOAD_ATTR               12 (is_devversion)
+              IS_OP                    0 (is)
+              POP_JUMP_IF_FALSE        5 (to L3)
+              NOT_TAKEN
+
+127           LOAD_SMALL_INT           0
+              STORE_FAST               2 (vercmp)
+
+133           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+128   L3:     LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR               12 (is_devversion)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L4)
+              NOT_TAKEN
+
+129           LOAD_CONST               1 (-1)
+              STORE_FAST               2 (vercmp)
+
+133           LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+131   L4:     LOAD_SMALL_INT           1
+              STORE_FAST               2 (vercmp)
+
+133   L5:     LOAD_FAST_BORROW         2 (vercmp)
+              RETURN_VALUE
+
+Disassembly of <code object __lt__ at 0x7987c9553630, file "numpy\lib\_version.py", line 135>:
+135           RESUME                   0
+
+136           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP               2 (<)
+              RETURN_VALUE
+
+Disassembly of <code object __le__ at 0x7987c9553430, file "numpy\lib\_version.py", line 138>:
+138           RESUME                   0
+
+139           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              42 (<=)
+              RETURN_VALUE
+
+Disassembly of <code object __eq__ at 0x7987c9551b30, file "numpy\lib\_version.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object __ne__ at 0x7987c9553330, file "numpy\lib\_version.py", line 144>:
+144           RESUME                   0
+
+145           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+Disassembly of <code object __gt__ at 0x7987c95d5630, file "numpy\lib\_version.py", line 147>:
+147           RESUME                   0
+
+148           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             132 (>)
+              RETURN_VALUE
+
+Disassembly of <code object __ge__ at 0x7987c95d6f30, file "numpy\lib\_version.py", line 150>:
+150           RESUME                   0
+
+151           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_compare + NULL|self)
+              LOAD_FAST_BORROW         1 (other)
+              CALL                     1
+              LOAD_SMALL_INT           0
+              COMPARE_OP             172 (>=)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c95d5430, file "numpy\lib\_version.py", line 153>:
+153           RESUME                   0
+
+154           LOAD_CONST               0 ('NumpyVersion(')
+              LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (vstring)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (')')
+              BUILD_STRING             3
+              RETURN_VALUE

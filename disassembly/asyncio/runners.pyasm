@@ -1,0 +1,1857 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/runners.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\runners.py
+
+# Constants:
+#   0: 'Runner'
+#   1: None
+#   2: ('coroutines',)
+#   3: ('events',)
+#   4: ('exceptions',)
+#   5: ('tasks',)
+#   6: ('constants',)
+#   7: <code object _State at 0x7987c9553530, file "asyncio\runners.py", line 15>
+#   8: '_State'
+#   9: <code object Runner at 0x7987c95811b0, file "asyncio\runners.py", line 21>
+#   10: 'debug'
+#   11: 'loop_factory'
+#   12: <code object run at 0x7987c98fb910, file "asyncio\runners.py", line 169>
+#   13: <code object _cancel_all_tasks at 0x128e74c0, file "asyncio\runners.py", line 207>
+#   14: ('Runner', 'run')
+
+# Names:
+#   0: __all__
+#   1: contextvars
+#   2: enum
+#   3: functools
+#   4: inspect
+#   5: threading
+#   6: signal
+#   7: 
+#   8: coroutines
+#   9: events
+#   10: exceptions
+#   11: tasks
+#   12: constants
+#   13: Enum
+#   14: _State
+#   15: Runner
+#   16: run
+#   17: _cancel_all_tasks
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST              14 (('Runner', 'run'))
+              STORE_NAME               0 (__all__)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (contextvars)
+              STORE_NAME               1 (contextvars)
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (enum)
+              STORE_NAME               2 (enum)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (functools)
+              STORE_NAME               3 (functools)
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (inspect)
+              STORE_NAME               4 (inspect)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (threading)
+              STORE_NAME               5 (threading)
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              6 (signal)
+              STORE_NAME               6 (signal)
+
+  9           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('coroutines',))
+              IMPORT_NAME              7
+              IMPORT_FROM              8 (coroutines)
+              STORE_NAME               8 (coroutines)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('events',))
+              IMPORT_NAME              7
+              IMPORT_FROM              9 (events)
+              STORE_NAME               9 (events)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('exceptions',))
+              IMPORT_NAME              7
+              IMPORT_FROM             10 (exceptions)
+              STORE_NAME              10 (exceptions)
+              POP_TOP
+
+ 12           LOAD_SMALL_INT           1
+              LOAD_CONST               5 (('tasks',))
+              IMPORT_NAME              7
+              IMPORT_FROM             11 (tasks)
+              STORE_NAME              11 (tasks)
+              POP_TOP
+
+ 13           LOAD_SMALL_INT           1
+              LOAD_CONST               6 (('constants',))
+              IMPORT_NAME              7
+              IMPORT_FROM             12 (constants)
+              STORE_NAME              12 (constants)
+              POP_TOP
+
+ 15           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object _State at 0x7987c9553530, file "asyncio\runners.py", line 15>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('_State')
+              LOAD_NAME                2 (enum)
+              LOAD_ATTR               26 (Enum)
+              CALL                     3
+              STORE_NAME              14 (_State)
+
+ 21           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object Runner at 0x7987c95811b0, file "asyncio\runners.py", line 21>)
+              MAKE_FUNCTION
+              LOAD_CONST               0 ('Runner')
+              CALL                     2
+              STORE_NAME              15 (Runner)
+
+169           LOAD_CONST              10 ('debug')
+              LOAD_CONST               1 (None)
+              LOAD_CONST              11 ('loop_factory')
+              LOAD_CONST               1 (None)
+              BUILD_MAP                2
+              LOAD_CONST              12 (<code object run at 0x7987c98fb910, file "asyncio\runners.py", line 169>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              16 (run)
+
+207           LOAD_CONST              13 (<code object _cancel_all_tasks at 0x128e74c0, file "asyncio\runners.py", line 207>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_cancel_all_tasks)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _State at 0x7987c9553530, file "asyncio\runners.py", line 15>:
+ 15           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_State')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          15
+              STORE_NAME               3 (__firstlineno__)
+
+ 16           LOAD_CONST               1 ('created')
+              STORE_NAME               4 (CREATED)
+
+ 17           LOAD_CONST               2 ('initialized')
+              STORE_NAME               5 (INITIALIZED)
+
+ 18           LOAD_CONST               3 ('closed')
+              STORE_NAME               6 (CLOSED)
+              LOAD_CONST               4 (())
+              STORE_NAME               7 (__static_attributes__)
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Runner at 0x7987c95811b0, file "asyncio\runners.py", line 21>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  21           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Runner')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          21
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  22           LOAD_CONST               1 ("A context manager that controls event loop life cycle.\n\nThe context manager always creates a new event loop,\nallows to run async functions inside it,\nand properly finalizes the loop at the context manager exit.\n\nIf debug is True, the event loop will be run in debug mode.\nIf loop_factory is passed, it is used for new event loop creation.\n\nasyncio.run(main(), debug=True)\n\nis a shortcut for\n\nwith asyncio.Runner(debug=True) as runner:\n    runner.run(main())\n\nThe run() method can be called multiple times within the runner's context.\n\nThis can be useful for interactive console (e.g. IPython),\nunittest runners, console tools, -- everywhere when async code\nis called from existing sync framework and where the preferred single\nasyncio.run() call doesn't work.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  49           LOAD_CONST               2 ('debug')
+               LOAD_CONST               3 (None)
+               LOAD_CONST               4 ('loop_factory')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               LOAD_CONST               5 (<code object __init__ at 0x7987c9594ea0, file "asyncio\runners.py", line 49>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               5 (__init__)
+
+  58           LOAD_CONST               6 (<code object __enter__ at 0x7987c9553630, file "asyncio\runners.py", line 58>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__enter__)
+
+  62           LOAD_CONST               7 (<code object __exit__ at 0x7987c9551b30, file "asyncio\runners.py", line 62>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__exit__)
+
+  65           LOAD_CONST               8 (<code object close at 0x128edaf0, file "asyncio\runners.py", line 65>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (close)
+
+  82           LOAD_CONST               9 (<code object get_loop at 0x7987c942d8a0, file "asyncio\runners.py", line 82>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (get_loop)
+
+  87           LOAD_CONST              10 ('context')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                1
+               LOAD_CONST              11 (<code object run at 0x12913b80, file "asyncio\runners.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              10 (run)
+
+ 140           LOAD_CONST              12 (<code object _lazy_init at 0x128ee880, file "asyncio\runners.py", line 140>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_lazy_init)
+
+ 159           LOAD_CONST              13 (<code object _on_sigint at 0x7987c98db2f0, file "asyncio\runners.py", line 159>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_on_sigint)
+               LOAD_CONST              14 (('_context', '_debug', '_interrupt_count', '_loop', '_loop_factory', '_set_event_loop', '_state'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9594ea0, file "asyncio\runners.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              0 (_State)
+              LOAD_ATTR                2 (CREATED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_state)
+
+ 51           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (debug, self)
+              STORE_ATTR               3 (_debug)
+
+ 52           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (loop_factory, self)
+              STORE_ATTR               4 (_loop_factory)
+
+ 53           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_loop)
+
+ 54           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_context)
+
+ 55           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_interrupt_count)
+
+ 56           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_set_event_loop)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x7987c9553630, file "asyncio\runners.py", line 58>:
+ 58           RESUME                   0
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_lazy_init + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x7987c9551b30, file "asyncio\runners.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object close at 0x128edaf0, file "asyncio\runners.py", line 65>:
+  65           RESUME                   0
+
+  67           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (INITIALIZED)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+  68           LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  69   L1:     NOP
+
+  70   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (_loop)
+               STORE_FAST               1 (loop)
+
+  71           LOAD_GLOBAL              9 (_cancel_all_tasks + NULL)
+               LOAD_FAST_BORROW         1 (loop)
+               CALL                     1
+               POP_TOP
+
+  72           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               11 (run_until_complete + NULL|self)
+               LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               13 (shutdown_asyncgens + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+  73           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               11 (run_until_complete + NULL|self)
+
+  74           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               15 (shutdown_default_executor + NULL|self)
+               LOAD_GLOBAL             16 (constants)
+               LOAD_ATTR               18 (THREAD_JOIN_TIMEOUT)
+               CALL                     1
+
+  73           CALL                     1
+               POP_TOP
+
+  76   L3:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               20 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L4)
+               NOT_TAKEN
+
+  77           LOAD_GLOBAL             22 (events)
+               LOAD_ATTR               24 (set_event_loop)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+
+  78   L4:     LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               27 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  79           LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (_loop)
+
+  80           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               28 (CLOSED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+  76           LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L6)
+               NOT_TAKEN
+
+  77           LOAD_GLOBAL             22 (events)
+               LOAD_ATTR               24 (set_event_loop)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+
+  78   L6:     LOAD_FAST_CHECK          1 (loop)
+               LOAD_ATTR               27 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  79           LOAD_CONST               1 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               3 (_loop)
+
+  80           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               28 (CLOSED)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (_state)
+               RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object get_loop at 0x7987c942d8a0, file "asyncio\runners.py", line 82>:
+ 82           RESUME                   0
+
+ 84           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_lazy_init + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_loop)
+              RETURN_VALUE
+
+Disassembly of <code object run at 0x12913b80, file "asyncio\runners.py", line 87>:
+  87            RESUME                   0
+
+  89            LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (_get_running_loop)
+                PUSH_NULL
+                CALL                     0
+                POP_JUMP_IF_NONE        12 (to L1)
+                NOT_TAKEN
+
+  91            LOAD_GLOBAL              5 (RuntimeError + NULL)
+
+  92            LOAD_CONST               2 ('Runner.run() cannot be called from a running event loop')
+
+  91            CALL                     1
+                RAISE_VARARGS            1
+
+  94    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_lazy_init + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  96            LOAD_GLOBAL              8 (coroutines)
+                LOAD_ATTR               10 (iscoroutine)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        52 (to L3)
+                NOT_TAKEN
+
+  97            LOAD_GLOBAL             12 (inspect)
+                LOAD_ATTR               14 (isawaitable)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L2)
+                NOT_TAKEN
+
+  98            LOAD_CONST               3 (<code object _wrap_awaitable at 0x7987c9553330, file "asyncio\runners.py", line 98>)
+                MAKE_FUNCTION
+                STORE_FAST               3 (_wrap_awaitable)
+
+ 101            LOAD_FAST_BORROW         3 (_wrap_awaitable)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                STORE_FAST               1 (coro)
+                JUMP_FORWARD            11 (to L3)
+
+ 103    L2:     LOAD_GLOBAL             17 (TypeError + NULL)
+                LOAD_CONST               4 ('An asyncio.Future, a coroutine or an awaitable is required')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 106    L3:     LOAD_FAST_BORROW         2 (context)
+                POP_JUMP_IF_NOT_NONE    13 (to L4)
+                NOT_TAKEN
+
+ 107            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               18 (_context)
+                STORE_FAST               2 (context)
+
+ 109    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (_loop)
+                LOAD_ATTR               23 (create_task + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (coro, context)
+                LOAD_CONST               5 (('context',))
+                CALL_KW                  2
+                STORE_FAST               4 (task)
+
+ 111            LOAD_GLOBAL             24 (threading)
+                LOAD_ATTR               26 (current_thread)
+                PUSH_NULL
+                CALL                     0
+                LOAD_GLOBAL             24 (threading)
+                LOAD_ATTR               28 (main_thread)
+                PUSH_NULL
+                CALL                     0
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE      128 (to L7)
+                NOT_TAKEN
+
+ 112            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       74 (to L7)
+                NOT_TAKEN
+
+ 114            LOAD_GLOBAL             38 (functools)
+                LOAD_ATTR               40 (partial)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (_on_sigint)
+                LOAD_FAST_BORROW         4 (task)
+                LOAD_CONST               6 (('main_task',))
+                CALL_KW                  2
+                STORE_FAST               5 (sigint_handler)
+
+ 115            NOP
+
+ 116    L5:     LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_FAST_BORROW         5 (sigint_handler)
+                CALL                     2
+                POP_TOP
+        L6:     JUMP_FORWARD             2 (to L8)
+
+ 123    L7:     LOAD_CONST               1 (None)
+                STORE_FAST               5 (sigint_handler)
+
+ 125    L8:     LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              23 (_interrupt_count)
+
+ 126            NOP
+
+ 127    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (_loop)
+                LOAD_ATTR               49 (run_until_complete + NULL|self)
+                LOAD_FAST_BORROW         4 (task)
+                CALL                     1
+
+ 135   L10:     LOAD_FAST_BORROW         5 (sigint_handler)
+                POP_JUMP_IF_NONE        94 (to L12)
+                NOT_TAKEN
+
+ 136            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_FAST_BORROW         5 (sigint_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       53 (to L11)
+                NOT_TAKEN
+
+ 138            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 136   L11:     RETURN_VALUE
+
+ 135   L12:     RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 117            LOAD_GLOBAL             44 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L15)
+                NOT_TAKEN
+                POP_TOP
+
+ 121            LOAD_CONST               1 (None)
+                STORE_FAST               5 (sigint_handler)
+       L14:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 147 (to L8)
+
+ 117   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L17:     PUSH_EXC_INFO
+
+ 128            LOAD_GLOBAL             50 (exceptions)
+                LOAD_ATTR               52 (CancelledError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       59 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 129            LOAD_FAST                0 (self)
+                LOAD_ATTR               46 (_interrupt_count)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       40 (to L18)
+                NOT_TAKEN
+
+ 130            LOAD_GLOBAL             55 (getattr + NULL)
+                LOAD_FAST                4 (task)
+                LOAD_CONST               7 ('uncancel')
+                LOAD_CONST               1 (None)
+                CALL                     3
+                STORE_FAST               6 (uncancel)
+
+ 131            LOAD_FAST                6 (uncancel)
+                POP_JUMP_IF_NONE        23 (to L18)
+                NOT_TAKEN
+                LOAD_FAST                6 (uncancel)
+                PUSH_NULL
+                CALL                     0
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L18)
+                NOT_TAKEN
+
+ 132            LOAD_GLOBAL             57 (KeyboardInterrupt + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 133   L18:     RAISE_VARARGS            0
+
+ 128   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 135            LOAD_FAST                5 (sigint_handler)
+                POP_JUMP_IF_NONE        94 (to L23)
+                NOT_TAKEN
+
+ 136            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_FAST                5 (sigint_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       53 (to L22)
+                NOT_TAKEN
+
+ 138            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                CALL                     2
+                POP_TOP
+                RERAISE                  0
+
+ 136   L22:     RERAISE                  0
+
+ 135   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L13 [0]
+  L9 to L10 -> L17 [0]
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+  L17 to L20 -> L20 [1] lasti
+  L20 to L21 -> L21 [0]
+  L21 to L24 -> L24 [1] lasti
+
+Disassembly of <code object _wrap_awaitable at 0x7987c9553330, file "asyncio\runners.py", line 98>:
+  98           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  99           LOAD_FAST_BORROW         0 (awaitable)
+               GET_AWAITABLE            0
+               LOAD_CONST               0 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object _lazy_init at 0x128ee880, file "asyncio\runners.py", line 140>:
+ 140           RESUME                   0
+
+ 141           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (CLOSED)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+ 142           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               0 ('Runner is closed')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 143   L1:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                8 (INITIALIZED)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 144           LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 145   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               10 (_loop_factory)
+               POP_JUMP_IF_NOT_NONE    85 (to L4)
+               NOT_TAKEN
+
+ 146           LOAD_GLOBAL             12 (events)
+               LOAD_ATTR               14 (new_event_loop)
+               PUSH_NULL
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_loop)
+
+ 147           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               18 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        40 (to L3)
+               NOT_TAKEN
+
+ 150           LOAD_GLOBAL             12 (events)
+               LOAD_ATTR               20 (set_event_loop)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               16 (_loop)
+               CALL                     1
+               POP_TOP
+
+ 151           LOAD_CONST               2 (True)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (_set_event_loop)
+
+  --   L3:     JUMP_FORWARD            21 (to L5)
+
+ 153   L4:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               11 (_loop_factory + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_loop)
+
+ 154   L5:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_debug)
+               POP_JUMP_IF_NONE        38 (to L6)
+               NOT_TAKEN
+
+ 155           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               16 (_loop)
+               LOAD_ATTR               25 (set_debug + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_debug)
+               CALL                     1
+               POP_TOP
+
+ 156   L6:     LOAD_GLOBAL             26 (contextvars)
+               LOAD_ATTR               28 (copy_context)
+               PUSH_NULL
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              15 (_context)
+
+ 157           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                8 (INITIALIZED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _on_sigint at 0x7987c98db2f0, file "asyncio\runners.py", line 159>:
+159           RESUME                   0
+
+160           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (_interrupt_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (_interrupt_count)
+
+161           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_interrupt_count)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       69 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         3 (main_task)
+              LOAD_ATTR                3 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        47 (to L1)
+              NOT_TAKEN
+
+162           LOAD_FAST_BORROW         3 (main_task)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_loop)
+              LOAD_ATTR                9 (call_soon_threadsafe + NULL|self)
+              LOAD_CONST               1 (<code object <lambda> at 0x7987c958edb0, file "asyncio\runners.py", line 164>)
+              MAKE_FUNCTION
+              CALL                     1
+              POP_TOP
+
+165           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+166   L1:     LOAD_GLOBAL             11 (KeyboardInterrupt + NULL)
+              CALL                     0
+              RAISE_VARARGS            1
+
+Disassembly of <code object <lambda> at 0x7987c958edb0, file "asyncio\runners.py", line 164>:
+164           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object run at 0x7987c98fb910, file "asyncio\runners.py", line 169>:
+ 169           RESUME                   0
+
+ 198           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (_get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               POP_JUMP_IF_NONE        12 (to L1)
+               NOT_TAKEN
+
+ 200           LOAD_GLOBAL              5 (RuntimeError + NULL)
+
+ 201           LOAD_CONST               2 ('asyncio.run() cannot be called from a running event loop')
+
+ 200           CALL                     1
+               RAISE_VARARGS            1
+
+ 203   L1:     LOAD_GLOBAL              7 (Runner + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (debug, loop_factory)
+               LOAD_CONST               3 (('debug', 'loop_factory'))
+               CALL_KW                  2
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L2:     STORE_FAST               3 (runner)
+
+ 204           LOAD_FAST_BORROW         3 (runner)
+               LOAD_ATTR                9 (run + NULL|self)
+               LOAD_FAST_BORROW         0 (main)
+               CALL                     1
+
+ 203   L3:     SWAP                     3
+               SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     3
+               POP_TOP
+               RETURN_VALUE
+       L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L5)
+               NOT_TAKEN
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [2] lasti
+  L4 to L6 -> L7 [4] lasti
+
+Disassembly of <code object _cancel_all_tasks at 0x128e74c0, file "asyncio\runners.py", line 207>:
+207           RESUME                   0
+
+208           LOAD_GLOBAL              0 (tasks)
+              LOAD_ATTR                2 (all_tasks)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (loop)
+              CALL                     1
+              STORE_FAST               1 (to_cancel)
+
+209           LOAD_FAST_BORROW         1 (to_cancel)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+210           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+212   L1:     LOAD_FAST_BORROW         1 (to_cancel)
+              GET_ITER
+      L2:     FOR_ITER                19 (to L3)
+              STORE_FAST               2 (task)
+
+213           LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L2)
+
+212   L3:     END_FOR
+              POP_ITER
+
+215           LOAD_FAST_BORROW         0 (loop)
+              LOAD_ATTR                7 (run_until_complete + NULL|self)
+              LOAD_GLOBAL              0 (tasks)
+              LOAD_ATTR                8 (gather)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (to_cancel)
+              LOAD_CONST               1 ('return_exceptions')
+              LOAD_CONST               2 (True)
+              BUILD_MAP                1
+              CALL_FUNCTION_EX
+              CALL                     1
+              POP_TOP
+
+217           LOAD_FAST_BORROW         1 (to_cancel)
+              GET_ITER
+      L4:     FOR_ITER                84 (to L7)
+              STORE_FAST               2 (task)
+
+218           LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               11 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L5)
+              NOT_TAKEN
+
+219           JUMP_BACKWARD           27 (to L4)
+
+220   L5:     LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               13 (exception + NULL|self)
+              CALL                     0
+              POP_JUMP_IF_NOT_NONE     3 (to L6)
+              NOT_TAKEN
+              JUMP_BACKWARD           47 (to L4)
+
+221   L6:     LOAD_FAST_BORROW         0 (loop)
+              LOAD_ATTR               15 (call_exception_handler + NULL|self)
+
+222           LOAD_CONST               3 ('message')
+              LOAD_CONST               4 ('unhandled exception during asyncio.run() shutdown')
+
+223           LOAD_CONST               5 ('exception')
+              LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               13 (exception + NULL|self)
+              CALL                     0
+
+224           LOAD_CONST               6 ('task')
+              LOAD_FAST_BORROW         2 (task)
+
+221           BUILD_MAP                3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           86 (to L4)
+
+217   L7:     END_FOR
+              POP_ITER
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = _State (file: asyncio\runners.py) ---
+
+ 15           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_State')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          15
+              STORE_NAME               3 (__firstlineno__)
+
+ 16           LOAD_CONST               1 ('created')
+              STORE_NAME               4 (CREATED)
+
+ 17           LOAD_CONST               2 ('initialized')
+              STORE_NAME               5 (INITIALIZED)
+
+ 18           LOAD_CONST               3 ('closed')
+              STORE_NAME               6 (CLOSED)
+              LOAD_CONST               4 (())
+              STORE_NAME               7 (__static_attributes__)
+              LOAD_CONST               5 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = Runner (file: asyncio\runners.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  21           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Runner')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          21
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  22           LOAD_CONST               1 ("A context manager that controls event loop life cycle.\n\nThe context manager always creates a new event loop,\nallows to run async functions inside it,\nand properly finalizes the loop at the context manager exit.\n\nIf debug is True, the event loop will be run in debug mode.\nIf loop_factory is passed, it is used for new event loop creation.\n\nasyncio.run(main(), debug=True)\n\nis a shortcut for\n\nwith asyncio.Runner(debug=True) as runner:\n    runner.run(main())\n\nThe run() method can be called multiple times within the runner's context.\n\nThis can be useful for interactive console (e.g. IPython),\nunittest runners, console tools, -- everywhere when async code\nis called from existing sync framework and where the preferred single\nasyncio.run() call doesn't work.\n\n")
+               STORE_NAME               4 (__doc__)
+
+  49           LOAD_CONST               2 ('debug')
+               LOAD_CONST               3 (None)
+               LOAD_CONST               4 ('loop_factory')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                2
+               LOAD_CONST               5 (<code object __init__ at 0x7987c9594ea0, file "asyncio\runners.py", line 49>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               5 (__init__)
+
+  58           LOAD_CONST               6 (<code object __enter__ at 0x7987c9553630, file "asyncio\runners.py", line 58>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__enter__)
+
+  62           LOAD_CONST               7 (<code object __exit__ at 0x7987c9551b30, file "asyncio\runners.py", line 62>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__exit__)
+
+  65           LOAD_CONST               8 (<code object close at 0x128edaf0, file "asyncio\runners.py", line 65>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (close)
+
+  82           LOAD_CONST               9 (<code object get_loop at 0x7987c942d8a0, file "asyncio\runners.py", line 82>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (get_loop)
+
+  87           LOAD_CONST              10 ('context')
+               LOAD_CONST               3 (None)
+               BUILD_MAP                1
+               LOAD_CONST              11 (<code object run at 0x12913b80, file "asyncio\runners.py", line 87>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              10 (run)
+
+ 140           LOAD_CONST              12 (<code object _lazy_init at 0x128ee880, file "asyncio\runners.py", line 140>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (_lazy_init)
+
+ 159           LOAD_CONST              13 (<code object _on_sigint at 0x7987c98db2f0, file "asyncio\runners.py", line 159>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (_on_sigint)
+               LOAD_CONST              14 (('_context', '_debug', '_interrupt_count', '_loop', '_loop_factory', '_set_event_loop', '_state'))
+               STORE_NAME              13 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              14 (__classdictcell__)
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7987c9594ea0, file "asyncio\runners.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              0 (_State)
+              LOAD_ATTR                2 (CREATED)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               2 (_state)
+
+ 51           LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (debug, self)
+              STORE_ATTR               3 (_debug)
+
+ 52           LOAD_FAST_BORROW_LOAD_FAST_BORROW 32 (loop_factory, self)
+              STORE_ATTR               4 (_loop_factory)
+
+ 53           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               5 (_loop)
+
+ 54           LOAD_CONST               0 (None)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               6 (_context)
+
+ 55           LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               7 (_interrupt_count)
+
+ 56           LOAD_CONST               1 (False)
+              LOAD_FAST_BORROW         0 (self)
+              STORE_ATTR               8 (_set_event_loop)
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x7987c9553630, file "asyncio\runners.py", line 58>:
+ 58           RESUME                   0
+
+ 59           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_lazy_init + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 60           LOAD_FAST_BORROW         0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x7987c9551b30, file "asyncio\runners.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object close at 0x128edaf0, file "asyncio\runners.py", line 65>:
+  65           RESUME                   0
+
+  67           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (INITIALIZED)
+               IS_OP                    1 (is not)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               NOT_TAKEN
+
+  68           LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  69   L1:     NOP
+
+  70   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                6 (_loop)
+               STORE_FAST               1 (loop)
+
+  71           LOAD_GLOBAL              9 (_cancel_all_tasks + NULL)
+               LOAD_FAST_BORROW         1 (loop)
+               CALL                     1
+               POP_TOP
+
+  72           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               11 (run_until_complete + NULL|self)
+               LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               13 (shutdown_asyncgens + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+  73           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               11 (run_until_complete + NULL|self)
+
+  74           LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               15 (shutdown_default_executor + NULL|self)
+               LOAD_GLOBAL             16 (constants)
+               LOAD_ATTR               18 (THREAD_JOIN_TIMEOUT)
+               CALL                     1
+
+  73           CALL                     1
+               POP_TOP
+
+  76   L3:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               20 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L4)
+               NOT_TAKEN
+
+  77           LOAD_GLOBAL             22 (events)
+               LOAD_ATTR               24 (set_event_loop)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+
+  78   L4:     LOAD_FAST_BORROW         1 (loop)
+               LOAD_ATTR               27 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  79           LOAD_CONST               1 (None)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               3 (_loop)
+
+  80           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               28 (CLOSED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+  76           LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L6)
+               NOT_TAKEN
+
+  77           LOAD_GLOBAL             22 (events)
+               LOAD_ATTR               24 (set_event_loop)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+
+  78   L6:     LOAD_FAST_CHECK          1 (loop)
+               LOAD_ATTR               27 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  79           LOAD_CONST               1 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               3 (_loop)
+
+  80           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR               28 (CLOSED)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (_state)
+               RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object get_loop at 0x7987c942d8a0, file "asyncio\runners.py", line 82>:
+ 82           RESUME                   0
+
+ 84           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                1 (_lazy_init + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 85           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                2 (_loop)
+              RETURN_VALUE
+
+Disassembly of <code object run at 0x12913b80, file "asyncio\runners.py", line 87>:
+  87            RESUME                   0
+
+  89            LOAD_GLOBAL              0 (events)
+                LOAD_ATTR                2 (_get_running_loop)
+                PUSH_NULL
+                CALL                     0
+                POP_JUMP_IF_NONE        12 (to L1)
+                NOT_TAKEN
+
+  91            LOAD_GLOBAL              5 (RuntimeError + NULL)
+
+  92            LOAD_CONST               2 ('Runner.run() cannot be called from a running event loop')
+
+  91            CALL                     1
+                RAISE_VARARGS            1
+
+  94    L1:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR                7 (_lazy_init + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  96            LOAD_GLOBAL              8 (coroutines)
+                LOAD_ATTR               10 (iscoroutine)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        52 (to L3)
+                NOT_TAKEN
+
+  97            LOAD_GLOBAL             12 (inspect)
+                LOAD_ATTR               14 (isawaitable)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L2)
+                NOT_TAKEN
+
+  98            LOAD_CONST               3 (<code object _wrap_awaitable at 0x7987c9553330, file "asyncio\runners.py", line 98>)
+                MAKE_FUNCTION
+                STORE_FAST               3 (_wrap_awaitable)
+
+ 101            LOAD_FAST_BORROW         3 (_wrap_awaitable)
+                PUSH_NULL
+                LOAD_FAST_BORROW         1 (coro)
+                CALL                     1
+                STORE_FAST               1 (coro)
+                JUMP_FORWARD            11 (to L3)
+
+ 103    L2:     LOAD_GLOBAL             17 (TypeError + NULL)
+                LOAD_CONST               4 ('An asyncio.Future, a coroutine or an awaitable is required')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 106    L3:     LOAD_FAST_BORROW         2 (context)
+                POP_JUMP_IF_NOT_NONE    13 (to L4)
+                NOT_TAKEN
+
+ 107            LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               18 (_context)
+                STORE_FAST               2 (context)
+
+ 109    L4:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (_loop)
+                LOAD_ATTR               23 (create_task + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (coro, context)
+                LOAD_CONST               5 (('context',))
+                CALL_KW                  2
+                STORE_FAST               4 (task)
+
+ 111            LOAD_GLOBAL             24 (threading)
+                LOAD_ATTR               26 (current_thread)
+                PUSH_NULL
+                CALL                     0
+                LOAD_GLOBAL             24 (threading)
+                LOAD_ATTR               28 (main_thread)
+                PUSH_NULL
+                CALL                     0
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE      128 (to L7)
+                NOT_TAKEN
+
+ 112            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       74 (to L7)
+                NOT_TAKEN
+
+ 114            LOAD_GLOBAL             38 (functools)
+                LOAD_ATTR               40 (partial)
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               42 (_on_sigint)
+                LOAD_FAST_BORROW         4 (task)
+                LOAD_CONST               6 (('main_task',))
+                CALL_KW                  2
+                STORE_FAST               5 (sigint_handler)
+
+ 115            NOP
+
+ 116    L5:     LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_FAST_BORROW         5 (sigint_handler)
+                CALL                     2
+                POP_TOP
+        L6:     JUMP_FORWARD             2 (to L8)
+
+ 123    L7:     LOAD_CONST               1 (None)
+                STORE_FAST               5 (sigint_handler)
+
+ 125    L8:     LOAD_SMALL_INT           0
+                LOAD_FAST_BORROW         0 (self)
+                STORE_ATTR              23 (_interrupt_count)
+
+ 126            NOP
+
+ 127    L9:     LOAD_FAST_BORROW         0 (self)
+                LOAD_ATTR               20 (_loop)
+                LOAD_ATTR               49 (run_until_complete + NULL|self)
+                LOAD_FAST_BORROW         4 (task)
+                CALL                     1
+
+ 135   L10:     LOAD_FAST_BORROW         5 (sigint_handler)
+                POP_JUMP_IF_NONE        94 (to L12)
+                NOT_TAKEN
+
+ 136            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_FAST_BORROW         5 (sigint_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       53 (to L11)
+                NOT_TAKEN
+
+ 138            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 136   L11:     RETURN_VALUE
+
+ 135   L12:     RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 117            LOAD_GLOBAL             44 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L15)
+                NOT_TAKEN
+                POP_TOP
+
+ 121            LOAD_CONST               1 (None)
+                STORE_FAST               5 (sigint_handler)
+       L14:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 147 (to L8)
+
+ 117   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L17:     PUSH_EXC_INFO
+
+ 128            LOAD_GLOBAL             50 (exceptions)
+                LOAD_ATTR               52 (CancelledError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       59 (to L19)
+                NOT_TAKEN
+                POP_TOP
+
+ 129            LOAD_FAST                0 (self)
+                LOAD_ATTR               46 (_interrupt_count)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       40 (to L18)
+                NOT_TAKEN
+
+ 130            LOAD_GLOBAL             55 (getattr + NULL)
+                LOAD_FAST                4 (task)
+                LOAD_CONST               7 ('uncancel')
+                LOAD_CONST               1 (None)
+                CALL                     3
+                STORE_FAST               6 (uncancel)
+
+ 131            LOAD_FAST                6 (uncancel)
+                POP_JUMP_IF_NONE        23 (to L18)
+                NOT_TAKEN
+                LOAD_FAST                6 (uncancel)
+                PUSH_NULL
+                CALL                     0
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L18)
+                NOT_TAKEN
+
+ 132            LOAD_GLOBAL             57 (KeyboardInterrupt + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 133   L18:     RAISE_VARARGS            0
+
+ 128   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 135            LOAD_FAST                5 (sigint_handler)
+                POP_JUMP_IF_NONE        94 (to L23)
+                NOT_TAKEN
+
+ 136            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               32 (getsignal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                CALL                     1
+                LOAD_FAST                5 (sigint_handler)
+                IS_OP                    0 (is)
+                POP_JUMP_IF_FALSE       53 (to L22)
+                NOT_TAKEN
+
+ 138            LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               30 (signal)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               34 (SIGINT)
+                LOAD_GLOBAL             30 (signal)
+                LOAD_ATTR               36 (default_int_handler)
+                CALL                     2
+                POP_TOP
+                RERAISE                  0
+
+ 136   L22:     RERAISE                  0
+
+ 135   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L13 [0]
+  L9 to L10 -> L17 [0]
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+  L17 to L20 -> L20 [1] lasti
+  L20 to L21 -> L21 [0]
+  L21 to L24 -> L24 [1] lasti
+
+Disassembly of <code object _wrap_awaitable at 0x7987c9553330, file "asyncio\runners.py", line 98>:
+  98           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  99           LOAD_FAST_BORROW         0 (awaitable)
+               GET_AWAITABLE            0
+               LOAD_CONST               0 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   3
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               RETURN_VALUE
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 4 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object _lazy_init at 0x128ee880, file "asyncio\runners.py", line 140>:
+ 140           RESUME                   0
+
+ 141           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                4 (CLOSED)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE       12 (to L1)
+               NOT_TAKEN
+
+ 142           LOAD_GLOBAL              7 (RuntimeError + NULL)
+               LOAD_CONST               0 ('Runner is closed')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 143   L1:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR                0 (_state)
+               LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                8 (INITIALIZED)
+               IS_OP                    0 (is)
+               POP_JUMP_IF_FALSE        3 (to L2)
+               NOT_TAKEN
+
+ 144           LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 145   L2:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               10 (_loop_factory)
+               POP_JUMP_IF_NOT_NONE    85 (to L4)
+               NOT_TAKEN
+
+ 146           LOAD_GLOBAL             12 (events)
+               LOAD_ATTR               14 (new_event_loop)
+               PUSH_NULL
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_loop)
+
+ 147           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               18 (_set_event_loop)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        40 (to L3)
+               NOT_TAKEN
+
+ 150           LOAD_GLOBAL             12 (events)
+               LOAD_ATTR               20 (set_event_loop)
+               PUSH_NULL
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               16 (_loop)
+               CALL                     1
+               POP_TOP
+
+ 151           LOAD_CONST               2 (True)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               9 (_set_event_loop)
+
+  --   L3:     JUMP_FORWARD            21 (to L5)
+
+ 153   L4:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               11 (_loop_factory + NULL|self)
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               8 (_loop)
+
+ 154   L5:     LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_debug)
+               POP_JUMP_IF_NONE        38 (to L6)
+               NOT_TAKEN
+
+ 155           LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               16 (_loop)
+               LOAD_ATTR               25 (set_debug + NULL|self)
+               LOAD_FAST_BORROW         0 (self)
+               LOAD_ATTR               22 (_debug)
+               CALL                     1
+               POP_TOP
+
+ 156   L6:     LOAD_GLOBAL             26 (contextvars)
+               LOAD_ATTR               28 (copy_context)
+               PUSH_NULL
+               CALL                     0
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR              15 (_context)
+
+ 157           LOAD_GLOBAL              2 (_State)
+               LOAD_ATTR                8 (INITIALIZED)
+               LOAD_FAST_BORROW         0 (self)
+               STORE_ATTR               0 (_state)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+Disassembly of <code object _on_sigint at 0x7987c98db2f0, file "asyncio\runners.py", line 159>:
+159           RESUME                   0
+
+160           LOAD_FAST_BORROW         0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (_interrupt_count)
+              LOAD_SMALL_INT           1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (_interrupt_count)
+
+161           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                0 (_interrupt_count)
+              LOAD_SMALL_INT           1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       69 (to L1)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         3 (main_task)
+              LOAD_ATTR                3 (done + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        47 (to L1)
+              NOT_TAKEN
+
+162           LOAD_FAST_BORROW         3 (main_task)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+
+164           LOAD_FAST_BORROW         0 (self)
+              LOAD_ATTR                6 (_loop)
+              LOAD_ATTR                9 (call_soon_threadsafe + NULL|self)
+              LOAD_CONST               1 (<code object <lambda> at 0x7987c958edb0, file "asyncio\runners.py", line 164>)
+              MAKE_FUNCTION
+              CALL                     1
+              POP_TOP
+
+165           LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+166   L1:     LOAD_GLOBAL             11 (KeyboardInterrupt + NULL)
+              CALL                     0
+              RAISE_VARARGS            1
+
+Disassembly of <code object <lambda> at 0x7987c958edb0, file "asyncio\runners.py", line 164>:
+164           RESUME                   0
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[12] = run (file: asyncio\runners.py) ---
+
+ 169           RESUME                   0
+
+ 198           LOAD_GLOBAL              0 (events)
+               LOAD_ATTR                2 (_get_running_loop)
+               PUSH_NULL
+               CALL                     0
+               POP_JUMP_IF_NONE        12 (to L1)
+               NOT_TAKEN
+
+ 200           LOAD_GLOBAL              5 (RuntimeError + NULL)
+
+ 201           LOAD_CONST               2 ('asyncio.run() cannot be called from a running event loop')
+
+ 200           CALL                     1
+               RAISE_VARARGS            1
+
+ 203   L1:     LOAD_GLOBAL              7 (Runner + NULL)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (debug, loop_factory)
+               LOAD_CONST               3 (('debug', 'loop_factory'))
+               CALL_KW                  2
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+       L2:     STORE_FAST               3 (runner)
+
+ 204           LOAD_FAST_BORROW         3 (runner)
+               LOAD_ATTR                9 (run + NULL|self)
+               LOAD_FAST_BORROW         0 (main)
+               CALL                     1
+
+ 203   L3:     SWAP                     3
+               SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     3
+               POP_TOP
+               RETURN_VALUE
+       L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L5)
+               NOT_TAKEN
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [2] lasti
+  L4 to L6 -> L7 [4] lasti
+
+
+# --- Nested code: const[13] = _cancel_all_tasks (file: asyncio\runners.py) ---
+
+207           RESUME                   0
+
+208           LOAD_GLOBAL              0 (tasks)
+              LOAD_ATTR                2 (all_tasks)
+              PUSH_NULL
+              LOAD_FAST_BORROW         0 (loop)
+              CALL                     1
+              STORE_FAST               1 (to_cancel)
+
+209           LOAD_FAST_BORROW         1 (to_cancel)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+210           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+212   L1:     LOAD_FAST_BORROW         1 (to_cancel)
+              GET_ITER
+      L2:     FOR_ITER                19 (to L3)
+              STORE_FAST               2 (task)
+
+213           LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR                5 (cancel + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L2)
+
+212   L3:     END_FOR
+              POP_ITER
+
+215           LOAD_FAST_BORROW         0 (loop)
+              LOAD_ATTR                7 (run_until_complete + NULL|self)
+              LOAD_GLOBAL              0 (tasks)
+              LOAD_ATTR                8 (gather)
+              PUSH_NULL
+              LOAD_FAST_BORROW         1 (to_cancel)
+              LOAD_CONST               1 ('return_exceptions')
+              LOAD_CONST               2 (True)
+              BUILD_MAP                1
+              CALL_FUNCTION_EX
+              CALL                     1
+              POP_TOP
+
+217           LOAD_FAST_BORROW         1 (to_cancel)
+              GET_ITER
+      L4:     FOR_ITER                84 (to L7)
+              STORE_FAST               2 (task)
+
+218           LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               11 (cancelled + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L5)
+              NOT_TAKEN
+
+219           JUMP_BACKWARD           27 (to L4)
+
+220   L5:     LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               13 (exception + NULL|self)
+              CALL                     0
+              POP_JUMP_IF_NOT_NONE     3 (to L6)
+              NOT_TAKEN
+              JUMP_BACKWARD           47 (to L4)
+
+221   L6:     LOAD_FAST_BORROW         0 (loop)
+              LOAD_ATTR               15 (call_exception_handler + NULL|self)
+
+222           LOAD_CONST               3 ('message')
+              LOAD_CONST               4 ('unhandled exception during asyncio.run() shutdown')
+
+223           LOAD_CONST               5 ('exception')
+              LOAD_FAST_BORROW         2 (task)
+              LOAD_ATTR               13 (exception + NULL|self)
+              CALL                     0
+
+224           LOAD_CONST               6 ('task')
+              LOAD_FAST_BORROW         2 (task)
+
+221           BUILD_MAP                3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           86 (to L4)
+
+217   L7:     END_FOR
+              POP_ITER
+              LOAD_CONST               0 (None)
+              RETURN_VALUE

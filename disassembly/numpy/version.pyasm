@@ -1,0 +1,66 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/version.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\version.py
+
+# Constants:
+#   0: '\nModule to expose more detailed version info for the installed `numpy`\n'
+#   1: '2.3.5'
+#   2: 'c3d60fc8393f3ca3306b8ce8b6453d43737e3d90'
+#   3: 'dev'
+#   4: '+'
+#   5: None
+
+# Names:
+#   0: __doc__
+#   1: version
+#   2: __version__
+#   3: full_version
+#   4: git_revision
+#   5: release
+#   6: split
+#   7: short_version
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  2           LOAD_CONST               0 ('\nModule to expose more detailed version info for the installed `numpy`\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 ('2.3.5')
+              STORE_NAME               1 (version)
+
+  6           LOAD_NAME                1 (version)
+              STORE_NAME               2 (__version__)
+
+  7           LOAD_NAME                1 (version)
+              STORE_NAME               3 (full_version)
+
+  9           LOAD_CONST               2 ('c3d60fc8393f3ca3306b8ce8b6453d43737e3d90')
+              STORE_NAME               4 (git_revision)
+
+ 10           LOAD_CONST               3 ('dev')
+              LOAD_NAME                1 (version)
+              CONTAINS_OP              1 (not in)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_CONST               4 ('+')
+              LOAD_NAME                1 (version)
+              CONTAINS_OP              1 (not in)
+      L1:     STORE_NAME               5 (release)
+
+ 11           LOAD_NAME                1 (version)
+              LOAD_ATTR               13 (split + NULL|self)
+              LOAD_CONST               4 ('+')
+              CALL                     1
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              STORE_NAME               7 (short_version)
+              LOAD_CONST               5 (None)
+              RETURN_VALUE

@@ -1,0 +1,770 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/asyncio/protocols.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:52 2026
+# Code object: <module>
+# File: asyncio\protocols.py
+
+# Constants:
+#   0: 'Abstract Protocol base classes.'
+#   1: 'BaseProtocol'
+#   2: 'Protocol'
+#   3: 'DatagramProtocol'
+#   4: 'SubprocessProtocol'
+#   5: 'BufferedProtocol'
+#   6: <code object BaseProtocol at 0x7987c942d8a0, file "asyncio\protocols.py", line 9>
+#   7: <code object Protocol at 0x7987c942cad0, file "asyncio\protocols.py", line 66>
+#   8: <code object BufferedProtocol at 0x7987c95cf220, file "asyncio\protocols.py", line 109>
+#   9: <code object DatagramProtocol at 0x7987c95cfaa0, file "asyncio\protocols.py", line 162>
+#   10: <code object SubprocessProtocol at 0x7987c95cf330, file "asyncio\protocols.py", line 177>
+#   11: <code object _feed_data_to_buffered_proto at 0x7987c99328e0, file "asyncio\protocols.py", line 200>
+#   12: None
+#   13: ('BaseProtocol', 'Protocol', 'DatagramProtocol', 'SubprocessProtocol', 'BufferedProtocol')
+
+# Names:
+#   0: __doc__
+#   1: __all__
+#   2: BaseProtocol
+#   3: Protocol
+#   4: BufferedProtocol
+#   5: DatagramProtocol
+#   6: SubprocessProtocol
+#   7: _feed_data_to_buffered_proto
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Abstract Protocol base classes.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST              13 (('BaseProtocol', 'Protocol', 'DatagramProtocol', 'SubprocessProtocol', 'BufferedProtocol'))
+              STORE_NAME               1 (__all__)
+
+  9           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object BaseProtocol at 0x7987c942d8a0, file "asyncio\protocols.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('BaseProtocol')
+              CALL                     2
+              STORE_NAME               2 (BaseProtocol)
+
+ 66           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object Protocol at 0x7987c942cad0, file "asyncio\protocols.py", line 66>)
+              MAKE_FUNCTION
+              LOAD_CONST               2 ('Protocol')
+              LOAD_NAME                2 (BaseProtocol)
+              CALL                     3
+              STORE_NAME               3 (Protocol)
+
+109           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object BufferedProtocol at 0x7987c95cf220, file "asyncio\protocols.py", line 109>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('BufferedProtocol')
+              LOAD_NAME                2 (BaseProtocol)
+              CALL                     3
+              STORE_NAME               4 (BufferedProtocol)
+
+162           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object DatagramProtocol at 0x7987c95cfaa0, file "asyncio\protocols.py", line 162>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('DatagramProtocol')
+              LOAD_NAME                2 (BaseProtocol)
+              CALL                     3
+              STORE_NAME               5 (DatagramProtocol)
+
+177           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object SubprocessProtocol at 0x7987c95cf330, file "asyncio\protocols.py", line 177>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('SubprocessProtocol')
+              LOAD_NAME                2 (BaseProtocol)
+              CALL                     3
+              STORE_NAME               6 (SubprocessProtocol)
+
+200           LOAD_CONST              11 (<code object _feed_data_to_buffered_proto at 0x7987c99328e0, file "asyncio\protocols.py", line 200>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_feed_data_to_buffered_proto)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE
+
+Disassembly of <code object BaseProtocol at 0x7987c942d8a0, file "asyncio\protocols.py", line 9>:
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BaseProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 ('Common base class for protocol interfaces.\n\nUsually user implements protocols that derived from BaseProtocol\nlike Protocol or ProcessProtocol.\n\nThe only case when BaseProtocol should be implemented directly is\nwrite-only transport like write pipe\n')
+               STORE_NAME               4 (__doc__)
+
+  19           LOAD_CONST               6 (())
+               STORE_NAME               5 (__slots__)
+
+  21           LOAD_CONST               2 (<code object connection_made at 0x7987c958edb0, file "asyncio\protocols.py", line 21>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (connection_made)
+
+  29           LOAD_CONST               3 (<code object connection_lost at 0x7987c941d1b0, file "asyncio\protocols.py", line 29>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (connection_lost)
+
+  37           LOAD_CONST               4 (<code object pause_writing at 0x7987c941d0d0, file "asyncio\protocols.py", line 37>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (pause_writing)
+
+  59           LOAD_CONST               5 (<code object resume_writing at 0x7987c94d0f10, file "asyncio\protocols.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (resume_writing)
+               LOAD_CONST               6 (())
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object connection_made at 0x7987c958edb0, file "asyncio\protocols.py", line 21>:
+ 21           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object connection_lost at 0x7987c941d1b0, file "asyncio\protocols.py", line 29>:
+ 29           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pause_writing at 0x7987c941d0d0, file "asyncio\protocols.py", line 37>:
+ 37           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object resume_writing at 0x7987c94d0f10, file "asyncio\protocols.py", line 59>:
+ 59           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object Protocol at 0x7987c942cad0, file "asyncio\protocols.py", line 66>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  66           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Protocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          66
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  67           LOAD_CONST               1 ("Interface for stream protocol.\n\nThe user should implement this interface.  They can inherit from\nthis class but don't need to.  The implementations here do\nnothing (they don't raise exceptions).\n\nWhen the user wants to requests a transport, they pass a protocol\nfactory to a utility function (e.g., EventLoop.create_connection()).\n\nWhen the connection is made successfully, connection_made() is\ncalled with a suitable transport object.  Then data_received()\nwill be called 0 or more times with data (bytes) received from the\ntransport; finally, connection_lost() will be called exactly once\nwith either an exception object or None as an argument.\n\nState machine of calls:\n\n  start -> CM [-> DR*] [-> ER?] -> CL -> end\n\n* CM: connection_made()\n* DR: data_received()\n* ER: eof_received()\n* CL: connection_lost()\n")
+               STORE_NAME               4 (__doc__)
+
+  92           LOAD_CONST               4 (())
+               STORE_NAME               5 (__slots__)
+
+  94           LOAD_CONST               2 (<code object data_received at 0x7987c94d2b10, file "asyncio\protocols.py", line 94>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (data_received)
+
+ 100           LOAD_CONST               3 (<code object eof_received at 0x7987c94d0e30, file "asyncio\protocols.py", line 100>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (eof_received)
+               LOAD_CONST               4 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object data_received at 0x7987c94d2b10, file "asyncio\protocols.py", line 94>:
+ 94           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object eof_received at 0x7987c94d0e30, file "asyncio\protocols.py", line 100>:
+100           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object BufferedProtocol at 0x7987c95cf220, file "asyncio\protocols.py", line 109>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 109           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BufferedProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         109
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 110           LOAD_CONST               1 ('Interface for stream protocol with manual buffer control.\n\nEvent methods, such as `create_server` and `create_connection`,\naccept factories that return protocols that implement this interface.\n\nThe idea of BufferedProtocol is that it allows to manually allocate\nand control the receive buffer.  Event loops can then use the buffer\nprovided by the protocol to avoid unnecessary data copies.  This\ncan result in noticeable performance improvement for protocols that\nreceive big amounts of data.  Sophisticated protocols can allocate\nthe buffer only once at creation time.\n\nState machine of calls:\n\n  start -> CM [-> GB [-> BU?]]* [-> ER?] -> CL -> end\n\n* CM: connection_made()\n* GB: get_buffer()\n* BU: buffer_updated()\n* ER: eof_received()\n* CL: connection_lost()\n')
+               STORE_NAME               4 (__doc__)
+
+ 133           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 135           LOAD_CONST               2 (<code object get_buffer at 0x7987c94d3590, file "asyncio\protocols.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (get_buffer)
+
+ 146           LOAD_CONST               3 (<code object buffer_updated at 0x7987c94d0d50, file "asyncio\protocols.py", line 146>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (buffer_updated)
+
+ 153           LOAD_CONST               4 (<code object eof_received at 0x7987c94d1370, file "asyncio\protocols.py", line 153>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (eof_received)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object get_buffer at 0x7987c94d3590, file "asyncio\protocols.py", line 135>:
+135           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object buffer_updated at 0x7987c94d0d50, file "asyncio\protocols.py", line 146>:
+146           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object eof_received at 0x7987c94d1370, file "asyncio\protocols.py", line 153>:
+153           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object DatagramProtocol at 0x7987c95cfaa0, file "asyncio\protocols.py", line 162>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 162           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DatagramProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         162
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 163           LOAD_CONST               1 ('Interface for datagram protocol.')
+               STORE_NAME               4 (__doc__)
+
+ 165           LOAD_CONST               4 (())
+               STORE_NAME               5 (__slots__)
+
+ 167           LOAD_CONST               2 (<code object datagram_received at 0x7987c94d18b0, file "asyncio\protocols.py", line 167>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (datagram_received)
+
+ 170           LOAD_CONST               3 (<code object error_received at 0x7987c94d0b90, file "asyncio\protocols.py", line 170>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (error_received)
+               LOAD_CONST               4 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object datagram_received at 0x7987c94d18b0, file "asyncio\protocols.py", line 167>:
+167           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object error_received at 0x7987c94d0b90, file "asyncio\protocols.py", line 170>:
+170           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object SubprocessProtocol at 0x7987c95cf330, file "asyncio\protocols.py", line 177>:
+  --           MAKE_CELL                0 (__classdict__)
+
+ 177           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         177
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 178           LOAD_CONST               1 ('Interface for protocol for subprocess calls.')
+               STORE_NAME               4 (__doc__)
+
+ 180           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 182           LOAD_CONST               2 (<code object pipe_data_received at 0x7987c94d0ff0, file "asyncio\protocols.py", line 182>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (pipe_data_received)
+
+ 189           LOAD_CONST               3 (<code object pipe_connection_lost at 0x7987c94d09d0, file "asyncio\protocols.py", line 189>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (pipe_connection_lost)
+
+ 196           LOAD_CONST               4 (<code object process_exited at 0x7987c94d1df0, file "asyncio\protocols.py", line 196>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (process_exited)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object pipe_data_received at 0x7987c94d0ff0, file "asyncio\protocols.py", line 182>:
+182           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_connection_lost at 0x7987c94d09d0, file "asyncio\protocols.py", line 189>:
+189           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object process_exited at 0x7987c94d1df0, file "asyncio\protocols.py", line 196>:
+196           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _feed_data_to_buffered_proto at 0x7987c99328e0, file "asyncio\protocols.py", line 200>:
+200           RESUME                   0
+
+201           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         1 (data)
+              CALL                     1
+              STORE_FAST               2 (data_len)
+
+202   L1:     LOAD_FAST_BORROW         2 (data_len)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      119 (to L4)
+              NOT_TAKEN
+
+203           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                3 (get_buffer + NULL|self)
+              LOAD_FAST_BORROW         2 (data_len)
+              CALL                     1
+              STORE_FAST               3 (buf)
+
+204           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         3 (buf)
+              CALL                     1
+              STORE_FAST               4 (buf_len)
+
+205           LOAD_FAST_BORROW         4 (buf_len)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L2)
+              NOT_TAKEN
+
+206           LOAD_GLOBAL              5 (RuntimeError + NULL)
+              LOAD_CONST               0 ('get_buffer() returned an empty buffer')
+              CALL                     1
+              RAISE_VARARGS            1
+
+208   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (buf_len, data_len)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       24 (to L3)
+              NOT_TAKEN
+
+209           LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (data, buf)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (data_len)
+              STORE_SLICE
+
+210           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                7 (buffer_updated + NULL|self)
+              LOAD_FAST_BORROW         2 (data_len)
+              CALL                     1
+              POP_TOP
+
+211           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+213   L3:     LOAD_FAST_BORROW         1 (data)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (buf_len)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         3 (buf)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (buf_len)
+              STORE_SLICE
+
+214           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                7 (buffer_updated + NULL|self)
+              LOAD_FAST_BORROW         4 (buf_len)
+              CALL                     1
+              POP_TOP
+
+215           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (data, buf_len)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (data)
+
+216           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         1 (data)
+              CALL                     1
+              STORE_FAST               2 (data_len)
+              JUMP_BACKWARD          126 (to L1)
+
+202   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[6] = BaseProtocol (file: asyncio\protocols.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+   9           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BaseProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT           9
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  10           LOAD_CONST               1 ('Common base class for protocol interfaces.\n\nUsually user implements protocols that derived from BaseProtocol\nlike Protocol or ProcessProtocol.\n\nThe only case when BaseProtocol should be implemented directly is\nwrite-only transport like write pipe\n')
+               STORE_NAME               4 (__doc__)
+
+  19           LOAD_CONST               6 (())
+               STORE_NAME               5 (__slots__)
+
+  21           LOAD_CONST               2 (<code object connection_made at 0x7987c958edb0, file "asyncio\protocols.py", line 21>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (connection_made)
+
+  29           LOAD_CONST               3 (<code object connection_lost at 0x7987c941d1b0, file "asyncio\protocols.py", line 29>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (connection_lost)
+
+  37           LOAD_CONST               4 (<code object pause_writing at 0x7987c941d0d0, file "asyncio\protocols.py", line 37>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (pause_writing)
+
+  59           LOAD_CONST               5 (<code object resume_writing at 0x7987c94d0f10, file "asyncio\protocols.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (resume_writing)
+               LOAD_CONST               6 (())
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              11 (__classdictcell__)
+               LOAD_CONST               7 (None)
+               RETURN_VALUE
+
+Disassembly of <code object connection_made at 0x7987c958edb0, file "asyncio\protocols.py", line 21>:
+ 21           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object connection_lost at 0x7987c941d1b0, file "asyncio\protocols.py", line 29>:
+ 29           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pause_writing at 0x7987c941d0d0, file "asyncio\protocols.py", line 37>:
+ 37           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object resume_writing at 0x7987c94d0f10, file "asyncio\protocols.py", line 59>:
+ 59           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[7] = Protocol (file: asyncio\protocols.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  66           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Protocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          66
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  67           LOAD_CONST               1 ("Interface for stream protocol.\n\nThe user should implement this interface.  They can inherit from\nthis class but don't need to.  The implementations here do\nnothing (they don't raise exceptions).\n\nWhen the user wants to requests a transport, they pass a protocol\nfactory to a utility function (e.g., EventLoop.create_connection()).\n\nWhen the connection is made successfully, connection_made() is\ncalled with a suitable transport object.  Then data_received()\nwill be called 0 or more times with data (bytes) received from the\ntransport; finally, connection_lost() will be called exactly once\nwith either an exception object or None as an argument.\n\nState machine of calls:\n\n  start -> CM [-> DR*] [-> ER?] -> CL -> end\n\n* CM: connection_made()\n* DR: data_received()\n* ER: eof_received()\n* CL: connection_lost()\n")
+               STORE_NAME               4 (__doc__)
+
+  92           LOAD_CONST               4 (())
+               STORE_NAME               5 (__slots__)
+
+  94           LOAD_CONST               2 (<code object data_received at 0x7987c94d2b10, file "asyncio\protocols.py", line 94>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (data_received)
+
+ 100           LOAD_CONST               3 (<code object eof_received at 0x7987c94d0e30, file "asyncio\protocols.py", line 100>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (eof_received)
+               LOAD_CONST               4 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object data_received at 0x7987c94d2b10, file "asyncio\protocols.py", line 94>:
+ 94           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object eof_received at 0x7987c94d0e30, file "asyncio\protocols.py", line 100>:
+100           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[8] = BufferedProtocol (file: asyncio\protocols.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 109           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('BufferedProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         109
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 110           LOAD_CONST               1 ('Interface for stream protocol with manual buffer control.\n\nEvent methods, such as `create_server` and `create_connection`,\naccept factories that return protocols that implement this interface.\n\nThe idea of BufferedProtocol is that it allows to manually allocate\nand control the receive buffer.  Event loops can then use the buffer\nprovided by the protocol to avoid unnecessary data copies.  This\ncan result in noticeable performance improvement for protocols that\nreceive big amounts of data.  Sophisticated protocols can allocate\nthe buffer only once at creation time.\n\nState machine of calls:\n\n  start -> CM [-> GB [-> BU?]]* [-> ER?] -> CL -> end\n\n* CM: connection_made()\n* GB: get_buffer()\n* BU: buffer_updated()\n* ER: eof_received()\n* CL: connection_lost()\n')
+               STORE_NAME               4 (__doc__)
+
+ 133           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 135           LOAD_CONST               2 (<code object get_buffer at 0x7987c94d3590, file "asyncio\protocols.py", line 135>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (get_buffer)
+
+ 146           LOAD_CONST               3 (<code object buffer_updated at 0x7987c94d0d50, file "asyncio\protocols.py", line 146>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (buffer_updated)
+
+ 153           LOAD_CONST               4 (<code object eof_received at 0x7987c94d1370, file "asyncio\protocols.py", line 153>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (eof_received)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object get_buffer at 0x7987c94d3590, file "asyncio\protocols.py", line 135>:
+135           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object buffer_updated at 0x7987c94d0d50, file "asyncio\protocols.py", line 146>:
+146           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object eof_received at 0x7987c94d1370, file "asyncio\protocols.py", line 153>:
+153           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[9] = DatagramProtocol (file: asyncio\protocols.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 162           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DatagramProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         162
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 163           LOAD_CONST               1 ('Interface for datagram protocol.')
+               STORE_NAME               4 (__doc__)
+
+ 165           LOAD_CONST               4 (())
+               STORE_NAME               5 (__slots__)
+
+ 167           LOAD_CONST               2 (<code object datagram_received at 0x7987c94d18b0, file "asyncio\protocols.py", line 167>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (datagram_received)
+
+ 170           LOAD_CONST               3 (<code object error_received at 0x7987c94d0b90, file "asyncio\protocols.py", line 170>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (error_received)
+               LOAD_CONST               4 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_CONST               5 (None)
+               RETURN_VALUE
+
+Disassembly of <code object datagram_received at 0x7987c94d18b0, file "asyncio\protocols.py", line 167>:
+167           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object error_received at 0x7987c94d0b90, file "asyncio\protocols.py", line 170>:
+170           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[10] = SubprocessProtocol (file: asyncio\protocols.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+ 177           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SubprocessProtocol')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT         177
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+ 178           LOAD_CONST               1 ('Interface for protocol for subprocess calls.')
+               STORE_NAME               4 (__doc__)
+
+ 180           LOAD_CONST               5 (())
+               STORE_NAME               5 (__slots__)
+
+ 182           LOAD_CONST               2 (<code object pipe_data_received at 0x7987c94d0ff0, file "asyncio\protocols.py", line 182>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (pipe_data_received)
+
+ 189           LOAD_CONST               3 (<code object pipe_connection_lost at 0x7987c94d09d0, file "asyncio\protocols.py", line 189>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (pipe_connection_lost)
+
+ 196           LOAD_CONST               4 (<code object process_exited at 0x7987c94d1df0, file "asyncio\protocols.py", line 196>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (process_exited)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object pipe_data_received at 0x7987c94d0ff0, file "asyncio\protocols.py", line 182>:
+182           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object pipe_connection_lost at 0x7987c94d09d0, file "asyncio\protocols.py", line 189>:
+189           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object process_exited at 0x7987c94d1df0, file "asyncio\protocols.py", line 196>:
+196           RESUME                   0
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _feed_data_to_buffered_proto (file: asyncio\protocols.py) ---
+
+200           RESUME                   0
+
+201           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         1 (data)
+              CALL                     1
+              STORE_FAST               2 (data_len)
+
+202   L1:     LOAD_FAST_BORROW         2 (data_len)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      119 (to L4)
+              NOT_TAKEN
+
+203           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                3 (get_buffer + NULL|self)
+              LOAD_FAST_BORROW         2 (data_len)
+              CALL                     1
+              STORE_FAST               3 (buf)
+
+204           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         3 (buf)
+              CALL                     1
+              STORE_FAST               4 (buf_len)
+
+205           LOAD_FAST_BORROW         4 (buf_len)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        12 (to L2)
+              NOT_TAKEN
+
+206           LOAD_GLOBAL              5 (RuntimeError + NULL)
+              LOAD_CONST               0 ('get_buffer() returned an empty buffer')
+              CALL                     1
+              RAISE_VARARGS            1
+
+208   L2:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (buf_len, data_len)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       24 (to L3)
+              NOT_TAKEN
+
+209           LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (data, buf)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         2 (data_len)
+              STORE_SLICE
+
+210           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                7 (buffer_updated + NULL|self)
+              LOAD_FAST_BORROW         2 (data_len)
+              CALL                     1
+              POP_TOP
+
+211           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+213   L3:     LOAD_FAST_BORROW         1 (data)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (buf_len)
+              BINARY_SLICE
+              LOAD_FAST_BORROW         3 (buf)
+              LOAD_CONST               1 (None)
+              LOAD_FAST_BORROW         4 (buf_len)
+              STORE_SLICE
+
+214           LOAD_FAST_BORROW         0 (proto)
+              LOAD_ATTR                7 (buffer_updated + NULL|self)
+              LOAD_FAST_BORROW         4 (buf_len)
+              CALL                     1
+              POP_TOP
+
+215           LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (data, buf_len)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (data)
+
+216           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST_BORROW         1 (data)
+              CALL                     1
+              STORE_FAST               2 (data_len)
+              JUMP_BACKWARD          126 (to L1)
+
+202   L4:     LOAD_CONST               1 (None)
+              RETURN_VALUE

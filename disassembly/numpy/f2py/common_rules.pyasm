@@ -1,0 +1,2072 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/f2py/common_rules.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:57 2026
+# Code object: <module>
+# File: numpy\f2py\common_rules.py
+
+# Constants:
+#   0: '\nBuild common block mechanism for f2py2e.\n\nCopyright 1999 -- 2011 Pearu Peterson all rights reserved...'
+#   1: ('__version__',)
+#   2: ('capi_maps', 'func2subr')
+#   3: ('getuseblocks', 'hasbody', 'hascommon', 'hasnote', 'isintent_hide', 'outmess')
+#   4: ('rmbadname',)
+#   5: <code object findcommonblocks at 0x128e7fd0, file "numpy\f2py\common_rules.py", line 20>
+#   6: <code object buildhooks at 0x12921f00, file "numpy\f2py\common_rules.py", line 40>
+#   7: None
+#   8: (1,)
+
+# Names:
+#   0: __doc__
+#   1: 
+#   2: __version__
+#   3: version
+#   4: f2py_version
+#   5: capi_maps
+#   6: func2subr
+#   7: auxfuncs
+#   8: getuseblocks
+#   9: hasbody
+#   10: hascommon
+#   11: hasnote
+#   12: isintent_hide
+#   13: outmess
+#   14: crackfortran
+#   15: rmbadname
+#   16: findcommonblocks
+#   17: buildhooks
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nBuild common block mechanism for f2py2e.\n\nCopyright 1999 -- 2011 Pearu Peterson all rights reserved.\nCopyright 2011 -- present NumPy Developers.\nPermission to use, modify, and distribute this software is given under the\nterms of the NumPy License\n\nNO WARRANTY IS EXPRESSED OR IMPLIED.  USE AT YOUR OWN RISK.\n')
+              STORE_NAME               0 (__doc__)
+
+ 11           LOAD_SMALL_INT           1
+              LOAD_CONST               1 (('__version__',))
+              IMPORT_NAME              1
+              IMPORT_FROM              2 (__version__)
+              STORE_NAME               2 (__version__)
+              POP_TOP
+
+ 13           LOAD_NAME                2 (__version__)
+              LOAD_ATTR                6 (version)
+              STORE_NAME               4 (f2py_version)
+
+ 15           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('capi_maps', 'func2subr'))
+              IMPORT_NAME              1
+              IMPORT_FROM              5 (capi_maps)
+              STORE_NAME               5 (capi_maps)
+              IMPORT_FROM              6 (func2subr)
+              STORE_NAME               6 (func2subr)
+              POP_TOP
+
+ 16           LOAD_SMALL_INT           1
+              LOAD_CONST               3 (('getuseblocks', 'hasbody', 'hascommon', 'hasnote', 'isintent_hide', 'outmess'))
+              IMPORT_NAME              7 (auxfuncs)
+              IMPORT_FROM              8 (getuseblocks)
+              STORE_NAME               8 (getuseblocks)
+              IMPORT_FROM              9 (hasbody)
+              STORE_NAME               9 (hasbody)
+              IMPORT_FROM             10 (hascommon)
+              STORE_NAME              10 (hascommon)
+              IMPORT_FROM             11 (hasnote)
+              STORE_NAME              11 (hasnote)
+              IMPORT_FROM             12 (isintent_hide)
+              STORE_NAME              12 (isintent_hide)
+              IMPORT_FROM             13 (outmess)
+              STORE_NAME              13 (outmess)
+              POP_TOP
+
+ 17           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('rmbadname',))
+              IMPORT_NAME             14 (crackfortran)
+              IMPORT_FROM             15 (rmbadname)
+              STORE_NAME              15 (rmbadname)
+              POP_TOP
+
+ 20           LOAD_CONST               8 ((1,))
+              LOAD_CONST               5 (<code object findcommonblocks at 0x128e7fd0, file "numpy\f2py\common_rules.py", line 20>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (findcommonblocks)
+
+ 40           LOAD_CONST               6 (<code object buildhooks at 0x12921f00, file "numpy\f2py\common_rules.py", line 40>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (buildhooks)
+              LOAD_CONST               7 (None)
+              RETURN_VALUE
+
+Disassembly of <code object findcommonblocks at 0x128e7fd0, file "numpy\f2py\common_rules.py", line 20>:
+  20            RESUME                   0
+
+  21            BUILD_LIST               0
+                STORE_FAST               2 (ret)
+
+  22            LOAD_GLOBAL              1 (hascommon + NULL)
+                LOAD_FAST_BORROW         0 (block)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       84 (to L7)
+                NOT_TAKEN
+
+  23            LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               0 ('common')
+                BINARY_OP               26 ([])
+                LOAD_ATTR                3 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L1:     FOR_ITER                55 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (key, value)
+
+  24            LOAD_FAST_BORROW         4 (value)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (v)
+                SWAP                     2
+        L2:     BUILD_MAP                0
+                SWAP                     2
+        L3:     FOR_ITER                19 (to L4)
+                STORE_FAST_LOAD_FAST    85 (v, v)
+                LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               1 ('vars')
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         5 (v)
+                BINARY_OP               26 ([])
+                MAP_ADD                  2
+                JUMP_BACKWARD           21 (to L3)
+        L4:     END_FOR
+                POP_ITER
+        L5:     STORE_FAST               6 (vars_)
+                STORE_FAST               5 (v)
+
+  25            LOAD_FAST_BORROW         2 (ret)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (key, value)
+                LOAD_FAST_BORROW         6 (vars_)
+                BUILD_TUPLE              3
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           57 (to L1)
+
+  23    L6:     END_FOR
+                POP_ITER
+                JUMP_FORWARD            52 (to L10)
+
+  26    L7:     LOAD_GLOBAL              7 (hasbody + NULL)
+                LOAD_FAST_BORROW         0 (block)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L10)
+                NOT_TAKEN
+
+  27            LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               2 ('body')
+                BINARY_OP               26 ([])
+                GET_ITER
+        L8:     FOR_ITER                22 (to L9)
+                STORE_FAST               7 (b)
+
+  28            LOAD_FAST_BORROW         2 (ret)
+                LOAD_GLOBAL              9 (findcommonblocks + NULL)
+                LOAD_FAST_BORROW         7 (b)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (ret)
+                JUMP_BACKWARD           24 (to L8)
+
+  27    L9:     END_FOR
+                POP_ITER
+
+  29   L10:     LOAD_FAST_BORROW         1 (top)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L14)
+                NOT_TAKEN
+
+  30            BUILD_LIST               0
+                STORE_FAST               8 (tret)
+
+  31            BUILD_LIST               0
+                STORE_FAST               9 (names)
+
+  32            LOAD_FAST_BORROW         2 (ret)
+                GET_ITER
+       L11:     FOR_ITER                60 (to L13)
+                STORE_FAST              10 (t)
+
+  33            LOAD_FAST_BORROW        10 (t)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         9 (names)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_TRUE         3 (to L12)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L11)
+
+  34   L12:     LOAD_FAST_BORROW         9 (names)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW        10 (t)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+  35            LOAD_FAST_BORROW         8 (tret)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW        10 (t)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           62 (to L11)
+
+  32   L13:     END_FOR
+                POP_ITER
+
+  36            LOAD_FAST_BORROW         8 (tret)
+                RETURN_VALUE
+
+  37   L14:     LOAD_FAST_BORROW         2 (ret)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+  24            SWAP                     2
+                STORE_FAST               5 (v)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L15 [3]
+
+Disassembly of <code object buildhooks at 0x12921f00, file "numpy\f2py\common_rules.py", line 40>:
+  40            RESUME                   0
+
+  41            LOAD_CONST               0 ('commonhooks')
+                BUILD_LIST               0
+                LOAD_CONST               1 ('initcommonhooks')
+                BUILD_LIST               0
+
+  42            LOAD_CONST               2 ('docs')
+                LOAD_CONST               3 ('"COMMON blocks:\\n"')
+                BUILD_LIST               1
+
+  41            BUILD_MAP                3
+                STORE_FAST               1 (ret)
+
+  43            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               2 (fwrap)
+
+  45            LOAD_FAST_BORROW         2 (fwrap)
+                BUILD_TUPLE              1
+                LOAD_CONST               5 (<code object fadd at 0x7987c9553130, file "numpy\f2py\common_rules.py", line 45>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               3 (fadd)
+
+  47            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               4 (chooks)
+
+  49            LOAD_FAST_BORROW         4 (chooks)
+                BUILD_TUPLE              1
+                LOAD_CONST               6 (<code object cadd at 0x7987c9551b30, file "numpy\f2py\common_rules.py", line 49>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               5 (cadd)
+
+  51            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               6 (ihooks)
+
+  53            LOAD_FAST_BORROW         6 (ihooks)
+                BUILD_TUPLE              1
+                LOAD_CONST               7 (<code object iadd at 0x7987c9553630, file "numpy\f2py\common_rules.py", line 53>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               7 (iadd)
+
+  55            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               8 (doc)
+
+  57            LOAD_FAST_BORROW         8 (doc)
+                BUILD_TUPLE              1
+                LOAD_CONST               8 (<code object dadd at 0x7987c9553430, file "numpy\f2py\common_rules.py", line 57>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               9 (dadd)
+
+  59            LOAD_GLOBAL              1 (findcommonblocks + NULL)
+                LOAD_FAST_BORROW         0 (m)
+                CALL                     1
+                GET_ITER
+        L1:     EXTENDED_ARG             4
+                FOR_ITER              1200 (to L30)
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  171 (name, vnames)
+                STORE_FAST              12 (vars)
+
+  60            LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR                3 (lower + NULL|self)
+                CALL                     0
+                STORE_FAST              13 (lower_name)
+
+  61            BUILD_LIST               0
+                BUILD_LIST               0
+                STORE_FAST_STORE_FAST  254 (inames, hnames)
+
+  62            LOAD_FAST_BORROW        11 (vnames)
+                GET_ITER
+        L2:     FOR_ITER                63 (to L4)
+                STORE_FAST              16 (n)
+
+  63            LOAD_GLOBAL              5 (isintent_hide + NULL)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L3)
+                NOT_TAKEN
+
+  64            LOAD_FAST_BORROW        14 (hnames)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           46 (to L2)
+
+  66    L3:     LOAD_FAST_BORROW        15 (inames)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           65 (to L2)
+
+  62    L4:     END_FOR
+                POP_ITER
+
+  67            LOAD_FAST_BORROW        14 (hnames)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       56 (to L5)
+                NOT_TAKEN
+
+  68            LOAD_GLOBAL              9 (outmess + NULL)
+                LOAD_CONST               9 ('\t\tConstructing COMMON block support for "')
+
+  69            LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 ('"...\n\t\t  ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('\n\t\t  Hidden: ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        14 (hnames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              13 ('\n')
+
+  68            BUILD_STRING             7
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            35 (to L6)
+
+  71    L5:     LOAD_GLOBAL              9 (outmess + NULL)
+                LOAD_CONST               9 ('\t\tConstructing COMMON block support for "')
+
+  72            LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 ('"...\n\t\t  ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              13 ('\n')
+
+  71            BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+  73    L6:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              14 ('subroutine f2pyinit')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              15 ('(setupfunc)')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+  74            LOAD_GLOBAL             13 (getuseblocks + NULL)
+                LOAD_FAST_BORROW         0 (m)
+                CALL                     1
+                GET_ITER
+        L7:     FOR_ITER                14 (to L8)
+                STORE_FAST              17 (usename)
+
+  75            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              16 ('use ')
+                LOAD_FAST_BORROW        17 (usename)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           16 (to L7)
+
+  74    L8:     END_FOR
+                POP_ITER
+
+  76            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              17 ('external setupfunc')
+                CALL                     1
+                POP_TOP
+
+  77            LOAD_FAST_BORROW        11 (vnames)
+                GET_ITER
+        L9:     FOR_ITER                32 (to L10)
+                STORE_FAST              16 (n)
+
+  78            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_GLOBAL             14 (func2subr)
+                LOAD_ATTR               16 (var2fixfortran)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           34 (to L9)
+
+  77   L10:     END_FOR
+                POP_ITER
+
+  79            LOAD_FAST_BORROW        10 (name)
+                LOAD_CONST              18 ('_BLNK_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       28 (to L11)
+                NOT_TAKEN
+
+  80            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              19 ('common ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        11 (vnames)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            29 (to L12)
+
+  82   L11:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              20 ('common /')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              21 ('/ ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        11 (vnames)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                CALL                     1
+                POP_TOP
+
+  83   L12:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              22 ('call setupfunc(')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              23 (')')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+  84            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              24 ('end\n')
+                CALL                     1
+                POP_TOP
+
+  85            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              25 ('static FortranDataDef f2py_%s_def[] = {')
+                LOAD_FAST_BORROW        10 (name)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+  86            BUILD_LIST               0
+                STORE_FAST              18 (idims)
+
+  87            LOAD_FAST_BORROW        15 (inames)
+                GET_ITER
+       L13:     FOR_ITER               244 (to L17)
+                STORE_FAST              16 (n)
+
+  88            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               20 (getctype)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              19 (ct)
+
+  89            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               22 (get_elsize)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              20 (elsize)
+
+  90            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               24 (c2capi_map)
+                LOAD_FAST_BORROW        19 (ct)
+                BINARY_OP               26 ([])
+                STORE_FAST              21 (at)
+
+  91            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               26 (getarrdims)
+                PUSH_NULL
+                LOAD_FAST_BORROW        16 (n)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     2
+                STORE_FAST              22 (dm)
+
+  92            LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L14)
+                NOT_TAKEN
+
+  93            LOAD_FAST_BORROW        18 (idims)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_CONST              27 ('(')
+                LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST              23 (')')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            17 (to L15)
+
+  95   L14:     LOAD_FAST_BORROW        18 (idims)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_CONST               4 ('')
+                CALL                     1
+                POP_TOP
+
+  96   L15:     LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                LOAD_ATTR               29 (strip + NULL|self)
+                CALL                     0
+                STORE_FAST              23 (dms)
+
+  97            LOAD_FAST_BORROW        23 (dms)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+
+  98            LOAD_CONST              28 ('-1')
+                STORE_FAST              23 (dms)
+
+  99   L16:     LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              29 ('\t{"')
+
+ 100            LOAD_FAST_BORROW        16 (n)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              30 ('",')
+                LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              31 ('rank')
+                BINARY_OP               26 ([])
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              32 (',{{')
+                LOAD_FAST_BORROW        23 (dms)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              33 ('}},')
+                LOAD_FAST_BORROW        21 (at)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              34 (', ')
+                LOAD_FAST_BORROW        20 (elsize)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              35 ('},')
+
+  99            BUILD_STRING            11
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          246 (to L13)
+
+  87   L17:     END_FOR
+                POP_ITER
+
+ 101            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              36 ('\t{NULL}\n};')
+                CALL                     1
+                POP_TOP
+
+ 102            LOAD_GLOBAL             31 (rmbadname + NULL)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                STORE_FAST              24 (inames1)
+
+ 103            LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        24 (inames1)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     25 (s)
+                SWAP                     2
+       L18:     BUILD_LIST               0
+                SWAP                     2
+       L19:     FOR_ITER                12 (to L20)
+                STORE_FAST              25 (s)
+                LOAD_CONST              37 ('char *')
+                LOAD_FAST_BORROW        25 (s)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L19)
+       L20:     END_FOR
+                POP_ITER
+       L21:     SWAP                     2
+                STORE_FAST              25 (s)
+                CALL                     1
+                STORE_FAST              26 (inames1_tps)
+
+ 104            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              38 ('static void f2py_setup_')
+                LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              27 ('(')
+                LOAD_FAST_BORROW        26 (inames1_tps)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              39 (') {')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+ 105            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              40 ('\tint i_f2py=0;')
+                CALL                     1
+                POP_TOP
+
+ 106            LOAD_FAST_BORROW        24 (inames1)
+                GET_ITER
+       L22:     FOR_ITER                18 (to L23)
+                STORE_FAST              16 (n)
+
+ 107            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              41 ('\tf2py_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              42 ('_def[i_f2py++].data = ')
+                LOAD_FAST_BORROW        16 (n)
+                FORMAT_SIMPLE
+                LOAD_CONST              43 (';')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           20 (to L22)
+
+ 106   L23:     END_FOR
+                POP_ITER
+
+ 108            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              44 ('}')
+                CALL                     1
+                POP_TOP
+
+ 109            LOAD_CONST              45 ('_')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+
+ 110            LOAD_CONST              46 ('F_FUNC_US')
+                STORE_FAST              27 (F_FUNC)
+                JUMP_FORWARD             2 (to L25)
+
+ 112   L24:     LOAD_CONST              47 ('F_FUNC')
+                STORE_FAST              27 (F_FUNC)
+
+ 113   L25:     LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              48 ('extern void ')
+
+ 114            LOAD_FAST_BORROW        27 (F_FUNC)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              49 ('(f2pyinit')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              50 (',F2PYINIT')
+                LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               33 (upper + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              51 (')(void(*)(')
+
+ 115            LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_CONST              52 ('char*')
+                BUILD_LIST               1
+                LOAD_GLOBAL             35 (len + NULL)
+                LOAD_FAST_BORROW        24 (inames1)
+                CALL                     1
+                BINARY_OP                5 (*)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              53 ('));')
+
+ 113            BUILD_STRING             9
+                CALL                     1
+                POP_TOP
+
+ 116            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              54 ('static void f2py_init_%s(void) {')
+                LOAD_FAST_BORROW        10 (name)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 117            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              55 ('\t')
+
+ 118            LOAD_FAST_BORROW        27 (F_FUNC)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              49 ('(f2pyinit')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              50 (',F2PYINIT')
+                LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               33 (upper + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              56 (')(f2py_setup_')
+                LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              57 (');')
+
+ 117            BUILD_STRING             9
+                CALL                     1
+                POP_TOP
+
+ 119            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              58 ('}\n')
+                CALL                     1
+                POP_TOP
+
+ 120            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              59 ('\ttmp = PyFortranObject_New(f2py_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              60 ('_def,f2py_init_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              57 (');')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+ 121            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              61 ('\tif (tmp == NULL) return NULL;')
+                CALL                     1
+                POP_TOP
+
+ 122            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              62 ('\tif (F2PyDict_SetItemString(d, "')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              63 ('", tmp) == -1) return NULL;')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+ 123            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              64 ('\tPy_DECREF(tmp);')
+                CALL                     1
+                POP_TOP
+
+ 124            LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               37 (replace + NULL|self)
+                LOAD_CONST              45 ('_')
+                LOAD_CONST              65 ('\\_')
+                CALL                     2
+                STORE_FAST              28 (tname)
+
+ 125            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              66 ('\\subsection{Common block \\texttt{%s}}\n')
+                LOAD_FAST_BORROW        28 (tname)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 126            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              67 ('\\begin{description}')
+                CALL                     1
+                POP_TOP
+
+ 127            LOAD_FAST_BORROW        15 (inames)
+                GET_ITER
+       L26:     FOR_ITER               138 (to L29)
+                STORE_FAST              16 (n)
+
+ 128            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              68 ('\\item[]{{}\\verb@%s@{}}')
+
+ 129            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               38 (getarrdocsign)
+                PUSH_NULL
+                LOAD_FAST_BORROW        16 (n)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     2
+
+ 128            BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 130            LOAD_GLOBAL             41 (hasnote + NULL)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L27)
+                NOT_TAKEN
+                JUMP_BACKWARD           72 (to L26)
+
+ 131   L27:     LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST              69 ('note')
+                BINARY_OP               26 ([])
+                STORE_FAST              29 (note)
+
+ 132            LOAD_GLOBAL             43 (isinstance + NULL)
+                LOAD_FAST_BORROW        29 (note)
+                LOAD_GLOBAL             44 (list)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L28)
+                NOT_TAKEN
+
+ 133            LOAD_CONST              13 ('\n')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        29 (note)
+                CALL                     1
+                STORE_FAST              29 (note)
+
+ 134   L28:     LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              70 ('--- ')
+                LOAD_FAST_BORROW        29 (note)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          140 (to L26)
+
+ 127   L29:     END_FOR
+                POP_ITER
+
+ 135            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              71 ('\\end{description}')
+                CALL                     1
+                POP_TOP
+
+ 136            LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                BINARY_OP               26 ([])
+                LOAD_ATTR                7 (append + NULL|self)
+
+ 137            LOAD_CONST              72 ('"\t/')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              21 ('/ ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_GLOBAL             47 (map + NULL)
+                LOAD_CONST              73 (<code object <lambda> at 0x7987c94866a0, file "numpy\f2py\common_rules.py", line 137>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW        15 (inames)
+                LOAD_FAST_BORROW        18 (idims)
+                CALL                     3
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              74 ('\\n"')
+                BUILD_STRING             5
+
+ 136            CALL                     1
+                POP_TOP
+                EXTENDED_ARG             4
+                JUMP_BACKWARD         1203 (to L1)
+
+  59   L30:     END_FOR
+                POP_ITER
+
+ 138            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (chooks, ret)
+                LOAD_CONST               0 ('commonhooks')
+                STORE_SUBSCR
+
+ 139            LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (ihooks, ret)
+                LOAD_CONST               1 ('initcommonhooks')
+                STORE_SUBSCR
+
+ 140            LOAD_FAST_BORROW         8 (doc)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST              75 ('latexdoc')
+                STORE_SUBSCR
+
+ 141            LOAD_GLOBAL             35 (len + NULL)
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        6 (to L31)
+                NOT_TAKEN
+
+ 142            LOAD_CONST               4 ('')
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                STORE_SUBSCR
+
+ 143   L31:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ret, fwrap)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 103            SWAP                     2
+                STORE_FAST              25 (s)
+                RERAISE                  0
+ExceptionTable:
+  L18 to L21 -> L32 [5]
+
+Disassembly of <code object fadd at 0x7987c9553130, file "numpy\f2py\common_rules.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n      ')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cadd at 0x7987c9551b30, file "numpy\f2py\common_rules.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object iadd at 0x7987c9553630, file "numpy\f2py\common_rules.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object dadd at 0x7987c9553430, file "numpy\f2py\common_rules.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c94866a0, file "numpy\f2py\common_rules.py", line 137>:
+137           RESUME                   0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (v, d)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+
+# --- Nested code: const[5] = findcommonblocks (file: numpy\f2py\common_rules.py) ---
+
+  20            RESUME                   0
+
+  21            BUILD_LIST               0
+                STORE_FAST               2 (ret)
+
+  22            LOAD_GLOBAL              1 (hascommon + NULL)
+                LOAD_FAST_BORROW         0 (block)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       84 (to L7)
+                NOT_TAKEN
+
+  23            LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               0 ('common')
+                BINARY_OP               26 ([])
+                LOAD_ATTR                3 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L1:     FOR_ITER                55 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (key, value)
+
+  24            LOAD_FAST_BORROW         4 (value)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (v)
+                SWAP                     2
+        L2:     BUILD_MAP                0
+                SWAP                     2
+        L3:     FOR_ITER                19 (to L4)
+                STORE_FAST_LOAD_FAST    85 (v, v)
+                LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               1 ('vars')
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         5 (v)
+                BINARY_OP               26 ([])
+                MAP_ADD                  2
+                JUMP_BACKWARD           21 (to L3)
+        L4:     END_FOR
+                POP_ITER
+        L5:     STORE_FAST               6 (vars_)
+                STORE_FAST               5 (v)
+
+  25            LOAD_FAST_BORROW         2 (ret)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 52 (key, value)
+                LOAD_FAST_BORROW         6 (vars_)
+                BUILD_TUPLE              3
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           57 (to L1)
+
+  23    L6:     END_FOR
+                POP_ITER
+                JUMP_FORWARD            52 (to L10)
+
+  26    L7:     LOAD_GLOBAL              7 (hasbody + NULL)
+                LOAD_FAST_BORROW         0 (block)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L10)
+                NOT_TAKEN
+
+  27            LOAD_FAST_BORROW         0 (block)
+                LOAD_CONST               2 ('body')
+                BINARY_OP               26 ([])
+                GET_ITER
+        L8:     FOR_ITER                22 (to L9)
+                STORE_FAST               7 (b)
+
+  28            LOAD_FAST_BORROW         2 (ret)
+                LOAD_GLOBAL              9 (findcommonblocks + NULL)
+                LOAD_FAST_BORROW         7 (b)
+                LOAD_SMALL_INT           0
+                CALL                     2
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (ret)
+                JUMP_BACKWARD           24 (to L8)
+
+  27    L9:     END_FOR
+                POP_ITER
+
+  29   L10:     LOAD_FAST_BORROW         1 (top)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L14)
+                NOT_TAKEN
+
+  30            BUILD_LIST               0
+                STORE_FAST               8 (tret)
+
+  31            BUILD_LIST               0
+                STORE_FAST               9 (names)
+
+  32            LOAD_FAST_BORROW         2 (ret)
+                GET_ITER
+       L11:     FOR_ITER                60 (to L13)
+                STORE_FAST              10 (t)
+
+  33            LOAD_FAST_BORROW        10 (t)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         9 (names)
+                CONTAINS_OP              1 (not in)
+                POP_JUMP_IF_TRUE         3 (to L12)
+                NOT_TAKEN
+                JUMP_BACKWARD           19 (to L11)
+
+  34   L12:     LOAD_FAST_BORROW         9 (names)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW        10 (t)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                CALL                     1
+                POP_TOP
+
+  35            LOAD_FAST_BORROW         8 (tret)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST_BORROW        10 (t)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           62 (to L11)
+
+  32   L13:     END_FOR
+                POP_ITER
+
+  36            LOAD_FAST_BORROW         8 (tret)
+                RETURN_VALUE
+
+  37   L14:     LOAD_FAST_BORROW         2 (ret)
+                RETURN_VALUE
+
+  --   L15:     SWAP                     2
+                POP_TOP
+
+  24            SWAP                     2
+                STORE_FAST               5 (v)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L15 [3]
+
+
+# --- Nested code: const[6] = buildhooks (file: numpy\f2py\common_rules.py) ---
+
+  40            RESUME                   0
+
+  41            LOAD_CONST               0 ('commonhooks')
+                BUILD_LIST               0
+                LOAD_CONST               1 ('initcommonhooks')
+                BUILD_LIST               0
+
+  42            LOAD_CONST               2 ('docs')
+                LOAD_CONST               3 ('"COMMON blocks:\\n"')
+                BUILD_LIST               1
+
+  41            BUILD_MAP                3
+                STORE_FAST               1 (ret)
+
+  43            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               2 (fwrap)
+
+  45            LOAD_FAST_BORROW         2 (fwrap)
+                BUILD_TUPLE              1
+                LOAD_CONST               5 (<code object fadd at 0x7987c9553130, file "numpy\f2py\common_rules.py", line 45>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               3 (fadd)
+
+  47            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               4 (chooks)
+
+  49            LOAD_FAST_BORROW         4 (chooks)
+                BUILD_TUPLE              1
+                LOAD_CONST               6 (<code object cadd at 0x7987c9551b30, file "numpy\f2py\common_rules.py", line 49>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               5 (cadd)
+
+  51            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               6 (ihooks)
+
+  53            LOAD_FAST_BORROW         6 (ihooks)
+                BUILD_TUPLE              1
+                LOAD_CONST               7 (<code object iadd at 0x7987c9553630, file "numpy\f2py\common_rules.py", line 53>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               7 (iadd)
+
+  55            LOAD_CONST               4 ('')
+                BUILD_LIST               1
+                STORE_FAST               8 (doc)
+
+  57            LOAD_FAST_BORROW         8 (doc)
+                BUILD_TUPLE              1
+                LOAD_CONST               8 (<code object dadd at 0x7987c9553430, file "numpy\f2py\common_rules.py", line 57>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               9 (dadd)
+
+  59            LOAD_GLOBAL              1 (findcommonblocks + NULL)
+                LOAD_FAST_BORROW         0 (m)
+                CALL                     1
+                GET_ITER
+        L1:     EXTENDED_ARG             4
+                FOR_ITER              1200 (to L30)
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  171 (name, vnames)
+                STORE_FAST              12 (vars)
+
+  60            LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR                3 (lower + NULL|self)
+                CALL                     0
+                STORE_FAST              13 (lower_name)
+
+  61            BUILD_LIST               0
+                BUILD_LIST               0
+                STORE_FAST_STORE_FAST  254 (inames, hnames)
+
+  62            LOAD_FAST_BORROW        11 (vnames)
+                GET_ITER
+        L2:     FOR_ITER                63 (to L4)
+                STORE_FAST              16 (n)
+
+  63            LOAD_GLOBAL              5 (isintent_hide + NULL)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L3)
+                NOT_TAKEN
+
+  64            LOAD_FAST_BORROW        14 (hnames)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           46 (to L2)
+
+  66    L3:     LOAD_FAST_BORROW        15 (inames)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           65 (to L2)
+
+  62    L4:     END_FOR
+                POP_ITER
+
+  67            LOAD_FAST_BORROW        14 (hnames)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       56 (to L5)
+                NOT_TAKEN
+
+  68            LOAD_GLOBAL              9 (outmess + NULL)
+                LOAD_CONST               9 ('\t\tConstructing COMMON block support for "')
+
+  69            LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 ('"...\n\t\t  ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('\n\t\t  Hidden: ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        14 (hnames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              13 ('\n')
+
+  68            BUILD_STRING             7
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            35 (to L6)
+
+  71    L5:     LOAD_GLOBAL              9 (outmess + NULL)
+                LOAD_CONST               9 ('\t\tConstructing COMMON block support for "')
+
+  72            LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 ('"...\n\t\t  ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              13 ('\n')
+
+  71            BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+  73    L6:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              14 ('subroutine f2pyinit')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              15 ('(setupfunc)')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+  74            LOAD_GLOBAL             13 (getuseblocks + NULL)
+                LOAD_FAST_BORROW         0 (m)
+                CALL                     1
+                GET_ITER
+        L7:     FOR_ITER                14 (to L8)
+                STORE_FAST              17 (usename)
+
+  75            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              16 ('use ')
+                LOAD_FAST_BORROW        17 (usename)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           16 (to L7)
+
+  74    L8:     END_FOR
+                POP_ITER
+
+  76            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              17 ('external setupfunc')
+                CALL                     1
+                POP_TOP
+
+  77            LOAD_FAST_BORROW        11 (vnames)
+                GET_ITER
+        L9:     FOR_ITER                32 (to L10)
+                STORE_FAST              16 (n)
+
+  78            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_GLOBAL             14 (func2subr)
+                LOAD_ATTR               16 (var2fixfortran)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                CALL                     2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           34 (to L9)
+
+  77   L10:     END_FOR
+                POP_ITER
+
+  79            LOAD_FAST_BORROW        10 (name)
+                LOAD_CONST              18 ('_BLNK_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       28 (to L11)
+                NOT_TAKEN
+
+  80            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              19 ('common ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        11 (vnames)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            29 (to L12)
+
+  82   L11:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              20 ('common /')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              21 ('/ ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        11 (vnames)
+                CALL                     1
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                CALL                     1
+                POP_TOP
+
+  83   L12:     LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              22 ('call setupfunc(')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              23 (')')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+  84            LOAD_FAST_BORROW         3 (fadd)
+                PUSH_NULL
+                LOAD_CONST              24 ('end\n')
+                CALL                     1
+                POP_TOP
+
+  85            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              25 ('static FortranDataDef f2py_%s_def[] = {')
+                LOAD_FAST_BORROW        10 (name)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+  86            BUILD_LIST               0
+                STORE_FAST              18 (idims)
+
+  87            LOAD_FAST_BORROW        15 (inames)
+                GET_ITER
+       L13:     FOR_ITER               244 (to L17)
+                STORE_FAST              16 (n)
+
+  88            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               20 (getctype)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              19 (ct)
+
+  89            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               22 (get_elsize)
+                PUSH_NULL
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                STORE_FAST              20 (elsize)
+
+  90            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               24 (c2capi_map)
+                LOAD_FAST_BORROW        19 (ct)
+                BINARY_OP               26 ([])
+                STORE_FAST              21 (at)
+
+  91            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               26 (getarrdims)
+                PUSH_NULL
+                LOAD_FAST_BORROW        16 (n)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     2
+                STORE_FAST              22 (dm)
+
+  92            LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L14)
+                NOT_TAKEN
+
+  93            LOAD_FAST_BORROW        18 (idims)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_CONST              27 ('(')
+                LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                FORMAT_SIMPLE
+                LOAD_CONST              23 (')')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            17 (to L15)
+
+  95   L14:     LOAD_FAST_BORROW        18 (idims)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_CONST               4 ('')
+                CALL                     1
+                POP_TOP
+
+  96   L15:     LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              26 ('dims')
+                BINARY_OP               26 ([])
+                LOAD_ATTR               29 (strip + NULL|self)
+                CALL                     0
+                STORE_FAST              23 (dms)
+
+  97            LOAD_FAST_BORROW        23 (dms)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L16)
+                NOT_TAKEN
+
+  98            LOAD_CONST              28 ('-1')
+                STORE_FAST              23 (dms)
+
+  99   L16:     LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              29 ('\t{"')
+
+ 100            LOAD_FAST_BORROW        16 (n)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              30 ('",')
+                LOAD_FAST_BORROW        22 (dm)
+                LOAD_CONST              31 ('rank')
+                BINARY_OP               26 ([])
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              32 (',{{')
+                LOAD_FAST_BORROW        23 (dms)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              33 ('}},')
+                LOAD_FAST_BORROW        21 (at)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              34 (', ')
+                LOAD_FAST_BORROW        20 (elsize)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              35 ('},')
+
+  99            BUILD_STRING            11
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          246 (to L13)
+
+  87   L17:     END_FOR
+                POP_ITER
+
+ 101            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              36 ('\t{NULL}\n};')
+                CALL                     1
+                POP_TOP
+
+ 102            LOAD_GLOBAL             31 (rmbadname + NULL)
+                LOAD_FAST_BORROW        15 (inames)
+                CALL                     1
+                STORE_FAST              24 (inames1)
+
+ 103            LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        24 (inames1)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     25 (s)
+                SWAP                     2
+       L18:     BUILD_LIST               0
+                SWAP                     2
+       L19:     FOR_ITER                12 (to L20)
+                STORE_FAST              25 (s)
+                LOAD_CONST              37 ('char *')
+                LOAD_FAST_BORROW        25 (s)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L19)
+       L20:     END_FOR
+                POP_ITER
+       L21:     SWAP                     2
+                STORE_FAST              25 (s)
+                CALL                     1
+                STORE_FAST              26 (inames1_tps)
+
+ 104            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              38 ('static void f2py_setup_')
+                LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              27 ('(')
+                LOAD_FAST_BORROW        26 (inames1_tps)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              39 (') {')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+ 105            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              40 ('\tint i_f2py=0;')
+                CALL                     1
+                POP_TOP
+
+ 106            LOAD_FAST_BORROW        24 (inames1)
+                GET_ITER
+       L22:     FOR_ITER                18 (to L23)
+                STORE_FAST              16 (n)
+
+ 107            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              41 ('\tf2py_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              42 ('_def[i_f2py++].data = ')
+                LOAD_FAST_BORROW        16 (n)
+                FORMAT_SIMPLE
+                LOAD_CONST              43 (';')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           20 (to L22)
+
+ 106   L23:     END_FOR
+                POP_ITER
+
+ 108            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              44 ('}')
+                CALL                     1
+                POP_TOP
+
+ 109            LOAD_CONST              45 ('_')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONTAINS_OP              0 (in)
+                POP_JUMP_IF_FALSE        4 (to L24)
+                NOT_TAKEN
+
+ 110            LOAD_CONST              46 ('F_FUNC_US')
+                STORE_FAST              27 (F_FUNC)
+                JUMP_FORWARD             2 (to L25)
+
+ 112   L24:     LOAD_CONST              47 ('F_FUNC')
+                STORE_FAST              27 (F_FUNC)
+
+ 113   L25:     LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              48 ('extern void ')
+
+ 114            LOAD_FAST_BORROW        27 (F_FUNC)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              49 ('(f2pyinit')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              50 (',F2PYINIT')
+                LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               33 (upper + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              51 (')(void(*)(')
+
+ 115            LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_CONST              52 ('char*')
+                BUILD_LIST               1
+                LOAD_GLOBAL             35 (len + NULL)
+                LOAD_FAST_BORROW        24 (inames1)
+                CALL                     1
+                BINARY_OP                5 (*)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              53 ('));')
+
+ 113            BUILD_STRING             9
+                CALL                     1
+                POP_TOP
+
+ 116            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              54 ('static void f2py_init_%s(void) {')
+                LOAD_FAST_BORROW        10 (name)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 117            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              55 ('\t')
+
+ 118            LOAD_FAST_BORROW        27 (F_FUNC)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              49 ('(f2pyinit')
+                LOAD_FAST_BORROW        13 (lower_name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              50 (',F2PYINIT')
+                LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               33 (upper + NULL|self)
+                CALL                     0
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              56 (')(f2py_setup_')
+                LOAD_FAST_BORROW        10 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              57 (');')
+
+ 117            BUILD_STRING             9
+                CALL                     1
+                POP_TOP
+
+ 119            LOAD_FAST_BORROW         5 (cadd)
+                PUSH_NULL
+                LOAD_CONST              58 ('}\n')
+                CALL                     1
+                POP_TOP
+
+ 120            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              59 ('\ttmp = PyFortranObject_New(f2py_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              60 ('_def,f2py_init_')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              57 (');')
+                BUILD_STRING             5
+                CALL                     1
+                POP_TOP
+
+ 121            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              61 ('\tif (tmp == NULL) return NULL;')
+                CALL                     1
+                POP_TOP
+
+ 122            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              62 ('\tif (F2PyDict_SetItemString(d, "')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              63 ('", tmp) == -1) return NULL;')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+ 123            LOAD_FAST_BORROW         7 (iadd)
+                PUSH_NULL
+                LOAD_CONST              64 ('\tPy_DECREF(tmp);')
+                CALL                     1
+                POP_TOP
+
+ 124            LOAD_FAST_BORROW        10 (name)
+                LOAD_ATTR               37 (replace + NULL|self)
+                LOAD_CONST              45 ('_')
+                LOAD_CONST              65 ('\\_')
+                CALL                     2
+                STORE_FAST              28 (tname)
+
+ 125            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              66 ('\\subsection{Common block \\texttt{%s}}\n')
+                LOAD_FAST_BORROW        28 (tname)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 126            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              67 ('\\begin{description}')
+                CALL                     1
+                POP_TOP
+
+ 127            LOAD_FAST_BORROW        15 (inames)
+                GET_ITER
+       L26:     FOR_ITER               138 (to L29)
+                STORE_FAST              16 (n)
+
+ 128            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              68 ('\\item[]{{}\\verb@%s@{}}')
+
+ 129            LOAD_GLOBAL             18 (capi_maps)
+                LOAD_ATTR               38 (getarrdocsign)
+                PUSH_NULL
+                LOAD_FAST_BORROW        16 (n)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     2
+
+ 128            BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 130            LOAD_GLOBAL             41 (hasnote + NULL)
+                LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L27)
+                NOT_TAKEN
+                JUMP_BACKWARD           72 (to L26)
+
+ 131   L27:     LOAD_FAST_BORROW        12 (vars)
+                LOAD_FAST_BORROW        16 (n)
+                BINARY_OP               26 ([])
+                LOAD_CONST              69 ('note')
+                BINARY_OP               26 ([])
+                STORE_FAST              29 (note)
+
+ 132            LOAD_GLOBAL             43 (isinstance + NULL)
+                LOAD_FAST_BORROW        29 (note)
+                LOAD_GLOBAL             44 (list)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L28)
+                NOT_TAKEN
+
+ 133            LOAD_CONST              13 ('\n')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST_BORROW        29 (note)
+                CALL                     1
+                STORE_FAST              29 (note)
+
+ 134   L28:     LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              70 ('--- ')
+                LOAD_FAST_BORROW        29 (note)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          140 (to L26)
+
+ 127   L29:     END_FOR
+                POP_ITER
+
+ 135            LOAD_FAST_BORROW         9 (dadd)
+                PUSH_NULL
+                LOAD_CONST              71 ('\\end{description}')
+                CALL                     1
+                POP_TOP
+
+ 136            LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                BINARY_OP               26 ([])
+                LOAD_ATTR                7 (append + NULL|self)
+
+ 137            LOAD_CONST              72 ('"\t/')
+                LOAD_FAST_BORROW        10 (name)
+                FORMAT_SIMPLE
+                LOAD_CONST              21 ('/ ')
+                LOAD_CONST              11 (',')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_GLOBAL             47 (map + NULL)
+                LOAD_CONST              73 (<code object <lambda> at 0x7987c94866a0, file "numpy\f2py\common_rules.py", line 137>)
+                MAKE_FUNCTION
+                LOAD_FAST_BORROW        15 (inames)
+                LOAD_FAST_BORROW        18 (idims)
+                CALL                     3
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              74 ('\\n"')
+                BUILD_STRING             5
+
+ 136            CALL                     1
+                POP_TOP
+                EXTENDED_ARG             4
+                JUMP_BACKWARD         1203 (to L1)
+
+  59   L30:     END_FOR
+                POP_ITER
+
+ 138            LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (chooks, ret)
+                LOAD_CONST               0 ('commonhooks')
+                STORE_SUBSCR
+
+ 139            LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (ihooks, ret)
+                LOAD_CONST               1 ('initcommonhooks')
+                STORE_SUBSCR
+
+ 140            LOAD_FAST_BORROW         8 (doc)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST              75 ('latexdoc')
+                STORE_SUBSCR
+
+ 141            LOAD_GLOBAL             35 (len + NULL)
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                BINARY_OP               26 ([])
+                CALL                     1
+                LOAD_SMALL_INT           1
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        6 (to L31)
+                NOT_TAKEN
+
+ 142            LOAD_CONST               4 ('')
+                LOAD_FAST_BORROW         1 (ret)
+                LOAD_CONST               2 ('docs')
+                STORE_SUBSCR
+
+ 143   L31:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (ret, fwrap)
+                LOAD_SMALL_INT           0
+                BINARY_OP               26 ([])
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L32:     SWAP                     2
+                POP_TOP
+
+ 103            SWAP                     2
+                STORE_FAST              25 (s)
+                RERAISE                  0
+ExceptionTable:
+  L18 to L21 -> L32 [5]
+
+Disassembly of <code object fadd at 0x7987c9553130, file "numpy\f2py\common_rules.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n      ')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object cadd at 0x7987c9551b30, file "numpy\f2py\common_rules.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object iadd at 0x7987c9553630, file "numpy\f2py\common_rules.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object dadd at 0x7987c9553430, file "numpy\f2py\common_rules.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              BINARY_OP               26 ([])
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_BORROW         0 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              LOAD_FAST_BORROW         1 (s)
+              LOAD_SMALL_INT           0
+              STORE_SUBSCR
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7987c94866a0, file "numpy\f2py\common_rules.py", line 137>:
+137           RESUME                   0
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (v, d)
+              BINARY_OP                0 (+)
+              RETURN_VALUE

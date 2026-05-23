@@ -1,0 +1,1543 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/ctypes/macholib/dyld.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: ctypes\macholib\dyld.py
+
+# Constants:
+#   0: '\ndyld emulation\n'
+#   1: None
+#   2: ('framework_info',)
+#   3: ('dylib_info',)
+#   4: ('*',)
+#   5: ('_dyld_shared_cache_contains_path',)
+#   6: <code object _dyld_shared_cache_contains_path at 0x7987c958edb0, file "ctypes\macholib\dyld.py", line 12>
+#   7: '~/Library/Frameworks'
+#   8: '/Library/Frameworks'
+#   9: '/Network/Library/Frameworks'
+#   10: '/System/Library/Frameworks'
+#   11: '~/lib'
+#   12: '/usr/local/lib'
+#   13: '/lib'
+#   14: '/usr/lib'
+#   15: <code object dyld_env at 0x7987c9595290, file "ctypes\macholib\dyld.py", line 36>
+#   16: <code object dyld_image_suffix at 0x7987c94cb3f0, file "ctypes\macholib\dyld.py", line 44>
+#   17: <code object dyld_framework_path at 0x7987c9486010, file "ctypes\macholib\dyld.py", line 49>
+#   18: <code object dyld_library_path at 0x7987c94864c0, file "ctypes\macholib\dyld.py", line 52>
+#   19: <code object dyld_fallback_framework_path at 0x7987c94866a0, file "ctypes\macholib\dyld.py", line 55>
+#   20: <code object dyld_fallback_library_path at 0x7987c94863d0, file "ctypes\macholib\dyld.py", line 58>
+#   21: <code object dyld_image_suffix_search at 0x7987c942d8a0, file "ctypes\macholib\dyld.py", line 61>
+#   22: <code object dyld_override_search at 0x1284f030, file "ctypes\macholib\dyld.py", line 75>
+#   23: <code object dyld_executable_path_search at 0x7987c9942730, file "ctypes\macholib\dyld.py", line 92>
+#   24: <code object dyld_default_search at 0x128f4d80, file "ctypes\macholib\dyld.py", line 99>
+#   25: <code object dyld_find at 0x128d6e80, file "ctypes\macholib\dyld.py", line 121>
+#   26: <code object framework_find at 0x128dd470, file "ctypes\macholib\dyld.py", line 141>
+#   27: ('dyld_find', 'framework_find', 'framework_info', 'dylib_info')
+#   28: (None,)
+#   29: (None, None)
+
+# Names:
+#   0: __doc__
+#   1: os
+#   2: ctypes.macholib.framework
+#   3: framework_info
+#   4: ctypes.macholib.dylib
+#   5: dylib_info
+#   6: itertools
+#   7: _ctypes
+#   8: _dyld_shared_cache_contains_path
+#   9: ImportError
+#   10: __all__
+#   11: path
+#   12: expanduser
+#   13: DEFAULT_FRAMEWORK_FALLBACK
+#   14: DEFAULT_LIBRARY_FALLBACK
+#   15: dyld_env
+#   16: dyld_image_suffix
+#   17: dyld_framework_path
+#   18: dyld_library_path
+#   19: dyld_fallback_framework_path
+#   20: dyld_fallback_library_path
+#   21: dyld_image_suffix_search
+#   22: dyld_override_search
+#   23: dyld_executable_path_search
+#   24: dyld_default_search
+#   25: dyld_find
+#   26: framework_find
+
+# Varnames:
+
+# Main bytecode:
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\ndyld emulation\n')
+               STORE_NAME               0 (__doc__)
+
+   5           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              1 (os)
+               STORE_NAME               1 (os)
+
+   6           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('framework_info',))
+               IMPORT_NAME              2 (ctypes.macholib.framework)
+               IMPORT_FROM              3 (framework_info)
+               STORE_NAME               3 (framework_info)
+               POP_TOP
+
+   7           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('dylib_info',))
+               IMPORT_NAME              4 (ctypes.macholib.dylib)
+               IMPORT_FROM              5 (dylib_info)
+               STORE_NAME               5 (dylib_info)
+               POP_TOP
+
+   8           LOAD_SMALL_INT           0
+               LOAD_CONST               4 (('*',))
+               IMPORT_NAME              6 (itertools)
+               CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+               POP_TOP
+
+   9           NOP
+
+  10   L1:     LOAD_SMALL_INT           0
+               LOAD_CONST               5 (('_dyld_shared_cache_contains_path',))
+               IMPORT_NAME              7 (_ctypes)
+               IMPORT_FROM              8 (_dyld_shared_cache_contains_path)
+               STORE_NAME               8 (_dyld_shared_cache_contains_path)
+               POP_TOP
+
+  15   L2:     BUILD_LIST               0
+               LOAD_CONST              27 (('dyld_find', 'framework_find', 'framework_info', 'dylib_info'))
+               LIST_EXTEND              1
+               STORE_NAME              10 (__all__)
+
+  23           LOAD_NAME                1 (os)
+               LOAD_ATTR               22 (path)
+               LOAD_ATTR               25 (expanduser + NULL|self)
+               LOAD_CONST               7 ('~/Library/Frameworks')
+               CALL                     1
+
+  24           LOAD_CONST               8 ('/Library/Frameworks')
+
+  25           LOAD_CONST               9 ('/Network/Library/Frameworks')
+
+  26           LOAD_CONST              10 ('/System/Library/Frameworks')
+
+  22           BUILD_LIST               4
+               STORE_NAME              13 (DEFAULT_FRAMEWORK_FALLBACK)
+
+  30           LOAD_NAME                1 (os)
+               LOAD_ATTR               22 (path)
+               LOAD_ATTR               25 (expanduser + NULL|self)
+               LOAD_CONST              11 ('~/lib')
+               CALL                     1
+
+  31           LOAD_CONST              12 ('/usr/local/lib')
+
+  32           LOAD_CONST              13 ('/lib')
+
+  33           LOAD_CONST              14 ('/usr/lib')
+
+  29           BUILD_LIST               4
+               STORE_NAME              14 (DEFAULT_LIBRARY_FALLBACK)
+
+  36           LOAD_CONST              15 (<code object dyld_env at 0x7987c9595290, file "ctypes\macholib\dyld.py", line 36>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (dyld_env)
+
+  44           LOAD_CONST              28 ((None,))
+               LOAD_CONST              16 (<code object dyld_image_suffix at 0x7987c94cb3f0, file "ctypes\macholib\dyld.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              16 (dyld_image_suffix)
+
+  49           LOAD_CONST              28 ((None,))
+               LOAD_CONST              17 (<code object dyld_framework_path at 0x7987c9486010, file "ctypes\macholib\dyld.py", line 49>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              17 (dyld_framework_path)
+
+  52           LOAD_CONST              28 ((None,))
+               LOAD_CONST              18 (<code object dyld_library_path at 0x7987c94864c0, file "ctypes\macholib\dyld.py", line 52>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              18 (dyld_library_path)
+
+  55           LOAD_CONST              28 ((None,))
+               LOAD_CONST              19 (<code object dyld_fallback_framework_path at 0x7987c94866a0, file "ctypes\macholib\dyld.py", line 55>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              19 (dyld_fallback_framework_path)
+
+  58           LOAD_CONST              28 ((None,))
+               LOAD_CONST              20 (<code object dyld_fallback_library_path at 0x7987c94863d0, file "ctypes\macholib\dyld.py", line 58>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              20 (dyld_fallback_library_path)
+
+  61           LOAD_CONST              28 ((None,))
+               LOAD_CONST              21 (<code object dyld_image_suffix_search at 0x7987c942d8a0, file "ctypes\macholib\dyld.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              21 (dyld_image_suffix_search)
+
+  75           LOAD_CONST              28 ((None,))
+               LOAD_CONST              22 (<code object dyld_override_search at 0x1284f030, file "ctypes\macholib\dyld.py", line 75>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              22 (dyld_override_search)
+
+  92           LOAD_CONST              28 ((None,))
+               LOAD_CONST              23 (<code object dyld_executable_path_search at 0x7987c9942730, file "ctypes\macholib\dyld.py", line 92>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              23 (dyld_executable_path_search)
+
+  99           LOAD_CONST              28 ((None,))
+               LOAD_CONST              24 (<code object dyld_default_search at 0x128f4d80, file "ctypes\macholib\dyld.py", line 99>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              24 (dyld_default_search)
+
+ 121           LOAD_CONST              29 ((None, None))
+               LOAD_CONST              25 (<code object dyld_find at 0x128d6e80, file "ctypes\macholib\dyld.py", line 121>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              25 (dyld_find)
+
+ 141           LOAD_CONST              29 ((None, None))
+               LOAD_CONST              26 (<code object framework_find at 0x128dd470, file "ctypes\macholib\dyld.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              26 (framework_find)
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  11           LOAD_NAME                9 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        7 (to L5)
+               NOT_TAKEN
+               POP_TOP
+
+  12           LOAD_CONST               6 (<code object _dyld_shared_cache_contains_path at 0x7987c958edb0, file "ctypes\macholib\dyld.py", line 12>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (_dyld_shared_cache_contains_path)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 138 (to L2)
+
+  11   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _dyld_shared_cache_contains_path at 0x7987c958edb0, file "ctypes\macholib\dyld.py", line 12>:
+ 12           RESUME                   0
+
+ 13           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object dyld_env at 0x7987c9595290, file "ctypes\macholib\dyld.py", line 36>:
+ 36           RESUME                   0
+
+ 37           LOAD_FAST_BORROW         0 (env)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+              NOT_TAKEN
+
+ 38           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              STORE_FAST               0 (env)
+
+ 39   L1:     LOAD_FAST_BORROW         0 (env)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST_BORROW         1 (var)
+              CALL                     1
+              STORE_FAST               2 (rval)
+
+ 40           LOAD_FAST_BORROW         2 (rval)
+              POP_JUMP_IF_NOT_NONE     3 (to L2)
+              NOT_TAKEN
+
+ 41           BUILD_LIST               0
+              RETURN_VALUE
+
+ 42   L2:     LOAD_FAST_BORROW         2 (rval)
+              LOAD_ATTR                7 (split + NULL|self)
+              LOAD_CONST               1 (':')
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object dyld_image_suffix at 0x7987c94cb3f0, file "ctypes\macholib\dyld.py", line 44>:
+ 44           RESUME                   0
+
+ 45           LOAD_FAST_BORROW         0 (env)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+              NOT_TAKEN
+
+ 46           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              STORE_FAST               0 (env)
+
+ 47   L1:     LOAD_FAST_BORROW         0 (env)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               1 ('DYLD_IMAGE_SUFFIX')
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object dyld_framework_path at 0x7987c9486010, file "ctypes\macholib\dyld.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FRAMEWORK_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object dyld_library_path at 0x7987c94864c0, file "ctypes\macholib\dyld.py", line 52>:
+ 52           RESUME                   0
+
+ 53           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_LIBRARY_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object dyld_fallback_framework_path at 0x7987c94866a0, file "ctypes\macholib\dyld.py", line 55>:
+ 55           RESUME                   0
+
+ 56           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FALLBACK_FRAMEWORK_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object dyld_fallback_library_path at 0x7987c94863d0, file "ctypes\macholib\dyld.py", line 58>:
+ 58           RESUME                   0
+
+ 59           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FALLBACK_LIBRARY_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object dyld_image_suffix_search at 0x7987c942d8a0, file "ctypes\macholib\dyld.py", line 61>:
+ 61           RESUME                   0
+
+ 63           LOAD_GLOBAL              1 (dyld_image_suffix + NULL)
+              LOAD_FAST_BORROW         1 (env)
+              CALL                     1
+              STORE_FAST               2 (suffix)
+
+ 64           LOAD_FAST_BORROW         2 (suffix)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 65           LOAD_FAST_BORROW         0 (iterator)
+              RETURN_VALUE
+
+ 66   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (iterator, suffix)
+              BUILD_TUPLE              2
+              LOAD_CONST               1 (<code object _inject at 0x7987c99437b0, file "ctypes\macholib\dyld.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_FAST               3 (_inject)
+
+ 73           LOAD_FAST_BORROW         3 (_inject)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _inject at 0x7987c99437b0, file "ctypes\macholib\dyld.py", line 66>:
+  66           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  67           LOAD_FAST_BORROW         0 (iterator)
+               GET_ITER
+       L2:     FOR_ITER                72 (to L5)
+               STORE_FAST               2 (path)
+
+  68           LOAD_FAST_BORROW         2 (path)
+               LOAD_ATTR                1 (endswith + NULL|self)
+               LOAD_CONST               0 ('.dylib')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L3)
+               NOT_TAKEN
+
+  69           LOAD_FAST_BORROW         2 (path)
+               LOAD_CONST               1 (None)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_CONST               0 ('.dylib')
+               CALL                     1
+               UNARY_NEGATIVE
+               BINARY_SLICE
+               LOAD_FAST_BORROW         1 (suffix)
+               BINARY_OP                0 (+)
+               LOAD_CONST               0 ('.dylib')
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_FORWARD            10 (to L4)
+
+  71   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (path, suffix)
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+  72   L4:     LOAD_FAST_BORROW         2 (path)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           74 (to L2)
+
+  67   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L6 -> L6 [0] lasti
+
+Disassembly of <code object dyld_override_search at 0x1284f030, file "ctypes\macholib\dyld.py", line 75>:
+  75           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  81           LOAD_GLOBAL              1 (framework_info + NULL)
+               LOAD_FAST_BORROW         0 (name)
+               CALL                     1
+               STORE_FAST               2 (framework)
+
+  83           LOAD_FAST_BORROW         2 (framework)
+               POP_JUMP_IF_NONE        59 (to L4)
+               NOT_TAKEN
+
+  84           LOAD_GLOBAL              3 (dyld_framework_path + NULL)
+               LOAD_FAST_BORROW         1 (env)
+               CALL                     1
+               GET_ITER
+       L2:     FOR_ITER                43 (to L3)
+               STORE_FAST               3 (path)
+
+  85           LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR                9 (join + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (path, framework)
+               LOAD_CONST               1 ('name')
+               BINARY_OP               26 ([])
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           45 (to L2)
+
+  84   L3:     END_FOR
+               POP_ITER
+
+  89   L4:     LOAD_GLOBAL             11 (dyld_library_path + NULL)
+               LOAD_FAST_BORROW         1 (env)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER                66 (to L6)
+               STORE_FAST               3 (path)
+
+  90           LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR                9 (join + NULL|self)
+               LOAD_FAST_BORROW         3 (path)
+               LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR               13 (basename + NULL|self)
+               LOAD_FAST_BORROW         0 (name)
+               CALL                     1
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           68 (to L5)
+
+  89   L6:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L7 -> L7 [0] lasti
+
+Disassembly of <code object dyld_executable_path_search at 0x7987c9942730, file "ctypes\macholib\dyld.py", line 92>:
+  92           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  96           LOAD_FAST_BORROW         0 (name)
+               LOAD_ATTR                1 (startswith + NULL|self)
+               LOAD_CONST               0 ('@executable_path/')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       54 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (executable_path)
+               POP_JUMP_IF_NONE        48 (to L2)
+               NOT_TAKEN
+
+  97           LOAD_GLOBAL              2 (os)
+               LOAD_ATTR                4 (path)
+               LOAD_ATTR                7 (join + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (executable_path, name)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_CONST               0 ('@executable_path/')
+               CALL                     1
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  96   L2:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+       L3:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object dyld_default_search at 0x128f4d80, file "ctypes\macholib\dyld.py", line 99>:
+  99            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 100            LOAD_FAST_BORROW         0 (name)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 102            LOAD_GLOBAL              1 (framework_info + NULL)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                STORE_FAST               2 (framework)
+
+ 104            LOAD_FAST_BORROW         2 (framework)
+                POP_JUMP_IF_NONE        61 (to L4)
+                NOT_TAKEN
+
+ 105            LOAD_GLOBAL              3 (dyld_fallback_framework_path + NULL)
+                LOAD_FAST_BORROW         1 (env)
+                CALL                     1
+                STORE_FAST               3 (fallback_framework_path)
+
+ 106            LOAD_FAST_BORROW         3 (fallback_framework_path)
+                GET_ITER
+        L2:     FOR_ITER                43 (to L3)
+                STORE_FAST               4 (path)
+
+ 107            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (path, framework)
+                LOAD_CONST               1 ('name')
+                BINARY_OP               26 ([])
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           45 (to L2)
+
+ 106    L3:     END_FOR
+                POP_ITER
+
+ 109    L4:     LOAD_GLOBAL             11 (dyld_fallback_library_path + NULL)
+                LOAD_FAST_BORROW         1 (env)
+                CALL                     1
+                STORE_FAST               5 (fallback_library_path)
+
+ 110            LOAD_FAST_BORROW         5 (fallback_library_path)
+                GET_ITER
+        L5:     FOR_ITER                66 (to L6)
+                STORE_FAST               4 (path)
+
+ 111            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW         4 (path)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR               13 (basename + NULL|self)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           68 (to L5)
+
+ 110    L6:     END_FOR
+                POP_ITER
+
+ 113            LOAD_FAST_BORROW         2 (framework)
+                POP_JUMP_IF_NONE        62 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_CHECK          3 (fallback_framework_path)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        54 (to L11)
+        L7:     NOT_TAKEN
+
+ 114    L8:     LOAD_GLOBAL             14 (DEFAULT_FRAMEWORK_FALLBACK)
+                GET_ITER
+        L9:     FOR_ITER                43 (to L10)
+                STORE_FAST               4 (path)
+
+ 115            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (path, framework)
+                LOAD_CONST               1 ('name')
+                BINARY_OP               26 ([])
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           45 (to L9)
+
+ 114   L10:     END_FOR
+                POP_ITER
+
+ 117   L11:     LOAD_FAST_BORROW         5 (fallback_library_path)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        79 (to L16)
+       L12:     NOT_TAKEN
+
+ 118   L13:     LOAD_GLOBAL             16 (DEFAULT_LIBRARY_FALLBACK)
+                GET_ITER
+       L14:     FOR_ITER                66 (to L15)
+                STORE_FAST               4 (path)
+
+ 119            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW         4 (path)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR               13 (basename + NULL|self)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           68 (to L14)
+
+ 118   L15:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 117   L16:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L17:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L7 -> L17 [0] lasti
+  L8 to L12 -> L17 [0] lasti
+  L13 to L17 -> L17 [0] lasti
+
+Disassembly of <code object dyld_find at 0x128d6e80, file "ctypes\macholib\dyld.py", line 121>:
+ 121            RESUME                   0
+
+ 125            LOAD_GLOBAL              1 (dyld_image_suffix_search + NULL)
+                LOAD_GLOBAL              3 (chain + NULL)
+
+ 126            LOAD_GLOBAL              5 (dyld_override_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (name, env)
+                CALL                     2
+
+ 127            LOAD_GLOBAL              7 (dyld_executable_path_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, executable_path)
+                CALL                     2
+
+ 128            LOAD_GLOBAL              9 (dyld_default_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (name, env)
+                CALL                     2
+
+ 125            CALL                     3
+
+ 129            LOAD_FAST_BORROW         2 (env)
+
+ 125            CALL                     2
+                GET_ITER
+        L1:     FOR_ITER                66 (to L6)
+                STORE_FAST               3 (path)
+
+ 131            LOAD_GLOBAL             10 (os)
+                LOAD_ATTR               12 (path)
+                LOAD_ATTR               15 (isfile + NULL|self)
+                LOAD_FAST_BORROW         3 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L2)
+                NOT_TAKEN
+
+ 132            LOAD_FAST_BORROW         3 (path)
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 133    L2:     NOP
+
+ 134    L3:     LOAD_GLOBAL             17 (_dyld_shared_cache_contains_path + NULL)
+                LOAD_FAST_BORROW         3 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L5)
+                NOT_TAKEN
+
+ 135            LOAD_FAST_BORROW         3 (path)
+        L4:     SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 134    L5:     JUMP_BACKWARD           68 (to L1)
+
+ 125    L6:     END_FOR
+                POP_ITER
+
+ 139            LOAD_GLOBAL             21 (ValueError + NULL)
+                LOAD_CONST               1 ('dylib ')
+                LOAD_FAST_BORROW         0 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (' could not be found')
+                BUILD_STRING             3
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --    L7:     PUSH_EXC_INFO
+
+ 136            LOAD_GLOBAL             18 (NotImplementedError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+ 137    L8:     POP_EXCEPT
+                JUMP_BACKWARD          100 (to L1)
+
+ 136    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L7 [1]
+  L7 to L8 -> L10 [2] lasti
+  L9 to L10 -> L10 [2] lasti
+
+Disassembly of <code object framework_find at 0x128dd470, file "ctypes\macholib\dyld.py", line 141>:
+ 141            RESUME                   0
+
+ 150            LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+
+ 151            NOP
+
+ 152    L1:     LOAD_GLOBAL              1 (dyld_find + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fn, executable_path)
+                LOAD_FAST_BORROW         2 (env)
+                LOAD_CONST               2 (('executable_path', 'env'))
+                CALL_KW                  3
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+ 153            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L7)
+                NOT_TAKEN
+                STORE_FAST               4 (e)
+
+ 154    L4:     LOAD_FAST                4 (e)
+                STORE_FAST               3 (error)
+        L5:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               4 (e)
+                DELETE_FAST              4 (e)
+                JUMP_FORWARD             8 (to L9)
+
+  --    L6:     LOAD_CONST               1 (None)
+                STORE_FAST               4 (e)
+                DELETE_FAST              4 (e)
+                RERAISE                  1
+
+ 153    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 155    L9:     LOAD_FAST                0 (fn)
+                LOAD_ATTR                5 (rfind + NULL|self)
+                LOAD_CONST               3 ('.framework')
+                CALL                     1
+                STORE_FAST               5 (fmwk_index)
+
+ 156            LOAD_FAST                5 (fmwk_index)
+                LOAD_CONST               4 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       21 (to L10)
+                NOT_TAKEN
+
+ 157            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (fn)
+                CALL                     1
+                STORE_FAST               5 (fmwk_index)
+
+ 158            LOAD_FAST                0 (fn)
+                LOAD_CONST               3 ('.framework')
+                BINARY_OP               13 (+=)
+                STORE_FAST               0 (fn)
+
+ 159   L10:     LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                0 (fn)
+                LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               15 (basename + NULL|self)
+                LOAD_FAST                0 (fn)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                5 (fmwk_index)
+                BINARY_SLICE
+                CALL                     1
+                CALL                     2
+                STORE_FAST               0 (fn)
+
+ 160            NOP
+
+ 161   L11:     LOAD_GLOBAL              1 (dyld_find + NULL)
+                LOAD_FAST_LOAD_FAST      1 (fn, executable_path)
+                LOAD_FAST                2 (env)
+                LOAD_CONST               2 (('executable_path', 'env'))
+                CALL_KW                  3
+
+ 165   L12:     LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 162            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L14)
+                NOT_TAKEN
+                POP_TOP
+
+ 163            LOAD_FAST                3 (error)
+                RAISE_VARARGS            1
+
+ 162   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L16:     PUSH_EXC_INFO
+
+ 165            LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+                RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+  L11 to L12 -> L13 [0]
+  L13 to L15 -> L15 [1] lasti
+  L15 to L16 -> L16 [0]
+  L16 to L17 -> L17 [1] lasti
+
+
+# --- Nested code: const[6] = _dyld_shared_cache_contains_path (file: ctypes\macholib\dyld.py) ---
+
+ 12           RESUME                   0
+
+ 13           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[15] = dyld_env (file: ctypes\macholib\dyld.py) ---
+
+ 36           RESUME                   0
+
+ 37           LOAD_FAST_BORROW         0 (env)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+              NOT_TAKEN
+
+ 38           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              STORE_FAST               0 (env)
+
+ 39   L1:     LOAD_FAST_BORROW         0 (env)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST_BORROW         1 (var)
+              CALL                     1
+              STORE_FAST               2 (rval)
+
+ 40           LOAD_FAST_BORROW         2 (rval)
+              POP_JUMP_IF_NOT_NONE     3 (to L2)
+              NOT_TAKEN
+
+ 41           BUILD_LIST               0
+              RETURN_VALUE
+
+ 42   L2:     LOAD_FAST_BORROW         2 (rval)
+              LOAD_ATTR                7 (split + NULL|self)
+              LOAD_CONST               1 (':')
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[16] = dyld_image_suffix (file: ctypes\macholib\dyld.py) ---
+
+ 44           RESUME                   0
+
+ 45           LOAD_FAST_BORROW         0 (env)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+              NOT_TAKEN
+
+ 46           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              STORE_FAST               0 (env)
+
+ 47   L1:     LOAD_FAST_BORROW         0 (env)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               1 ('DYLD_IMAGE_SUFFIX')
+              CALL                     1
+              RETURN_VALUE
+
+
+# --- Nested code: const[17] = dyld_framework_path (file: ctypes\macholib\dyld.py) ---
+
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FRAMEWORK_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[18] = dyld_library_path (file: ctypes\macholib\dyld.py) ---
+
+ 52           RESUME                   0
+
+ 53           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_LIBRARY_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[19] = dyld_fallback_framework_path (file: ctypes\macholib\dyld.py) ---
+
+ 55           RESUME                   0
+
+ 56           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FALLBACK_FRAMEWORK_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[20] = dyld_fallback_library_path (file: ctypes\macholib\dyld.py) ---
+
+ 58           RESUME                   0
+
+ 59           LOAD_GLOBAL              1 (dyld_env + NULL)
+              LOAD_FAST_BORROW         0 (env)
+              LOAD_CONST               0 ('DYLD_FALLBACK_LIBRARY_PATH')
+              CALL                     2
+              RETURN_VALUE
+
+
+# --- Nested code: const[21] = dyld_image_suffix_search (file: ctypes\macholib\dyld.py) ---
+
+ 61           RESUME                   0
+
+ 63           LOAD_GLOBAL              1 (dyld_image_suffix + NULL)
+              LOAD_FAST_BORROW         1 (env)
+              CALL                     1
+              STORE_FAST               2 (suffix)
+
+ 64           LOAD_FAST_BORROW         2 (suffix)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+              NOT_TAKEN
+
+ 65           LOAD_FAST_BORROW         0 (iterator)
+              RETURN_VALUE
+
+ 66   L1:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (iterator, suffix)
+              BUILD_TUPLE              2
+              LOAD_CONST               1 (<code object _inject at 0x7987c99437b0, file "ctypes\macholib\dyld.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_FAST               3 (_inject)
+
+ 73           LOAD_FAST_BORROW         3 (_inject)
+              PUSH_NULL
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _inject at 0x7987c99437b0, file "ctypes\macholib\dyld.py", line 66>:
+  66           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  67           LOAD_FAST_BORROW         0 (iterator)
+               GET_ITER
+       L2:     FOR_ITER                72 (to L5)
+               STORE_FAST               2 (path)
+
+  68           LOAD_FAST_BORROW         2 (path)
+               LOAD_ATTR                1 (endswith + NULL|self)
+               LOAD_CONST               0 ('.dylib')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L3)
+               NOT_TAKEN
+
+  69           LOAD_FAST_BORROW         2 (path)
+               LOAD_CONST               1 (None)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_CONST               0 ('.dylib')
+               CALL                     1
+               UNARY_NEGATIVE
+               BINARY_SLICE
+               LOAD_FAST_BORROW         1 (suffix)
+               BINARY_OP                0 (+)
+               LOAD_CONST               0 ('.dylib')
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_FORWARD            10 (to L4)
+
+  71   L3:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (path, suffix)
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+  72   L4:     LOAD_FAST_BORROW         2 (path)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           74 (to L2)
+
+  67   L5:     END_FOR
+               POP_ITER
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L6 -> L6 [0] lasti
+
+
+# --- Nested code: const[22] = dyld_override_search (file: ctypes\macholib\dyld.py) ---
+
+  75           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  81           LOAD_GLOBAL              1 (framework_info + NULL)
+               LOAD_FAST_BORROW         0 (name)
+               CALL                     1
+               STORE_FAST               2 (framework)
+
+  83           LOAD_FAST_BORROW         2 (framework)
+               POP_JUMP_IF_NONE        59 (to L4)
+               NOT_TAKEN
+
+  84           LOAD_GLOBAL              3 (dyld_framework_path + NULL)
+               LOAD_FAST_BORROW         1 (env)
+               CALL                     1
+               GET_ITER
+       L2:     FOR_ITER                43 (to L3)
+               STORE_FAST               3 (path)
+
+  85           LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR                9 (join + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (path, framework)
+               LOAD_CONST               1 ('name')
+               BINARY_OP               26 ([])
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           45 (to L2)
+
+  84   L3:     END_FOR
+               POP_ITER
+
+  89   L4:     LOAD_GLOBAL             11 (dyld_library_path + NULL)
+               LOAD_FAST_BORROW         1 (env)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER                66 (to L6)
+               STORE_FAST               3 (path)
+
+  90           LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR                9 (join + NULL|self)
+               LOAD_FAST_BORROW         3 (path)
+               LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (path)
+               LOAD_ATTR               13 (basename + NULL|self)
+               LOAD_FAST_BORROW         0 (name)
+               CALL                     1
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           68 (to L5)
+
+  89   L6:     END_FOR
+               POP_ITER
+               LOAD_CONST               0 (None)
+               RETURN_VALUE
+
+  --   L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L7 -> L7 [0] lasti
+
+
+# --- Nested code: const[23] = dyld_executable_path_search (file: ctypes\macholib\dyld.py) ---
+
+  92           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  96           LOAD_FAST_BORROW         0 (name)
+               LOAD_ATTR                1 (startswith + NULL|self)
+               LOAD_CONST               0 ('@executable_path/')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       54 (to L3)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         1 (executable_path)
+               POP_JUMP_IF_NONE        48 (to L2)
+               NOT_TAKEN
+
+  97           LOAD_GLOBAL              2 (os)
+               LOAD_ATTR                4 (path)
+               LOAD_ATTR                7 (join + NULL|self)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 16 (executable_path, name)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_CONST               0 ('@executable_path/')
+               CALL                     1
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  96   L2:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+       L3:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+
+# --- Nested code: const[24] = dyld_default_search (file: ctypes\macholib\dyld.py) ---
+
+  99            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 100            LOAD_FAST_BORROW         0 (name)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 102            LOAD_GLOBAL              1 (framework_info + NULL)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                STORE_FAST               2 (framework)
+
+ 104            LOAD_FAST_BORROW         2 (framework)
+                POP_JUMP_IF_NONE        61 (to L4)
+                NOT_TAKEN
+
+ 105            LOAD_GLOBAL              3 (dyld_fallback_framework_path + NULL)
+                LOAD_FAST_BORROW         1 (env)
+                CALL                     1
+                STORE_FAST               3 (fallback_framework_path)
+
+ 106            LOAD_FAST_BORROW         3 (fallback_framework_path)
+                GET_ITER
+        L2:     FOR_ITER                43 (to L3)
+                STORE_FAST               4 (path)
+
+ 107            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (path, framework)
+                LOAD_CONST               1 ('name')
+                BINARY_OP               26 ([])
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           45 (to L2)
+
+ 106    L3:     END_FOR
+                POP_ITER
+
+ 109    L4:     LOAD_GLOBAL             11 (dyld_fallback_library_path + NULL)
+                LOAD_FAST_BORROW         1 (env)
+                CALL                     1
+                STORE_FAST               5 (fallback_library_path)
+
+ 110            LOAD_FAST_BORROW         5 (fallback_library_path)
+                GET_ITER
+        L5:     FOR_ITER                66 (to L6)
+                STORE_FAST               4 (path)
+
+ 111            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW         4 (path)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR               13 (basename + NULL|self)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           68 (to L5)
+
+ 110    L6:     END_FOR
+                POP_ITER
+
+ 113            LOAD_FAST_BORROW         2 (framework)
+                POP_JUMP_IF_NONE        62 (to L11)
+                NOT_TAKEN
+                LOAD_FAST_CHECK          3 (fallback_framework_path)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        54 (to L11)
+        L7:     NOT_TAKEN
+
+ 114    L8:     LOAD_GLOBAL             14 (DEFAULT_FRAMEWORK_FALLBACK)
+                GET_ITER
+        L9:     FOR_ITER                43 (to L10)
+                STORE_FAST               4 (path)
+
+ 115            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (path, framework)
+                LOAD_CONST               1 ('name')
+                BINARY_OP               26 ([])
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           45 (to L9)
+
+ 114   L10:     END_FOR
+                POP_ITER
+
+ 117   L11:     LOAD_FAST_BORROW         5 (fallback_library_path)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        79 (to L16)
+       L12:     NOT_TAKEN
+
+ 118   L13:     LOAD_GLOBAL             16 (DEFAULT_LIBRARY_FALLBACK)
+                GET_ITER
+       L14:     FOR_ITER                66 (to L15)
+                STORE_FAST               4 (path)
+
+ 119            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_BORROW         4 (path)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR               13 (basename + NULL|self)
+                LOAD_FAST_BORROW         0 (name)
+                CALL                     1
+                CALL                     2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           68 (to L14)
+
+ 118   L15:     END_FOR
+                POP_ITER
+                LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+ 117   L16:     LOAD_CONST               0 (None)
+                RETURN_VALUE
+
+  --   L17:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L7 -> L17 [0] lasti
+  L8 to L12 -> L17 [0] lasti
+  L13 to L17 -> L17 [0] lasti
+
+
+# --- Nested code: const[25] = dyld_find (file: ctypes\macholib\dyld.py) ---
+
+ 121            RESUME                   0
+
+ 125            LOAD_GLOBAL              1 (dyld_image_suffix_search + NULL)
+                LOAD_GLOBAL              3 (chain + NULL)
+
+ 126            LOAD_GLOBAL              5 (dyld_override_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (name, env)
+                CALL                     2
+
+ 127            LOAD_GLOBAL              7 (dyld_executable_path_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (name, executable_path)
+                CALL                     2
+
+ 128            LOAD_GLOBAL              9 (dyld_default_search + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 2 (name, env)
+                CALL                     2
+
+ 125            CALL                     3
+
+ 129            LOAD_FAST_BORROW         2 (env)
+
+ 125            CALL                     2
+                GET_ITER
+        L1:     FOR_ITER                66 (to L6)
+                STORE_FAST               3 (path)
+
+ 131            LOAD_GLOBAL             10 (os)
+                LOAD_ATTR               12 (path)
+                LOAD_ATTR               15 (isfile + NULL|self)
+                LOAD_FAST_BORROW         3 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L2)
+                NOT_TAKEN
+
+ 132            LOAD_FAST_BORROW         3 (path)
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 133    L2:     NOP
+
+ 134    L3:     LOAD_GLOBAL             17 (_dyld_shared_cache_contains_path + NULL)
+                LOAD_FAST_BORROW         3 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L5)
+                NOT_TAKEN
+
+ 135            LOAD_FAST_BORROW         3 (path)
+        L4:     SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 134    L5:     JUMP_BACKWARD           68 (to L1)
+
+ 125    L6:     END_FOR
+                POP_ITER
+
+ 139            LOAD_GLOBAL             21 (ValueError + NULL)
+                LOAD_CONST               1 ('dylib ')
+                LOAD_FAST_BORROW         0 (name)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (' could not be found')
+                BUILD_STRING             3
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --    L7:     PUSH_EXC_INFO
+
+ 136            LOAD_GLOBAL             18 (NotImplementedError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L9)
+                NOT_TAKEN
+                POP_TOP
+
+ 137    L8:     POP_EXCEPT
+                JUMP_BACKWARD          100 (to L1)
+
+ 136    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L7 [1]
+  L7 to L8 -> L10 [2] lasti
+  L9 to L10 -> L10 [2] lasti
+
+
+# --- Nested code: const[26] = framework_find (file: ctypes\macholib\dyld.py) ---
+
+ 141            RESUME                   0
+
+ 150            LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+
+ 151            NOP
+
+ 152    L1:     LOAD_GLOBAL              1 (dyld_find + NULL)
+                LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (fn, executable_path)
+                LOAD_FAST_BORROW         2 (env)
+                LOAD_CONST               2 (('executable_path', 'env'))
+                CALL_KW                  3
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+ 153            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L7)
+                NOT_TAKEN
+                STORE_FAST               4 (e)
+
+ 154    L4:     LOAD_FAST                4 (e)
+                STORE_FAST               3 (error)
+        L5:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               4 (e)
+                DELETE_FAST              4 (e)
+                JUMP_FORWARD             8 (to L9)
+
+  --    L6:     LOAD_CONST               1 (None)
+                STORE_FAST               4 (e)
+                DELETE_FAST              4 (e)
+                RERAISE                  1
+
+ 153    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 155    L9:     LOAD_FAST                0 (fn)
+                LOAD_ATTR                5 (rfind + NULL|self)
+                LOAD_CONST               3 ('.framework')
+                CALL                     1
+                STORE_FAST               5 (fmwk_index)
+
+ 156            LOAD_FAST                5 (fmwk_index)
+                LOAD_CONST               4 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       21 (to L10)
+                NOT_TAKEN
+
+ 157            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (fn)
+                CALL                     1
+                STORE_FAST               5 (fmwk_index)
+
+ 158            LOAD_FAST                0 (fn)
+                LOAD_CONST               3 ('.framework')
+                BINARY_OP               13 (+=)
+                STORE_FAST               0 (fn)
+
+ 159   L10:     LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                0 (fn)
+                LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               15 (basename + NULL|self)
+                LOAD_FAST                0 (fn)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                5 (fmwk_index)
+                BINARY_SLICE
+                CALL                     1
+                CALL                     2
+                STORE_FAST               0 (fn)
+
+ 160            NOP
+
+ 161   L11:     LOAD_GLOBAL              1 (dyld_find + NULL)
+                LOAD_FAST_LOAD_FAST      1 (fn, executable_path)
+                LOAD_FAST                2 (env)
+                LOAD_CONST               2 (('executable_path', 'env'))
+                CALL_KW                  3
+
+ 165   L12:     LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 162            LOAD_GLOBAL              2 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L14)
+                NOT_TAKEN
+                POP_TOP
+
+ 163            LOAD_FAST                3 (error)
+                RAISE_VARARGS            1
+
+ 162   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L16:     PUSH_EXC_INFO
+
+ 165            LOAD_CONST               1 (None)
+                STORE_FAST               3 (error)
+                RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+  L11 to L12 -> L13 [0]
+  L13 to L15 -> L15 [1] lasti
+  L15 to L16 -> L16 [0]
+  L16 to L17 -> L17 [1] lasti

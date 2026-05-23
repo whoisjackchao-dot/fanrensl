@@ -1,0 +1,383 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/numpy/_globals.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:54 2026
+# Code object: <module>
+# File: numpy\_globals.py
+
+# Constants:
+#   0: '\nModule defining global singleton classes.\n\nThis module raises a RuntimeError if an attempt to reloa...'
+#   1: None
+#   2: ('set_module',)
+#   3: '_NoValue'
+#   4: '_CopyMode'
+#   5: '_is_loaded'
+#   6: 'Reloading numpy._globals is not allowed'
+#   7: True
+#   8: <code object _NoValueType at 0x7987c942d8a0, file "numpy\_globals.py", line 32>
+#   9: '_NoValueType'
+#   10: 'numpy'
+#   11: <code object _CopyMode at 0x7987c942cad0, file "numpy\_globals.py", line 66>
+
+# Names:
+#   0: __doc__
+#   1: enum
+#   2: _utils
+#   3: set_module
+#   4: _set_module
+#   5: __all__
+#   6: globals
+#   7: RuntimeError
+#   8: _is_loaded
+#   9: _NoValueType
+#   10: _NoValue
+#   11: Enum
+#   12: _CopyMode
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nModule defining global singleton classes.\n\nThis module raises a RuntimeError if an attempt to reload it is made. In that\nway the identities of the classes defined here are fixed and will remain so\neven if numpy itself is reloaded. In particular, a function like the following\nwill still work correctly after numpy is reloaded::\n\n    def foo(arg=np._NoValue):\n        if arg is np._NoValue:\n            ...\n\nThat was not the case when the singleton classes were defined in the numpy\n``__init__.py`` file. See gh-7844 for a discussion of the reload problem that\nmotivated this module.\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 18           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (enum)
+              STORE_NAME               1 (enum)
+
+ 20           LOAD_SMALL_INT           1
+              LOAD_CONST               2 (('set_module',))
+              IMPORT_NAME              2 (_utils)
+              IMPORT_FROM              3 (set_module)
+              STORE_NAME               4 (_set_module)
+              POP_TOP
+
+ 22           LOAD_CONST               3 ('_NoValue')
+              LOAD_CONST               4 ('_CopyMode')
+              BUILD_LIST               2
+              STORE_NAME               5 (__all__)
+
+ 27           LOAD_CONST               5 ('_is_loaded')
+              LOAD_NAME                6 (globals)
+              PUSH_NULL
+              CALL                     0
+              CONTAINS_OP              0 (in)
+              POP_JUMP_IF_FALSE        9 (to L1)
+              NOT_TAKEN
+
+ 28           LOAD_NAME                7 (RuntimeError)
+              PUSH_NULL
+              LOAD_CONST               6 ('Reloading numpy._globals is not allowed')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 29   L1:     LOAD_CONST               7 (True)
+              STORE_NAME               8 (_is_loaded)
+
+ 32           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object _NoValueType at 0x7987c942d8a0, file "numpy\_globals.py", line 32>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('_NoValueType')
+              CALL                     2
+              STORE_NAME               9 (_NoValueType)
+
+ 63           LOAD_NAME                9 (_NoValueType)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              10 (_NoValue)
+
+ 66           LOAD_NAME                4 (_set_module)
+              PUSH_NULL
+              LOAD_CONST              10 ('numpy')
+              CALL                     1
+
+ 67           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object _CopyMode at 0x7987c942cad0, file "numpy\_globals.py", line 66>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('_CopyMode')
+              LOAD_NAME                1 (enum)
+              LOAD_ATTR               22 (Enum)
+              CALL                     3
+
+ 66           CALL                     0
+
+ 67           STORE_NAME              12 (_CopyMode)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object _NoValueType at 0x7987c942d8a0, file "numpy\_globals.py", line 32>:
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  32           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_NoValueType')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          32
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  33           LOAD_CONST               1 ('Special keyword value.\n\nThe instance of this class may be used as the default value assigned to a\nkeyword if no other obvious default (e.g., `None`) is suitable,\n\nCommon reasons for using this keyword are:\n\n- A new keyword is added to a function, and that function forwards its\n  inputs to another function or method which can be defined outside of\n  NumPy. For example, ``np.std(x)`` calls ``x.std``, so when a ``keepdims``\n  keyword was added that could only be forwarded if the user explicitly\n  specified ``keepdims``; downstream array libraries may not have added\n  the same keyword, so adding ``x.std(..., keepdims=keepdims)``\n  unconditionally could have broken previously working code.\n- A keyword is being deprecated, and a deprecation warning must only be\n  emitted when the keyword is used.\n\n')
+               STORE_NAME               4 (__doc__)
+
+  51           LOAD_CONST               2 (None)
+               STORE_NAME               5 (_NoValueType__instance)
+
+  53           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __new__ at 0x7987c95812f0, file "numpy\_globals.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (__new__)
+
+  59           LOAD_CONST               4 (<code object __repr__ at 0x7987c941d1b0, file "numpy\_globals.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__repr__)
+               LOAD_CONST               5 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              10 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x7987c95812f0, file "numpy\_globals.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+
+  55           LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                0 (_NoValueType__instance)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        21 (to L1)
+               NOT_TAKEN
+
+  56           LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST_BORROW         0 (cls)
+               LOAD_SUPER_ATTR          9 (__new__ + NULL|self)
+               LOAD_FAST_BORROW         0 (cls)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (cls)
+               STORE_ATTR               0 (_NoValueType__instance)
+
+  57   L1:     LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                0 (_NoValueType__instance)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c941d1b0, file "numpy\_globals.py", line 59>:
+ 59           RESUME                   0
+
+ 60           LOAD_CONST               0 ('<no value>')
+              RETURN_VALUE
+
+Disassembly of <code object _CopyMode at 0x7987c942cad0, file "numpy\_globals.py", line 66>:
+  --           MAKE_CELL                0 (__classdict__)
+
+  66           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_CopyMode')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          66
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  68           LOAD_CONST               1 ('\nAn enumeration for the copy modes supported\nby numpy.copy() and numpy.array(). The following three modes are supported,\n\n- ALWAYS: This means that a deep copy of the input\n          array will always be taken.\n- IF_NEEDED: This means that a deep copy of the input\n             array will be taken only if necessary.\n- NEVER: This means that the deep copy will never be taken.\n         If a copy cannot be avoided then a `ValueError` will be\n         raised.\n\nNote that the buffer-protocol could in theory do copies.  NumPy currently\nassumes an object exporting the buffer protocol will never do this.\n')
+               STORE_NAME               4 (__doc__)
+
+  84           LOAD_CONST               2 (True)
+               STORE_NAME               5 (ALWAYS)
+
+  85           LOAD_CONST               3 (False)
+               STORE_NAME               6 (NEVER)
+
+  86           LOAD_SMALL_INT           2
+               STORE_NAME               7 (IF_NEEDED)
+
+  88           LOAD_CONST               4 (<code object __bool__ at 0x7987c9595290, file "numpy\_globals.py", line 88>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__bool__)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __bool__ at 0x7987c9595290, file "numpy\_globals.py", line 88>:
+ 88           RESUME                   0
+
+ 90           LOAD_FAST_BORROW         0 (self)
+              LOAD_GLOBAL              0 (_CopyMode)
+              LOAD_ATTR                2 (ALWAYS)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_CONST               0 (True)
+              RETURN_VALUE
+
+ 93   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_GLOBAL              0 (_CopyMode)
+              LOAD_ATTR                4 (NEVER)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+ 94           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+ 96   L2:     LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' is neither True nor False.')
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+
+# --- Nested code: const[8] = _NoValueType (file: numpy\_globals.py) ---
+
+  --           MAKE_CELL                0 (__class__)
+               MAKE_CELL                1 (__classdict__)
+
+  32           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_NoValueType')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          32
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              1 (__classdict__)
+
+  33           LOAD_CONST               1 ('Special keyword value.\n\nThe instance of this class may be used as the default value assigned to a\nkeyword if no other obvious default (e.g., `None`) is suitable,\n\nCommon reasons for using this keyword are:\n\n- A new keyword is added to a function, and that function forwards its\n  inputs to another function or method which can be defined outside of\n  NumPy. For example, ``np.std(x)`` calls ``x.std``, so when a ``keepdims``\n  keyword was added that could only be forwarded if the user explicitly\n  specified ``keepdims``; downstream array libraries may not have added\n  the same keyword, so adding ``x.std(..., keepdims=keepdims)``\n  unconditionally could have broken previously working code.\n- A keyword is being deprecated, and a deprecation warning must only be\n  emitted when the keyword is used.\n\n')
+               STORE_NAME               4 (__doc__)
+
+  51           LOAD_CONST               2 (None)
+               STORE_NAME               5 (_NoValueType__instance)
+
+  53           LOAD_FAST_BORROW         0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __new__ at 0x7987c95812f0, file "numpy\_globals.py", line 53>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (__new__)
+
+  59           LOAD_CONST               4 (<code object __repr__ at 0x7987c941d1b0, file "numpy\_globals.py", line 59>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__repr__)
+               LOAD_CONST               5 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST_BORROW         1 (__classdict__)
+               STORE_NAME               9 (__classdictcell__)
+               LOAD_FAST_BORROW         0 (__class__)
+               COPY                     1
+               STORE_NAME              10 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x7987c95812f0, file "numpy\_globals.py", line 53>:
+  --           COPY_FREE_VARS           1
+
+  53           RESUME                   0
+
+  55           LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                0 (_NoValueType__instance)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        21 (to L1)
+               NOT_TAKEN
+
+  56           LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST_BORROW         0 (cls)
+               LOAD_SUPER_ATTR          9 (__new__ + NULL|self)
+               LOAD_FAST_BORROW         0 (cls)
+               CALL                     1
+               LOAD_FAST_BORROW         0 (cls)
+               STORE_ATTR               0 (_NoValueType__instance)
+
+  57   L1:     LOAD_FAST_BORROW         0 (cls)
+               LOAD_ATTR                0 (_NoValueType__instance)
+               RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x7987c941d1b0, file "numpy\_globals.py", line 59>:
+ 59           RESUME                   0
+
+ 60           LOAD_CONST               0 ('<no value>')
+              RETURN_VALUE
+
+
+# --- Nested code: const[11] = _CopyMode (file: numpy\_globals.py) ---
+
+  --           MAKE_CELL                0 (__classdict__)
+
+  66           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_CopyMode')
+               STORE_NAME               2 (__qualname__)
+               LOAD_SMALL_INT          66
+               STORE_NAME               3 (__firstlineno__)
+               LOAD_LOCALS
+               STORE_DEREF              0 (__classdict__)
+
+  68           LOAD_CONST               1 ('\nAn enumeration for the copy modes supported\nby numpy.copy() and numpy.array(). The following three modes are supported,\n\n- ALWAYS: This means that a deep copy of the input\n          array will always be taken.\n- IF_NEEDED: This means that a deep copy of the input\n             array will be taken only if necessary.\n- NEVER: This means that the deep copy will never be taken.\n         If a copy cannot be avoided then a `ValueError` will be\n         raised.\n\nNote that the buffer-protocol could in theory do copies.  NumPy currently\nassumes an object exporting the buffer protocol will never do this.\n')
+               STORE_NAME               4 (__doc__)
+
+  84           LOAD_CONST               2 (True)
+               STORE_NAME               5 (ALWAYS)
+
+  85           LOAD_CONST               3 (False)
+               STORE_NAME               6 (NEVER)
+
+  86           LOAD_SMALL_INT           2
+               STORE_NAME               7 (IF_NEEDED)
+
+  88           LOAD_CONST               4 (<code object __bool__ at 0x7987c9595290, file "numpy\_globals.py", line 88>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__bool__)
+               LOAD_CONST               5 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST_BORROW         0 (__classdict__)
+               STORE_NAME              10 (__classdictcell__)
+               LOAD_CONST               6 (None)
+               RETURN_VALUE
+
+Disassembly of <code object __bool__ at 0x7987c9595290, file "numpy\_globals.py", line 88>:
+ 88           RESUME                   0
+
+ 90           LOAD_FAST_BORROW         0 (self)
+              LOAD_GLOBAL              0 (_CopyMode)
+              LOAD_ATTR                2 (ALWAYS)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              NOT_TAKEN
+
+ 91           LOAD_CONST               0 (True)
+              RETURN_VALUE
+
+ 93   L1:     LOAD_FAST_BORROW         0 (self)
+              LOAD_GLOBAL              0 (_CopyMode)
+              LOAD_ATTR                4 (NEVER)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+              NOT_TAKEN
+
+ 94           LOAD_CONST               1 (False)
+              RETURN_VALUE
+
+ 96   L2:     LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_FAST_BORROW         0 (self)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' is neither True nor False.')
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1

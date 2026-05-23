@@ -1,0 +1,96 @@
+# Disassembly of: /home/home/fanrensl/extracted/fanrensl.exe_extracted/ctypes/macholib/dylib.pyc
+# Python 3.14 bytecode
+# Generated: Sat May 23 11:54:58 2026
+# Code object: <module>
+# File: ctypes\macholib\dylib.py
+
+# Constants:
+#   0: '\nGeneric dylib path manipulation\n'
+#   1: None
+#   2: 'dylib_info'
+#   3: '(?x)\n(?P<location>^.*)(?:^|/)\n(?P<name>\n    (?P<shortname>\\w+?)\n    (?:\\.(?P<version>[^._]+))?\n    (...'
+#   4: <code object dylib_info at 0x7987c997bcc0, file "ctypes\macholib\dylib.py", line 19>
+
+# Names:
+#   0: __doc__
+#   1: re
+#   2: __all__
+#   3: compile
+#   4: DYLIB_RE
+#   5: dylib_info
+
+# Varnames:
+
+# Main bytecode:
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nGeneric dylib path manipulation\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+  7           LOAD_CONST               2 ('dylib_info')
+              BUILD_LIST               1
+              STORE_NAME               2 (__all__)
+
+  9           LOAD_NAME                1 (re)
+              LOAD_ATTR                6 (compile)
+              PUSH_NULL
+              LOAD_CONST               3 ('(?x)\n(?P<location>^.*)(?:^|/)\n(?P<name>\n    (?P<shortname>\\w+?)\n    (?:\\.(?P<version>[^._]+))?\n    (?:_(?P<suffix>[^._]+))?\n    \\.dylib$\n)\n')
+              CALL                     1
+              STORE_NAME               4 (DYLIB_RE)
+
+ 19           LOAD_CONST               4 (<code object dylib_info at 0x7987c997bcc0, file "ctypes\macholib\dylib.py", line 19>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (dylib_info)
+              LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+Disassembly of <code object dylib_info at 0x7987c997bcc0, file "ctypes\macholib\dylib.py", line 19>:
+ 19           RESUME                   0
+
+ 39           LOAD_GLOBAL              0 (DYLIB_RE)
+              LOAD_ATTR                3 (match + NULL|self)
+              LOAD_FAST_BORROW         0 (filename)
+              CALL                     1
+              STORE_FAST               1 (is_dylib)
+
+ 40           LOAD_FAST_BORROW         1 (is_dylib)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 41           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 42   L1:     LOAD_FAST_BORROW         1 (is_dylib)
+              LOAD_ATTR                5 (groupdict + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+
+# --- Nested code: const[4] = dylib_info (file: ctypes\macholib\dylib.py) ---
+
+ 19           RESUME                   0
+
+ 39           LOAD_GLOBAL              0 (DYLIB_RE)
+              LOAD_ATTR                3 (match + NULL|self)
+              LOAD_FAST_BORROW         0 (filename)
+              CALL                     1
+              STORE_FAST               1 (is_dylib)
+
+ 40           LOAD_FAST_BORROW         1 (is_dylib)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+              NOT_TAKEN
+
+ 41           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 42   L1:     LOAD_FAST_BORROW         1 (is_dylib)
+              LOAD_ATTR                5 (groupdict + NULL|self)
+              CALL                     0
+              RETURN_VALUE
